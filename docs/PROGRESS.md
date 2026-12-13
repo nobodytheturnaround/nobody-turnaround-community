@@ -21,7 +21,7 @@ Multiplayer                     █░░░░░░░░░░░░░░░
 
 PUBLISHING
 Code, tools, docs, text data    ████████████████████ 100%  this repo
-Binary assets (~44 GB)          ░░░░░░░░░░░░░░░░░░░░   0%  upload to release assets-v1 in progress
+Binary assets (29.6 GB zipped)  ████████████████████ 100%  release assets-v1, 17 parts, checksummed
 ```
 
 ```mermaid

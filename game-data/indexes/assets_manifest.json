@@ -1,0 +1,125 @@
+{
+ "repo": "nobodytheturnaround/nobody-turnaround-community",
+ "tag": "assets-v1",
+ "parts": [
+  {
+   "part": "assets-001.zip",
+   "size": 1937365258,
+   "sha256": "336c6211ced1fd7ed7f3eb7e648ac94b687fedcaab23fe157d7a550039686494",
+   "files": 52453,
+   "first": 0
+  },
+  {
+   "part": "assets-002.zip",
+   "size": 1950028773,
+   "sha256": "7fd55e728e38f93145cd190220ec55086f8717dc8c4a67e125afec7cfc01e148",
+   "files": 66052,
+   "first": 52453
+  },
+  {
+   "part": "assets-003.zip",
+   "size": 1942201280,
+   "sha256": "8f78fa2c777b343d6db0d648b605a6b8cba18f901ea68be7bcee64d6eee27b03",
+   "files": 294,
+   "first": 118505
+  },
+  {
+   "part": "assets-004.zip",
+   "size": 1933860720,
+   "sha256": "ab44458834f21600d8a700ffefd9556bfb3a8f6795c3c29da7535a11a5879152",
+   "files": 470,
+   "first": 118799
+  },
+  {
+   "part": "assets-005.zip",
+   "size": 1982382405,
+   "sha256": "6d991d8837ac847b72af012b96e0e7dcbb90db4bc602a11e780e9c5c8bed6f14",
+   "files": 452,
+   "first": 119269
+  },
+  {
+   "part": "assets-006.zip",
+   "size": 1939494325,
+   "sha256": "ae316622d5b27967de7127267af51598b872f92672dda32e036149f0849f09a3",
+   "files": 506,
+   "first": 119721
+  },
+  {
+   "part": "assets-007.zip",
+   "size": 1964268354,
+   "sha256": "0bb1400a195e040541eaa6213af1f8d496856d7e9a01d5ef604392a830a1bf4b",
+   "files": 472,
+   "first": 120227
+  },
+  {
+   "part": "assets-008.zip",
+   "size": 1934343213,
+   "sha256": "b3005cbe4633e1f0aa9fbebe878791fcd69877e4055c2e4750d05e577ccf6269",
+   "files": 4720,
+   "first": 120699
+  },
+  {
+   "part": "assets-009.zip",
+   "size": 1934260861,
+   "sha256": "b0399f9946ddc418f08d1d72a6683309d366d4381bb2536a28916ddbdda4e65a",
+   "files": 8136,
+   "first": 125419
+  },
+  {
+   "part": "assets-010.zip",
+   "size": 1934044835,
+   "sha256": "f7c6fca6dd23907aabdda821d272f394e39f6485e5f0521daabea15c828e39a9",
+   "files": 5928,
+   "first": 133555
+  },
+  {
+   "part": "assets-011.zip",
+   "size": 1937127957,
+   "sha256": "282407770a9fd040304d61312f7e2de9bc367efdedad0c41ef710403142babaa",
+   "files": 7156,
+   "first": 139483
+  },
+  {
+   "part": "assets-012.zip",
+   "size": 1936428168,
+   "sha256": "934430a5bcd185e8981723cda4cc290a76d5293479da77f6a265e4cec1876e6e",
+   "files": 5154,
+   "first": 146639
+  },
+  {
+   "part": "assets-013.zip",
+   "size": 1933755059,
+   "sha256": "efd9c51111550812c5028a1f4280ec38f11c89b345c9fa09e11ea474e3fe6b35",
+   "files": 9106,
+   "first": 151793
+  },
+  {
+   "part": "assets-014.zip",
+   "size": 1932976578,
+   "sha256": "38068bc00b7e7f260b08a1449fdf51db55878a4e4ba116947392e3051e88798b",
+   "files": 2390,
+   "first": 160899
+  },
+  {
+   "part": "assets-015.zip",
+   "size": 1935048226,
+   "sha256": "96728d8fab4d48d9b8ff255e0f31328bb0cec4378677943ec5c11cb251549904",
+   "files": 2172,
+   "first": 163289
+  },
+  {
+   "part": "assets-016.zip",
+   "size": 1933463836,
+   "sha256": "eb7b52cdf55409e203477b2be879a82a12d7b576b3cdd4b4959391de51c1b729",
+   "files": 7816,
+   "first": 165461
+  },
+  {
+   "part": "assets-017.zip",
+   "size": 676884895,
+   "sha256": "40d881126395a060dcb941fe4497f3ee8da127928907d4303197a116a47a774c",
+   "files": 3787,
+   "first": 173277
+  }
+ ]
+}

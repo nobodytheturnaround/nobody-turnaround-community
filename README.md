@@ -4,6 +4,13 @@ Unofficial, community-made tooling for the abandoned game *Nobody: The Turnaroun
 
 **Start with [docs/STATUS.md](docs/STATUS.md) (what works, what is in progress, good first tasks) and [docs/HOW_TO_CONTINUE.md](docs/HOW_TO_CONTINUE.md).**
 
+## Get the extracted assets
+The extracted Unity project assets (177,064 files, 29.6 GB zipped) are in the release [assets-v1](https://github.com/nobodytheturnaround/nobody-turnaround-community/releases/tag/assets-v1), split into 17 checksummed parts. Restore with:
+
+```
+python tools/restore_assets.py nobodytheturnaround/nobody-turnaround-community assets-v1 <target_folder>
+```
+
 ## Progress
 See [docs/PROGRESS.md](docs/PROGRESS.md) for progress bars and a diagram.
 
