@@ -1,0 +1,52 @@
+# Progress at a glance (2026-12-13)
+
+Bars are rough estimates, not measurements, except where a real count is shown.
+
+```
+SHIPPED GAME (patched with a plugin)
+Academy bug fix                 ████████████████████ 100%  verified, courses 101-104
+Dead feedback -> Discord        ██████████████████░░  90%  black block left on panel
+Control API (play-test it)      ██████████████████░░  90%  save/load commands missing
+Update notifier (opt-in)        ████████████░░░░░░░░  60%  works; needs hosting + patch tooling
+
+REBUILD THE SOURCE
+Class/field/method stubs        ████████████████████ 100%  1,440 classes
+Machine-translated methods      ██░░░░░░░░░░░░░░░░░░   8%  ~1,250 of ~15,200 compile
+Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
+Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
+
+ONLINE FEATURES
+Account + cloud-save server     ████████░░░░░░░░░░░░  40%  server + tests done; no game client yet
+Multiplayer                     █░░░░░░░░░░░░░░░░░░░   5%  plan only
+
+PUBLISHING
+Code, tools, docs, text data    ████████████████████ 100%  this repo
+Binary assets (~44 GB)          ░░░░░░░░░░░░░░░░░░░░   0%  upload to release assets-v1 in progress
+```
+
+```mermaid
+flowchart LR
+    G["Shipped game<br/>build 10021"] --> P["BepInEx plugin<br/>academy fix, Discord,<br/>update button, Control API"]
+    P --> OK["Playable and fixed today"]
+    G --> D["Dumps + decompile"]
+    D --> S["1,440 stub classes"]
+    S --> T["Translator<br/>8% of methods"]
+    H["Hand-written core"] --> R["Rebuilt Unity project<br/>(not running yet)"]
+    T --> R
+    R --> F["Updates, multiplayer,<br/>new features"]
+    SV["Account + save server"] --> F
+    classDef done fill:#1f6f3f,color:#fff,stroke:#0b3d20
+    classDef wip fill:#8a6d00,color:#fff,stroke:#4d3d00
+    classDef todo fill:#555,color:#fff,stroke:#222
+    class OK,P,D,S,SV done
+    class T,H,R wip
+    class F todo
+```
+
+```mermaid
+pie title Methods translated to compiling C#
+    "Translated (~1,250)" : 8
+    "Not yet (~13,950)" : 92
+```
+
+Legend: green = done, yellow = in progress, grey = not started. Details and blockers: [STATUS.md](STATUS.md).

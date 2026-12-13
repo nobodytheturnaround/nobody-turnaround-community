@@ -4,6 +4,9 @@ Unofficial, community-made tooling for the abandoned game *Nobody: The Turnaroun
 
 **Start with [docs/STATUS.md](docs/STATUS.md) (what works, what is in progress, good first tasks) and [docs/HOW_TO_CONTINUE.md](docs/HOW_TO_CONTINUE.md).**
 
+## Progress
+See [docs/PROGRESS.md](docs/PROGRESS.md) for progress bars and a diagram.
+
 ## What is here
 - `plugin/` - BepInEx IL2CPP plugin: academy bug fix, replacement of the dead feedback server with a Discord link, opt-in "update available" button, and a localhost-only Control API (`--remote-control`) so scripts or an AI assistant can drive and screenshot the game.
 - `tools/nobodyctl.py` - client for the Control API. `tools/run_debug.ps1` launches the patched game windowed.
