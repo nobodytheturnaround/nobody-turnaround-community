@@ -1,0 +1,194 @@
+"""apply3: fill empty stub methods with g2cs3-translated bodies.
+usage: apply3.py [maxclasses]
+base stubs: work/base_stubs (snapshot of CompileProject Assembly-CSharp, taken once)
+output:     work/CompileProject/Assets/Scripts/Assembly-CSharp  (+ out/apply3_manifest.json)
+exclusions: out/apply3_exclude.json  (list of 'Full.Class.Method' keys that failed to compile)"""
+import sys, os, re, json, shutil, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import g2cs3 as g
+from g2cs3 import Reject, T
+
+ROOT = g.ROOT
+CP = os.path.join(ROOT, 'CompileProject', 'Assets', 'Scripts', 'Assembly-CSharp')
+BASE = os.path.join(ROOT, 'base_stubs')
+EXC = os.path.join(ROOT, 'out', 'apply3_exclude.json')
+MAN = os.path.join(ROOT, 'out', 'apply3_manifest.json')
+
+if not os.path.isdir(BASE):
+    shutil.copytree(CP, BASE)
+
+CACHE = os.path.join(ROOT, 'out', 'apply3_cache.json')
+cache = json.load(open(CACHE, encoding='utf-8')) if os.path.exists(CACHE) else {}
+exclude = set(json.load(open(EXC, encoding='utf-8'))) if os.path.exists(EXC) else set()
+
+# index base stub files: full class name -> (rel path, indent, span_start, span_end)
+files = {}
+CLS = re.compile(r'^(\t*)(?:\[[^\]]*\] )*(?:public |internal |private |protected )*(?:static |abstract |sealed |partial |unsafe )*(class|struct) (\w+)')
+for dp, _, fns in os.walk(BASE):
+    for fn in fns:
+        if not fn.endswith('.cs'): continue
+        rel = os.path.relpath(os.path.join(dp, fn), BASE)
+        txt = open(os.path.join(dp, fn), encoding='utf-8-sig').read()
+        ns = re.search(r'^namespace ([\w\.]+)', txt, re.M)
+        nsp = (ns.group(1) + '.') if ns else ''
+        lines = txt.split('\n'); offs = []; o = 0
+        for l in lines: offs.append(o); o += len(l) + 1
+        stack = []
+        for i, l in enumerate(lines):
+            m = CLS.match(l)
+            if not m: continue
+            ind = len(m.group(1))
+            while stack and stack[-1][1] >= ind: stack.pop()
+            stack.append((m.group(3), ind))
+            end = len(txt)
+            for j in range(i + 1, len(lines)):
+                if lines[j].startswith('\t' * ind + '}') and not lines[j].startswith('\t' * (ind + 1)):
+                    end = offs[j]; break
+            full = nsp + '.'.join(n for n, _ in stack)
+            files.setdefault(full, (rel, ind, offs[i], end))
+
+DECL = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| override| virtual| sealed| new| unsafe)*) ([\w\.<>\[\],\? ]+?) (\w+)\(([^)]*)\)\n\1\{\n((?:\1\t(?:return default;|return null;)\n)?)\1\}\n', re.M)
+
+
+def relax(text):
+    # IL2CPP code reaches into private members of other classes; internal is not serialized by Unity and is visible assembly-wide
+    return re.sub(r'^(\t+)private (?!set\b|get\b)', r'\1internal ', text, flags=re.M)
+
+
+PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| override| virtual| sealed| new)*) ([\w\.<>\[\],\? ]+?) (\w+)\n\1\{\n(\1\tget\n\1\t\{\n(?:\1\t\t(?:return default;|return null;)\n)?\1\t\}\n)?(\1\tset\n\1\t\{\n\1\t\}\n)?\1\}\n', re.M)
+
+
+def translate_full(head, body, icalls, stub_params, ret):
+    s, cx = g.translate(head, body, icalls)
+    # C parameter names
+    src = g.sanitize(re.sub(r'/\* WARNING[^*]*\*/', '', body.replace('\r', '')))
+    tree = g.PARSER.parse(src.encode('utf-8'))
+    fn = next(c for c in tree.root_node.children if c.type == 'function_definition')
+    d = fn.child_by_field_name('declarator')
+    while d.type == 'pointer_declarator': d = d.child_by_field_name('declarator')
+    plist = d.child_by_field_name('parameters')
+    pnames = []
+    for p in plist.named_children:
+        dd = p.child_by_field_name('declarator')
+        while dd is not None and dd.type in ('pointer_declarator', 'array_declarator'): dd = dd.child_by_field_name('declarator')
+        if dd is not None: pnames.append(T(dd))
+    pnames = [x for x in pnames if x not in ('__this', 'method')]
+    if pnames != stub_params: raise Reject('pnames')
+    decls = []
+    for n in sorted(cx.used):
+        if n in pnames or n == 'this': continue
+        t = cx.locals.get(n)
+        if t is None: raise Reject('undeclared:' + n)
+        cs = 'bool' if n in cx.boolvars else (cx.override.get(n) or g.ctype_to_cs(t))
+        if not cs: raise Reject('localtype:' + t[:20])
+        decls.append(f'\t\t{cs} {n} = default;')
+    return decls, s
+
+
+def main():
+    mx = int(sys.argv[1]) if len(sys.argv) > 1 else 10**9
+    manifest = {}
+    old_manifest = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
+    stats = collections.Counter(); why = collections.Counter()
+    classes = sorted(f[:-2] for f in os.listdir(g.SRC) if f.endswith('.c') and not f.endswith('.async.c'))[:mx]
+    byrel = collections.defaultdict(list)   # rel -> [(cls_full, meth, head, body, icalls)]
+    for c in classes:
+        chunks, ic = g.method_chunks(c)
+        for h, b in chunks:
+            if 'MoveNext' in h or '$$' not in h: continue
+            cls_full, rest = h.split('$$', 1)
+            meth = rest.split(' @')[0]
+            stats['total'] += 1
+            ent = files.get(cls_full)
+            if not ent: stats['nofile'] += 1; continue
+            byrel[ent[0]].append((cls_full, meth, h, b, ic))
+    for rel, items in byrel.items():
+        text = open(os.path.join(BASE, rel), encoding='utf-8-sig').read()
+        alld = [m for m in DECL.finditer(text)]
+        edits = []
+        for cls_full, meth, h, b, ic in items:
+            _, cind, cs0, cs1 = files[cls_full]
+            key = cls_full + '.' + meth
+            if key in exclude: why['excluded'] += 1; continue
+            ms = [m for m in alld if m.group(4) == meth and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
+            if not ms: why['nostub'] += 1; continue
+            if len(ms) != 1: why['overload'] += 1; continue
+            m = ms[0]
+            params = [x.strip().split(' ')[-1] for x in m.group(5).split(',') if x.strip()]
+            ck = key + '|' + ','.join(params)
+            if ck in cache:
+                v = cache[ck]
+                if v is None: why['cached-reject'] += 1; continue
+                dl, s = v
+                if '\ufffd' in s: why['badchar'] += 1; continue
+            else:
+                try:
+                    dl, s = translate_full(h, b, ic, params, m.group(3))
+                    if '\ufffd' in s: raise Reject('badchar')
+                    cache[ck] = [dl, s]
+                except Reject as r:
+                    cache[ck] = None; why[str(r)[:14]] += 1; continue
+                except Exception as ex:
+                    cache[ck] = None; why['EXC ' + type(ex).__name__] += 1; continue
+            ind = m.group(1)
+            tail = [] if m.group(3).strip() == 'void' else [f'{ind}\tthrow new System.InvalidOperationException(); // translated method fell through (original threw)']
+            body = '\n'.join(dl + s.split('\n') + tail)
+            new = f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})\n{ind}{{\n{ind}\t// AUTOGEN {key}\n{body}\n{ind}\t// END-AUTOGEN\n{ind}}}\n"
+            edits.append((m.start(), m.end(), new, key))
+            stats['ok'] += 1
+        # properties (accessor bodies)
+        bykey = {(c_, m_): (h_, b_, i_) for c_, m_, h_, b_, i_ in items}
+        for pm in PROP.finditer(text):
+            if not (pm.group(5) or pm.group(6)): continue
+            pind = len(pm.group(1))
+            owner = None
+            for cf, (r_, cind_, a_, b2_) in files.items():
+                if r_ == rel and a_ <= pm.start() < b2_ and cind_ + 1 == pind and (owner is None or files[owner][2] < a_): owner = cf
+            if owner is None: continue
+            ind = pm.group(1)
+            parts = []
+            for acc, grp, params in (('get', pm.group(5), []), ('set', pm.group(6), ['value'])):
+                if not grp: parts.append(None); continue
+                key = f'{owner}.{acc}_{pm.group(4)}'
+                ent = bykey.get((owner, f'{acc}_{pm.group(4)}'))
+                if key in exclude or not ent: parts.append(None); continue
+                h, b, ic = ent
+                ck = key + '|' + ','.join(params)
+                if ck in cache:
+                    v = cache[ck]
+                    if v is None: parts.append(None); continue
+                    dl, s = v
+                else:
+                    try:
+                        dl, s = translate_full(h, b, ic, params, pm.group(3) if acc == 'get' else 'void')
+                        if '\ufffd' in s: raise Reject('badchar')
+                        cache[ck] = [dl, s]
+                    except Exception as ex:
+                        cache[ck] = None; why['prop-' + str(ex)[:12]] += 1; parts.append(None); continue
+                if '\ufffd' in s: parts.append(None); continue
+                tail = [f'{ind}\t\tthrow new System.InvalidOperationException();'] if acc == 'get' else []
+                body = '\n'.join(['\t' + x for x in dl + s.split('\n') + tail])
+                parts.append(f"{ind}\t{acc}\n{ind}\t{{\n{ind}\t\t// AUTOGEN {key}\n{body}\n{ind}\t\t// END-AUTOGEN\n{ind}\t}}\n")
+                stats['prop'] += 1
+            if parts[0] is None and parts[1] is None: continue
+            newp = f"{ind}{pm.group(2)} {pm.group(3)} {pm.group(4)}\n{ind}{{\n"
+            newp += parts[0] if parts[0] else (pm.group(5) or '')
+            newp += parts[1] if parts[1] else (pm.group(6) or '')
+            newp += f"{ind}}}\n"
+            edits.append((pm.start(), pm.end(), newp, owner + '.' + pm.group(4)))
+        if edits:
+            for st, en, new, key in sorted(edits, reverse=True):
+                text = text[:st] + new + text[en:]
+            open(os.path.join(CP, rel), 'w', encoding='utf-8-sig', newline='\n').write(relax(text))
+            manifest[rel] = [k for *_, k in edits]
+    for rel in set(v[0] for v in files.values()):
+        if rel not in manifest:
+            t = open(os.path.join(BASE, rel), encoding='utf-8-sig').read()
+            open(os.path.join(CP, rel), 'w', encoding='utf-8-sig', newline='\n').write(relax(t))
+    json.dump(cache, open(CACHE, 'w', encoding='utf-8'))
+    json.dump(manifest, open(MAN, 'w', encoding='utf-8'), indent=0)
+    print(dict(stats))
+    for k, v in why.most_common(12): print(v, k)
+
+
+main()

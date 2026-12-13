@@ -1,0 +1,24 @@
+# NEVER commit game content, dumps or keys
+*.bundle
+*.assets
+*.resS
+*.resource
+*.dat
+*.npy
+key*.bin
+region.bin
+global-metadata*
+GameAssembly.dll
+UnityPlayer.dll
+Nobody.exe
+Nobody_Data/
+game_modded/
+decomp2/
+clean2/
+out/
+Library/
+Temp/
+obj/
+bin/
+*.log
+*.db

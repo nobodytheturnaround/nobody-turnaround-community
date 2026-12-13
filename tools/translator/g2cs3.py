@@ -1,0 +1,564 @@
+"""Stage 2 v3: AST based translator (tree-sitter-c) from raw Ghidra decompile (out/decomp2/classes/*.c) to C# method bodies.
+usage: g2cs3.py stats [maxclasses] | g2cs3.py show Class [method-substring]"""
+import sys, os, re, json, collections
+import tree_sitter_c as _tc, tree_sitter as _ts
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import g2cs2 as base
+
+LANG = _ts.Language(_tc.language())
+PARSER = _ts.Parser(LANG)
+ROOT = base.ROOT
+SRC = os.path.join(ROOT, 'out', 'decomp2', 'classes')
+FUNCS, CLASSES, STRINGS, PRIM = base.FUNCS, base.CLASSES, base.STRINGS, base.PRIM
+Reject = base.Reject
+
+_SG = json.load(open(os.path.join(ROOT, 'out', 'sigs.json')))
+SIGS, ENUMS = _SG['sigs'], set(_SG['enums'])
+LONGT = {'longlong', 'ulonglong', 'long', 'undefined8', 'int64_t', 'uint64_t', 'ulong'}
+PRIMS_CS = {'int', 'uint', 'long', 'ulong', 'float', 'double', 'bool', 'char', 'byte', 'sbyte', 'short', 'ushort', 'void', 'string', 'object', 'IntPtr'}
+
+THROW = {'FUN_18015bce0', 'FUN_18015bcd0', 'FUN_18015bf90', 'FUN_180115770', 'FUN_18015bd40', 'FUN_180114c40', 'FUN_180116240', 'FUN_180125050', 'FUN_1800028d0'}
+# (class,method)->[infos] for icall resolution
+BYNAME = collections.defaultdict(list)
+for _c, _i in FUNCS.items():
+    BYNAME[(_i['cls'], _i['m'])].append(_i | {'c': _c})
+
+
+def T(n):
+    return n.text.decode('utf-8', 'replace').replace('_L_', '<').replace('_G_', '>')
+
+
+_GEN = re.compile(r'[A-Za-z_][\w.$]*(?:<[\w.<>,$]*>[\w.$]*)+')
+
+
+def sanitize(src):
+    return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_'), src)
+
+
+class Ctx:
+    def __init__(self, icalls, locals_):
+        self.icalls = icalls
+        self.locals = locals_      # name -> declared C type
+        self.boolvars = {n for n, t in locals_.items() if t.strip() in ('char', 'bool')}
+        self.used = set()
+        self.throw_labels = set()
+        self.override = {}
+        self.last_ret = None
+
+
+def strip_parens(n):
+    while n.type == 'parenthesized_expression':
+        n = n.named_children[0]
+    return n
+
+
+def is_null(n):
+    n = strip_parens(n)
+    if n.type == 'cast_expression':
+        v = strip_parens(n.child_by_field_name('value'))
+        return v.type == 'number_literal' and T(v) in ('0', '0x0')
+    return False
+
+
+def ctype_to_cs(t):
+    t = re.sub(r'\bconst\b', '', t).strip()
+    return base.cs_type(t)
+
+
+def E(n, cx):
+    """expression -> C# string"""
+    ty = n.type
+    if ty == 'parenthesized_expression':
+        return '(' + E(n.named_children[0], cx) + ')'
+    if ty in ('true', 'false'):
+        return ty
+    if ty == 'identifier':
+        s = T(n)
+        if s == '__this': return 'this'
+        if s in ('true', 'false'): return s
+        m = re.match(r'^STR_\w*?_([0-9a-f]{5,8})$', s)
+        if m:
+            v = STRINGS.get(int(m.group(1), 16))
+            if v is None: raise Reject('str')
+            return base.cs_str(v)
+        if s.startswith(('DAT_', 'PTR_', 'LAB_', 'FUN_', 'Method_')): raise Reject('sym:' + s[:4])
+        if re.match(r'^(local_|uStack_|param_)', s) and s not in cx.locals: raise Reject('local')
+        cx.used.add(s)
+        return s
+    if ty == 'number_literal':
+        s = T(n)
+        if re.fullmatch(r'\d+\.\d*(e[+-]?\d+)?|\.\d+|\d+e[+-]?\d+', s): return s + 'f'
+        return '0' if s == '0x0' else s
+    if ty == 'char_literal':
+        s = T(n)
+        return {"'\\0'": '0', "'\\x01'": '1'}.get(s, s) if True else s
+    if ty == 'string_literal':
+        return T(n)
+    if ty == 'null' or (ty == 'identifier' and T(n) == 'NULL'):
+        return 'null'
+    if ty == 'cast_expression':
+        if is_null(n): return 'null'
+        tn = T(n.child_by_field_name('type'))
+        v = E(n.child_by_field_name('value'), cx)
+        c = ctype_to_cs(tn)
+        if tn.strip() in PRIM and '*' not in tn:
+            return f'(({PRIM[tn.strip()]}){v})' if PRIM[tn.strip()] not in ('bool',) else v
+        return v
+    if ty == 'unary_expression':
+        op = T(n.child_by_field_name('operator'))
+        arg = n.child_by_field_name('argument')
+        if op == '!':
+            return f'!Cv.B({E(arg, cx)})'
+        return f'{op}{E(arg, cx)}'
+    if ty == 'pointer_expression':
+        raise Reject('ptr')
+    if ty == 'binary_expression':
+        l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
+        op = T(n.child_by_field_name('operator'))
+        ls, rs = E(l, cx), E(r, cx)
+        if op in ('==', '!='):
+            if rs == '0' and ls in cx.override: rs = 'null'
+            if ls == '0' and rs in cx.override: ls = 'null'
+        # bool-ish comparisons against 0
+        if op in ('!=', '==') and rs == '0' and (isbool(l, cx)):
+            return ls if op == '!=' else f'!{ls}'
+        if op in ('!=', '==') and ls == '0' and isbool(r, cx):
+            return rs if op == '!=' else f'!{rs}'
+        return f'{ls} {op} {rs}'
+    if ty == 'assignment_expression':
+        l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
+        op = T(n.child_by_field_name('operator'))
+        cx.last_ret = None
+        rs = E(r, cx)
+        lt = strip_parens(l)
+        if lt.type == 'identifier' and cx.locals.get(T(lt), '').replace('*', '').strip() in LONGT:
+            rr = strip_parens(r)
+            while rr.type == 'cast_expression': rr = strip_parens(rr.child_by_field_name('value'))
+            if rr.type == 'call_expression' and cx.last_ret:
+                nm = T(lt)
+                if cx.override.get(nm, cx.last_ret) != cx.last_ret: raise Reject('longconflict')
+                cx.override[nm] = cx.last_ret
+        if lt.type == 'identifier' and T(lt) in cx.boolvars and op == '=':
+            rs = {'0': 'false', '1': 'true'}.get(rs) or f'Cv.B({rs})'
+        return f'{E(l, cx)} {op} {rs}'
+    if ty == 'conditional_expression':
+        return f"{E(n.child_by_field_name('condition'), cx)} ? {E(n.child_by_field_name('consequence'), cx)} : {E(n.child_by_field_name('alternative'), cx)}"
+    if ty == 'field_expression':
+        arg, fld = n.child_by_field_name('argument'), T(n.child_by_field_name('field'))
+        a = strip_parens(arg)
+        if fld in ('fields', 'super'):
+            return E(a, cx)
+        if fld == '_size':
+            return E(a, cx) + '.Count'
+        mbf = re.match(r'^_(\w+)_k__BackingField$', fld)
+        if mbf:
+            return f'{E(a, cx)}.{mbf.group(1)}'
+        if fld == 'm_Items':
+            return E(a, cx)
+        if fld == 'max_length':
+            return E(a, cx) + '.Length'
+        # static field:  X_TypeInfo->static_fields->name
+        if a.type == 'field_expression' and T(a.child_by_field_name('field')) == 'static_fields':
+            ti = strip_parens(a.child_by_field_name('argument'))
+            m = re.match(r'^(\w+)_TypeInfo$', T(ti))
+            if not m: raise Reject('static')
+            full = CLASSES.get(m.group(1))
+            if not full: raise Reject('staticcls:' + m.group(1))
+            return full.replace('/', '.') + '.' + fld
+        if re.match(r'^(klass|monitor|obj|_1|_2|vtable)$', fld): raise Reject('il2cpp-member')
+        return f'{E(a, cx)}.{fld}'
+    if ty == 'subscript_expression':
+        a = n.child_by_field_name('argument')
+        idx = n.child_by_field_name('index') if n.child_by_field_name('index') else n.named_children[1]
+        return f'{E(a, cx)}[{E(idx, cx)}]'
+    if ty == 'call_expression':
+        return call(n, cx)
+    if ty == 'comma_expression':
+        # C comma operator: evaluate left, yield right (args evaluate left-to-right in C#)
+        l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
+        return f'Comma.Seq({E(l, cx)}, {E(r, cx)})'
+    if ty == 'sizeof_expression':
+        raise Reject('sizeof')
+    raise Reject('expr:' + ty)
+
+
+def isbool(n, cx):
+    n = strip_parens(n)
+    if n.type == 'identifier':
+        return T(n) in cx.boolvars
+    if n.type == 'call_expression':
+        f = n.child_by_field_name('function')
+        if f.type == 'identifier' and T(f) in FUNCS:
+            return FUNCS[T(f)]['ret'].strip() == 'bool'
+        if f.type == 'parenthesized_expression':  # icall
+            return True if icall_info(f, cx) and icall_info(f, cx)[0]['ret'].strip() == 'bool' else False
+    return False
+
+
+def icall_info(f, cx):
+    f = strip_parens(f)
+    if f.type == 'pointer_expression':
+        a = strip_parens(f.child_by_field_name('argument'))
+        s = T(a)
+        m = re.match(r'^DAT_([0-9a-f]+)$', s)
+        if m and m.group(1) in cx.icalls:
+            nm = cx.icalls[m.group(1)]
+            mm = re.match(r'^([\w\.`<>]+?)::(\w+)\((.*)\)$', nm)
+            if mm:
+                key = (mm.group(1).replace('/', '.'), mm.group(2))
+                inf = BYNAME.get(key)
+                if inf: return inf
+    return None
+
+
+def args_of(n, cx):
+    al = n.child_by_field_name('arguments')
+    out = []
+    for c in al.named_children:
+        out.append(c)
+    return out
+
+
+def call(n, cx):
+    f = n.child_by_field_name('function')
+    argn = args_of(n, cx)
+    infos = None
+    if f.type == 'identifier':
+        name = T(f)
+        if name in THROW: raise Reject('throwcall')
+        if name == 'FUN_18010dcc0' and len(argn) == 2:
+            ti = T(strip_parens(argn[0]))
+            m = re.match(r'^(\w+?)___TypeInfo$', ti)
+            if not m: raise Reject('arrti')
+            el = m.group(1)
+            simple = {'object': 'object', 'string': 'string', 'int': 'int', 'float': 'float', 'byte': 'byte', 'bool': 'bool', 'int32': 'int', 'System_Int32': 'int', 'System_String': 'string', 'System_Object': 'object', 'System_Single': 'float', 'System_Byte': 'byte', 'System_Boolean': 'bool'}
+            cs = simple.get(el) or (CLASSES.get(el) or '').replace('/', '.')
+            if not cs: raise Reject('arrcls:' + el[:20])
+            return f'new {cs}[{E(argn[1], cx)}]'
+        gm = generic_method_name(argn[-1]) if argn else None
+        if gm and gm != '_ctor' and not gm.endswith('ctor'):
+            if len(argn) < 2: raise Reject('genstatic')
+            vals = [E(a, cx) for a in argn[:-1]]
+            return emit_instance_call(gm, vals[0], vals[1:])
+        if name not in FUNCS:
+            raise Reject('fn:' + name[:14])
+        infos = [FUNCS[name] | {'c': name}]
+    else:
+        infos = icall_info(f, cx)
+        if not infos: raise Reject('icall')
+    # drop trailing MethodInfo arg
+    args = list(argn)
+    if args and (is_null(args[-1]) or (strip_parens(args[-1]).type == 'number_literal' and T(strip_parens(args[-1])) == '0')) and len(args) > 0:
+        pass
+    # choose overload by arg count (without trailing method info)
+    cand = None
+    for inf in infos:
+        want = inf['n'] + (0 if inf['static'] else 1)
+        if len(args) == want: cand = inf; a2 = args; break
+        if len(args) == want + 1: cand = inf; a2 = args[:-1]; break
+    if cand is None: raise Reject('argc')
+    inf = cand
+    cls, m = inf['cls'].replace('/', '.'), inf['m']
+    if m == '.ctor': raise Reject('ctor')
+    if '<' in m or '`' in cls or '<' in cls: raise Reject('generic')
+    vals = [E(a, cx) for a in a2]
+    sg = SIGS.get(str(inf.get('addr')))
+    if sg and not m.startswith('op_'):
+        pt = sg['p']; off = 0 if inf['static'] else 1
+        if len(pt) == len(vals) - off:
+            for i, t in enumerate(pt):
+                j = i + off; v = vals[j]
+                if t == 'bool':
+                    vals[j] = {'0': 'false', '1': 'true'}.get(v) or f'Cv.B({v})'
+                elif t in ENUMS and v not in ('null',):
+                    vals[j] = f'({t}){v}'
+    cx.last_ret = None
+    if sg:
+        r = sg['r']
+        if r not in PRIMS_CS and '<' not in r and len(r) > 1 and not r.endswith('[]'):
+            cx.last_ret = r
+    if m.startswith('op_'):
+        return optable(m, vals)
+    if inf['static']:
+        if m.startswith('get_') and not vals: return f'{cls}.{m[4:]}'
+        if m.startswith('set_') and len(vals) == 1: return f'({cls}.{m[4:]} = {vals[0]})'
+        return f'{cls}.{m}({", ".join(vals)})'
+    recv = vals[0]
+    if m == 'GetParent' and len(vals) == 1: return f'{recv}.parent'
+    if m.startswith('get_') and len(vals) == 1: return f'{recv}.{m[4:]}'
+    if m.startswith('set_') and len(vals) == 2: return f'({recv}.{m[4:]} = {vals[1]})'
+    return f'{recv}.{m}({", ".join(vals[1:])})'
+
+
+def optable(m, v):
+    two = {'op_Equality': '==', 'op_Inequality': '!=', 'op_Addition': '+', 'op_Subtraction': '-', 'op_Multiply': '*', 'op_Division': '/',
+           'op_GreaterThan': '>', 'op_LessThan': '<', 'op_GreaterThanOrEqual': '>=', 'op_LessThanOrEqual': '<='}
+    if m in two and len(v) == 2: return f'({v[0]} {two[m]} {v[1]})'
+    if m == 'op_UnaryNegation' and len(v) == 1: return f'(-{v[0]})'
+    if m in ('op_Implicit', 'op_Explicit') and len(v) == 1: return f'({v[0]})'
+    raise Reject('op:' + m)
+
+
+
+# ---------- allocation / generic helpers ----------
+ALLOC_FN = 'FUN_18011e230'
+
+
+def typeinfo_cs(name):
+    m = re.match(r'^(.*)_TypeInfo$', name)
+    if not m: raise Reject('ti')
+    n = m.group(1)
+    key = re.sub(r'[<>,]', '_', n)
+    full = CLASSES.get(key) or CLASSES.get(n)
+    if not full: raise Reject('ticlass:' + n[:24])
+    return full.replace('/', '.')
+
+
+def is_methodinfo_arg(a):
+    a = strip_parens(a)
+    if is_null(a): return True
+    t = T(a)
+    return t in ('0', '0x0') or t.startswith('Method_') or t.startswith('PTR_')
+
+
+def alloc_target(e):
+    """expression_statement node `v = (T*)FUN_18011e230(X_TypeInfo);` -> (var, TypeInfoName) or None"""
+    if e.type != 'expression_statement' or not e.named_children: return None
+    a = e.named_children[0]
+    if a.type != 'assignment_expression': return None
+    l, r = a.child_by_field_name('left'), a.child_by_field_name('right')
+    if l.type != 'identifier': return None
+    r = strip_parens(r)
+    while r.type == 'cast_expression': r = strip_parens(r.child_by_field_name('value'))
+    if r.type != 'call_expression': return None
+    f = r.child_by_field_name('function')
+    if f.type != 'identifier' or T(f) != ALLOC_FN: return None
+    al = [c for c in r.child_by_field_name('arguments').named_children]
+    if not al: return None
+    return T(l), T(strip_parens(al[0]))
+
+
+def ctor_call(e, var):
+    """expression_statement `X___ctor(var, args..)` -> (fname, arg nodes) or None"""
+    if e.type != 'expression_statement' or not e.named_children: return None
+    c = e.named_children[0]
+    if c.type != 'call_expression': return None
+    f = c.child_by_field_name('function')
+    if f.type != 'identifier' or not re.search(r'__+ctor$', T(f)): return None
+    al = list(c.child_by_field_name('arguments').named_children)
+    if not al or T(strip_parens(al[0])) != var: return None
+    return T(f), al[1:]
+
+
+GEN_METHOD = re.compile(r'^Method_.*>_(\w+?)__$')
+
+
+def generic_method_name(a):
+    a = strip_parens(a)
+    if a.type != 'identifier': return None
+    m = GEN_METHOD.match(T(a))
+    return m.group(1) if m else None
+
+
+def emit_instance_call(m, recv, vals):
+    if m == 'get_Item' and len(vals) == 1: return f'{recv}[{vals[0]}]'
+    if m == 'set_Item' and len(vals) == 2: return f'({recv}[{vals[0]}] = {vals[1]})'
+    if m.startswith('get_') and not vals: return f'{recv}.{m[4:]}'
+    if m.startswith('set_') and len(vals) == 1: return f'({recv}.{m[4:]} = {vals[0]})'
+    if m.startswith('op_'): raise Reject('genop')
+    return f'{recv}.{m}({", ".join(vals)})'
+
+
+# ---------- statements ----------
+def is_throw_stmt(s):
+    """statement that only calls throw helpers"""
+    if s.type == 'compound_statement':
+        kids = [c for c in s.named_children if c.type != 'comment']
+        return bool(kids) and all(is_throw_stmt(k) for k in kids)
+    if s.type == 'expression_statement':
+        e = s.named_children[0] if s.named_children else None
+        if e is not None and e.type == 'call_expression':
+            f = e.child_by_field_name('function')
+            return f.type == 'identifier' and T(f) in THROW
+        if e is not None and e.type == 'assignment_expression':
+            r = e.child_by_field_name('right')
+            if r.type == 'call_expression':
+                f = r.child_by_field_name('function')
+                return f.type == 'identifier' and T(f) in THROW
+    return False
+
+
+def lazy_init_cond(c):
+    t = T(c)
+    return bool(re.match(r"^\(?\s*DAT_\w+\s*==\s*'\\0'\s*\)?$", t) or re.match(r'^\(?\s*DAT_\w+\s*==\s*\(code \*\)0x0\s*\)?$', t)
+                or 'cctor_finished' in t or 'bitflags' in t)
+
+
+def S(n, cx, out, ind):
+    p = '\t' * ind
+    ty = n.type
+    if ty == 'comment': return
+    if ty == 'compound_statement':
+        kids = [c for c in n.named_children if c.type != 'comment']
+        i = 0
+        while i < len(kids):
+            c = kids[i]
+            at = alloc_target(c)
+            if at is not None:
+                if i + 1 >= len(kids): raise Reject('alloc')
+                cc = ctor_call(kids[i + 1], at[0])
+                if cc is None: raise Reject('alloc')
+                fname, al = cc
+                if fname in FUNCS: al = al[:FUNCS[fname]['n']]
+                elif al and is_methodinfo_arg(al[-1]): al = al[:-1]
+                out.append(p + f'{at[0]} = new {typeinfo_cs(at[1])}(' + ', '.join(E(a, cx) for a in al) + ');')
+                i += 2; continue
+            S(c, cx, out, ind); i += 1
+        return
+    if ty == 'declaration':
+        return
+    if ty == 'labeled_statement':
+        raise Reject('label')
+    if ty == 'goto_statement':
+        raise Reject('goto')
+    if ty == 'expression_statement':
+        if not n.named_children: return
+        e = n.named_children[0]
+        # skip throw helper calls
+        if is_throw_stmt(n): return
+        es = E(e, cx)
+        if strip_parens(e).type not in ('call_expression', 'assignment_expression', 'update_expression'):
+            es = '_ = ' + es
+        elif strip_parens(e).type == 'call_expression' and re.match(r'^[\w\.]+\.[A-Za-z_]\w*$', es):
+            es = '_ = ' + es
+        if es.startswith('(') and es.endswith(')'):
+            d = 0; whole = True
+            for i, ch in enumerate(es):
+                d += (ch == '(') - (ch == ')')
+                if d == 0 and i < len(es) - 1: whole = False; break
+            if whole: es = es[1:-1]
+        out.append(p + es + ';'); return
+    if ty == 'return_statement':
+        if n.named_children:
+            out.append(p + 'return ' + E(n.named_children[0], cx) + ';')
+        else:
+            out.append(p + 'return;')
+        return
+    if ty == 'if_statement':
+        cond = n.child_by_field_name('condition')
+        c = strip_parens(cond) if cond.type == 'parenthesized_expression' else cond
+        cons = n.child_by_field_name('consequence')
+        alt = n.child_by_field_name('alternative')
+        if lazy_init_cond(c) or (is_throw_stmt(cons) and alt is None):
+            return
+        if is_throw_stmt(cons) and alt is not None:
+            # if (bad) throw; else { ... }  -> just the else body
+            S(alt.named_children[0] if alt.type == 'else_clause' else alt, cx, out, ind); return
+        out.append(p + f'if ({E(c, cx)}) {{')
+        S(cons, cx, out, ind + 1)
+        if alt is not None:
+            body = alt.named_children[0] if alt.type == 'else_clause' else alt
+            if body.type == 'if_statement' and not lazy_init_cond(strip_parens(body.child_by_field_name('condition'))):
+                out.append(p + '} else')
+                sub = []
+                S(body, cx, sub, ind)
+                out.extend(sub)
+                return
+            out.append(p + '} else {')
+            S(body, cx, out, ind + 1)
+        out.append(p + '}')
+        return
+    if ty == 'while_statement':
+        cond = n.child_by_field_name('condition')
+        c = strip_parens(cond)
+        out.append(p + f'while ({E(c, cx)}) {{')
+        S(n.child_by_field_name('body'), cx, out, ind + 1)
+        out.append(p + '}'); return
+    if ty == 'do_statement':
+        out.append(p + 'do {')
+        S(n.child_by_field_name('body'), cx, out, ind + 1)
+        out.append(p + f"}} while ({E(strip_parens(n.child_by_field_name('condition')), cx)});"); return
+    if ty == 'for_statement':
+        raise Reject('for')
+    if ty == 'switch_statement':
+        raise Reject('switch')
+    if ty in ('break_statement', 'continue_statement'):
+        out.append(p + ty.split('_')[0] + ';'); return
+    raise Reject('stmt:' + ty)
+
+
+# ---------- method level ----------
+def method_chunks(cls):
+    p = os.path.join(SRC, cls + '.c')
+    t = open(p, encoding='utf-8', errors='replace').read()
+    parts = t.split('// ==== ')
+    icalls = {}
+    m = re.search(r'// ICALLS (\{.*\})', t)
+    if m:
+        try: icalls = json.loads(m.group(1))
+        except Exception: pass
+    return [(x.split('\n', 1)[0], x.split('\n', 1)[1] if '\n' in x else '') for x in parts[1:]], icalls
+
+
+def translate(head, body, icalls):
+    src = body.replace('\r', '')
+    src = re.sub(r'/\* WARNING[^*]*\*/', '', src)
+    icalls = dict(icalls)
+    for m in re.finditer(r'if \(DAT_([0-9a-f]+) == \(code \*\)0x0\) \{.*?FUN_180117fa0\(\s*"([^"]+)"\s*\).*?DAT_\1 = pcVar\d+;\s*\}', src, re.S):
+        icalls[m.group(1)] = m.group(2)
+    src = sanitize(src)
+    tree = PARSER.parse(src.encode('utf-8'))
+    root = tree.root_node
+    fn = next((c for c in root.children if c.type == 'function_definition'), None)
+    if fn is None: raise Reject('noparse')
+    if root.has_error: raise Reject('parse-error')
+    decl = fn.child_by_field_name('declarator')
+    cbody = fn.child_by_field_name('body')
+    locals_ = {}
+    for c in cbody.named_children:
+        if c.type == 'declaration':
+            t = T(c.child_by_field_name('type'))
+            d = c.child_by_field_name('declarator')
+            ptr = ''
+            while d is not None and d.type in ('pointer_declarator', 'array_declarator', 'init_declarator'):
+                if d.type == 'pointer_declarator': ptr += '*'
+                d = d.child_by_field_name('declarator')
+            if d is not None: locals_[T(d)] = t + ptr
+    cx = Ctx(icalls, locals_)
+    out = []
+    S(cbody, cx, out, 2)
+    return '\n'.join(out), cx
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1]
+    if mode == 'show':
+        cls = sys.argv[2]; want = sys.argv[3] if len(sys.argv) > 3 else None
+        chunks, ic = method_chunks(cls)
+        ok = 0
+        for h, b in chunks:
+            if want and want not in h: continue
+            try:
+                s, cx = translate(h, b, ic); ok += 1
+                print(h[:90]); print(s); print()
+            except Reject as r:
+                print(h[:90], 'REJECT', r)
+        print(ok, len(chunks))
+    else:
+        mx = int(sys.argv[2]) if len(sys.argv) > 2 else 10**9
+        tot = ok = 0
+        reasons = collections.Counter()
+        classes = sorted(f[:-2] for f in os.listdir(SRC) if f.endswith('.c') and not f.endswith('.async.c'))[:mx]
+        for c in classes:
+            chunks, ic = method_chunks(c)
+            for h, b in chunks:
+                if 'MoveNext' in h: continue
+                tot += 1
+                try:
+                    translate(h, b, ic); ok += 1
+                except Reject as r:
+                    reasons[str(r)[:28]] += 1
+                except Exception as ex:
+                    reasons['EXC ' + type(ex).__name__] += 1
+        print(tot, ok)
+        for k, v in reasons.most_common(45): print(v, k)
