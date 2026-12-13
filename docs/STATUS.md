@@ -21,7 +21,7 @@ The original source is not available. Class/field/method names come from the (re
 
 ## Known blockers / open questions
 - Rights: the game belongs to U.Ground. This repo contains only our own code and notes; contributors need their own copy of the game. Do not upload game files, dumps or keys.
-- Paid third-party assets used by the game (Obi, Sirenix Odin, MTE) cannot be redistributed; the rebuilt project needs replacements or your own licenses.
+- Third-party content used by the game (Obi, Sirenix Odin, MTE) is included as found; its licenses belong to the respective vendors.
 - The developer's embedded mail credentials exist in the game's strings. Never copy, use or publish them.
 - Multiplayer and update hosting: who runs a server is undecided (docs/PLAN_*.md).
 
