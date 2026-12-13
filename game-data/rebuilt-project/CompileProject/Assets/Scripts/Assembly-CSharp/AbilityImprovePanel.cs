@@ -60,7 +60,7 @@ public class AbilityImprovePanel : BasePanel
 		AbilityNodeTips pAVar3 = default;
 		AbilityImproveConfig pAVar4 = default;
 		if (((uinode != null) && (Comma.Seq(pAVar1 = uinode.Node, pAVar1 != null))) && (Comma.Seq(pAVar4 = pAVar1.Config, pAVar4 != null))) {
-			if (pAVar4.type == 2) {
+			if ((long)pAVar4.type == 2) {
 				pAVar3 = this.nodeTips;
 				if (pAVar3 != null) {
 					lVar6 = pAVar3.gameObject;
@@ -72,7 +72,7 @@ public class AbilityImprovePanel : BasePanel
 			} else {
 				pAVar1 = uinode.Node;
 				if ((pAVar1 != null) && (Comma.Seq(pAVar4 = pAVar1.Config, pAVar4 != null))) {
-					if (pAVar4.type != 1) {
+					if ((long)pAVar4.type != 1) {
 						return;
 					}
 					pAVar2 = this.workNodeTips;

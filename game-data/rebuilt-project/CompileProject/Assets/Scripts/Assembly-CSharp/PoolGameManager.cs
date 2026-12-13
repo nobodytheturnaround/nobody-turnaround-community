@@ -259,9 +259,9 @@ public class PoolGameManager : MonoBehaviour
 		float fVar1 = default;
 		float fVar4 = default;
 		if ((this.isenable != false) && (this.IsHit == false)) {
-			fVar1 = this.startTime;
-			fVar4 = ((float)UnityEngine.Time.deltaTime);
-			fVar4 = fVar4 + fVar1;
+			fVar1 = (float)(this.startTime);
+			fVar4 = (float)(((float)UnityEngine.Time.deltaTime));
+			fVar4 = (float)(fVar4 + fVar1);
 			this.startTime = fVar4;
 			if (this.gameTime - fVar4 <= 0.0f) {
 				this.Over();
@@ -361,20 +361,20 @@ public class PoolGameManager : MonoBehaviour
 		int iVar1 = default;
 		int max = default;
 		int min = default;
-		if (((targetID < 8) && (ballID - 1U < 7)) || ((Comma.Seq(iVar1 = this.targetID, 8 < iVar1 && (8 < ballID))))) {
+		if (((targetID < 8) && (ballID - 1U < 7)) || ((Comma.Seq(iVar1 = (int)(this.targetID), 8 < iVar1 && (8 < ballID))))) {
 			return true;
 		}
 		if (0 < targetID) {
 			max = 7;
 			if (8 < iVar1) {
-				max = 0xf;
+				max = (int)(0xf);
 			}
 			min = 1;
 			if (8 < iVar1) {
 				min = 9;
 			}
 			bVar2 = Cv.B(this.hitArrayContains(min, max));
-			if ((bVar2) && (ballID == 8)) {
+			if ((bVar2) && ((long)ballID == 8)) {
 				return true;
 			}
 		}

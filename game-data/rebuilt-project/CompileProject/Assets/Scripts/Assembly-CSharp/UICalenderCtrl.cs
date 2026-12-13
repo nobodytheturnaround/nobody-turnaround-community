@@ -30,16 +30,16 @@ public class UICalenderCtrl : MonoBehaviour
 		if (score == -1) {
 			return "\u5931\u8d25";
 		}
-		if (score == 0) {
+		if (Cv.Z(score)) {
 			return "\u8f83\u5dee";
 		}
-		if (score == 1) {
+		if ((long)score == 1) {
 			return "\u53ca\u683c";
 		}
-		if (score == 2) {
+		if ((long)score == 2) {
 			return "\u826f\u597d";
 		}
-		if (score == 3) {
+		if ((long)score == 3) {
 			return "\u4f18\u79c0";
 		}
 		return "";

@@ -45,6 +45,21 @@ public class NPCConf : SerializedScriptableObject
 
 	public void ChangePrefab()
 	{
+		// AUTOGEN NPCConf.ChangePrefab
+		bool cVar2 = default;
+		string pSVar3 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.prefab;
+		cVar2 = Cv.B((pUVar1 == null));
+		if (cVar2) {
+			this.prefabName = "";
+			return;
+		}
+		pUVar1 = this.prefab;
+		pSVar3 = pUVar1.name;
+		this.prefabName = pSVar3;
+		return;
+		// END-AUTOGEN
 	}
 
 	public NPCConf()

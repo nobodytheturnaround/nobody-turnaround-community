@@ -78,6 +78,35 @@ public class NetBarMainPlayer : MonoBehaviour
 
 	public void GetNeed(NetBarNpcState _state, NetBarUIGuestNeeds _need)
 	{
+		// AUTOGEN NetBarMainPlayer.GetNeed
+		NetBarGameUIPanel __this_00 = default;
+		NetBarNpcTable __this_01 = default;
+		NetBarGameManager pNVar1 = default;
+		pNVar1 = NetBarGameManager.SP;
+		if ((pNVar1 != null) && (Comma.Seq(__this_00 = pNVar1.UIPanel, __this_00 != null))) {
+			__this_00.PlayTaskTips((NetBarNpcState)_state, Cv.B(true));
+			this.isGet = true;
+			this.state = _state;
+			if (Cv.Z(_state)) {
+				this.flowNumber = 3;
+			} else
+			if ((long)_state == 1) {
+				this.flowNumber = 2;
+			} else
+			if ((long)_state == 2) {
+				this.flowNumber = 1;
+			}
+			this.nowNeed = _need;
+			if (((_need != null) && (NetBarGameManager.SP != null)) && (Comma.Seq(__this_01 = _need.npc, __this_01 != null))) {
+				__this_01.ChangeStateToIdle();
+				pNVar1 = NetBarGameManager.SP;
+				if (pNVar1 != null) {
+					pNVar1.ResetTask(_need.npc);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void NewNeed(NetBarUIGuestNeeds _need)
@@ -161,7 +190,7 @@ public class NetBarMainPlayer : MonoBehaviour
 		NetBarGameManager pNVar1 = default;
 		UnityEngine.Transform trans = default;
 		this.OnWork();
-		fVar4 = ((float)UnityEngine.Time.time);
+		fVar4 = (float)(((float)UnityEngine.Time.time));
 		this.workTime = fVar4;
 		pNVar1 = NetBarGameManager.SP;
 		if (pNVar1 != null) {

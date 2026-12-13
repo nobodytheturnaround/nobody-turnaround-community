@@ -238,7 +238,7 @@ public class RestaurantSystem
 		int iVar1 = default;
 		RestaurantWareHouseItem pRVar2 = default;
 		pRVar2 = this.GetVegtabItem(vegId);
-		if ((pRVar2 == null) || (Comma.Seq(iVar1 = pRVar2.num, iVar1 < num))) {
+		if ((pRVar2 == null) || (Comma.Seq(iVar1 = (int)(pRVar2.num), iVar1 < num))) {
 			return false;
 		}
 		pRVar2.num = iVar1 - num;

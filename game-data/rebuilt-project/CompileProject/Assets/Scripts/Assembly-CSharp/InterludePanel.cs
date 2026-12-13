@@ -40,7 +40,18 @@ public class InterludePanel : BasePanel
 
 	internal bool isAllowExit()
 	{
-		return default;
+		// AUTOGEN InterludePanel.isAllowExit
+		bool cVar2 = default;
+		DialogConf pDVar1 = default;
+		pDVar1 = this.dialogConf;
+		cVar2 = Cv.B((pDVar1 == null));
+		if (cVar2) {
+			return true;
+		}
+		pDVar1 = this.dialogConf;
+		return pDVar1.isAllowQuit;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public override void OnInit()

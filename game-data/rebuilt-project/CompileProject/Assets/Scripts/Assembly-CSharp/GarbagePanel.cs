@@ -122,7 +122,7 @@ public class GarbagePanel : BasePanel
 	{
 		// AUTOGEN GarbagePanel.GetValueByMinMax
 		float fVar1 = default;
-		fVar1 = ((float)UnityEngine.Random.Range(garbageConfig.minVlue, garbageConfig.maxVlue));
+		fVar1 = (float)(((float)UnityEngine.Random.Range(garbageConfig.minVlue, garbageConfig.maxVlue)));
 		return fVar1;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
@@ -169,24 +169,24 @@ public class GarbagePanel : BasePanel
 		GarbagePanel.BusinessBarInfo pGVar6 = default;
 		pGVar6 = this.yilaguan;
 		if (pGVar6 != null) {
-			fVar1 = pGVar6.curnum;
-			fVar7 = pGVar6.price;
+			fVar1 = (float)(pGVar6.curnum);
+			fVar7 = (float)(pGVar6.price);
 			pGVar6 = this.suliaoping;
 			if (pGVar6 != null) {
-				fVar2 = pGVar6.curnum;
-				fVar8 = pGVar6.price;
+				fVar2 = (float)(pGVar6.curnum);
+				fVar8 = (float)(pGVar6.price);
 				pGVar6 = this.zhixiang;
 				if (pGVar6 != null) {
-					fVar3 = pGVar6.curnum;
-					fVar9 = pGVar6.price;
+					fVar3 = (float)(pGVar6.curnum);
+					fVar9 = (float)(pGVar6.price);
 					pGVar6 = this.feitie;
 					if (pGVar6 != null) {
-						fVar4 = pGVar6.curnum;
-						fVar10 = pGVar6.price;
+						fVar4 = (float)(pGVar6.curnum);
+						fVar10 = (float)(pGVar6.price);
 						pGVar6 = this.dianping;
 						if (pGVar6 != null) {
-							fVar5 = pGVar6.curnum;
-							fVar11 = pGVar6.price;
+							fVar5 = (float)(pGVar6.curnum);
+							fVar11 = (float)(pGVar6.price);
 							this.SellPrice = fVar8 * fVar2 + fVar7 * fVar1 + fVar9 * fVar3 + fVar10 * fVar4 + fVar11 * fVar5;
 							return;
 						}

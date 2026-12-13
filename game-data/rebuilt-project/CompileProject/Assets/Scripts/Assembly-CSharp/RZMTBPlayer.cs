@@ -198,18 +198,18 @@ public class RZMTBPlayer : MonoBehaviour
 		// AUTOGEN RZMTBPlayer.RotateFourBox
 		int _len = default;
 		MTBCubeVo pMVar1 = default;
-		if (count == 0) {
+		if (Cv.Z(count)) {
 			this.rotateCount = 1;
 			_len = 5;
 		} else {
-			if (count == 1) {
+			if ((long)count == 1) {
 				this.rotateCount = 2;
 				pMVar1 = this.DisplayContainerBox(6);
 				this.cubevo = pMVar1;
 				return;
 			}
 			_len = 4;
-			if (count == 2) {
+			if ((long)count == 2) {
 				this.rotateCount = 0;
 				pMVar1 = this.DisplayContainerBox(4);
 				this.cubevo = pMVar1;
@@ -227,18 +227,18 @@ public class RZMTBPlayer : MonoBehaviour
 		// AUTOGEN RZMTBPlayer.RotateTwoBox
 		int _len = default;
 		MTBCubeVo pMVar1 = default;
-		if (count == 0) {
+		if (Cv.Z(count)) {
 			this.rotateCount = 1;
 			_len = 2;
 		} else {
-			if (count == 1) {
+			if ((long)count == 1) {
 				this.rotateCount = 2;
 				pMVar1 = this.DisplayContainerBox(3);
 				this.cubevo = pMVar1;
 				return;
 			}
 			_len = 1;
-			if (count == 2) {
+			if ((long)count == 2) {
 				this.rotateCount = 0;
 				pMVar1 = this.DisplayContainerBox(1);
 				this.cubevo = pMVar1;

@@ -166,10 +166,10 @@ public class DANCEGameManager : MonoBehaviour
 		float time = default;
 		pSVar2 = this.Data;
 		if (pSVar2 != null) {
-			b = pSVar2.SDPerfect;
+			b = (float)(pSVar2.SDPerfect);
 			pSVar2 = this.Data;
 			if (pSVar2 != null) {
-				time = pSVar2.SDPerfectCut;
+				time = (float)(pSVar2.SDPerfectCut);
 				bVar1 = Cv.B(RZInsert.IsEqual(len, b, time));
 				return bVar1;
 			}
@@ -187,10 +187,10 @@ public class DANCEGameManager : MonoBehaviour
 		float time = default;
 		pSVar2 = this.Data;
 		if (pSVar2 != null) {
-			b = pSVar2.SDEarly;
+			b = (float)(pSVar2.SDEarly);
 			pSVar2 = this.Data;
 			if (pSVar2 != null) {
-				time = pSVar2.SDEarlyCut;
+				time = (float)(pSVar2.SDEarlyCut);
 				bVar1 = Cv.B(RZInsert.IsEqual(len, b, time));
 				return bVar1;
 			}
@@ -208,10 +208,10 @@ public class DANCEGameManager : MonoBehaviour
 		float time = default;
 		pSVar2 = this.Data;
 		if (pSVar2 != null) {
-			b = pSVar2.SDLate;
+			b = (float)(pSVar2.SDLate);
 			pSVar2 = this.Data;
 			if (pSVar2 != null) {
-				time = pSVar2.SDLateCut;
+				time = (float)(pSVar2.SDLateCut);
 				bVar1 = Cv.B(RZInsert.IsEqual(len, b, time));
 				return bVar1;
 			}
@@ -376,11 +376,11 @@ public class DANCEGameManager : MonoBehaviour
 		if (this.score <= 0.0f) {
 			return 1;
 		}
-		fVar1 = this.score;
+		fVar1 = (float)(this.score);
 		if (fVar1 <= this.level1score) {
 			return 5;
 		}
-		fVar2 = this.level2score;
+		fVar2 = (float)(this.level2score);
 		if (fVar1 <= fVar2) {
 			return 10;
 		}

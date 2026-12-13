@@ -43,7 +43,7 @@ public class GameAchievementInfo
 		pGVar1 = this.Config;
 		if (pGVar1 != null) {
 			pGVar1 = this.Config;
-			if (((pGVar1.isSteam != 1) && (this.isUnlock != false)) && (this.isReward == false)) {
+			if ((((long)pGVar1.isSteam != 1) && (this.isUnlock != false)) && (this.isReward == false)) {
 				return true;
 			}
 		}

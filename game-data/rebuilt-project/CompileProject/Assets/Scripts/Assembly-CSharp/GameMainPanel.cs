@@ -151,7 +151,7 @@ public class GameMainPanel : BasePanel
 		pFVar2 = FrameWork.GameManager.Instance;
 		if (((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_PlayerManager, pFVar3 != null))) && (Comma.Seq(pNVar4 = pFVar3.nightSystem, pNVar4 != null))) {
 			pNVar5 = pNVar4._curNightLabel;
-			if (((pNVar5 == null) || (Comma.Seq(iVar1 = pNVar5.maxDays, iVar1 < 1))) || ((2 < pNVar5.id - 0xc9U || (pNVar5.continueDay < iVar1 + -1)))) {
+			if (((pNVar5 == null) || (Comma.Seq(iVar1 = (int)(pNVar5.maxDays), iVar1 < 1))) || ((2 < pNVar5.id - 0xc9U || (pNVar5.continueDay < iVar1 + -1)))) {
 				isShow = Cv.B(false);
 			} else {
 				isShow = Cv.B(true);
@@ -159,7 +159,7 @@ public class GameMainPanel : BasePanel
 			Extension.SetVisable(this.rendObjWaring, Cv.B(isShow));
 			pFVar2 = FrameWork.GameManager.Instance;
 			if (((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_PlayerManager, pFVar3 != null))) && ((Comma.Seq(pWVar6 = pFVar3.GetWarehouseSystem, pWVar6 != null && (Comma.Seq(pWVar7 = pWVar6.warehouseModel, pWVar7 != null)))))) {
-				if ((pWVar7.isHave == false) || (pWVar7._rentTime != 1)) {
+				if ((pWVar7.isHave == false) || ((long)pWVar7._rentTime != 1)) {
 					Extension.SetVisable(this.wareObjWaring, Cv.B(false));
 					return;
 				}
@@ -185,38 +185,38 @@ public class GameMainPanel : BasePanel
 		PlayerConf pPVar2 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
 		if (((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_PlayerManager, __this_00 != null))) && (Comma.Seq(pPVar2 = __this_00.PlayerConf, pPVar2 != null))) {
-			iVar4 = pPVar2.TalentPoints;
-			iVar5 = __this_00.physiqueLevel;
+			iVar4 = (int)(pPVar2.TalentPoints);
+			iVar5 = (int)(__this_00.physiqueLevel);
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(pFVar3 = pFVar1.m_DataManager, pFVar3 != null))) {
-				iVar5 = pFVar3.GetAttributeExpByLevel(iVar5 + 1);
+				iVar5 = (int)(pFVar3.GetAttributeExpByLevel(iVar5 + 1));
 				pPVar2 = __this_00.PlayerConf;
 				if (pPVar2 != null) {
 					if (iVar5 - pPVar2._physique <= iVar4) {
 						return true;
 					}
-					iVar5 = __this_00.intelligenceLevel;
+					iVar5 = (int)(__this_00.intelligenceLevel);
 					pFVar1 = FrameWork.GameManager.Instance;
 					if ((pFVar1 != null) && (Comma.Seq(pFVar3 = pFVar1.m_DataManager, pFVar3 != null))) {
-						iVar5 = pFVar3.GetAttributeExpByLevel(iVar5 + 1);
+						iVar5 = (int)(pFVar3.GetAttributeExpByLevel(iVar5 + 1));
 						pPVar2 = __this_00.PlayerConf;
 						if (pPVar2 != null) {
 							if (iVar5 - pPVar2._intelligence <= iVar4) {
 								return true;
 							}
-							iVar5 = __this_00.agilityLevel;
+							iVar5 = (int)(__this_00.agilityLevel);
 							pFVar1 = FrameWork.GameManager.Instance;
 							if ((pFVar1 != null) && (Comma.Seq(pFVar3 = pFVar1.m_DataManager, pFVar3 != null))) {
-								iVar5 = pFVar3.GetAttributeExpByLevel(iVar5 + 1);
+								iVar5 = (int)(pFVar3.GetAttributeExpByLevel(iVar5 + 1));
 								pPVar2 = __this_00.PlayerConf;
 								if (pPVar2 != null) {
 									if (iVar5 - pPVar2._agility <= iVar4) {
 										return true;
 									}
-									iVar5 = __this_00.mentalityLevel;
+									iVar5 = (int)(__this_00.mentalityLevel);
 									pFVar1 = FrameWork.GameManager.Instance;
 									if ((pFVar1 != null) && (Comma.Seq(pFVar3 = pFVar1.m_DataManager, pFVar3 != null))) {
-										iVar5 = pFVar3.GetAttributeExpByLevel(iVar5 + 1);
+										iVar5 = (int)(pFVar3.GetAttributeExpByLevel(iVar5 + 1));
 										pPVar2 = __this_00.PlayerConf;
 										if (pPVar2 != null) {
 											if (iVar4 < iVar5 - pPVar2._mentality) {

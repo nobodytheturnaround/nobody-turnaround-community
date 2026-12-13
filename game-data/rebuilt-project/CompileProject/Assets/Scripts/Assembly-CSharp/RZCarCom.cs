@@ -69,7 +69,7 @@ public class RZCarCom : MonoBehaviour
 		// AUTOGEN RZCarCom.StartCarWash
 		float fVar3 = default;
 		if (this.isStart == false) {
-			fVar3 = ((float)UnityEngine.Time.time);
+			fVar3 = (float)(((float)UnityEngine.Time.time));
 			this.curTime = fVar3;
 			this.isStart = true;
 		}

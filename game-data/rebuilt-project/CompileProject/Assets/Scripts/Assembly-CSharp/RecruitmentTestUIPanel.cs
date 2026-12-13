@@ -152,7 +152,7 @@ public class RecruitmentTestUIPanel : BasePanel
 		// AUTOGEN RecruitmentTestUIPanel.Start
 		FrameWork.GameManager pFVar1 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
-		if (pFVar1.testVersion == 0) {
+		if (Cv.Z(pFVar1.testVersion)) {
 			this.DelayStart();
 			return;
 		}

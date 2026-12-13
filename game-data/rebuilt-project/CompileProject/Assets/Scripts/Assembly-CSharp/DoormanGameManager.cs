@@ -141,8 +141,8 @@ public class DoormanGameManager : SmallBaseManager
 			// AUTOGEN DoormanGameManager.get_CountDownTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.countdownTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.countdownTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return fVar1 - fVar4;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -178,9 +178,9 @@ public class DoormanGameManager : SmallBaseManager
 			float fVar6 = default;
 			DoormanData pDVar3 = default;
 			pDVar3 = this.Data;
-			fVar1 = this.startTime;
-			fVar2 = pDVar3.duration;
-			fVar6 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.startTime);
+			fVar2 = (float)(pDVar3.duration);
+			fVar6 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 + fVar2) - fVar6;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN

@@ -756,8 +756,8 @@ public class CardSkillGameManager : BasePanel
 		float fVar1 = default;
 		float fVar5 = default;
 		if (this.IsRound != false) {
-			fVar1 = this.nowRoundTime;
-			fVar5 = ((float)UnityEngine.Time.deltaTime);
+			fVar1 = (float)(this.nowRoundTime);
+			fVar5 = (float)(((float)UnityEngine.Time.deltaTime));
 			this.nowRoundTime = fVar5 + fVar1;
 			this.ShowCountdownUI();
 			if (this.roundTime <= this.nowRoundTime) {

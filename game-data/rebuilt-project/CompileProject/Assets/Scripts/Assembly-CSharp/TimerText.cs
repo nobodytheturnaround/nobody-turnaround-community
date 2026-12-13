@@ -42,7 +42,7 @@ public class TimerText : MonoBehaviour
 		int iVar1 = default;
 		iVar1 = 0;
 		if (-1 < value) {
-			iVar1 = value;
+			iVar1 = (int)(value);
 		}
 		this.timeValue = iVar1;
 		this.UpdateText();

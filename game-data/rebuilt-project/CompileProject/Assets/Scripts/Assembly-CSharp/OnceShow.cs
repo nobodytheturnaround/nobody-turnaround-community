@@ -11,8 +11,8 @@ public class OnceShow : MonoBehaviour
 		UnityEngine.GameObject obj = default;
 		string pSVar1 = default;
 		pSVar1 = this.Flag;
-		iVar2 = UnityEngine.PlayerPrefs.GetInt(pSVar1);
-		if (iVar2 == 1) {
+		iVar2 = (int)(UnityEngine.PlayerPrefs.GetInt(pSVar1));
+		if ((long)iVar2 == 1) {
 			obj = this.gameObject;
 			Extension.SetVisable(obj, Cv.B(false));
 			return;

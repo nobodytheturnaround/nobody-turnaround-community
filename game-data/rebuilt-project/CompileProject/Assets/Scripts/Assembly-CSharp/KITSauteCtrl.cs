@@ -119,16 +119,16 @@ public class KITSauteCtrl : MonoBehaviour
 			cVar3 = Cv.B(UnityEngine.Input.GetMouseButtonDown(0));
 			if (!cVar3) {
 				if (this.isLoading == false) {
-					fVar6 = ((float)UnityEngine.Time.time);
+					fVar6 = (float)(((float)UnityEngine.Time.time));
 					if (this.subSpeed <= fVar6 - this.ctrlTime) {
-						fVar6 = ((float)UnityEngine.Time.time);
+						fVar6 = (float)(((float)UnityEngine.Time.time));
 						this.ctrlTime = fVar6;
-						fVar6 = this.progressVal;
-						fVar7 = this.subValue;
-						fVar6 = fVar6 - fVar7;
-						fVar7 = 0.0f;
+						fVar6 = (float)(this.progressVal);
+						fVar7 = (float)(this.subValue);
+						fVar6 = (float)(fVar6 - fVar7);
+						fVar7 = (float)(0.0f);
 						if (0.0f <= fVar6) {
-							fVar7 = fVar6;
+							fVar7 = (float)(fVar6);
 						}
 						this.progressVal = fVar7;
 					}
@@ -138,7 +138,7 @@ public class KITSauteCtrl : MonoBehaviour
 			}
 		} else {
 			this.Ctrl();
-			fVar6 = ((float)UnityEngine.Time.time);
+			fVar6 = (float)(((float)UnityEngine.Time.time));
 			this.ctrlTime = fVar6;
 			cVar3 = Cv.B(UnityEngine.Input.GetMouseButtonUp(0));
 			if (cVar3) {

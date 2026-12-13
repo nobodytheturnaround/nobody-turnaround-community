@@ -107,8 +107,8 @@ public static class RZInsert
 		float fVar4 = default;
 		uint uVar1 = default;
 		uint uVar3 = default;
-		uVar1 = ((uint)floatArr.Length);
-		fVar4 = floatArr[0];
+		uVar1 = (uint)(((uint)floatArr.Length));
+		fVar4 = (float)(floatArr[0]);
 		uVar3 = 0;
 		while (true) {
 			if (((int)uVar1) <= ((int)uVar3)) {
@@ -118,9 +118,9 @@ public static class RZInsert
 				break;
 			}
 			if (fVar4 < floatArr[((int)uVar3)]) {
-				fVar4 = floatArr[((int)uVar3)];
+				fVar4 = (float)(floatArr[((int)uVar3)]);
 			}
-			uVar3 = uVar3 + 1;
+			uVar3 = (uint)(uVar3 + 1);
 		}
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
@@ -168,7 +168,23 @@ public static class RZInsert
 
 	internal static bool IsYear(this int year)
 	{
-		return default;
+		// AUTOGEN RZInsert.IsYear
+		uint uVar1 = default;
+		if (year == (year / 400) * 400) {
+			return true;
+		}
+		if (year != (year / 100) * 100) {
+			uVar1 = (uint)(year & 0x80000003);
+			if (((int)uVar1) < 0) {
+				uVar1 = (uint)((uVar1 - 1 | 0xfffffffc) + 1);
+			}
+			if (uVar1 == 0) {
+				return true;
+			}
+		}
+		return false;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public static int GetDays(int month, int year)
@@ -179,13 +195,13 @@ public static class RZInsert
 	public static int EmotionVal(int i)
 	{
 		// AUTOGEN RZInsert.EmotionVal
-		if (i == 1) {
+		if ((long)i == 1) {
 			return -0x14;
 		}
-		if (i == 2) {
+		if ((long)i == 2) {
 			return -0x1e;
 		}
-		if (i == 3) {
+		if ((long)i == 3) {
 			return -0x32;
 		}
 		return 0;

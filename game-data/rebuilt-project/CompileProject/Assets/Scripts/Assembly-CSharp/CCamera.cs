@@ -48,11 +48,11 @@ public class CCamera : MonoBehaviour
 		// AUTOGEN CCamera.Update
 		int iVar1 = default;
 		int iVar2 = default;
-		iVar1 = this.screenWidth;
-		iVar2 = UnityEngine.Screen.width;
+		iVar1 = (int)(this.screenWidth);
+		iVar2 = (int)(UnityEngine.Screen.width);
 		if (iVar1 == iVar2) {
-			iVar1 = this.screenHeight;
-			iVar2 = UnityEngine.Screen.height;
+			iVar1 = (int)(this.screenHeight);
+			iVar2 = (int)(UnityEngine.Screen.height);
 			if (iVar1 == iVar2) {
 				return;
 			}

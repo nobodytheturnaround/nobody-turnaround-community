@@ -81,25 +81,25 @@ public class StoryPanel : BasePanel
 					psVar5.isSelect = Cv.B(false);
 					psVar5 = this.select2;
 					if ((pFVar4 != null) && (psVar5 != null)) {
-						psVar5.isLock = Cv.B(pFVar4.Story2 == 0);
+						psVar5.isLock = Cv.B(Cv.Z(pFVar4.Story2));
 						psVar5 = this.select2;
 						if (psVar5 != null) {
 							psVar5.isSelect = Cv.B(false);
 							psVar5 = this.select3;
 							if (psVar5 != null) {
-								psVar5.isLock = Cv.B(pFVar4.Story3 == 0);
+								psVar5.isLock = Cv.B(Cv.Z(pFVar4.Story3));
 								psVar5 = this.select3;
 								if (psVar5 != null) {
 									psVar5.isSelect = Cv.B(false);
 									psVar5 = this.select4;
 									if (psVar5 != null) {
-										psVar5.isLock = Cv.B(pFVar4.Story4 == 0);
+										psVar5.isLock = Cv.B(Cv.Z(pFVar4.Story4));
 										psVar5 = this.select4;
 										if (psVar5 != null) {
 											psVar5.isSelect = Cv.B(false);
 											psVar5 = this.select5;
 											if (psVar5 != null) {
-												psVar5.isLock = Cv.B(pFVar4.Story5 == 0);
+												psVar5.isLock = Cv.B(Cv.Z(pFVar4.Story5));
 												psVar5 = this.select5;
 												if (psVar5 != null) {
 													psVar5.isSelect = Cv.B(false);

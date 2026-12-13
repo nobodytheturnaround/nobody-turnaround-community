@@ -37,6 +37,14 @@ public class GMPanel : BasePanel
 
 	protected override void OnWillShowPanel()
 	{
+		// AUTOGEN GMPanel.OnWillShowPanel
+		bool cVar2 = default;
+		SteamTool pSVar1 = default;
+		pSVar1 = SteamTool.Instance;
+		cVar2 = Cv.B((pSVar1 == null));
+		Extension.SetVisable(this.innerObj, Cv.B(cVar2));
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void OnInit()
@@ -77,7 +85,7 @@ public class GMPanel : BasePanel
 		FrameWork.StoryUnLockData pFVar4 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
 		if ((((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_SaveManager, pFVar2 != null))) && (Comma.Seq(pFVar3 = pFVar2.gameotherdata, pFVar3 != null))) && (Comma.Seq(pFVar4 = pFVar3.unlockData, pFVar4 != null))) {
-			if (pFVar4.Story4 == 1) {
+			if ((long)pFVar4.Story4 == 1) {
 				return;
 			}
 			pFVar4.Story4 = 1;
@@ -194,7 +202,7 @@ public class GMPanel : BasePanel
 		int iVar3 = default;
 		FrameWork.GameManager pFVar1 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
-		iVar3 = __this_00.TalentPoints;
+		iVar3 = (int)(__this_00.TalentPoints);
 		__this_00.TalentPoints = iVar3 + 0x32;
 		return;
 		// END-AUTOGEN

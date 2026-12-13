@@ -58,7 +58,7 @@ public class BRICKPlayerController
 		// AUTOGEN BRICKPlayerController.OnContinue
 		float fVar4 = default;
 		UnityEngine.Animator pUVar1 = default;
-		fVar4 = ((float)UnityEngine.Time.time);
+		fVar4 = (float)(((float)UnityEngine.Time.time));
 		this.curTime = fVar4;
 		this.isUpdate = true;
 		pUVar1 = this.animator;

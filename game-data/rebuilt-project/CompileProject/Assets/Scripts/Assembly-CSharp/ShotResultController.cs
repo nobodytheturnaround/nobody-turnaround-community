@@ -107,6 +107,16 @@ public abstract class ShotResultController : MonoBehaviour
 
 	public void LowSpeedBallHit(GenericBallBehaviour ball)
 	{
+		// AUTOGEN ShotResultController.LowSpeedBallHit
+		bool cVar2 = default;
+		GenericBallBehaviour pGVar1 = default;
+		pGVar1 = this.LowSpeedBall;
+		cVar2 = Cv.B((pGVar1 == null));
+		if (cVar2) {
+			this.LowSpeedBall = ball;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	protected void ResetLowSpeedShotVariables()

@@ -49,6 +49,30 @@ public class AirPlaneEnemy : MonoBehaviour
 
 	internal void PushPool()
 	{
+		// AUTOGEN AirPlaneEnemy.PushPool
+		AirPlanePool __this_00 = default;
+		UnityEngine.GameObject obj = default;
+		AirPlaneGameManager pAVar2 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		int type = default;
+		this.isDead = false;
+		this.timer = 0.0f;
+		this.hp = this._hpOri;
+		pUVar1 = this.SR;
+		if (pUVar1 != null) {
+			pUVar1.sprite = this._spOri;
+			pAVar2 = AirPlaneGameManager.Instance;
+			if (pAVar2 != null) {
+				__this_00 = pAVar2.pool;
+				type = (int)(this.type);
+				obj = this.gameObject;
+				if (__this_00 != null) {
+					__this_00.Push((AirPlneEnemyType)type, obj);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnTriggerEnter2D(Collider2D other)

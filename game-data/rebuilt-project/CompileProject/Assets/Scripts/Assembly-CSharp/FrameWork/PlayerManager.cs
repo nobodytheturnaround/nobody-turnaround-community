@@ -133,7 +133,7 @@ namespace FrameWork
 				__this_00 = pFVar1.m_DataManager;
 				pPVar2 = this.PlayerConf;
 				if ((pPVar2 != null) && (__this_00 != null)) {
-					iVar3 = __this_00.GetAttributeLevelUp(pPVar2._intelligence);
+					iVar3 = (int)(__this_00.GetAttributeLevelUp(pPVar2._intelligence));
 					return iVar3;
 				}
 			}
@@ -151,7 +151,7 @@ namespace FrameWork
 			__this_00 = this.PlayerConf;
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(__this_01 = pFVar1.m_DataManager, __this_01 != null))) {
-				value_00 = __this_01.GetAttributeExpByLevel(value);
+				value_00 = (int)(__this_01.GetAttributeExpByLevel(value));
 				if (__this_00 != null) {
 					__this_00.intelligence = value_00;
 					return;
@@ -175,7 +175,7 @@ namespace FrameWork
 				__this_00 = pFVar1.m_DataManager;
 				pPVar2 = this.PlayerConf;
 				if ((pPVar2 != null) && (__this_00 != null)) {
-					iVar3 = __this_00.GetAttributeLevelUp(pPVar2._physique);
+					iVar3 = (int)(__this_00.GetAttributeLevelUp(pPVar2._physique));
 					return iVar3;
 				}
 			}
@@ -193,7 +193,7 @@ namespace FrameWork
 			__this_00 = this.PlayerConf;
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(__this_01 = pFVar1.m_DataManager, __this_01 != null))) {
-				value_00 = __this_01.GetAttributeExpByLevel(value);
+				value_00 = (int)(__this_01.GetAttributeExpByLevel(value));
 				if (__this_00 != null) {
 					__this_00.physique = value_00;
 					return;
@@ -217,7 +217,7 @@ namespace FrameWork
 				__this_00 = pFVar1.m_DataManager;
 				pPVar2 = this.PlayerConf;
 				if ((pPVar2 != null) && (__this_00 != null)) {
-					iVar3 = __this_00.GetAttributeLevelUp(pPVar2._mentality);
+					iVar3 = (int)(__this_00.GetAttributeLevelUp(pPVar2._mentality));
 					return iVar3;
 				}
 			}
@@ -235,7 +235,7 @@ namespace FrameWork
 			__this_00 = this.PlayerConf;
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(__this_01 = pFVar1.m_DataManager, __this_01 != null))) {
-				value_00 = __this_01.GetAttributeExpByLevel(value);
+				value_00 = (int)(__this_01.GetAttributeExpByLevel(value));
 				if (__this_00 != null) {
 					__this_00.mentality = value_00;
 					return;
@@ -259,7 +259,7 @@ namespace FrameWork
 				__this_00 = pFVar1.m_DataManager;
 				pPVar2 = this.PlayerConf;
 				if ((pPVar2 != null) && (__this_00 != null)) {
-					iVar3 = __this_00.GetAttributeLevelUp(pPVar2._agility);
+					iVar3 = (int)(__this_00.GetAttributeLevelUp(pPVar2._agility));
 					return iVar3;
 				}
 			}
@@ -277,7 +277,7 @@ namespace FrameWork
 			__this_00 = this.PlayerConf;
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(__this_01 = pFVar1.m_DataManager, __this_01 != null))) {
-				value_00 = __this_01.GetAttributeExpByLevel(value);
+				value_00 = (int)(__this_01.GetAttributeExpByLevel(value));
 				if (__this_00 != null) {
 					__this_00.agility = value_00;
 					return;
@@ -356,7 +356,7 @@ namespace FrameWork
 			{
 				// AUTOGEN FrameWork.PlayerManager.set_CurState
 			PlayerMoveController __this_00 = default;
-			if ((value == this._curState) && (value != 0)) {
+			if ((value == this._curState) && (!Cv.Z(value))) {
 				return;
 			}
 			this._curState = value;

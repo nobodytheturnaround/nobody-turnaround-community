@@ -350,19 +350,19 @@ public class OnLineShopModel
 			int iVar1 = default;
 			int iVar2 = default;
 			int iVar3 = default;
-			iVar3 = this._allOrderCount;
+			iVar3 = (int)(this._allOrderCount);
 			if (iVar3 == 0) {
 				iVar3 = 0;
 			} else {
-				iVar2 = this._allCompleteScores;
-				iVar1 = this._allReturnGoodsScore;
-				iVar2 = UnityEngine.Mathf.CeilToInt(((float)(iVar1 + iVar2)) / ((float)iVar3));
+				iVar2 = (int)(this._allCompleteScores);
+				iVar1 = (int)(this._allReturnGoodsScore);
+				iVar2 = (int)(UnityEngine.Mathf.CeilToInt(((float)(iVar1 + iVar2)) / ((float)iVar3)));
 				iVar3 = 0;
 				if (0 < iVar2) {
 					if (5 < iVar2) {
 						iVar2 = 5;
 					}
-					iVar3 = iVar2;
+					iVar3 = (int)(iVar2);
 				}
 			}
 			return iVar3;

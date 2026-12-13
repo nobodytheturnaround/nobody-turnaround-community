@@ -8,7 +8,7 @@ public class FrameRateCap : MonoBehaviour
 	{
 		// AUTOGEN FrameRateCap.Start
 		int iVar1 = default;
-		iVar1 = this.TargetFPS;
+		iVar1 = (int)(this.TargetFPS);
 		UnityEngine.Application.targetFrameRate = iVar1;
 		return;
 		// END-AUTOGEN

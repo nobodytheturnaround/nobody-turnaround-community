@@ -23,6 +23,18 @@ public static class AvatarChangeTool
 
 	internal static void ChangeHeadMesh(GameObject destion, GameObject source)
 	{
+		// AUTOGEN AvatarChangeTool.ChangeHeadMesh
+		bool cVar1 = default;
+		cVar1 = Cv.B((destion == null));
+		if (!cVar1) {
+			cVar1 = Cv.B((source == null));
+			if (!cVar1) {
+				AvatarChangeTool.ChangeHeadMaterial(destion, source);
+				AvatarChangeTool.RefreshMeshBones(destion, source);
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal static void ChangeMesh(GameObject part, GameObject source, bool isincludeMaterial = false)

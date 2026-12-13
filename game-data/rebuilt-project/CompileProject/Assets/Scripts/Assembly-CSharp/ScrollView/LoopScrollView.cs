@@ -194,10 +194,38 @@ namespace ScrollView
 
 		public void OnFrzeon()
 		{
+			// AUTOGEN ScrollView.LoopScrollView.OnFrzeon
+		UnityEngine.UI.ScrollRect pUVar1 = default;
+		pUVar1 = this.m_ScrollRect;
+		if (Cv.Z(this.m_Direction)) {
+			if (pUVar1 != null) {
+				pUVar1.horizontal = false;
+				return;
+			}
+		} else
+		if (pUVar1 != null) {
+			pUVar1.vertical = false;
+			return;
+		}
+			// END-AUTOGEN
 		}
 
 		public void OnRecover()
 		{
+			// AUTOGEN ScrollView.LoopScrollView.OnRecover
+		UnityEngine.UI.ScrollRect pUVar1 = default;
+		pUVar1 = this.m_ScrollRect;
+		if (Cv.Z(this.m_Direction)) {
+			if (pUVar1 != null) {
+				pUVar1.horizontal = true;
+				return;
+			}
+		} else
+		if (pUVar1 != null) {
+			pUVar1.vertical = true;
+			return;
+		}
+			// END-AUTOGEN
 		}
 
 		internal void Update()

@@ -49,7 +49,7 @@ namespace LOLMini
 		{
 			// AUTOGEN LOLMini.LJsonValue.ToShort
 		int iVar1 = default;
-		iVar1 = this.ToInt();
+		iVar1 = (int)(this.ToInt());
 		return ((short)iVar1);
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN
@@ -59,7 +59,7 @@ namespace LOLMini
 		{
 			// AUTOGEN LOLMini.LJsonValue.ToUShort
 		uint uVar1 = default;
-		uVar1 = this.ToUInt();
+		uVar1 = (uint)(this.ToUInt());
 		return ((ushort)uVar1);
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN

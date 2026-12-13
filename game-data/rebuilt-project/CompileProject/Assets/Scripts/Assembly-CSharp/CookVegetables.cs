@@ -25,7 +25,7 @@ public class CookVegetables : MonoBehaviour
 		pUVar1 = this.vegetables;
 		pFVar2 = FrameWork.GameManager.Instance;
 		if ((((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_PlayerManager, pFVar3 != null))) && (Comma.Seq(pHVar4 = pFVar3.GetHomeSystem, pHVar4 != null))) && ((Comma.Seq(pHVar5 = pHVar4.model, pHVar5 != null && (Comma.Seq(__this_00 = pHVar5.cookInfo, __this_00 != null)))))) {
-			iVar6 = __this_00.GetCookItemCount();
+			iVar6 = (int)(__this_00.GetCookItemCount());
 			if (pUVar1 != null) {
 				pUVar1.SetActive(Cv.B(0 < iVar6));
 				return;

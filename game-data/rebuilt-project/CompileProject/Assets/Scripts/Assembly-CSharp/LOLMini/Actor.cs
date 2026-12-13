@@ -155,7 +155,7 @@ namespace LOLMini
 		}
 		pLVar2 = this.attr;
 		if (pLVar2 != null) {
-			iVar1 = pLVar2.HP;
+			iVar1 = (int)(pLVar2.HP);
 			this.hp = (iVar1 * this.atkAdd) / 100 + iVar1;
 			this.isDead = false;
 			pUVar3 = this.gameObject;

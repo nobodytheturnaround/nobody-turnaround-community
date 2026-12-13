@@ -35,7 +35,7 @@ namespace FrameWork
 			if (pUVar1 == null) {
 				return 0;
 			}
-			uVar3 = pUVar1.downloadedBytes;
+			uVar3 = (ulong)(pUVar1.downloadedBytes);
 			return uVar3;
 					throw new System.InvalidOperationException();
 				// END-AUTOGEN

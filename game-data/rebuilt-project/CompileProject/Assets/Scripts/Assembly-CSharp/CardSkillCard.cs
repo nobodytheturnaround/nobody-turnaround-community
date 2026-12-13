@@ -171,7 +171,7 @@ public class CardSkillCard : MonoBehaviour
 		if (this.nowcard == null) {
 			return false;
 		}
-		return this.skillCD == 0;
+		return Cv.Z(this.skillCD);
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}
@@ -231,7 +231,7 @@ public class CardSkillCard : MonoBehaviour
 		// AUTOGEN CardSkillCard.AllowAttack
 		int iVar1 = default;
 		if (this.nowcard != null) {
-			iVar1 = this.HP;
+			iVar1 = (int)(this.HP);
 			if (0 < iVar1) {
 				return true;
 			}

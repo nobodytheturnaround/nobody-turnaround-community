@@ -47,7 +47,17 @@ public class BRICKPlayer : MonoBehaviour
 	{
 		get
 		{
-			return default;
+			// AUTOGEN BRICKPlayer.get_IsBrickOkCtrlUpdate
+			int iVar1 = default;
+			BRICKPlayerController pBVar2 = default;
+			pBVar2 = this.playerCtrl;
+			iVar1 = (int)(pBVar2.curstate);
+			if (iVar1 - 3U < 2) {
+				return false;
+			}
+			return iVar1 != 0;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -147,7 +157,7 @@ public class BRICKPlayer : MonoBehaviour
 		pBVar1 = this.playerCtrl;
 		this.isUpdate = true;
 		if (pBVar1 != null) {
-			fVar5 = ((float)UnityEngine.Time.time);
+			fVar5 = (float)(((float)UnityEngine.Time.time));
 			pBVar1.curTime = fVar5;
 			pBVar1.isUpdate = true;
 			pUVar2 = pBVar1.animator;

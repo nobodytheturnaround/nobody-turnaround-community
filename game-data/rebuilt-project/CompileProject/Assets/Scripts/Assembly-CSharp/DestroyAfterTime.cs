@@ -10,7 +10,7 @@ public class DestroyAfterTime : MonoBehaviour
 		float fVar1 = default;
 		GameObject uVar3 = default;
 		uVar3 = this.gameObject;
-		fVar1 = this.time;
+		fVar1 = (float)(this.time);
 		UnityEngine.Object.Destroy(uVar3);
 		return;
 		// END-AUTOGEN

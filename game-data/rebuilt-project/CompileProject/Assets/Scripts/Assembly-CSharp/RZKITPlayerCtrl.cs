@@ -40,7 +40,10 @@ public class RZKITPlayerCtrl
 	{
 		get
 		{
-			return default;
+			// AUTOGEN RZKITPlayerCtrl.get_MoveState
+			return (long)this.curstate == 6;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

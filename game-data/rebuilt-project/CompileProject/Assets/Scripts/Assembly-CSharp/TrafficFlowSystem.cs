@@ -34,6 +34,18 @@ public class TrafficFlowSystem : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN TrafficFlowSystem.Awake
+		bool cVar2 = default;
+		TrafficFlowSystem pTVar1 = default;
+		pTVar1 = TrafficFlowSystem.Instance;
+		cVar2 = Cv.B((pTVar1 != null));
+		if (!cVar2) {
+			TrafficFlowSystem.Instance = this;
+			return;
+		}
+		Log.Error("\u8bf7\u68c0\u67e5 TrafficFlowSystem \u5355\u4f8b\u591a\u4e2a\u7684\u60c5\u51b5 ");
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnFrozenCars()

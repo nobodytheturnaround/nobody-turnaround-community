@@ -46,7 +46,7 @@ public class FriendInfo
 		pFVar1 = FrameWork.GameManager.Instance;
 		pNVar3 = __this_00.GetNPCShipInfo(this.npcid);
 		if (pNVar3 != null) {
-			iVar4 = pNVar3.friendship;
+			iVar4 = (int)(pNVar3.friendship);
 		}
 		return iVar4;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
@@ -60,7 +60,7 @@ public class FriendInfo
 		int iVar3 = default;
 		FrameWork.GameManager pFVar1 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
-		iVar3 = __this_00.SetNPCPersionShip(this.npcid, changeShip);
+		iVar3 = (int)(__this_00.SetNPCPersionShip(this.npcid, changeShip));
 		return iVar3;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

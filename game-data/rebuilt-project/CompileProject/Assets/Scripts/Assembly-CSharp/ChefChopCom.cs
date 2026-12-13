@@ -33,9 +33,9 @@ public class ChefChopCom : MonoBehaviour
 		pUVar1 = this.ChopDark;
 		this.isNull = false;
 		if (pUVar1 != null) {
-			iVar2 = pUVar1.childCount;
+			iVar2 = (int)(pUVar1.childCount);
 			while (true) {
-				iVar2 = iVar2 + -1;
+				iVar2 = (int)(iVar2 + -1);
 				if (iVar2 < 1) {
 					return;
 				}

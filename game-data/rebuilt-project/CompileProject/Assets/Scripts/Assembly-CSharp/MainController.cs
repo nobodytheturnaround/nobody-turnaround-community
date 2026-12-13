@@ -162,11 +162,11 @@ public class MainController : BaseController
 		float fVar1 = default;
 		float fVar5 = default;
 		int iVar2 = default;
-		if (this.gameState == 0) {
-			fVar1 = this.passTime;
-			fVar5 = ((float)UnityEngine.Time.deltaTime);
+		if (Cv.Z(this.gameState)) {
+			fVar1 = (float)(this.passTime);
+			fVar5 = (float)(((float)UnityEngine.Time.deltaTime));
 			this.passTime = fVar5 + fVar1;
-			iVar2 = this.gameMode;
+			iVar2 = (int)(this.gameMode);
 			if (iVar2 == GameMode.CHALLENGE_MODE) {
 				this.UpdateTime();
 			}
@@ -346,6 +346,51 @@ public class MainController : BaseController
 
 	public void UpdatePanels()
 	{
+		// AUTOGEN MainController.UpdatePanels
+		int iVar1 = default;
+		GameObject lVar5 = default;
+		EndGamePanel pEVar3 = default;
+		UnityEngine.GameObject pUVar2 = default;
+		pUVar2 = this.pauseBtn;
+		iVar1 = (int)(this.gameState);
+		if (pUVar2 != null) {
+			pUVar2.SetActive(Cv.B(iVar1 == 0));
+			pUVar2 = this.playBtn;
+			iVar1 = (int)(this.gameState);
+			if (pUVar2 != null) {
+				pUVar2.SetActive(Cv.B((long)iVar1 == 1));
+				pUVar2 = this.pausePanel;
+				iVar1 = (int)(this.gameState);
+				if (pUVar2 != null) {
+					pUVar2.SetActive(Cv.B((long)iVar1 == 1));
+					pEVar3 = this.endGamePanel;
+					if (pEVar3 != null) {
+						lVar5 = pEVar3.gameObject;
+						iVar1 = (int)(this.gameState);
+						if (lVar5 != null) {
+							lVar5.SetActive(Cv.B((long)iVar1 == 2));
+							pUVar2 = this.playBotPanel;
+							iVar1 = (int)(this.gameState);
+							if (pUVar2 != null) {
+								pUVar2.SetActive(Cv.B(iVar1 == 0));
+								pUVar2 = this.pauseBotPanel;
+								iVar1 = (int)(this.gameState);
+								if (pUVar2 != null) {
+									pUVar2.SetActive(Cv.B((long)iVar1 == 1));
+									pUVar2 = this.endGameBotPanel;
+									iVar1 = (int)(this.gameState);
+									if (pUVar2 != null) {
+										pUVar2.SetActive(Cv.B((long)iVar1 == 2));
+										return;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public bool CanMove(Brick brick, Vector2 delta)
@@ -427,19 +472,25 @@ public class MainController : BaseController
 	public bool IsPlaying()
 	{
 		// AUTOGEN MainController.IsPlaying
-		return this.gameState == 0;
+		return Cv.Z(this.gameState);
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}
 
 	public bool IsPaused()
 	{
-		return default;
+		// AUTOGEN MainController.IsPaused
+		return (long)this.gameState == 1;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public bool IsEnd()
 	{
-		return default;
+		// AUTOGEN MainController.IsEnd
+		return (long)this.gameState == 2;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	internal int GetLevelGoal(int lv)

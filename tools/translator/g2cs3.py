@@ -116,6 +116,16 @@ def E(n, cx):
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
         op = T(n.child_by_field_name('operator'))
         ls, rs = E(l, cx), E(r, cx)
+        if op in ('==', '!=') and re.fullmatch(r'[1-9]\d*', rs) and not isbool(l, cx) and ls not in cx.override:
+            ls = f'(long){ls}'
+        if op in ('==', '!=') and re.fullmatch(r'[1-9]\d*', ls) and not isbool(r, cx) and rs not in cx.override:
+            rs = f'(long){rs}'
+        if op in ('==', '!=') and rs == '0' and ls not in cx.override and not isbool(l, cx) and not re.fullmatch(r'\w+', ls) and not ls.startswith(('(long)', '(int)')):
+            return f'Cv.Z({ls})' if op == '==' else f'!Cv.Z({ls})'
+        if op in ('==', '!=') and rs == '0' and re.fullmatch(r'\w+', ls) and ls not in cx.override and not isbool(l, cx):
+            lc = cx.locals.get(ls, '').strip()
+            if not (lc in PRIM and '*' not in lc):
+                return f'Cv.Z({ls})' if op == '==' else f'!Cv.Z({ls})'
         if op in ('==', '!='):
             if rs == '0' and ls in cx.override: rs = 'null'
             if ls == '0' and rs in cx.override: ls = 'null'
@@ -138,6 +148,10 @@ def E(n, cx):
                 nm = T(lt)
                 if cx.override.get(nm, cx.last_ret) != cx.last_ret: raise Reject('longconflict')
                 cx.override[nm] = cx.last_ret
+        if lt.type == 'identifier' and op == '=' and T(lt) not in cx.boolvars and T(lt) not in cx.override:
+            lc = cx.locals.get(T(lt), '').strip()
+            if lc in PRIM and '*' not in lc and PRIM[lc] in ('int', 'uint', 'long', 'ulong', 'float', 'double', 'short', 'ushort', 'byte', 'sbyte') and not re.fullmatch(r'-?\d+f?', rs):
+                rs = f'({PRIM[lc]})({rs})'
         if lt.type == 'identifier' and T(lt) in cx.boolvars and op == '=':
             rs = {'0': 'false', '1': 'true'}.get(rs) or f'Cv.B({rs})'
         return f'{E(l, cx)} {op} {rs}'
@@ -146,6 +160,9 @@ def E(n, cx):
     if ty == 'field_expression':
         arg, fld = n.child_by_field_name('argument'), T(n.child_by_field_name('field'))
         a = strip_parens(arg)
+        UIF = {'m_Vertical': 'vertical', 'm_Horizontal': 'horizontal', 'm_OnClick': 'onClick', 'm_Interactable': 'interactable', 'm_IsOn': 'isOn', 'm_Text': 'text', 'm_Value': 'value'}
+        if fld in UIF and fld not in ('m_Text', 'm_Value'):
+            return f'{E(a, cx)}.{UIF[fld]}'
         if fld in ('fields', 'super'):
             return E(a, cx)
         if fld == '_size':
@@ -293,6 +310,8 @@ def call(n, cx):
 def optable(m, v):
     two = {'op_Equality': '==', 'op_Inequality': '!=', 'op_Addition': '+', 'op_Subtraction': '-', 'op_Multiply': '*', 'op_Division': '/',
            'op_GreaterThan': '>', 'op_LessThan': '<', 'op_GreaterThanOrEqual': '>=', 'op_LessThanOrEqual': '<='}
+    if m in ('op_Equality', 'op_Inequality') and len(v) == 2:
+        v = ['null' if x == '0' else x for x in v]   # Unity Object == null is passed as (obj, 0)
     if m in two and len(v) == 2: return f'({v[0]} {two[m]} {v[1]})'
     if m == 'op_UnaryNegation' and len(v) == 1: return f'(-{v[0]})'
     if m in ('op_Implicit', 'op_Explicit') and len(v) == 1: return f'({v[0]})'

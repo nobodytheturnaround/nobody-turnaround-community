@@ -123,7 +123,7 @@ public class KITSpicesCtrl : MonoBehaviour
 		RZKitchen.RZKITGameManager __this_00 = default;
 		float fVar3 = default;
 		__this_00 = RZKitchen.RZKITGameManager.SP;
-		fVar3 = ((float)UnityEngine.Time.time);
+		fVar3 = (float)(((float)UnityEngine.Time.time));
 		__this_00.SetPoints(fVar3 - this.start_time);
 		return;
 		// END-AUTOGEN

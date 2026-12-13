@@ -38,14 +38,14 @@ public class RZMTBDailyWorkData : MonoBehaviour
 		RZMTBGameMgr pRVar1 = default;
 		pRVar1 = RZMTBGameMgr.Instance;
 		if (pRVar1 != null) {
-			fVar5 = pRVar1.GetWages;
+			fVar5 = (float)(pRVar1.GetWages);
 			this.SalaryNum = fVar5;
 			pRVar1 = RZMTBGameMgr.Instance;
 			if (pRVar1 != null) {
 				pMVar2 = pRVar1.Data;
 				if (pMVar2 != null) {
-					fVar5 = pMVar2.gameTime;
-					fVar6 = ((float)UnityEngine.Time.time);
+					fVar5 = (float)(pMVar2.gameTime);
+					fVar6 = (float)(((float)UnityEngine.Time.time));
 					this.maxTime = fVar6 + fVar5;
 					return;
 				}
@@ -60,7 +60,7 @@ public class RZMTBDailyWorkData : MonoBehaviour
 		RZMTBGameMgr __this_00 = default;
 		float fVar4 = default;
 		MTBData pMVar2 = default;
-		fVar4 = ((float)UnityEngine.Time.time);
+		fVar4 = (float)(((float)UnityEngine.Time.time));
 		__this_00 = RZMTBGameMgr.Instance;
 		if (__this_00 != null) {
 			pMVar2 = __this_00.Data;

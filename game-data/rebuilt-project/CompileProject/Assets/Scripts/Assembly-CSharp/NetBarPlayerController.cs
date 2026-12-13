@@ -24,7 +24,7 @@ public class NetBarPlayerController : MonoBehaviour
 	public bool MoveState()
 	{
 		// AUTOGEN NetBarPlayerController.MoveState
-		return this.curstate == 0;
+		return Cv.Z(this.curstate);
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}
@@ -51,7 +51,7 @@ public class NetBarPlayerController : MonoBehaviour
 	public void Update()
 	{
 		// AUTOGEN NetBarPlayerController.Update
-		if ((this.curstate == 0) && (this.isUpdate != false)) {
+		if ((Cv.Z(this.curstate)) && (this.isUpdate != false)) {
 			this.HandleCharacterMovement();
 			return;
 		}

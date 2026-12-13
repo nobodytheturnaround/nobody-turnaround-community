@@ -204,7 +204,7 @@ public class SingGameUIPanel : BasePanel
 			int iVar2 = default;
 			UnityEngine.Transform pUVar1 = default;
 			pUVar1 = this.StartCountdown;
-			iVar2 = pUVar1.childCount;
+			iVar2 = (int)(pUVar1.childCount);
 			return iVar2;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -301,7 +301,7 @@ public class SingGameUIPanel : BasePanel
 			pUVar2 = this.SongListTrans;
 			pUVar1 = this.RightBtn;
 			if (pUVar2 != null) {
-				iVar3 = pUVar2.childCount;
+				iVar3 = (int)(pUVar2.childCount);
 				if (pUVar1 != null) {
 					pUVar1.interactable = Cv.B(5 < iVar3 - this.songListCount);
 					return;

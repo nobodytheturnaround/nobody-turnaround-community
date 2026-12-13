@@ -64,6 +64,14 @@ public static class Extension
 
 	public static void SetSprite(this Image im, Sprite s)
 	{
+		// AUTOGEN Extension.SetSprite
+		bool cVar1 = default;
+		cVar1 = Cv.B((im != null));
+		if (cVar1) {
+			im.overrideSprite = s;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public static void SetEnable<T>(this T t, bool isEnable) where T : Behaviour

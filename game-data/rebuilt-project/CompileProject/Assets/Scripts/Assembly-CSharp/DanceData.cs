@@ -48,7 +48,7 @@ public class DanceData
 			int iVar2 = default;
 			System.Collections.Generic.List<int> pSVar1 = default;
 			pSVar1 = this.OperationScore;
-			iVar2 = RZInsert.GetSum(pSVar1);
+			iVar2 = (int)(RZInsert.GetSum(pSVar1));
 			pSVar1 = this.OperationScore;
 			return iVar2 / pSVar1.Count;
 				throw new System.InvalidOperationException();
@@ -71,7 +71,7 @@ public class DanceData
 			pFVar2 = FrameWork.GameManager.Instance;
 			pNVar4 = __this_00.GetNPCShipInfo(0x7e2c);
 			if (pNVar4 != null) {
-				iVar1 = pNVar4.friendship;
+				iVar1 = (int)(pNVar4.friendship);
 				if (iVar1 < 0x5a) {
 					if (0x31 < iVar1) {
 						return 2;
@@ -108,9 +108,9 @@ public class DanceData
 			int iVar3 = default;
 			System.Collections.Generic.List<int> pSVar2 = default;
 			pSVar2 = this.OperationScore;
-			iVar3 = RZInsert.GetSum(pSVar2);
+			iVar3 = (int)(RZInsert.GetSum(pSVar2));
 			pSVar2 = this.OperationScore;
-			iVar1 = pSVar2.Count;
+			iVar1 = (int)(pSVar2.Count);
 			if (iVar3 / iVar1 < 0x129) {
 				return false;
 			}

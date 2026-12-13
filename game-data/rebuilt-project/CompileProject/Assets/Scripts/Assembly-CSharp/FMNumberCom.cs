@@ -15,18 +15,18 @@ public class FMNumberCom : MonoBehaviour
 		int cnt = default;
 		int iVar1 = default;
 		ulong uVar2 = default;
-		uVar2 = ((ulong)((uint)len));
-		if (len == 0) {
+		uVar2 = (ulong)(((ulong)((uint)len)));
+		if (Cv.Z(len)) {
 			this.ShowText(0, 0);
 			cnt = 1;
 		} else {
 			cnt = 0;
 			if (0 < len) {
 				do {
-					iVar1 = ((int)(uVar2 / 10));
+					iVar1 = (int)(((int)(uVar2 / 10)));
 					this.ShowText(cnt, ((int)uVar2) + iVar1 * -10);
-					cnt = cnt + 1;
-					uVar2 = uVar2 / 10;
+					cnt = (int)(cnt + 1);
+					uVar2 = (ulong)(uVar2 / 10);
 				} while (iVar1 != 0);
 			}
 		}

@@ -149,7 +149,34 @@ public class PlayerMoveController
 
 	internal bool StopAgent()
 	{
-		return default;
+		// AUTOGEN PlayerMoveController.StopAgent
+		bool cVar2 = default;
+		float fVar5 = default;
+		float fVar6 = default;
+		UnityEngine.AI.NavMeshAgent pUVar1 = default;
+		pUVar1 = this.agent;
+		cVar2 = Cv.B((pUVar1 == null));
+		if (cVar2) {
+			return true;
+		}
+		pUVar1 = this.agent;
+		if (pUVar1 != null) {
+			cVar2 = Cv.B(pUVar1.isOnNavMesh);
+			if (!cVar2) {
+				return true;
+			}
+			pUVar1 = this.agent;
+			if (pUVar1 != null) {
+				fVar5 = (float)(((float)pUVar1.remainingDistance));
+				pUVar1 = this.agent;
+				if (pUVar1 != null) {
+					fVar6 = (float)(((float)pUVar1.stoppingDistance));
+					return fVar5 <= fVar6;
+				}
+			}
+		}
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	internal bool DoneAgent()

@@ -123,6 +123,17 @@ public class BaccaratPanel : BasePanel
 
 	public void Update()
 	{
+		// AUTOGEN BaccaratPanel.Update
+		bool cVar1 = default;
+		if ((long)this._curstate == 1) {
+			cVar1 = Cv.B(UnityEngine.Input.GetMouseButtonDown(1));
+			if (cVar1) {
+				this.CurState = (BaccaratStage)0;
+				return;
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void ShowPanel(params object[] objs)

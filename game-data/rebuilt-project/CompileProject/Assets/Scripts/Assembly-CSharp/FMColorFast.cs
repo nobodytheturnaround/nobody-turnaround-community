@@ -59,6 +59,18 @@ public class FMColorFast : MonoBehaviour
 
 	internal void OnDestroy()
 	{
+		// AUTOGEN FMColorFast.OnDestroy
+		bool cVar2 = default;
+		UnityEngine.Texture3D pUVar1 = default;
+		pUVar1 = this.Converted3DLut;
+		cVar2 = Cv.B((pUVar1 != null));
+		if (cVar2) {
+			pUVar1 = this.Converted3DLut;
+			UnityEngine.Object.DestroyImmediate(pUVar1);
+		}
+		this.Converted3DLut = null;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void SetIdentityLut()

@@ -37,10 +37,65 @@ public class KITChopGo : MonoBehaviour
 
 	public void OnStop()
 	{
+		// AUTOGEN KITChopGo.OnStop
+		bool bVar5 = default;
+		bool cVar4 = default;
+		KITKnifeCtrl pKVar1 = default;
+		KITKnifeRay pKVar3 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pKVar1 = this.knife;
+		cVar4 = Cv.B((pKVar1 != null));
+		if (!cVar4) {
+			return;
+		}
+		pKVar1 = this.knife;
+		if ((pKVar1 != null) && (Comma.Seq(pUVar2 = pKVar1.anim, pUVar2 != null))) {
+			bVar5 = Cv.B(pUVar2.enabled);
+			pKVar1.isSaveAnimaEnabled = bVar5;
+			pUVar2 = pKVar1.anim;
+			if (pUVar2 != null) {
+				pUVar2.enabled = false;
+				pKVar3 = pKVar1.knifeRay;
+				if (pKVar3 != null) {
+					pKVar3.isSaveLoding = pKVar3.isLoading;
+					pKVar3.isSaveUpdate = pKVar3.isUpdate;
+					pKVar3.isLoading = false;
+					pKVar3.isUpdate = false;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnContinue()
 	{
+		// AUTOGEN KITChopGo.OnContinue
+		bool bVar1 = default;
+		bool cVar5 = default;
+		KITKnifeCtrl pKVar2 = default;
+		KITKnifeRay pKVar4 = default;
+		UnityEngine.Animator pUVar3 = default;
+		pKVar2 = this.knife;
+		cVar5 = Cv.B((pKVar2 != null));
+		if (!cVar5) {
+			return;
+		}
+		pKVar2 = this.knife;
+		if (pKVar2 != null) {
+			pUVar3 = pKVar2.anim;
+			bVar1 = Cv.B(pKVar2.isSaveAnimaEnabled);
+			if (pUVar3 != null) {
+				pUVar3.enabled = Cv.B(bVar1);
+				pKVar4 = pKVar2.knifeRay;
+				if (pKVar4 != null) {
+					pKVar4.isLoading = pKVar4.isSaveLoding;
+					pKVar4.isUpdate = pKVar4.isSaveUpdate;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void Init(KITKnifeCtrl _knife)

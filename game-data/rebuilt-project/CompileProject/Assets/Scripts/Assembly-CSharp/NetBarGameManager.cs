@@ -95,8 +95,8 @@ public class NetBarGameManager : SmallBaseManager
 			// AUTOGEN NetBarGameManager.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.gameTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.gameTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar4) + this.startTime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -109,7 +109,7 @@ public class NetBarGameManager : SmallBaseManager
 		{
 			// AUTOGEN NetBarGameManager.get_BaseWages
 			float fVar1 = default;
-			fVar1 = SmallBaseManager.GetBaseMoney(this.workID);
+			fVar1 = (float)(SmallBaseManager.GetBaseMoney(this.workID));
 			return fVar1;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -181,11 +181,11 @@ public class NetBarGameManager : SmallBaseManager
 		int addmoney = default;
 		int iVar2 = default;
 		NetBarGameUIPanel pNVar1 = default;
-		iVar2 = this.m_add + 1;
+		iVar2 = (int)(this.m_add + 1);
 		this.m_add = iVar2;
 		pNVar1 = this.UIPanel;
 		if (pNVar1 != null) {
-			addmoney = this.addMoney;
+			addmoney = (int)(this.addMoney);
 			pNVar1.ShowAddKPIAnima(this.m_sub * this.subMoney + addmoney * iVar2, addmoney);
 			pNVar1 = this.UIPanel;
 			if (pNVar1 != null) {
@@ -203,9 +203,9 @@ public class NetBarGameManager : SmallBaseManager
 		int addmoney = default;
 		int iVar1 = default;
 		__this_00 = this.UIPanel;
-		iVar1 = this.m_sub + 1;
+		iVar1 = (int)(this.m_sub + 1);
 		this.m_sub = iVar1;
-		addmoney = this.subMoney;
+		addmoney = (int)(this.subMoney);
 		__this_00.ShowAddKPIAnima(this.m_add * this.addMoney + addmoney * iVar1, addmoney);
 		return;
 		// END-AUTOGEN

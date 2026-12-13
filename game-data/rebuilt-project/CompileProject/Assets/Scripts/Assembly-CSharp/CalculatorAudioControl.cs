@@ -16,7 +16,7 @@ public class CalculatorAudioControl : MonoBehaviour
 	{
 		// AUTOGEN CalculatorAudioControl.PlayAudio
 		this.words = strarr;
-		if (strarr.Length != 0) {
+		if (!Cv.Z(strarr.Length)) {
 			this.IsUpdate = true;
 			this.cnt = 0;
 		}

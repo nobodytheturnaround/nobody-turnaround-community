@@ -44,13 +44,13 @@ public class SingAudioRecording : MonoBehaviour
 			// AUTOGEN SingAudioRecording.get_Frep
 			int iVar1 = default;
 			int iVar2 = default;
-			iVar1 = this.MinFrep;
+			iVar1 = (int)(this.MinFrep);
 			if (48000 < iVar1) {
 				return iVar1;
 			}
 			iVar2 = 48000;
 			if (this.MaxFrep < 48000) {
-				iVar2 = iVar1;
+				iVar2 = (int)(iVar1);
 			}
 			return iVar2;
 				throw new System.InvalidOperationException();
@@ -62,7 +62,24 @@ public class SingAudioRecording : MonoBehaviour
 	{
 		get
 		{
-			return default;
+			// AUTOGEN SingAudioRecording.get_Length
+			int iVar1 = default;
+			int iVar3 = default;
+			FrameWork.GameManager pFVar2 = default;
+			iVar3 = (int)(0x400);
+			pFVar2 = FrameWork.GameManager.Instance;
+			iVar1 = (int)(pFVar2._qualityLevel);
+			if (iVar1 != 0) {
+				if ((long)iVar1 == 1) {
+					iVar3 = (int)(0x1000);
+				} else
+				if ((long)iVar1 == 2) {
+					return 0x2000;
+				}
+			}
+			return iVar3;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

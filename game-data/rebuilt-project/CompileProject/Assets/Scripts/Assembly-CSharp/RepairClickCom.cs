@@ -39,6 +39,24 @@ public class RepairClickCom : MonoBehaviour
 
 	public void SetTaskTip(bool isShow)
 	{
+		// AUTOGEN RepairClickCom.SetTaskTip
+		bool cVar2 = default;
+		GameObject lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.TaskTip;
+		cVar2 = Cv.B((pUVar1 != null));
+		if (!cVar2) {
+			return;
+		}
+		pUVar1 = this.TaskTip;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (lVar4 != null) {
+				lVar4.SetActive(Cv.B(isShow));
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowOutline()

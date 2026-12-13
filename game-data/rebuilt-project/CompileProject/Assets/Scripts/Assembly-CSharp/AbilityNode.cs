@@ -41,7 +41,7 @@ public class AbilityNode
 			AbilityImproveConfig pAVar2 = default;
 			FrameWork.GameManager pFVar1 = default;
 			if (this._config == null) {
-				_id = this._id;
+				_id = (int)(this._id);
 				if (_id != -1) {
 					pFVar1 = FrameWork.GameManager.Instance;
 					pAVar2 = __this_00.GetAbilityImproveConfig(_id);

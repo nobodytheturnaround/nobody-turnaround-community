@@ -148,7 +148,7 @@ public class PlayerConf
 		{
 			// AUTOGEN PlayerConf.set_stamina
 			float fVar1 = default;
-			fVar1 = this._maxstamina;
+			fVar1 = (float)(this._maxstamina);
 			this._stamina = value;
 			if (fVar1 < value) {
 				this._stamina = fVar1;
@@ -259,7 +259,7 @@ public class PlayerConf
 			FrameWork.GameManager pFVar1 = default;
 			PlayerDataModel pPVar3 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
-			fVar4 = __this_00.GetClothClean(pPVar3._clothesid);
+			fVar4 = (float)(__this_00.GetClothClean(pPVar3._clothesid));
 			return fVar4;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -285,7 +285,7 @@ public class PlayerConf
 			}
 			iVar1 = 0;
 			if (-1 < value) {
-				iVar1 = value;
+				iVar1 = (int)(value);
 			}
 			this._morality = iVar1;
 			return;
@@ -406,7 +406,7 @@ public class PlayerConf
 	{
 		// AUTOGEN PlayerConf.ChangeMorality
 		int iVar1 = default;
-		iVar1 = this._morality + changeValue;
+		iVar1 = (int)(this._morality + changeValue);
 		this._morality = iVar1;
 		if (iVar1 < 0x65) {
 			if (iVar1 < 0) {

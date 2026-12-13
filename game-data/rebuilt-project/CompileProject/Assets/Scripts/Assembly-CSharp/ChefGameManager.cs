@@ -139,8 +139,8 @@ public class ChefGameManager : SmallBaseManager
 			// AUTOGEN ChefGameManager.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.gameTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.gameTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar4) + this.startTime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN

@@ -117,8 +117,8 @@ public class BearGameManager : SmallBaseManager
 			// AUTOGEN BearGameManager.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.gameTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.gameTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar4) + this.startTime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -132,8 +132,8 @@ public class BearGameManager : SmallBaseManager
 			// AUTOGEN BearGameManager.get_CountDownTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.countdownTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.countdownTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return fVar1 - fVar4;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -181,7 +181,7 @@ public class BearGameManager : SmallBaseManager
 		RZBearUIPanel __this_00 = default;
 		int count = default;
 		__this_00 = this.UIPanel;
-		count = this.hot + 1;
+		count = (int)(this.hot + 1);
 		this.hot = count;
 		__this_00.ShowTask(count, this.achieveNumber);
 		return;
@@ -195,9 +195,9 @@ public class BearGameManager : SmallBaseManager
 		float addmoney = default;
 		int iVar1 = default;
 		__this_00 = this.UIPanel;
-		iVar1 = this.bonus + 1;
+		iVar1 = (int)(this.bonus + 1);
 		this.bonus = iVar1;
-		addmoney = this.AddMoney;
+		addmoney = (float)(this.AddMoney);
 		__this_00.ShowAddKPIAnima(((float)iVar1) * addmoney, addmoney);
 		return;
 		// END-AUTOGEN

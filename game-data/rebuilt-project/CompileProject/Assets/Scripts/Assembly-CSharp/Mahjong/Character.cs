@@ -108,7 +108,7 @@ namespace Mahjong
 			get
 			{
 				// AUTOGEN Mahjong.Character.get_IsSelf
-			return this._index == 3;
+			return (long)this._index == 3;
 					throw new System.InvalidOperationException();
 				// END-AUTOGEN
 			}
@@ -152,9 +152,9 @@ namespace Mahjong
 			int iVar2 = default;
 			Mahjong.Table pMVar1 = default;
 			pMVar1 = this._table;
-			iVar2 = pMVar1._fullOdd;
+			iVar2 = (int)(pMVar1._fullOdd);
 			if (this._resultOdd <= iVar2) {
-				iVar2 = this._resultOdd;
+				iVar2 = (int)(this._resultOdd);
 			}
 			return iVar2;
 					throw new System.InvalidOperationException();

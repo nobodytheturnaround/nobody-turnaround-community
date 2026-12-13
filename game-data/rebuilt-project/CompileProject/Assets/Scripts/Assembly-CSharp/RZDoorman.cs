@@ -24,10 +24,43 @@ public class RZDoorman : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN RZDoorman.Update
+		DoormanGameManager pDVar1 = default;
+		DoormanController pDVar2 = default;
+		pDVar1 = DoormanGameManager.SP;
+		if (pDVar1 != null) {
+			if ((pDVar1._IsEnable == false) || (this.isUpdate == false)) {
+				return;
+			}
+			pDVar2 = this.doormanCtrl;
+			if (pDVar2 != null) {
+				if ((Cv.Z(pDVar2.curstate)) && (pDVar2.isUpdate != false)) {
+					pDVar2.HandleCharacterMovement();
+				}
+				pDVar2 = this.doormanCtrl;
+				if (pDVar2 != null) {
+					if (((long)pDVar2.curstate == 2) && (this.WorkLoading != false)) {
+						this.AnimaStateWorkToNormal();
+					}
+					this.InspectionActiveArea();
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void Loading()
 	{
+		// AUTOGEN RZDoorman.Loading
+		DoormanController pDVar1 = default;
+		pDVar1 = this.doormanCtrl;
+		if (((long)pDVar1.curstate == 2) && (this.WorkLoading != false)) {
+			this.AnimaStateWorkToNormal();
+		}
+		this.InspectionActiveArea();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void AnimaStateWorkToNormal()

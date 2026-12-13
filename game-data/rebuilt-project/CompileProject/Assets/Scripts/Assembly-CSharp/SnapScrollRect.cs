@@ -52,7 +52,7 @@ public class SnapScrollRect : MonoBehaviour, IDragHandler, IEventSystemHandler, 
 	{
 		// AUTOGEN SnapScrollRect.OnBeginDrag
 		float fVar3 = default;
-		fVar3 = ((float)UnityEngine.Time.time);
+		fVar3 = (float)(((float)UnityEngine.Time.time));
 		this.beginDragTimer = fVar3;
 		return;
 		// END-AUTOGEN

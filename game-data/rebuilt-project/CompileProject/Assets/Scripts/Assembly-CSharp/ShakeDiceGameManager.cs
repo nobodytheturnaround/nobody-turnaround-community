@@ -75,7 +75,7 @@ public class ShakeDiceGameManager : MonoBehaviour
 		ShakeDiceGameManager __this_00 = default;
 		int id = default;
 		if (this.isPlayer != false) {
-			id = this.HP;
+			id = (int)(this.HP);
 			if (id < 3) {
 				__this_00 = ShakeDiceGameManager.SP;
 				__this_00.SetMainCamera(id);
@@ -106,7 +106,7 @@ public class ShakeDiceGameManager : MonoBehaviour
 		DiceComUI __this_00 = default;
 		float fVar1 = default;
 		__this_00 = this.diceUI;
-		fVar1 = ((float)this.maxHp);
+		fVar1 = (float)(((float)this.maxHp));
 		__this_00.ShowHp(((float)this.HP) / fVar1, ((float)hp) / fVar1, action);
 		this.HP = hp;
 		return;

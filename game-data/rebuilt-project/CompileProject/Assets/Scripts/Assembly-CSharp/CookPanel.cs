@@ -51,7 +51,7 @@ public class CookPanel : BasePanel
 			CourseData pCVar5 = default;
 			FrameWork.GameManager pFVar1 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
-			return pCVar5._cookcertificate == 1;
+			return (long)pCVar5._cookcertificate == 1;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
 		}

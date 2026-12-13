@@ -27,7 +27,7 @@ public class GeneralUIFillAmount : MonoBehaviour
 	{
 		// AUTOGEN GeneralUIFillAmount.Init
 		float fVar3 = default;
-		fVar3 = ((float)UnityEngine.Time.time);
+		fVar3 = (float)(((float)UnityEngine.Time.time));
 		this.overTime = time;
 		this.StartTime = fVar3;
 		this.enable = true;

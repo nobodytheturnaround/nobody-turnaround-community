@@ -122,8 +122,8 @@ public class BrickGameManager : MonoBehaviour
 			float fVar5 = default;
 			BrickData pBVar2 = default;
 			pBVar2 = this.Data;
-			fVar1 = pBVar2.gameTime;
-			fVar5 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(pBVar2.gameTime);
+			fVar5 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar5) + this.startTime + this.nowTime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN

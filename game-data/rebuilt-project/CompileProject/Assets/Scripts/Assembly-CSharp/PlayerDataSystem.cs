@@ -92,13 +92,13 @@ public class PlayerDataSystem
 		FrameWork.DataManager pFVar2 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
 		if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 != null))) {
-			iVar3 = pFVar2.GetAttributeExpByLevel(level);
+			iVar3 = (int)(pFVar2.GetAttributeExpByLevel(level));
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 != null))) {
-				iVar4 = pFVar2.GetAttributeExpByLevel(level + 1);
+				iVar4 = (int)(pFVar2.GetAttributeExpByLevel(level + 1));
 				pFVar1 = FrameWork.GameManager.Instance;
 				if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 != null))) {
-					iVar5 = pFVar2.GetAttributeExpByLevel(level);
+					iVar5 = (int)(pFVar2.GetAttributeExpByLevel(level));
 					return ((float)(express - iVar3)) / (((float)iVar4) - ((float)iVar5));
 				}
 			}
@@ -181,7 +181,7 @@ public class PlayerDataSystem
 		float value = default;
 		pPVar1 = this.model;
 		if (((((pPVar1 != null) && (Comma.Seq(pSVar2 = pPVar1.PhonecontactsList, pSVar2 != null))) && (Comma.Seq(pSVar3 = pPVar1.RandomPhoneFriendList, pSVar3 != null))) && ((Comma.Seq(pFVar4 = FrameWork.GameManager.Instance, pFVar4 != null && (Comma.Seq(pFVar5 = pFVar4.m_PlayerManager, pFVar5 != null)))))) && (Comma.Seq(pFVar6 = pFVar5.GetRankLabelSystem, pFVar6 != null))) {
-			value = ((float)(pSVar3.Count + pSVar2.Count));
+			value = (float)(((float)(pSVar3.Count + pSVar2.Count)));
 			pFVar6.SetTargetValue(0xe8, value);
 			pFVar4 = FrameWork.GameManager.Instance;
 			if (((pFVar4 != null) && (Comma.Seq(pFVar5 = pFVar4.m_PlayerManager, pFVar5 != null))) && (Comma.Seq(pFVar6 = pFVar5.GetRankLabelSystem, pFVar6 != null))) {
@@ -210,7 +210,7 @@ public class PlayerDataSystem
 		pPVar1 = this.model;
 		__this_00 = pPVar1.curFriend;
 		if (__this_00 != null) {
-			iVar2 = __this_00.GetFriendShip();
+			iVar2 = (int)(__this_00.GetFriendShip());
 			if (iVar2 < 0x50) {
 				this.DisnectFriend();
 				return true;
@@ -333,7 +333,7 @@ public class PlayerDataSystem
 		float fVar2 = default;
 		PlayerDataModel pPVar1 = default;
 		pPVar1 = this.model;
-		fVar2 = this.GetClothClean(pPVar1._clothesid);
+		fVar2 = (float)(this.GetClothClean(pPVar1._clothesid));
 		return fVar2;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

@@ -55,6 +55,18 @@ public class CarRepirSystem
 		}
 		set
 		{
+			// AUTOGEN CarRepirSystem.set_Money
+			bool cVar2 = default;
+			CarRepairUIPanel pCVar1 = default;
+			this._money = value;
+			pCVar1 = this.ui;
+			cVar2 = Cv.B((pCVar1 != null));
+			if (cVar2) {
+				pCVar1 = this.ui;
+				pCVar1.UpdateMoneyTxt();
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 
@@ -110,6 +122,24 @@ public class CarRepirSystem
 
 	public void UpdateStationUi()
 	{
+		// AUTOGEN CarRepirSystem.UpdateStationUi
+		bool cVar2 = default;
+		CarRepairUIPanel pCVar1 = default;
+		pCVar1 = this.ui;
+		cVar2 = Cv.B((pCVar1 != null));
+		if (!cVar2) {
+			return;
+		}
+		pCVar1 = this.ui;
+		if (pCVar1 != null) {
+			pCVar1.UpdateLeftStationList();
+			pCVar1 = this.ui;
+			if (pCVar1 != null) {
+				pCVar1.UpdateCarStationInfo();
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public List<CarTagConfig> GetCanRepairTags(CarRepairStation station)

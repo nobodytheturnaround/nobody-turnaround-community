@@ -22,14 +22,14 @@ public class SelectLevelController : BaseController
 		// AUTOGEN SelectLevelController.Start
 		int iVar1 = default;
 		int iVar2 = default;
-		iVar2 = LevelController.GetUnlockWorld();
+		iVar2 = (int)(LevelController.GetUnlockWorld());
 		this.currWorld = iVar2;
-		iVar1 = Const.NUM_WORLD;
+		iVar1 = (int)(Const.NUM_WORLD);
 		if (iVar2 < 1) {
 			iVar2 = 1;
 		} else
 		if (iVar1 < iVar2) {
-			iVar2 = iVar1;
+			iVar2 = (int)(iVar1);
 		}
 		this.currWorld = iVar2;
 		this.UpdateInfor();

@@ -29,7 +29,15 @@ public class RZMTBPlayerController
 
 	public bool MoveState()
 	{
-		return default;
+		// AUTOGEN RZMTBPlayerController.MoveState
+		int iVar1 = default;
+		iVar1 = (int)(this.curstate);
+		if (((long)iVar1 == 7) || (iVar1 - 2U < 4)) {
+			return false;
+		}
+		return true;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public void SetPlayState(RZMTBPlayerState player)
@@ -73,6 +81,15 @@ public class RZMTBPlayerController
 
 	public void Update()
 	{
+		// AUTOGEN RZMTBPlayerController.Update
+		int iVar1 = default;
+		iVar1 = (int)(this.curstate);
+		if ((((long)iVar1 == 7) || (iVar1 - 2U < 4)) || (this.isUpdate == false)) {
+			return;
+		}
+		this.HandleCharacterMovement();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void HandleCharacterMovement()

@@ -227,7 +227,37 @@ public class CalculatorGameManager : SmallBaseManager
 
 	internal string GetBitSound(int cnt)
 	{
-		return null;
+		// AUTOGEN CalculatorGameManager.GetBitSound
+		string pSVar2 = default;
+		uint uVar1 = default;
+		uVar1 = (uint)(cnt & 0x80000003);
+		if (((int)uVar1) < 0) {
+			uVar1 = (uint)((uVar1 - 1 | 0xfffffffc) + 1);
+		}
+		pSVar2 = "";
+		if ((long)uVar1 == 1) {
+			if (cnt - 4U < 4) {
+				return "Wan10000";
+			}
+			if (cnt - 8U < 4) {
+				pSVar2 = "Yi100000000";
+			}
+		} else {
+			if (uVar1 == 0) {
+				return "Qian1000";
+			}
+			if ((long)uVar1 != 1) {
+				if ((long)uVar1 == 2) {
+					return "Shi10";
+				}
+				if ((long)uVar1 == 3) {
+					return "Bai100";
+				}
+			}
+		}
+		return pSVar2;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	internal bool SetBufferZoneCount(long n, double d, out double bzdouble)

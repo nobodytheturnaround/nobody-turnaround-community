@@ -213,6 +213,38 @@ public class ShakeDiceGameUIPanel : BasePanel
 
 	public void OnClickJumpOpenBtn()
 	{
+		// AUTOGEN ShakeDiceGameUIPanel.OnClickJumpOpenBtn
+		FrameWork.AudioManager __this_00 = default;
+		ShakeDiceGameManager __this_01 = default;
+		bool cVar3 = default;
+		GameObject lVar5 = default;
+		FrameWork.GameManager pFVar2 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.jumpOpenBtn;
+		if (pUVar1 != null) {
+			if (pUVar1.interactable == false) {
+				return;
+			}
+			lVar5 = pUVar1.gameObject;
+			if (lVar5 != null) {
+				cVar3 = Cv.B(lVar5.activeSelf);
+				if (!cVar3) {
+					return;
+				}
+				pFVar2 = FrameWork.GameManager.Instance;
+				if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {
+					__this_00.PlaySound("UI_Across");
+					this.HideCallTheNumber();
+					this.HideChoicePointPanel();
+					__this_01 = this.gameManager;
+					if (__this_01 != null) {
+						__this_01.JumpOpen();
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnClickConfirmBtn()
@@ -240,6 +272,38 @@ public class ShakeDiceGameUIPanel : BasePanel
 
 	public void OnClickOpenBtn()
 	{
+		// AUTOGEN ShakeDiceGameUIPanel.OnClickOpenBtn
+		FrameWork.AudioManager __this_00 = default;
+		ShakeDiceGameManager __this_01 = default;
+		bool cVar3 = default;
+		GameObject lVar5 = default;
+		FrameWork.GameManager pFVar2 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.cpOpenBtn;
+		if (pUVar1 != null) {
+			if (pUVar1.interactable == false) {
+				return;
+			}
+			lVar5 = pUVar1.gameObject;
+			if (lVar5 != null) {
+				cVar3 = Cv.B(lVar5.activeSelf);
+				if (!cVar3) {
+					return;
+				}
+				pFVar2 = FrameWork.GameManager.Instance;
+				if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {
+					__this_00.PlaySound("UI_Across");
+					this.HideCallTheNumber();
+					this.HideChoicePointPanel();
+					__this_01 = this.gameManager;
+					if (__this_01 != null) {
+						__this_01.NormalOpen();
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnClickNumberLeftBtn()
@@ -252,10 +316,86 @@ public class ShakeDiceGameUIPanel : BasePanel
 
 	public void OnClickPointUpBtn()
 	{
+		// AUTOGEN ShakeDiceGameUIPanel.OnClickPointUpBtn
+		FrameWork.AudioManager __this_00 = default;
+		int iVar4 = default;
+		int iVar5 = default;
+		FrameWork.GameManager pFVar2 = default;
+		ShakeDiceGameManager pSVar3 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.m_pointUpBtn;
+		if (pUVar1 != null) {
+			if (pUVar1.interactable == false) {
+				return;
+			}
+			pFVar2 = FrameWork.GameManager.Instance;
+			if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {
+				__this_00.PlaySound("UI_Across");
+				iVar5 = (int)(this.nowPoint + 1);
+				this.nowPoint = iVar5;
+				pSVar3 = this.gameManager;
+				if (pSVar3 != null) {
+					if (pSVar3.IsOnePoint == false) {
+						if ((long)iVar5 == 7) {
+							iVar5 = 2;
+						}
+						this.nowPoint = iVar5;
+						this.ResetChoiceBtnRemoveOnePoint();
+					} else {
+						iVar4 = 1;
+						if ((long)iVar5 != 7) {
+							iVar4 = (int)(iVar5);
+						}
+						this.nowPoint = iVar4;
+						this.ResetChoiceBtn();
+					}
+					this.ChangeChoicePoint(this.nowNumber, this.nowPoint);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnClickPointDownBtn()
 	{
+		// AUTOGEN ShakeDiceGameUIPanel.OnClickPointDownBtn
+		FrameWork.AudioManager __this_00 = default;
+		int iVar4 = default;
+		FrameWork.GameManager pFVar2 = default;
+		ShakeDiceGameManager pSVar3 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.m_pointDownBtn;
+		if (pUVar1 != null) {
+			if (pUVar1.interactable == false) {
+				return;
+			}
+			pFVar2 = FrameWork.GameManager.Instance;
+			if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {
+				__this_00.PlaySound("UI_Across");
+				iVar4 = (int)(this.nowPoint + -1);
+				this.nowPoint = iVar4;
+				pSVar3 = this.gameManager;
+				if (pSVar3 != null) {
+					if (pSVar3.IsOnePoint == false) {
+						if ((long)iVar4 == 1) {
+							iVar4 = 6;
+						}
+						this.nowPoint = iVar4;
+						this.ResetChoiceBtnRemoveOnePoint();
+					} else {
+						if (iVar4 == 0) {
+							iVar4 = 6;
+						}
+						this.nowPoint = iVar4;
+						this.ResetChoiceBtn();
+					}
+					this.ChangeChoicePoint(this.nowNumber, this.nowPoint);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ResetChoiceBtnRemoveOnePoint()

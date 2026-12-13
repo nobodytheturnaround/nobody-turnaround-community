@@ -139,7 +139,7 @@ public class OnlineShopPanel : BasePanel
 		pOVar1 = this._OnLineShopSystem;
 		if ((pOVar1 != null) && (Comma.Seq(__this_00 = pOVar1._model, __this_00 != null))) {
 			pDVar2 = __this_00.dailyNoticeInfo;
-			iVar4 = __this_00.CreditLevel;
+			iVar4 = (int)(__this_00.CreditLevel);
 			if (pDVar2 != null) {
 				pDVar2.LastCreditLevel = iVar4;
 				pDVar2.AllOrderCount = 0;

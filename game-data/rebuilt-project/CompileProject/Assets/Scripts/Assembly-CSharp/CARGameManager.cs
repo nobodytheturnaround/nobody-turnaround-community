@@ -178,8 +178,8 @@ public class CARGameManager : SmallBaseManager
 			// AUTOGEN CARGameManager.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.gameTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.gameTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar4) + this.startTime + this.ftime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -205,13 +205,13 @@ public class CARGameManager : SmallBaseManager
 			RZCarCtrl pRVar1 = default;
 			pRVar1 = this.carCtrl;
 			if (pRVar1 != null) {
-				fVar2 = pRVar1.SumSprayMat;
+				fVar2 = (float)(pRVar1.SumSprayMat);
 				pRVar1 = this.carCtrl;
 				if (pRVar1 != null) {
-					fVar3 = pRVar1.NowSprayMat;
+					fVar3 = (float)(pRVar1.NowSprayMat);
 					pRVar1 = this.carCtrl;
 					if (pRVar1 != null) {
-						fVar4 = pRVar1.SumSprayMat;
+						fVar4 = (float)(pRVar1.SumSprayMat);
 						return (fVar2 - fVar3) / fVar4;
 					}
 				}
@@ -232,13 +232,13 @@ public class CARGameManager : SmallBaseManager
 			RZCarCtrl pRVar1 = default;
 			pRVar1 = this.carCtrl;
 			if (pRVar1 != null) {
-				fVar2 = pRVar1.SumMat;
+				fVar2 = (float)(pRVar1.SumMat);
 				pRVar1 = this.carCtrl;
 				if (pRVar1 != null) {
-					fVar3 = pRVar1.NowMat;
+					fVar3 = (float)(pRVar1.NowMat);
 					pRVar1 = this.carCtrl;
 					if (pRVar1 != null) {
-						fVar4 = pRVar1.SumMat;
+						fVar4 = (float)(pRVar1.SumMat);
 						return (fVar2 - fVar3) / fVar4;
 					}
 				}
@@ -415,6 +415,33 @@ public class CARGameManager : SmallBaseManager
 
 	public void HideTipFollow(RZCarCom carcom)
 	{
+		// AUTOGEN CARGameManager.HideTipFollow
+		FrameWork.AudioManager __this_00 = default;
+		bool cVar3 = default;
+		GameObject lVar5 = default;
+		CarUIFollow pCVar1 = default;
+		FrameWork.GameManager pFVar2 = default;
+		if (carcom != null) {
+			pCVar1 = carcom.follow;
+			cVar3 = Cv.B((pCVar1 != null));
+			if (!cVar3) {
+				return;
+			}
+			pCVar1 = carcom.follow;
+			carcom.follow = null;
+			if (pCVar1 != null) {
+				lVar5 = pCVar1.gameObject;
+				if (lVar5 != null) {
+					lVar5.SetActive(false);
+					pFVar2 = FrameWork.GameManager.Instance;
+					if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {
+						__this_00.PlaySound("Car_GanTanHao");
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ClickQuitHideBall()

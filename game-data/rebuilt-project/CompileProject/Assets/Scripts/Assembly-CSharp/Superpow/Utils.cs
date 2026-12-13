@@ -86,9 +86,9 @@ namespace Superpow
 			if (Const.NUM_WORLD < world) {
 				break;
 			}
-			iVar1 = Superpow.Utils.GetNumLevels(world);
-			iVar2 = iVar2 + iVar1;
-			world = world + 1;
+			iVar1 = (int)(Superpow.Utils.GetNumLevels(world));
+			iVar2 = (int)(iVar2 + iVar1);
+			world = (int)(world + 1);
 		}
 		return iVar2;
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)

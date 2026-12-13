@@ -66,7 +66,7 @@ namespace FrameWork
 			AttitudeSystem __this_00 = default;
 			FrameWork.GameManager pFVar1 = default;
 			this._needPhoneLevel = value;
-			if (value != 0) {
+			if (!Cv.Z(value)) {
 				pFVar1 = FrameWork.GameManager.Instance;
 				__this_00.ChangePhoneLevel(-1);
 			}
@@ -91,7 +91,7 @@ namespace FrameWork
 			AttitudeSystem __this_00 = default;
 			FrameWork.GameManager pFVar1 = default;
 			this._needComputer = value;
-			if (value != 0) {
+			if (!Cv.Z(value)) {
 				pFVar1 = FrameWork.GameManager.Instance;
 				__this_00.ChangeComputer();
 			}
@@ -116,7 +116,7 @@ namespace FrameWork
 			AttitudeSystem __this_00 = default;
 			FrameWork.GameManager pFVar1 = default;
 			this._needClothesLvel = value;
-			if (value != 0) {
+			if (!Cv.Z(value)) {
 				pFVar1 = FrameWork.GameManager.Instance;
 				__this_00.ChangeClothesLevel(-1);
 			}

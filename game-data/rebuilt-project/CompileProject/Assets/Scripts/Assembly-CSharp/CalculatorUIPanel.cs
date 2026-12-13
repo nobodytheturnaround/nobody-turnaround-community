@@ -108,6 +108,19 @@ public class CalculatorUIPanel : BasePanel
 
 	internal void Update()
 	{
+		// AUTOGEN CalculatorUIPanel.Update
+		bool cVar2 = default;
+		CalculatorGameManager pCVar1 = default;
+		pCVar1 = this.gameManager;
+		cVar2 = Cv.B((pCVar1 != null));
+		if (cVar2) {
+			pCVar1 = this.gameManager;
+			if (pCVar1._IsEnable != false) {
+				this.Loading();
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()

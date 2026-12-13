@@ -233,6 +233,21 @@ public class NetBarGameUIPanel : BasePanel
 
 	public void SetPlayerWorkTips(Transform trans, NetBarNpcState state, float _time)
 	{
+		// AUTOGEN NetBarGameUIPanel.SetPlayerWorkTips
+		if (Cv.Z(state)) {
+			this.SetFollow(this.playerPMTip, trans, _time);
+			return;
+		}
+		if ((long)state == 1) {
+			this.SetFollow(this.playerXFTip, trans, _time);
+			return;
+		}
+		if ((long)state == 2) {
+			this.SetFollow(this.playerXLTip, trans, _time);
+			return;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void SetFollow(GeneralUIFollow follow, Transform trans, float _time)

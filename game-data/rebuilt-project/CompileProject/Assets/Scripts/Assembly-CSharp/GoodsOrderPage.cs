@@ -50,6 +50,44 @@ public class GoodsOrderPage : MonoBehaviour
 
 	public void ProcessOrderToInDelivery()
 	{
+		// AUTOGEN GoodsOrderPage.ProcessOrderToInDelivery
+		FrameWork.AudioManager __this_00 = default;
+		OnLineShopSystem __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		OnlineShopPanel pOVar2 = default;
+		UnityEngine.UI.Toggle pUVar3 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if (pFVar1 != null) {
+			__this_00 = pFVar1.m_AudioManager;
+			pOVar2 = this._onlineShopPanel;
+			if ((pOVar2 != null) && (__this_00 != null)) {
+				__this_00.PlaySound(pOVar2.clearOrderAudio);
+				__this_01 = this.onLineShopSystem;
+				if (__this_01 != null) {
+					__this_01.OrderToInDelivery();
+					pOVar2 = this._onlineShopPanel;
+					if (pOVar2 != null) {
+						pOVar2.RefreshOrderToggleNum();
+						pUVar3 = this.waitPayOrderToggle;
+						if (pUVar3 != null) {
+							if (pUVar3.isOn != false) {
+								this.ShowWaitOrder();
+								return;
+							}
+							pUVar3 = this.inDeliveryOrderToggle;
+							if (pUVar3 != null) {
+								if (pUVar3.isOn == false) {
+									return;
+								}
+								this.ShowToinDeliveryOrder();
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowPanel(OnlineShopPanel onlineShopPanel)

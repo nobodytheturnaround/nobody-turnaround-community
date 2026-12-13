@@ -62,6 +62,26 @@ public class RTTopicCom : MonoBehaviour
 
 	internal void ShowTopic()
 	{
+		// AUTOGEN RTTopicCom.ShowTopic
+		int iVar1 = default;
+		this.isTrue = false;
+		iVar1 = (int)(this.topicState);
+		if (iVar1 == 0) {
+			this.ShowMultiplechoice();
+			this.OptionInit();
+			return;
+		}
+		if ((long)iVar1 == 1) {
+			this.ShowCompletion();
+			this.OptionInit();
+			return;
+		}
+		if ((long)iVar1 == 2) {
+			this.ShowOtherQuestions();
+			return;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void ShowMultiplechoice()
@@ -75,16 +95,16 @@ public class RTTopicCom : MonoBehaviour
 	internal string GetMulOptionName(int i)
 	{
 		// AUTOGEN RTTopicCom.GetMulOptionName
-		if (i == 0) {
+		if (Cv.Z(i)) {
 			return "A";
 		}
-		if (i == 1) {
+		if ((long)i == 1) {
 			return "B";
 		}
-		if (i == 2) {
+		if ((long)i == 2) {
 			return "C";
 		}
-		if (i == 3) {
+		if ((long)i == 3) {
 			return "D";
 		}
 		return "";

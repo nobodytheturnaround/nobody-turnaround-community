@@ -41,7 +41,7 @@ public class CarRepairCarCtrl : MonoBehaviour
 		{
 			// AUTOGEN CarRepairCarCtrl.get_StopDistance
 			float fVar3 = default;
-			fVar3 = ((float)UnityEngine.Time.timeScale);
+			fVar3 = (float)(((float)UnityEngine.Time.timeScale));
 			return fVar3;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN

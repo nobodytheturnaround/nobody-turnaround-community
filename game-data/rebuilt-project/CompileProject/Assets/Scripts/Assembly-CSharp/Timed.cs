@@ -44,7 +44,7 @@ public class Timed : MonoBehaviour
 		// AUTOGEN Timed.Init
 		float fVar1 = default;
 		UnityEngine.Material pUVar2 = default;
-		fVar1 = this.initstart;
+		fVar1 = (float)(this.initstart);
 		this.m_fStart = fVar1;
 		pUVar2 = this.m_Mat;
 		pUVar2.SetFloat("_Amount", fVar1);

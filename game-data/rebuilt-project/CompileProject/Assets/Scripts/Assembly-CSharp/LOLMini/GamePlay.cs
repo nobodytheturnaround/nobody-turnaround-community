@@ -51,7 +51,7 @@ namespace LOLMini
 			{
 				// AUTOGEN LOLMini.GamePlay.get_GameTime
 			float fVar3 = default;
-			fVar3 = ((float)UnityEngine.Time.realtimeSinceStartup);
+			fVar3 = (float)(((float)UnityEngine.Time.realtimeSinceStartup));
 			return fVar3 - LOLMini.GamePlay.gameStartTime;
 					throw new System.InvalidOperationException();
 				// END-AUTOGEN

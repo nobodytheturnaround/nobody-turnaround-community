@@ -36,6 +36,15 @@ public class CarRepairWaitCarDetail : MonoBehaviour
 
 	public void MoveToEmpty()
 	{
+		// AUTOGEN CarRepairWaitCarDetail.MoveToEmpty
+		CarRepairCar __this_00 = default;
+		__this_00 = this._car;
+		if ((__this_00.curStation == null) || ((long)__this_00._state != 3)) {
+			return;
+		}
+		__this_00.State = (CarRepairCarState)0xb;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Close()

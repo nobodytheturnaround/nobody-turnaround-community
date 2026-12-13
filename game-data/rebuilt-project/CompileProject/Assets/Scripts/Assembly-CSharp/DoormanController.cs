@@ -26,7 +26,7 @@ public class DoormanController
 	public bool MoveState()
 	{
 		// AUTOGEN DoormanController.MoveState
-		return this.curstate == 0;
+		return Cv.Z(this.curstate);
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}
@@ -73,7 +73,7 @@ public class DoormanController
 	public void Update()
 	{
 		// AUTOGEN DoormanController.Update
-		if ((this.curstate == 0) && (this.isUpdate != false)) {
+		if ((Cv.Z(this.curstate)) && (this.isUpdate != false)) {
 			this.HandleCharacterMovement();
 			return;
 		}

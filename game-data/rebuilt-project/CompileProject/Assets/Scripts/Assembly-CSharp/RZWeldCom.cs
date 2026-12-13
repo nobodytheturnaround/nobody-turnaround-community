@@ -86,16 +86,16 @@ public class RZWeldCom : MonoBehaviour
 		int iVar4 = default;
 		ElectricWeldingGameManager pEVar2 = default;
 		RZElectricWeldingUIPanel pRVar3 = default;
-		iVar4 = this.GetScore;
-		if (iVar4 == 1) {
+		iVar4 = (int)(this.GetScore);
+		if ((long)iVar4 == 1) {
 			this.GetScore = 0;
 			pEVar2 = ElectricWeldingGameManager.SP;
 			if (pEVar2 != null) {
-				iVar4 = pEVar2.m_add + 1;
+				iVar4 = (int)(pEVar2.m_add + 1);
 				pEVar2.m_add = iVar4;
 				pRVar3 = pEVar2.UIPanel;
 				if (pRVar3 != null) {
-					fVar1 = pEVar2.addMoney;
+					fVar1 = (float)(pEVar2.addMoney);
 					pRVar3.ShowAddKPIAnima(((float)pEVar2.m_sub) * pEVar2.subMoney + ((float)iVar4) * fVar1, fVar1);
 					pRVar3 = pEVar2.UIPanel;
 					if (pRVar3 != null) {
@@ -110,11 +110,11 @@ public class RZWeldCom : MonoBehaviour
 			}
 			pEVar2 = ElectricWeldingGameManager.SP;
 			if (pEVar2 != null) {
-				iVar4 = pEVar2.m_sub + 1;
+				iVar4 = (int)(pEVar2.m_sub + 1);
 				pEVar2.m_sub = iVar4;
 				pRVar3 = pEVar2.UIPanel;
 				if (pRVar3 != null) {
-					fVar1 = pEVar2.subMoney;
+					fVar1 = (float)(pEVar2.subMoney);
 					pRVar3.ShowAddKPIAnima(((float)pEVar2.m_add) * pEVar2.addMoney + ((float)iVar4) * fVar1, fVar1);
 					return;
 				}

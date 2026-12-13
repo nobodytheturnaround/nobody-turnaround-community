@@ -79,6 +79,27 @@ public class CarRepairCar
 
 	public void MoveEnd()
 	{
+		// AUTOGEN CarRepairCar.MoveEnd
+		int iVar1 = default;
+		iVar1 = (int)(this._state);
+		if ((long)iVar1 == 4) {
+			this.State = (CarRepairCarState)5;
+			return;
+		}
+		if ((long)iVar1 == 7) {
+			this.State = (CarRepairCarState)8;
+			return;
+		}
+		if ((long)iVar1 == 9) {
+			this.State = (CarRepairCarState)10;
+			return;
+		}
+		if (iVar1 == 0xb) {
+			this.State = (CarRepairCarState)0xc;
+			return;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void SetTags()

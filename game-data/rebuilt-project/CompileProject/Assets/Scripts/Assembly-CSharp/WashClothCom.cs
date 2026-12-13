@@ -27,7 +27,26 @@ public class WashClothCom : MonoBehaviour
 
 	public bool IsNull()
 	{
-		return default;
+		// AUTOGEN WashClothCom.IsNull
+		int iVar1 = default;
+		FrameWork.ClothesSaveData pFVar2 = default;
+		iVar1 = (int)(this.state);
+		if (iVar1 == 0) {
+			pFVar2 = this.OtherData;
+			if ((pFVar2 == null) || (((pFVar2.clean == 0.0f && (Cv.Z(pFVar2.clothConfigID))) && (Cv.Z(pFVar2.id))))) {
+				return true;
+			}
+		} else {
+			if (((long)iVar1 == 1) && (this.washClothesData == null)) {
+				return true;
+			}
+			if (((long)iVar1 == 2) && (this.OtherData == null)) {
+				return true;
+			}
+		}
+		return false;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public WashClothCom()

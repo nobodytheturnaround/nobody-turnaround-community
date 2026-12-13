@@ -66,7 +66,7 @@ public class Toast : MonoBehaviour
 		Toast.AToast aToast = default;
 		System.Collections.Generic.Queue<Toast.AToast> pSVar1 = default;
 		pSVar1 = this.queue;
-		if ((pSVar1.Count == 0) || (this.isShowing != false)) {
+		if ((Cv.Z(pSVar1.Count)) || (this.isShowing != false)) {
 			return;
 		}
 		aToast = pSVar1.Dequeue();

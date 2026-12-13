@@ -73,10 +73,10 @@ public class RestaurantCooker
 	{
 		// AUTOGEN RestaurantCooker.CanBeginSameTime
 		this.UpdateMaxSameTime(type);
-		if (type == 1) {
+		if ((long)type == 1) {
 			return true;
 		}
-		return type == 3;
+		return (long)type == 3;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}

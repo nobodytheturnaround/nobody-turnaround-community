@@ -189,11 +189,11 @@ public class ElectricWeldingGameManager : SmallBaseManager
 		float addmoney = default;
 		int iVar2 = default;
 		RZElectricWeldingUIPanel pRVar1 = default;
-		iVar2 = this.m_add + 1;
+		iVar2 = (int)(this.m_add + 1);
 		this.m_add = iVar2;
 		pRVar1 = this.UIPanel;
 		if (pRVar1 != null) {
-			addmoney = this.addMoney;
+			addmoney = (float)(this.addMoney);
 			pRVar1.ShowAddKPIAnima(((float)this.m_sub) * this.subMoney + ((float)iVar2) * addmoney, addmoney);
 			pRVar1 = this.UIPanel;
 			if (pRVar1 != null) {
@@ -211,9 +211,9 @@ public class ElectricWeldingGameManager : SmallBaseManager
 		float addmoney = default;
 		int iVar1 = default;
 		__this_00 = this.UIPanel;
-		iVar1 = this.m_sub + 1;
+		iVar1 = (int)(this.m_sub + 1);
 		this.m_sub = iVar1;
-		addmoney = this.subMoney;
+		addmoney = (float)(this.subMoney);
 		__this_00.ShowAddKPIAnima(((float)this.m_add) * this.addMoney + ((float)iVar1) * addmoney, addmoney);
 		return;
 		// END-AUTOGEN
@@ -326,8 +326,8 @@ public class ElectricWeldingGameManager : SmallBaseManager
 		float fVar1 = default;
 		float fVar4 = default;
 		if (this.enable != false) {
-			fVar1 = this.startTime;
-			fVar4 = ((float)UnityEngine.Time.deltaTime);
+			fVar1 = (float)(this.startTime);
+			fVar4 = (float)(((float)UnityEngine.Time.deltaTime));
 			this.startTime = fVar4 + fVar1;
 			this.OnMouseMove();
 			this.OnCtrl();
@@ -348,8 +348,8 @@ public class ElectricWeldingGameManager : SmallBaseManager
 		// AUTOGEN ElectricWeldingGameManager.Loading
 		float fVar1 = default;
 		float fVar4 = default;
-		fVar1 = this.startTime;
-		fVar4 = ((float)UnityEngine.Time.deltaTime);
+		fVar1 = (float)(this.startTime);
+		fVar4 = (float)(((float)UnityEngine.Time.deltaTime));
 		this.startTime = fVar4 + fVar1;
 		this.OnMouseMove();
 		this.OnCtrl();

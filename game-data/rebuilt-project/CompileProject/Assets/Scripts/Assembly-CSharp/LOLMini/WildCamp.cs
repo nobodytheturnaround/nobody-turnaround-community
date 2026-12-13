@@ -29,7 +29,7 @@ namespace LOLMini
 			// AUTOGEN LOLMini.WildCamp.Clear
 		float fVar2 = default;
 		LOLMini.Attr pLVar1 = default;
-		fVar2 = LOLMini.GamePlay.GameTime;
+		fVar2 = (float)(LOLMini.GamePlay.GameTime);
 		this.lastClear = fVar2;
 		pLVar1 = this.attr;
 		this.cd = ((float)pLVar1.Refresh);
@@ -43,7 +43,7 @@ namespace LOLMini
 			// AUTOGEN LOLMini.WildCamp.Update
 		float fVar1 = default;
 		if (this.wild == null) {
-			fVar1 = LOLMini.GamePlay.GameTime;
+			fVar1 = (float)(LOLMini.GamePlay.GameTime);
 			if (this.cd + this.lastClear <= fVar1) {
 				this.Spawn();
 				return;

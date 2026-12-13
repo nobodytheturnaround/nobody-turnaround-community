@@ -102,8 +102,8 @@ public class RZMTBGameMgr : MonoBehaviour
 			float fVar5 = default;
 			MTBData pMVar2 = default;
 			pMVar2 = this.Data;
-			fVar1 = pMVar2.gameTime;
-			fVar5 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(pMVar2.gameTime);
+			fVar5 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar5) + this.startTime + this.nowtime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -126,7 +126,7 @@ public class RZMTBGameMgr : MonoBehaviour
 			RZMTBUIDailyWork __this_00 = default;
 			float fVar1 = default;
 			__this_00 = this.UIManager;
-			fVar1 = __this_00.KPINUM;
+			fVar1 = (float)(__this_00.KPINUM);
 			return ((int)fVar1);
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -193,7 +193,7 @@ public class RZMTBGameMgr : MonoBehaviour
 		RZMTBUIDailyWork __this_00 = default;
 		int count = default;
 		__this_00 = this.UIManager;
-		count = this.score + 1;
+		count = (int)(this.score + 1);
 		this.score = count;
 		__this_00.ShowTargetText(count, this.activeNumber);
 		return;
@@ -333,13 +333,13 @@ public class RZMTBGameMgr : MonoBehaviour
 		MTBScore pMVar4 = default;
 		pMVar4 = this.Score;
 		if (pMVar4 != null) {
-			fVar1 = pMVar4.salary;
+			fVar1 = (float)(pMVar4.salary);
 			pMVar4 = this.Score;
 			if (pMVar4 != null) {
-				fVar2 = pMVar4.kpi;
+				fVar2 = (float)(pMVar4.kpi);
 				pMVar4 = this.Score;
 				if (pMVar4 != null) {
-					fVar3 = pMVar4.deduct;
+					fVar3 = (float)(pMVar4.deduct);
 					pMVar4 = this.Score;
 					if (pMVar4 != null) {
 						return fVar2 + fVar1 + fVar3 + pMVar4.overtime;

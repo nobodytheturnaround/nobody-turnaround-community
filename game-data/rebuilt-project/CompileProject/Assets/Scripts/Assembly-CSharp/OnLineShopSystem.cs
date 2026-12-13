@@ -265,7 +265,7 @@ public class OnLineShopSystem
 			return 0;
 		}
 		__this_00 = this._model;
-		iVar1 = __this_00.CreditLevel;
+		iVar1 = (int)(__this_00.CreditLevel);
 		return iVar1;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

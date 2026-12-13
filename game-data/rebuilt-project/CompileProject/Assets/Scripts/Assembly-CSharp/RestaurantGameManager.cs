@@ -184,7 +184,7 @@ public class RestaurantGameManager : MonoBehaviour
 			uVar6 = 0;
 			if (arr != null) {
 				do {
-					uVar1 = ((uint)arr.Length);
+					uVar1 = (uint)(((uint)arr.Length));
 					if (((int)uVar1) <= ((int)uVar6)) {
 						return true;
 					}
@@ -200,7 +200,7 @@ public class RestaurantGameManager : MonoBehaviour
 						}
 						__this_00.AddWarehouseVegtables(arr[((int)uVar6)], 1, false);
 					}
-					uVar6 = uVar6 + 1;
+					uVar6 = (uint)(uVar6 + 1);
 				} while (true);
 			}
 		}

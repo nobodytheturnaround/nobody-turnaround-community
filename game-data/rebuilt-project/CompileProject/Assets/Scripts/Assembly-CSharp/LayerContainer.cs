@@ -15,7 +15,7 @@ public class LayerContainer
 		{
 			// AUTOGEN LayerContainer.get_OnlyPockets
 			int iVar1 = default;
-			iVar1 = LayerContainer.PocketColliderGuides;
+			iVar1 = (int)(LayerContainer.PocketColliderGuides);
 			return 1 << (((byte)iVar1) & 0x1f);
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN

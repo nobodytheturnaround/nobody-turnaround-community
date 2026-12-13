@@ -24,7 +24,7 @@ public class PlayerTargetShowDetail : MonoBehaviour
 		this.SetClickBtn(this.condition2);
 		this.SetClickBtn(this.condition3);
 		pFVar1 = FrameWork.GameManager.Instance;
-		if (pFVar1.StroyID == 5) {
+		if ((long)pFVar1.StroyID == 5) {
 			Extension.SetVisable(this.DisPlayObj, Cv.B(true));
 			return;
 		}

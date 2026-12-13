@@ -68,7 +68,16 @@ public static class HelperFunctions
 
 	public static bool IsTouchPlatform()
 	{
-		return default;
+		// AUTOGEN HelperFunctions.IsTouchPlatform
+		int iVar1 = default;
+		iVar1 = (int)(UnityEngine.Application.platform);
+		if (iVar1 == 0xb) {
+			return true;
+		}
+		iVar1 = (int)(UnityEngine.Application.platform);
+		return (long)iVar1 == 8;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public static void DrawDebugRay(Vector3 startPos, Vector3 direction, Color color, float duration = 5f)

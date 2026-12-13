@@ -19,6 +19,13 @@
 "AchievementPanel.ShowPanel",
 "AchievementPanel.SetToggleValue"
 ],
+"LOLMini\\ActHero.cs": [
+"LOLMini.ActHero.GetLine"
+],
+"ActiveIPonter.cs": [
+"ActiveIPonter.OnPointerEnter",
+"ActiveIPonter.OnPointerExit"
+],
 "LOLMini\\Actor.cs": [
 "LOLMini.Actor.Reborn",
 "LOLMini.Actor.Dispose",
@@ -43,6 +50,9 @@
 ],
 "AirPlaneBullet.cs": [
 "AirPlaneBullet.Speed"
+],
+"AirPlaneEnemy.cs": [
+"AirPlaneEnemy.PushPool"
 ],
 "AirPlaneEnterPanel.cs": [
 "AirPlaneEnterPanel.HidePanel"
@@ -70,6 +80,9 @@
 "AttenClass.cs": [
 "AttenClass.ShowPanel"
 ],
+"AttributeTriggerTips.cs": [
+"AttributeTriggerTips.OnDisable"
+],
 "FrameWork\\AudioManager.cs": [
 "FrameWork.AudioManager.SetEnvirAudio",
 "FrameWork.AudioManager.StopSoundContent",
@@ -87,6 +100,9 @@
 "AudoGameManager.Awake",
 "AudoGameManager.OnDestroy"
 ],
+"AvatarChangeTool.cs": [
+"AvatarChangeTool.ChangeHeadMesh"
+],
 "BIKUIFollow.cs": [
 "BIKUIFollow.Update"
 ],
@@ -102,13 +118,18 @@
 "BRICKPlayer.cs": [
 "BRICKPlayer.SetPlayerTipsState",
 "BRICKPlayer.OnTimeOver",
-"BRICKPlayer.OnContinue"
+"BRICKPlayer.OnContinue",
+"BRICKPlayer.IsBrickOkCtrlUpdate"
 ],
 "BRICKPlayerController.cs": [
 "BRICKPlayerController.OnStop",
 "BRICKPlayerController.OnContinue"
 ],
+"BaccaraSelectPosTrigger.cs": [
+"BaccaraSelectPosTrigger.OnDisable"
+],
 "BaccaratPanel.cs": [
+"BaccaratPanel.Update",
 "BaccaratPanel.InitCardPanelInfo",
 "BaccaratPanel.accumulategetMoney"
 ],
@@ -276,6 +297,7 @@
 "CARGameManager.AudioStop",
 "CARGameManager.AudioContinue",
 "CARGameManager.InitToolTrans",
+"CARGameManager.HideTipFollow",
 "CARGameManager.ClickClose",
 "CARGameManager.Update",
 "CARGameManager.EffStop",
@@ -299,10 +321,16 @@
 "UnityEngine.UI.CButton.onEnter",
 "UnityEngine.UI.CButton.onExit"
 ],
+"CButton.cs": [
+"CButton.SetText"
+],
 "CCamera.cs": [
 "CCamera.GetWidth",
 "CCamera.Update",
 "CCamera.GetHeight"
+],
+"CMonoBehaviour.cs": [
+"CMonoBehaviour.DestroyIfExist"
 ],
 "CPlayerPrefs.cs": [
 "CPlayerPrefs.DeleteKey",
@@ -346,10 +374,12 @@
 "CalculatorGameManager.AudioStop",
 "CalculatorGameManager.AudioContinue",
 "CalculatorGameManager.GameContinue",
+"CalculatorGameManager.GetBitSound",
 "CalculatorGameManager.OnDot",
 "CalculatorGameManager.NowTime"
 ],
 "CalculatorUIPanel.cs": [
+"CalculatorUIPanel.Update",
 "CalculatorUIPanel.ShowPanel",
 "CalculatorUIPanel.ResetMinus",
 "CalculatorUIPanel.ResetDot",
@@ -375,9 +405,11 @@
 ],
 "CarRepair.cs": [
 "CarRepair.Awake",
-"CarRepair.OnDestroy"
+"CarRepair.OnDestroy",
+"CarRepair.RemoveWorker"
 ],
 "CarRepairCar.cs": [
+"CarRepairCar.MoveEnd",
 "CarRepairCar.State"
 ],
 "CarRepairCarCtrl.cs": [
@@ -394,11 +426,14 @@
 "CarRepairUIPanel.Awake"
 ],
 "CarRepairWaitCarDetail.cs": [
-"CarRepairWaitCarDetail.Awake"
+"CarRepairWaitCarDetail.Awake",
+"CarRepairWaitCarDetail.MoveToEmpty"
 ],
 "CarRepirSystem.cs": [
+"CarRepirSystem.UpdateStationUi",
 "CarRepirSystem.StopGuestInTimer",
-"CarRepirSystem.StopAllTimer"
+"CarRepirSystem.StopAllTimer",
+"CarRepirSystem.Money"
 ],
 "CarSpraypaintCom.cs": [
 "CarSpraypaintCom.Init",
@@ -678,6 +713,9 @@
 "DiceComUI.HideTipsPanel",
 "DiceComUI.Update"
 ],
+"DonotDestroyOnLoad.cs": [
+"DonotDestroyOnLoad.Awake"
+],
 "DoormanController.cs": [
 "DoormanController.MoveState",
 "DoormanController.AllStop",
@@ -700,6 +738,9 @@
 "DoormanGameManager.CountDownTime",
 "DoormanGameManager.MissScore",
 "DoormanGameManager.NowTime"
+],
+"EightBallRuleSet.cs": [
+"EightBallRuleSet.ParseShotResults"
 ],
 "ElectricWeldingGameManager.cs": [
 "ElectricWeldingGameManager.Start",
@@ -745,9 +786,11 @@
 "Examination.HidePanel"
 ],
 "Extension.cs": [
+"Extension.SetSprite",
 "Extension.SetAnimatorSpeed"
 ],
 "FMColor.cs": [
+"FMColor.OnDestroy",
 "FMColor.Action_TemplateMinimum",
 "FMColor.Action_TemplateToon",
 "FMColor.Action_TemplateContrast",
@@ -760,6 +803,7 @@
 "FMColor.Action_ToggleFXAA"
 ],
 "FMColorFast.cs": [
+"FMColorFast.OnDestroy",
 "FMColorFast.Action_TemplateMinimum",
 "FMColorFast.Action_TemplateToon",
 "FMColorFast.Action_TemplateContrast",
@@ -815,6 +859,7 @@
 "FruitMachineUIPanel.ShowScore"
 ],
 "GMPanel.cs": [
+"GMPanel.OnWillShowPanel",
 "GMPanel.ToUnlockChallenge",
 "GMPanel.AddIntelligence",
 "GMPanel.AddTalent",
@@ -855,6 +900,9 @@
 "GameMainPanel.SetTempConf",
 "GameMainPanel.UpdateDayData",
 "GameMainPanel.SetisVoluteer"
+],
+"GameMaster.cs": [
+"GameMaster.Awake"
 ],
 "GameMode.cs": [
 "GameMode.OnSelectMode",
@@ -917,6 +965,10 @@
 "GasStationPanel.OnInit",
 "GasStationPanel.HidePanel"
 ],
+"GeneralUICanvasSize.cs": [
+"GeneralUICanvasSize.FixedUpdate",
+"GeneralUICanvasSize.Loading"
+],
 "GeneralUIFillAmount.cs": [
 "GeneralUIFillAmount.Init",
 "GeneralUIFillAmount.OnContinue"
@@ -932,6 +984,9 @@
 ],
 "GoBangUIPanel.cs": [
 "GoBangUIPanel.OnEsc"
+],
+"GoodsOrderPage.cs": [
+"GoodsOrderPage.ProcessOrderToInDelivery"
 ],
 "GoodsPage.cs": [
 "GoodsPage.OnWillShowPanel",
@@ -952,7 +1007,8 @@
 "GunControl.OnHit"
 ],
 "HelperFunctions.cs": [
-"HelperFunctions.EditorLogMessage"
+"HelperFunctions.EditorLogMessage",
+"HelperFunctions.IsTouchPlatform"
 ],
 "HomeCamera.cs": [
 "HomeCamera.LateUpdate"
@@ -987,7 +1043,8 @@
 "IOHelper.CreateDirectory"
 ],
 "InterludePanel.cs": [
-"InterludePanel.OnWillShowPanel"
+"InterludePanel.OnWillShowPanel",
+"InterludePanel.isAllowExit"
 ],
 "ItemDiscardingPanel.cs": [
 "ItemDiscardingPanel.HidePanel",
@@ -1044,6 +1101,8 @@
 "KITChopGameManager.Data"
 ],
 "KITChopGo.cs": [
+"KITChopGo.OnStop",
+"KITChopGo.OnContinue",
 "KITChopGo.Init",
 "KITChopGo.OnKnife"
 ],
@@ -1116,6 +1175,9 @@
 "KITSauteCtrl.ResetIsLoading",
 "KITSauteCtrl.Val"
 ],
+"KITSauteTable.cs": [
+"KITSauteTable.Init"
+],
 "KITSlicerCtrl.cs": [
 "KITSlicerCtrl.AddGos",
 "KITSlicerCtrl.SetFoodId",
@@ -1126,6 +1188,9 @@
 "KITSpiceSpoon.AnimatorPlayStart",
 "KITSpiceSpoon.AnimatorPlayEnd",
 "KITSpiceSpoon.Update"
+],
+"KITSpiceTable.cs": [
+"KITSpiceTable.Init"
 ],
 "KITSpices.cs": [
 "KITSpices.AnimatorPlayEnd"
@@ -1225,7 +1290,9 @@
 "ScrollView.LoopScrollView.ScrollRectListener",
 "ScrollView.LoopScrollView.OnDestroy",
 "ScrollView.LoopScrollView.OnBeginDrag",
-"ScrollView.LoopScrollView.OnEndDrag"
+"ScrollView.LoopScrollView.OnEndDrag",
+"ScrollView.LoopScrollView.OnFrzeon",
+"ScrollView.LoopScrollView.OnRecover"
 ],
 "LoveChatGameManager.cs": [
 "LoveChatGameManager.Awake",
@@ -1276,7 +1343,10 @@
 "MainController.OnRotatePress",
 "MainController.OnMoveFlashPress",
 "MainController.OnResumeClick",
+"MainController.UpdatePanels",
 "MainController.IsPlaying",
+"MainController.IsPaused",
+"MainController.IsEnd",
 "MainController.GetLevelGoal",
 "MainController.CurDiff"
 ],
@@ -1344,7 +1414,11 @@
 "NBCameraFollow.cs": [
 "NBCameraFollow.LateUpdate"
 ],
+"NPCConf.cs": [
+"NPCConf.ChangePrefab"
+],
 "NPCConfigData.cs": [
+"NPCConfigData.isGroupNPC",
 "NPCConfigData.GetGroupNPC"
 ],
 "NPCContentSay.cs": [
@@ -1379,10 +1453,12 @@
 "NetBarGameUIPanel.SetNeedTextTime",
 "NetBarGameUIPanel.Update",
 "NetBarGameUIPanel.StopCountdownAnimator",
+"NetBarGameUIPanel.SetPlayerWorkTips",
 "NetBarGameUIPanel.Player"
 ],
 "NetBarMainPlayer.cs": [
 "NetBarMainPlayer.OnContinue",
+"NetBarMainPlayer.GetNeed",
 "NetBarMainPlayer.NewNeed",
 "NetBarMainPlayer.WorkEnd",
 "NetBarMainPlayer.GetRepair",
@@ -1612,12 +1688,17 @@
 "FrameWork.PlayerManager.isCheckElevator"
 ],
 "PlayerMoveController.cs": [
+"PlayerMoveController.StopAgent",
 "PlayerMoveController.DoneAgent",
 "PlayerMoveController.isCanMove",
 "PlayerMoveController.isMove"
 ],
 "PlayerSayPanel.cs": [
 "PlayerSayPanel.Update"
+],
+"PlayerStringHelper.cs": [
+"PlayerStringHelper.GetTurnText",
+"PlayerStringHelper.GetEndGameText"
 ],
 "PlayerTargetShowDetail.cs": [
 "PlayerTargetShowDetail.Start"
@@ -1649,6 +1730,9 @@
 "PoolGameManager.IsConfirmTargetID",
 "PoolGameManager.IsEnable",
 "PoolGameManager.TargetID"
+],
+"FrameWork\\PoolManager.cs": [
+"FrameWork.PoolManager.Pop"
 ],
 "Pooler.cs": [
 "Pooler.Push"
@@ -1692,6 +1776,7 @@
 "QuitGame.Awake"
 ],
 "RTTopicCom.cs": [
+"RTTopicCom.ShowTopic",
 "RTTopicCom.GetMulOptionName"
 ],
 "RZAudioMgr.cs": [
@@ -1758,6 +1843,8 @@
 "RZChessPanel.IsNull"
 ],
 "RZDoorman.cs": [
+"RZDoorman.Update",
+"RZDoorman.Loading",
 "RZDoorman.AllStop",
 "RZDoorman.AllContinue",
 "RZDoorman.OnContinue"
@@ -1801,6 +1888,7 @@
 ],
 "RZInsert.cs": [
 "RZInsert.GetMax",
+"RZInsert.IsYear",
 "RZInsert.EmotionVal",
 "RZInsert.GetNumber"
 ],
@@ -1822,6 +1910,7 @@
 "RZKitchen.RZKITGameManager.TestNextButton",
 "RZKitchen.RZKITGameManager.GameVin",
 "RZKitchen.RZKITGameManager.GameStart",
+"RZKitchen.RZKITGameManager.ClearOver",
 "RZKitchen.RZKITGameManager.IsEnable"
 ],
 "RZKITPlayer.cs": [
@@ -1832,7 +1921,8 @@
 ],
 "RZKITPlayerCtrl.cs": [
 "RZKITPlayerCtrl.Update",
-"RZKITPlayerCtrl.OnContinue"
+"RZKITPlayerCtrl.OnContinue",
+"RZKITPlayerCtrl.MoveState"
 ],
 "RZKitchenPanel.cs": [
 "RZKitchenPanel.OnAwake",
@@ -1891,9 +1981,11 @@
 "RZMTBPlayer.RotateTwoBox"
 ],
 "RZMTBPlayerController.cs": [
+"RZMTBPlayerController.MoveState",
 "RZMTBPlayerController.OnContinue",
 "RZMTBPlayerController.IsOver",
-"RZMTBPlayerController.UnOver"
+"RZMTBPlayerController.UnOver",
+"RZMTBPlayerController.Update"
 ],
 "RZMTBPutRay.cs": [
 "RZMTBPutRay.OnInit"
@@ -1971,11 +2063,18 @@
 "RZWeldCom.isStop"
 ],
 "RainSkyController.cs": [
+"RainSkyController.Awake",
+"RainSkyController.CheckRainState",
+"RainSkyController.OnEnable",
 "RainSkyController.isRain",
+"RainSkyController.GoSmallisCheckRain",
 "RainSkyController.OnDisable",
 "RainSkyController.Release",
 "RainSkyController.OnDestroy",
 "RainSkyController.isShowRain"
+],
+"MemoryCheck\\RandomUtils.cs": [
+"MemoryCheck.RandomUtils.GenerateUIntKey"
 ],
 "FrameWork\\RankLabelManager.cs": [
 "FrameWork.RankLabelManager.CurEvaluationNode"
@@ -2024,6 +2123,9 @@
 ],
 "RepairCarCtrl.cs": [
 "RepairCarCtrl.AnimatorEnd"
+],
+"RepairClickCom.cs": [
+"RepairClickCom.SetTaskTip"
 ],
 "RepairGameManager.cs": [
 "RepairGameManager.Awake",
@@ -2250,7 +2352,11 @@
 "ShakeDiceGameUIPanel.HideTip",
 "ShakeDiceGameUIPanel.HideOpenTrans",
 "ShakeDiceGameUIPanel.HidePanel",
+"ShakeDiceGameUIPanel.OnClickJumpOpenBtn",
 "ShakeDiceGameUIPanel.OnClickConfirmBtn",
+"ShakeDiceGameUIPanel.OnClickOpenBtn",
+"ShakeDiceGameUIPanel.OnClickPointUpBtn",
+"ShakeDiceGameUIPanel.OnClickPointDownBtn",
 "ShakeDiceGameUIPanel.HideChoicePointPanel",
 "ShakeDiceGameUIPanel.Update",
 "ShakeDiceGameUIPanel.OnStop",
@@ -2278,7 +2384,8 @@
 "ShotResultController.cs": [
 "ShotResultController.ResetLowSpeedShotVariables",
 "ShotResultController.PassDependencies",
-"ShotResultController.SetPlayerTexts"
+"ShotResultController.SetPlayerTexts",
+"ShotResultController.LowSpeedBallHit"
 ],
 "ShowFps.cs": [
 "ShowFps.Start"
@@ -2302,7 +2409,8 @@
 "SingAudioRecording.ResetRec",
 "SingAudioRecording.PlayRecord",
 "SingAudioRecording.StopRecord",
-"SingAudioRecording.Frep"
+"SingAudioRecording.Frep",
+"SingAudioRecording.Length"
 ],
 "SingCamera.cs": [
 "SingCamera.Start",
@@ -2312,7 +2420,9 @@
 "SingGameManager.cs": [
 "SingGameManager.Awake",
 "SingGameManager.OnDestroy",
+"SingGameManager.AllowAudio",
 "SingGameManager.ResetEsc",
+"SingGameManager.sasData",
 "SingGameManager.NowTime"
 ],
 "SingGameUIPanel.cs": [
@@ -2470,12 +2580,18 @@
 "TakeOutPanel.cs": [
 "TakeOutPanel.HidePanel"
 ],
+"TalentTriggerTips.cs": [
+"TalentTriggerTips.OnDisable"
+],
 "TanBanPanel.cs": [
 "TanBanPanel.HidePanel"
 ],
 "TaoJaHuanJa.cs": [
 "TaoJaHuanJa.HidePanel",
 "TaoJaHuanJa.PlayerIndex"
+],
+"TestEndPanel.cs": [
+"TestEndPanel.OnWillShowPanel"
 ],
 "TetrisMainUIPanel.cs": [
 "TetrisMainUIPanel.HidePanel"
@@ -2514,6 +2630,9 @@
 "TouchToDestroy.Start",
 "TouchToDestroy.Update"
 ],
+"TrafficFlowSystem.cs": [
+"TrafficFlowSystem.Awake"
+],
 "TrainingSchool.cs": [
 "TrainingSchool.ChangeCourse"
 ],
@@ -2547,6 +2666,9 @@
 "TriggerPlayerAnimPanel.cs": [
 "TriggerPlayerAnimPanel.OnWillShowPanel"
 ],
+"TriggerTips.cs": [
+"TriggerTips.OnDisable"
+],
 "TypeTextComponent.cs": [
 "TypeTextComponent.Awake",
 "TypeTextComponent.IsSkippable"
@@ -2576,7 +2698,12 @@
 "UIShotController.SetToggleViewFunction"
 ],
 "UISpinController.cs": [
-"UISpinController.ResetSpin"
+"UISpinController.OnTurnEnded",
+"UISpinController.ResetSpin",
+"UISpinController.SetOnSpinClick"
+],
+"ScrollView\\UIUtils.cs": [
+"ScrollView.UIUtils.SetActive"
 ],
 "FrameWork\\UnityWebRequestAsync.cs": [
 "FrameWork.UnityWebRequestAsync.Dispose",
@@ -2633,6 +2760,9 @@
 "WarehouseSystem.cs": [
 "WarehouseSystem.Release",
 "WarehouseSystem.isLock"
+],
+"WashClothCom.cs": [
+"WashClothCom.IsNull"
 ],
 "WashClothesPanel.cs": [
 "WashClothesPanel.HidePanel",

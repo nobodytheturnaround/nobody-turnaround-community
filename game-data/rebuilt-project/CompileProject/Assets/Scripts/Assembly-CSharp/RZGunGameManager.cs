@@ -113,8 +113,8 @@ public class RZGunGameManager : MonoBehaviour
 			// AUTOGEN RZGunGameManager.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.EndTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.EndTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return fVar1 - (fVar4 - this.curtime);
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -225,11 +225,11 @@ public class RZGunGameManager : MonoBehaviour
 	{
 		// AUTOGEN RZGunGameManager.GetCnt
 		int iVar1 = default;
-		iVar1 = this.Score;
+		iVar1 = (int)(this.Score);
 		if (iVar1 < 1) {
 			return 0;
 		}
-		iVar1 = this.Score;
+		iVar1 = (int)(this.Score);
 		return iVar1;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

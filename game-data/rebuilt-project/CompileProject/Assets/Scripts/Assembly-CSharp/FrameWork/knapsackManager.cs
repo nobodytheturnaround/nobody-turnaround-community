@@ -55,7 +55,7 @@ namespace FrameWork
 					// AUTOGEN FrameWork.knapsackManager.GarbageInfo.set_weight
 			float fVar1 = default;
 			this._weight = value;
-			fVar1 = Tools.FloatToN2(value);
+			fVar1 = (float)(Tools.FloatToN2(value));
 			this._weight = fVar1;
 			return;
 					// END-AUTOGEN
@@ -86,10 +86,10 @@ namespace FrameWork
 			FrameWork.PlayerManager pFVar2 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 != null))) {
-				iVar3 = pFVar2.physiqueLevel;
+				iVar3 = (int)(pFVar2.physiqueLevel);
 				pFVar1 = FrameWork.GameManager.Instance;
 				if ((pFVar1 != null) && ((Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 != null && (Comma.Seq(__this_00 = pFVar2.GetPlayerDataSystem, __this_00 != null)))))) {
-					iVar4 = __this_00.GetAbilityValue(0x3f4);
+					iVar4 = (int)(__this_00.GetAbilityValue(0x3f4));
 					return ((float)(iVar4 * 5)) + ((float)((iVar3 + 2) * 5));
 				}
 			}

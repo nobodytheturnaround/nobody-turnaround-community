@@ -77,7 +77,21 @@ public class NPCConfigData : SerializedMonoBehaviour
 
 	public bool isGroupNPC()
 	{
-		return default;
+		// AUTOGEN NPCConfigData.isGroupNPC
+		bool cVar2 = default;
+		NPCNormal pNVar1 = default;
+		cVar2 = Cv.B((this == null));
+		if (!cVar2) {
+			pNVar1 = this.npcnoraml;
+			cVar2 = Cv.B((pNVar1 == null));
+			if (!cVar2) {
+				pNVar1 = this.npcnoraml;
+				return pNVar1.isGroup;
+			}
+		}
+		return false;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public GameObject GetGroupNPC()

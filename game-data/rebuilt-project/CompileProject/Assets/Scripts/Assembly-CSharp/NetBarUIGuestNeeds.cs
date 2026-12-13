@@ -45,8 +45,8 @@ public class NetBarUIGuestNeeds : MonoBehaviour
 			// AUTOGEN NetBarUIGuestNeeds.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.overTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.overTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar4) + this.startTime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -77,8 +77,8 @@ public class NetBarUIGuestNeeds : MonoBehaviour
 		NetBarGameUIPanel __this_02 = default;
 		float fVar1 = default;
 		float fVar4 = default;
-		fVar1 = this.desTime;
-		fVar4 = ((float)UnityEngine.Time.time);
+		fVar1 = (float)(this.desTime);
+		fVar4 = (float)(((float)UnityEngine.Time.time));
 		if (0.0f < (fVar1 - fVar4) + this.startTime) {
 			return;
 		}

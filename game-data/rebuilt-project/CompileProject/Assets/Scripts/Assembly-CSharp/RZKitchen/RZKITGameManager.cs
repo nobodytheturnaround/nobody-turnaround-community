@@ -169,6 +169,34 @@ namespace RZKitchen
 
 		public void ClearOver()
 		{
+			// AUTOGEN RZKitchen.RZKITGameManager.ClearOver
+		KITUISettlement __this_00 = default;
+		bool cVar4 = default;
+		int iVar1 = default;
+		RZKitchenPanel pRVar2 = default;
+		RZKitchen.RZKITGameManager pRVar3 = default;
+		pRVar2 = RZKitchenPanel.SP;
+		cVar4 = Cv.B((pRVar2 != null));
+		if (!cVar4) {
+			return;
+		}
+		pRVar2 = RZKitchenPanel.SP;
+		pRVar3 = RZKitchen.RZKITGameManager.SP;
+		if ((pRVar3 != null) && (pRVar2 != null)) {
+			__this_00 = pRVar2.settlement;
+			iVar1 = (int)(pRVar3.Score);
+			if (__this_00 != null) {
+				__this_00.total = iVar1;
+				__this_00.score = iVar1;
+				__this_00.days = 0x17;
+				__this_00.time = 0.0f;
+				__this_00.isUpdate = true;
+				__this_00.cnt = 0;
+				__this_00.DisplaySettlement();
+				return;
+			}
+		}
+			// END-AUTOGEN
 		}
 
 		public RZKITGameManager()

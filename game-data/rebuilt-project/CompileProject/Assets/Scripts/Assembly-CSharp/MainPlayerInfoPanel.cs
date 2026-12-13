@@ -66,6 +66,31 @@ public class MainPlayerInfoPanel : BasePanel
 		}
 		set
 		{
+			// AUTOGEN MainPlayerInfoPanel.set_isDrag
+			ToolPanel pTVar1 = default;
+			UnityEngine.UI.ScrollRect pUVar2 = default;
+			WardrobePanel pWVar3 = default;
+			pTVar1 = this.toolPanel;
+			this._isDrag = value;
+			if (value) {
+				if ((pTVar1 != null) && (Comma.Seq(pUVar2 = pTVar1.scrollRect, pUVar2 != null))) {
+					pUVar2.vertical = false;
+					pWVar3 = this.Wardrobe;
+					if ((pWVar3 != null) && (Comma.Seq(pUVar2 = pWVar3.scrollRect, pUVar2 != null))) {
+						pUVar2.vertical = false;
+						return;
+					}
+				}
+			} else
+			if ((pTVar1 != null) && (Comma.Seq(pUVar2 = pTVar1.scrollRect, pUVar2 != null))) {
+				pUVar2.vertical = true;
+				pWVar3 = this.Wardrobe;
+				if ((pWVar3 != null) && (Comma.Seq(pUVar2 = pWVar3.scrollRect, pUVar2 != null))) {
+					pUVar2.vertical = true;
+					return;
+				}
+			}
+			// END-AUTOGEN
 		}
 	}
 

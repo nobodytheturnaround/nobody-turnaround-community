@@ -68,16 +68,16 @@ public class SearchEngine
 		RZGameManager pRVar1 = default;
 		pRVar1 = this.gameManager;
 		if (pRVar1 != null) {
-			iVar3 = pRVar1.currentLevel + -1;
+			iVar3 = (int)(pRVar1.currentLevel + -1);
 			this.searchDepth = iVar3;
-			iVar2 = this.FalphaBeta(iVar3, -20000, 20000);
+			iVar2 = (int)(this.FalphaBeta(iVar3, -20000, 20000));
 			pRVar1 = this.gameManager;
 			if (pRVar1 != null) {
-				depth = pRVar1.currentLevel;
-				iVar3 = iVar2 + -0x32;
-				beta = iVar2 + 0x32;
+				depth = (int)(pRVar1.currentLevel);
+				iVar3 = (int)(iVar2 + -0x32);
+				beta = (int)(iVar2 + 0x32);
 				this.searchDepth = depth;
-				iVar2 = this.FalphaBeta(depth, iVar3, beta);
+				iVar2 = (int)(this.FalphaBeta(depth, iVar3, beta));
 				if (iVar2 < iVar3) {
 					this.FalphaBeta(this.searchDepth, -20000, iVar3);
 				}

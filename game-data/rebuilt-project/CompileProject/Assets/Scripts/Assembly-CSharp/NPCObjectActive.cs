@@ -37,7 +37,7 @@ public class NPCObjectActive : MonoBehaviour
 		FrameWork.GameManager pFVar2 = default;
 		PlayerConf pPVar4 = default;
 		pFVar2 = FrameWork.GameManager.Instance;
-		iVar1 = pPVar4.hour;
+		iVar1 = (int)(pPVar4.hour);
 		if (this.isShow == false) {
 			if (iVar1 - 7U < 0xe) {
 				this.SetEnable(false, false);

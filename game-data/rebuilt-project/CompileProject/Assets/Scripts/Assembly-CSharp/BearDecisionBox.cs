@@ -75,8 +75,8 @@ public class BearDecisionBox : MonoBehaviour
 		float fVar1 = default;
 		float fVar4 = default;
 		if ((this.isUpdate != false) && (this.isDestroy == false)) {
-			fVar1 = this.nowTime;
-			fVar4 = ((float)UnityEngine.Time.deltaTime);
+			fVar1 = (float)(this.nowTime);
+			fVar4 = (float)(((float)UnityEngine.Time.deltaTime));
 			this.nowTime = fVar4 + fVar1;
 			if (this.isJudge != false) {
 				this.OnJudge();
@@ -93,8 +93,8 @@ public class BearDecisionBox : MonoBehaviour
 		// AUTOGEN BearDecisionBox.Loading
 		float fVar1 = default;
 		float fVar4 = default;
-		fVar1 = this.nowTime;
-		fVar4 = ((float)UnityEngine.Time.deltaTime);
+		fVar1 = (float)(this.nowTime);
+		fVar4 = (float)(((float)UnityEngine.Time.deltaTime));
 		this.nowTime = fVar4 + fVar1;
 		if (this.isJudge == false) {
 			this.KeyCodeAndBgChangeAlpha();

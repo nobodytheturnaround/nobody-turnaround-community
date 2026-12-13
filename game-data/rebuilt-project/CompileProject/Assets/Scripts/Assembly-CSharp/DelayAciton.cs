@@ -43,9 +43,9 @@ public class DelayAciton : MonoBehaviour
 		float fVar5 = default;
 		UnityEngine.Events.UnityEvent pUVar2 = default;
 		if (this.IsUpdate != false) {
-			fVar1 = this.moveTime;
-			fVar5 = ((float)UnityEngine.Time.deltaTime);
-			fVar5 = fVar5 + fVar1;
+			fVar1 = (float)(this.moveTime);
+			fVar5 = (float)(((float)UnityEngine.Time.deltaTime));
+			fVar5 = (float)(fVar5 + fVar1);
 			this.moveTime = fVar5;
 			if (this.time <= fVar5) {
 				pUVar2 = this.m_event;

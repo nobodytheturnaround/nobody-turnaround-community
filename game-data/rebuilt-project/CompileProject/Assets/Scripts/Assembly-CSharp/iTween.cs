@@ -674,7 +674,7 @@ public class iTween : MonoBehaviour
 	{
 		// AUTOGEN iTween.FloatUpdate
 		float fVar3 = default;
-		fVar3 = ((float)UnityEngine.Time.deltaTime);
+		fVar3 = (float)(((float)UnityEngine.Time.deltaTime));
 		return fVar3 * (targetValue - currentValue) * speed + currentValue;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
@@ -1033,7 +1033,7 @@ public class iTween : MonoBehaviour
 		pUVar2 = this.transform;
 		this.thisTransform = pUVar2;
 		this.RetrieveArgs();
-		fVar4 = ((float)UnityEngine.Time.realtimeSinceStartup);
+		fVar4 = (float)(((float)UnityEngine.Time.realtimeSinceStartup));
 		this.lastRealTime = fVar4;
 		return;
 		// END-AUTOGEN
@@ -1156,7 +1156,7 @@ public class iTween : MonoBehaviour
 	{
 		// AUTOGEN iTween.linear
 		float fVar1 = default;
-		fVar1 = ((float)UnityEngine.Mathf.Lerp(start, end, value));
+		fVar1 = (float)(((float)UnityEngine.Mathf.Lerp(start, end, value)));
 		return fVar1;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

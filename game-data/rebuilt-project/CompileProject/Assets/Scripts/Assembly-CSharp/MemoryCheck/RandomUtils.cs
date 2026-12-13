@@ -40,7 +40,12 @@ namespace MemoryCheck
 
 		internal static uint GenerateUIntKey()
 		{
-			return default;
+			// AUTOGEN MemoryCheck.RandomUtils.GenerateUIntKey
+		uint uVar1 = default;
+		uVar1 = (uint)(MemoryCheck.RandomUtils.GenerateIntKey());
+		return uVar1;
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
 		}
 
 		internal static long GenerateLongKey()

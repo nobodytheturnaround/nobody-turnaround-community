@@ -179,7 +179,7 @@ namespace LOLMini
 		if (__this_00 == null) {
 			return 0;
 		}
-		iVar1 = __this_00.ToLong();
+		iVar1 = (long)(__this_00.ToLong());
 		return iVar1;
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN
@@ -194,7 +194,7 @@ namespace LOLMini
 		if (__this_00 == null) {
 			return 0;
 		}
-		uVar1 = __this_00.ToULong();
+		uVar1 = (ulong)(__this_00.ToULong());
 		return uVar1;
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN
@@ -209,7 +209,7 @@ namespace LOLMini
 		if (__this_00 == null) {
 			return 0.0f;
 		}
-		fVar1 = __this_00.ToFloat();
+		fVar1 = (float)(__this_00.ToFloat());
 		return fVar1;
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN
@@ -224,7 +224,7 @@ namespace LOLMini
 		if (__this_00 == null) {
 			return 0.0f;
 		}
-		dVar1 = __this_00.ToDouble();
+		dVar1 = (double)(__this_00.ToDouble());
 		return dVar1;
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN

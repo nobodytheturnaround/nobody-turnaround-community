@@ -113,6 +113,16 @@ public class CarRepair : MonoBehaviour
 
 	public void RemoveWorker(CarRepairStation station)
 	{
+		// AUTOGEN CarRepair.RemoveWorker
+		bool cVar1 = default;
+		UnityEngine.GameObject pUVar2 = default;
+		pUVar2 = this.GetWorker(station);
+		cVar1 = Cv.B((pUVar2 != null));
+		if (cVar1) {
+			UnityEngine.Object.Destroy(pUVar2);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public GameObject GetWorker(CarRepairStation station)

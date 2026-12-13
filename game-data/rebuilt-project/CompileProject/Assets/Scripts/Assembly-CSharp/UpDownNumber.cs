@@ -37,22 +37,22 @@ public class UpDownNumber : MonoBehaviour
 		int iVar3 = default;
 		__this_00 = Sound.instance;
 		__this_00.PlayButton(0);
-		iVar1 = this.max;
+		iVar1 = (int)(this.max);
 		if (iVar1 != 0) {
-			iVar3 = this.number;
-			iVar2 = this.min;
+			iVar3 = (int)(this.number);
+			iVar2 = (int)(this.min);
 			if (this.hasLimit == false) {
-				iVar3 = iVar3 + value;
+				iVar3 = (int)(iVar3 + value);
 				if (iVar3 <= iVar2) {
-					iVar3 = iVar2;
+					iVar3 = (int)(iVar2);
 				}
 			} else {
-				iVar3 = iVar3 + value;
+				iVar3 = (int)(iVar3 + value);
 				if (iVar3 < iVar2) {
-					iVar3 = iVar2;
+					iVar3 = (int)(iVar2);
 				} else
 				if (iVar1 < iVar3) {
-					iVar3 = iVar1;
+					iVar3 = (int)(iVar1);
 				}
 			}
 			this.Number = iVar3;

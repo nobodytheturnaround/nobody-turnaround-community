@@ -285,7 +285,7 @@ public class BasketballGameManager : MonoBehaviour
 		// AUTOGEN BasketballGameManager.AddScore
 		RZBasketballUIPanel __this_00 = default;
 		int iVar1 = default;
-		iVar1 = this.count + 1;
+		iVar1 = (int)(this.count + 1);
 		this.count = iVar1;
 		__this_00 = this.UIPanel;
 		__this_00.ChangeScore(iVar1 * this.addEmotionCount);

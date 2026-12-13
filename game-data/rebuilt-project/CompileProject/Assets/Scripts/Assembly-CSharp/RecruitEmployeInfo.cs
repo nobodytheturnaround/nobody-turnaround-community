@@ -97,7 +97,7 @@ public class RecruitEmployeInfo
 	{
 		// AUTOGEN RecruitEmployeInfo.AddMood
 		int iVar1 = default;
-		iVar1 = off + 0x32;
+		iVar1 = (int)(off + 0x32);
 		this.mood = iVar1;
 		if (iVar1 < 0) {
 			this.mood = 0;
@@ -124,7 +124,7 @@ public class RecruitEmployeInfo
 	{
 		// AUTOGEN RecruitEmployeInfo.AddMoodNew
 		int iVar1 = default;
-		iVar1 = off + this.mood;
+		iVar1 = (int)(off + this.mood);
 		this.mood = iVar1;
 		if (iVar1 < 0) {
 			this.mood = 0;

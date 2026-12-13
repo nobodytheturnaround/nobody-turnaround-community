@@ -25,6 +25,13 @@ public class GeneralUICanvasSize : MonoBehaviour
 
 	internal void FixedUpdate()
 	{
+		// AUTOGEN GeneralUICanvasSize.FixedUpdate
+		int iVar1 = default;
+		if (((!Cv.Z(this.Mode)) && (Comma.Seq(iVar1 = (int)(this.sizeState), iVar1 != 0))) && ((long)iVar1 == 1)) {
+			this.OnWidth();
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Show()
@@ -33,6 +40,15 @@ public class GeneralUICanvasSize : MonoBehaviour
 
 	internal void Loading()
 	{
+		// AUTOGEN GeneralUICanvasSize.Loading
+		int iVar1 = default;
+		iVar1 = (int)(this.sizeState);
+		if ((iVar1 == 0) || ((long)iVar1 != 1)) {
+			return;
+		}
+		this.OnWidth();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal float GetWidth()

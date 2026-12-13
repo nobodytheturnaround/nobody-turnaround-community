@@ -18,6 +18,17 @@ public class BaccaraSelectPosTrigger : MonoBehaviour, IPointerEnterHandler, IEve
 
 	internal void OnDisable()
 	{
+		// AUTOGEN BaccaraSelectPosTrigger.OnDisable
+		bool cVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.TipsObj;
+		cVar2 = Cv.B((pUVar1 == null));
+		if (!cVar2) {
+			pUVar1 = this.TipsObj;
+			pUVar1.SetActive(false);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnPointerExit(PointerEventData eventData)

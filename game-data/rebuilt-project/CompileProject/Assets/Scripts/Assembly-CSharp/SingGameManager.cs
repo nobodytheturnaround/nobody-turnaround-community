@@ -119,7 +119,14 @@ public class SingGameManager : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN SingGameManager.get_sasData
+			SingASongData pSVar1 = default;
+			int singID = default;
+			singID = (int)(this.singID);
+			pSVar1 = SingDataStorage.GetSingASongData(singID);
+			return pSVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -167,7 +174,22 @@ public class SingGameManager : MonoBehaviour
 
 	public bool AllowAudio(int _singID)
 	{
-		return default;
+		// AUTOGEN SingGameManager.AllowAudio
+		bool cVar1 = default;
+		int iVar2 = default;
+		UnityEngine.AudioClip pUVar4 = default;
+		iVar2 = (int)(UnityEngine.Application.platform);
+		if (iVar2 != 0) {
+			iVar2 = (int)(UnityEngine.Application.platform);
+			if ((long)iVar2 != 1) {
+				pUVar4 = SingDataStorage.GetAudioClip(_singID);
+				cVar1 = Cv.B((pUVar4 != null));
+				return cVar1;
+			}
+		}
+		return false;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	internal float SetFloat(float number)

@@ -121,12 +121,12 @@ public class CUtils
 		// AUTOGEN CUtils.GetActionDeltaTime
 		double dVar1 = default;
 		double dVar2 = default;
-		dVar1 = CUtils.GetActionTime(action);
+		dVar1 = (double)(CUtils.GetActionTime(action));
 		if (dVar1 == 0.0f) {
 			return 0.0f;
 		}
-		dVar1 = CUtils.GetCurrentTime();
-		dVar2 = CUtils.GetActionTime(action);
+		dVar1 = (double)(CUtils.GetCurrentTime());
+		dVar2 = (double)(CUtils.GetActionTime(action));
 		return dVar1 - dVar2;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

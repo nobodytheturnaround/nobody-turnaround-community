@@ -67,10 +67,10 @@ public class CarSpraypaintCom : MonoBehaviour
 		float fVar2 = default;
 		float fVar3 = default;
 		RZCarCom pRVar1 = default;
-		fVar2 = this.sum_value;
-		fVar3 = this.matValue - this.d_value * this.add;
+		fVar2 = (float)(this.sum_value);
+		fVar3 = (float)(this.matValue - this.d_value * this.add);
 		if (fVar2 <= fVar3) {
-			fVar2 = fVar3;
+			fVar2 = (float)(fVar3);
 		}
 		pRVar1 = this.carcom;
 		this.matValue = fVar2;

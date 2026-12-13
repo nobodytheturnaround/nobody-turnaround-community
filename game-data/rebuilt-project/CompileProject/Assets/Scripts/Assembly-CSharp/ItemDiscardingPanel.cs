@@ -47,6 +47,31 @@ public class ItemDiscardingPanel : BasePanel
 		}
 		set
 		{
+			// AUTOGEN ItemDiscardingPanel.set_isDrag
+			DiscardToolPanel pDVar1 = default;
+			DiscardWardrobePanel pDVar3 = default;
+			UnityEngine.UI.ScrollRect pUVar2 = default;
+			pDVar1 = this.toolPanel;
+			this._isDrag = value;
+			if (value) {
+				if ((pDVar1 != null) && (Comma.Seq(pUVar2 = pDVar1.scrollRect, pUVar2 != null))) {
+					pUVar2.vertical = false;
+					pDVar3 = this.wardrobePanel;
+					if ((pDVar3 != null) && (Comma.Seq(pUVar2 = pDVar3.scrollRect, pUVar2 != null))) {
+						pUVar2.vertical = false;
+						return;
+					}
+				}
+			} else
+			if ((pDVar1 != null) && (Comma.Seq(pUVar2 = pDVar1.scrollRect, pUVar2 != null))) {
+				pUVar2.vertical = true;
+				pDVar3 = this.wardrobePanel;
+				if ((pDVar3 != null) && (Comma.Seq(pUVar2 = pDVar3.scrollRect, pUVar2 != null))) {
+					pUVar2.vertical = true;
+					return;
+				}
+			}
+			// END-AUTOGEN
 		}
 	}
 

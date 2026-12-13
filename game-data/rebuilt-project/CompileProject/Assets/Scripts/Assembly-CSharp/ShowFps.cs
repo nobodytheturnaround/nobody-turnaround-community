@@ -25,7 +25,7 @@ public class ShowFps : MonoBehaviour
 	{
 		// AUTOGEN ShowFps.Start
 		float fVar3 = default;
-		fVar3 = ((float)UnityEngine.Time.realtimeSinceStartup);
+		fVar3 = (float)(((float)UnityEngine.Time.realtimeSinceStartup));
 		this.m_LastUpdateShowTime = fVar3;
 		return;
 		// END-AUTOGEN

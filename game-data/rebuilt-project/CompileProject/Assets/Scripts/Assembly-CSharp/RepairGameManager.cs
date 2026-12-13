@@ -120,8 +120,8 @@ public class RepairGameManager : SmallBaseManager
 			// AUTOGEN RepairGameManager.get_NowTime
 			float fVar1 = default;
 			float fVar4 = default;
-			fVar1 = this.gameTime;
-			fVar4 = ((float)UnityEngine.Time.time);
+			fVar1 = (float)(this.gameTime);
+			fVar4 = (float)(((float)UnityEngine.Time.time));
 			return (fVar1 - fVar4) + this.startTime;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -277,7 +277,7 @@ public class RepairGameManager : SmallBaseManager
 		if (pRVar1 != null) {
 			pRVar1.isTime = true;
 			this._IsEnable = true;
-			fVar5 = ((float)UnityEngine.Time.time);
+			fVar5 = (float)(((float)UnityEngine.Time.time));
 			this.startTime = this.startTime + (fVar5 - this.ftime);
 			pFVar2 = FrameWork.GameManager.Instance;
 			if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {

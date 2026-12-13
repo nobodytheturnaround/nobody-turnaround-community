@@ -42,7 +42,7 @@ public class OperateInpersonPage : MonoBehaviour
 				if (value <= ((float)iVar1) * onestemp) {
 					return iVar1;
 				}
-				iVar1 = iVar1 + 1;
+				iVar1 = (int)(iVar1 + 1);
 			} while (iVar1 <= totalnum);
 		}
 		return 0;

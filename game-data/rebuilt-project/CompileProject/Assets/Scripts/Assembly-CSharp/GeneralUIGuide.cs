@@ -31,14 +31,14 @@ public class GeneralUIGuide : MonoBehaviour
 		pUVar3 = this.Lbtn;
 		if (pUVar3 != null) {
 			lVar5 = pUVar3.gameObject;
-			iVar1 = this.index;
+			iVar1 = (int)(this.index);
 			if (lVar5 != null) {
-				lVar5.SetActive(Cv.B(iVar1 != 1));
+				lVar5.SetActive(Cv.B((long)iVar1 != 1));
 				pUVar3 = this.Rbtn;
 				if (pUVar3 != null) {
 					lVar5 = pUVar3.gameObject;
-					iVar1 = this.index;
-					iVar2 = this.max;
+					iVar1 = (int)(this.index);
+					iVar2 = (int)(this.max);
 					if (lVar5 != null) {
 						lVar5.SetActive(Cv.B(iVar1 != iVar2));
 						return;

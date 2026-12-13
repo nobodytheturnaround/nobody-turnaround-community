@@ -112,7 +112,7 @@ public class OnLineShopItem
 		{
 			// AUTOGEN OnLineShopItem.set_DisscountDays
 			this._disscountDays = value;
-			if (value == 0) {
+			if (Cv.Z(value)) {
 				this._discountRate = 100;
 			}
 			return;
@@ -139,7 +139,7 @@ public class OnLineShopItem
 			int iVar3 = default;
 			FrameWork.GameManager pFVar1 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
-			iVar3 = __this_00.GetRetailPrice(this.configid);
+			iVar3 = (int)(__this_00.GetRetailPrice(this.configid));
 			return iVar3;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -156,7 +156,7 @@ public class OnLineShopItem
 			int iVar3 = default;
 			FrameWork.GameManager pFVar1 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
-			iVar3 = __this_00.GetXiaoLiang(this.configid);
+			iVar3 = (int)(__this_00.GetXiaoLiang(this.configid));
 			return iVar3;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -173,7 +173,7 @@ public class OnLineShopItem
 			int iVar3 = default;
 			FrameWork.GameManager pFVar1 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
-			iVar3 = __this_00.GetRetailPrice(this.configid);
+			iVar3 = (int)(__this_00.GetRetailPrice(this.configid));
 			return iVar3;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
@@ -190,7 +190,7 @@ public class OnLineShopItem
 			int iVar3 = default;
 			FrameWork.GameManager pFVar1 = default;
 			pFVar1 = FrameWork.GameManager.Instance;
-			iVar3 = __this_00.GetItemCount(this.configid);
+			iVar3 = (int)(__this_00.GetItemCount(this.configid));
 			return iVar3;
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN

@@ -32,12 +32,12 @@ public class ClockText : MonoBehaviour
 		double dVar3 = default;
 		int time = default;
 		action = this.action;
-		time = this.duration;
+		time = (int)(this.duration);
 		bVar1 = Cv.B(this.availableFirstTime);
 		bVar1 = Cv.B(CUtils.IsActionAvailable(action, time, bVar1));
 		if (!Cv.B(bVar1)) {
-			dVar2 = CUtils.GetCurrentTime();
-			dVar3 = CUtils.GetActionTime(this.action);
+			dVar2 = (double)(CUtils.GetCurrentTime());
+			dVar3 = (double)(CUtils.GetActionTime(this.action));
 			this.remainingTime = this.duration - ((int)(dVar2 - dVar3));
 			this.UpdateText();
 		}

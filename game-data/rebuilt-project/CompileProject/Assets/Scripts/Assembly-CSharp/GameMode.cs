@@ -56,7 +56,7 @@ public class GameMode : MonoBehaviour
 	{
 		// AUTOGEN GameMode.IsClassicMode
 		int iVar1 = default;
-		iVar1 = Superpow.Utils.GetGameMode();
+		iVar1 = (int)(Superpow.Utils.GetGameMode());
 		return iVar1 == GameMode.CLASSIC_MODE;
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN

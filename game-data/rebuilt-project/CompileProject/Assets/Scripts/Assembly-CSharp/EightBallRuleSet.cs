@@ -41,6 +41,13 @@ public class EightBallRuleSet : ShotResultController
 
 	internal void ParseShotResults()
 	{
+		// AUTOGEN EightBallRuleSet.ParseShotResults
+		if ((long)TurnController.gameMode == 2) {
+			this.ParseShotFreeTable();
+			return;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ParseShotFreeTable()
