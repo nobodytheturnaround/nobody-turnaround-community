@@ -1,0 +1,137 @@
+﻿using UnityEngine;
+
+public class RZOperationTips : MonoBehaviour
+{
+	[SerializeField]
+	internal GameObject PickObj;
+
+	[SerializeField]
+	internal GameObject PutObj;
+
+	[SerializeField]
+	internal GameObject RotateObj;
+
+	[SerializeField]
+	internal GameObject BlankObj;
+
+	public bool isRotate;
+
+	public bool isPick;
+
+	public bool isPut;
+
+	public bool isPutTwo;
+
+	public void Init()
+	{
+		// AUTOGEN RZOperationTips.Init
+		GameObject lVar2 = default;
+		lVar2 = this.gameObject;
+		lVar2.SetActive(true);
+		this.isPick = false;
+		this.isPut = false;
+		this.isRotate = false;
+		this.isPutTwo = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void ShowTargetAnimator(Transform target)
+	{
+	}
+
+	public void ShowPickTip()
+	{
+		// AUTOGEN RZOperationTips.ShowPickTip
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.Transform target = default;
+		if (this.isPick != false) {
+			return;
+		}
+		pUVar1 = this.PickObj;
+		this.isPick = true;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(true);
+			pUVar1 = this.PickObj;
+			if (pUVar1 != null) {
+				target = pUVar1.transform;
+				this.ShowTargetAnimator(target);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void HidePickTip()
+	{
+		// AUTOGEN RZOperationTips.HidePickTip
+		UnityEngine.GameObject pUVar1 = default;
+		if (this.isPick == false) {
+			return;
+		}
+		pUVar1 = this.PickObj;
+		this.isPick = false;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	public void ShowPutTip()
+	{
+	}
+
+	public void HidePutTip()
+	{
+		// AUTOGEN RZOperationTips.HidePutTip
+		UnityEngine.GameObject pUVar1 = default;
+		if (this.isPut == false) {
+			return;
+		}
+		pUVar1 = this.PutObj;
+		this.isPut = false;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	public void ShowRotateTip()
+	{
+		// AUTOGEN RZOperationTips.ShowRotateTip
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.Transform target = default;
+		if (this.isRotate != false) {
+			return;
+		}
+		pUVar1 = this.RotateObj;
+		this.isRotate = true;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(true);
+			pUVar1 = this.RotateObj;
+			if (pUVar1 != null) {
+				target = pUVar1.transform;
+				this.ShowTargetAnimator(target);
+				this.HidePickTip();
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void HideRotateTip()
+	{
+		// AUTOGEN RZOperationTips.HideRotateTip
+		UnityEngine.GameObject pUVar1 = default;
+		if (this.isRotate == false) {
+			return;
+		}
+		pUVar1 = this.RotateObj;
+		this.isRotate = false;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	public RZOperationTips()
+	{
+	}
+}

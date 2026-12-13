@@ -1,0 +1,107 @@
+// ==== DialogTriggerAnim$$Start @ 181d71cd0   [residue 2]
+void DialogTriggerAnim__Start(DialogTriggerAnim_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  intptr_t *piVar2;
+  char cVar3;
+  FrameWork_MessageCallback_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Equality(pFVar1,0,0);
+  if (cVar3 != '\0') {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pCallback = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar2 = Method_DialogTriggerAnim_TriggerAnim__;
+    (pCallback->fields).super.super.method_ptr = *Method_DialogTriggerAnim_TriggerAnim__;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__AddHandler(__this_00,0x1394,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== DialogTriggerAnim$$TriggerAnim @ 181d71de0   [residue 1]
+void DialogTriggerAnim__TriggerAnim
+               (DialogTriggerAnim_o *__this,System_Object_array *pars,MethodInfo *method)
+
+{
+  Il2CppObject *pIVar1;
+  longlong lVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  Il2CppObject *pIVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (pars != (System_Object_array *)0x0) {
+    pIVar1 = pars->m_Items[0];
+    pIVar5 = (Il2CppObject *)0x0;
+    if ((pIVar1 != (Il2CppObject *)0x0) && (pIVar1->klass == (Il2CppClass *)string_TypeInfo)) {
+      pIVar5 = pIVar1;
+    }
+    lVar2 = UnityEngine_Component__GetComponent<Renderer>
+                      (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+    if (lVar2 != 0) {
+      (*DAT_1826d1dc0)(lVar2,pIVar5);
+      return;
+    }
+  }
+}
+
+
+// ==== DialogTriggerAnim$$OnDestroy @ 181d71f00   [residue 2]
+void DialogTriggerAnim__OnDestroy(DialogTriggerAnim_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  intptr_t *piVar2;
+  char cVar3;
+  FrameWork_MessageCallback_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Equality(pFVar1,0,0);
+  if (cVar3 != '\0') {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pCallback = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar2 = Method_DialogTriggerAnim_TriggerAnim__;
+    (pCallback->fields).super.super.method_ptr = *Method_DialogTriggerAnim_TriggerAnim__;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__RemoveHandler(__this_00,0x1394,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826d1dc0": "UnityEngine.Animator::SetTriggerString(System.String)"}

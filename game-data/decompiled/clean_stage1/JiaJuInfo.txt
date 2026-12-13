@@ -1,0 +1,19 @@
+// ==== JiaJuInfo$$get_config @ 18094cfa0   [residue 0]
+ItemJiaDianConfig_o * JiaJuInfo__get_config(JiaJuInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemJiaDianConfig_o *pIVar2;
+
+  if ((__this->fields)._config == (ItemJiaDianConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetJiaDianConfig
+                       (__this_00,(__this->fields).Id,(MethodInfo *)0x0);
+    (__this->fields)._config = pIVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ICALLS {}

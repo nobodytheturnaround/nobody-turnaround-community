@@ -1,0 +1,255 @@
+// ==== AirPlaneEnemy$$get_Speed @ 180554a90   [residue 1]
+float AirPlaneEnemy__get_Speed(AirPlaneEnemy_o *__this,MethodInfo *method)
+
+{
+  AirPlaneGameManager_o *pAVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+  return (float)(pAVar1->fields).curLevel * (__this->fields).speed * DAT_182365d50 +
+         (__this->fields).speed;
+}
+
+
+// ==== AirPlaneEnemy$$Start @ 180554b30   [residue 3]
+void AirPlaneEnemy__Start(AirPlaneEnemy_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_UI_Image_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  float fVar5;
+
+  (__this->fields)._hpOri = (__this->fields).hp;
+  pUVar2 = (__this->fields).SR;
+  (__this->fields)._spOri = (pUVar2->fields).m_Sprite;
+  fVar1 = (__this->fields).speed;
+  fVar5 = (float)(*DAT_1826ce7a8)(DAT_182365ef0,DAT_182365f7c);
+  (__this->fields).speed = fVar5 * fVar1;
+  return;
+}
+
+
+// ==== AirPlaneEnemy$$Update @ 180554bd0   [residue 13]
+void AirPlaneEnemy__Update(AirPlaneEnemy_o *__this,MethodInfo *method)
+
+{
+  AirPlaneGameManager_o *pAVar1;
+  UnityEngine_Sprite_array *pUVar2;
+  UnityEngine_UI_Image_o *pUVar3;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 *puVar6;
+  undefined8 uVar7;
+  uint uVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  undefined8 local_78;
+  float local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+
+  lVar5 = (*DAT_1826cdc30)(__this);
+  if ((((UnityEngine_Vector3_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Vector3_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  puVar6 = (undefined8 *)UnityEngine_Vector3__get_down(&local_68,0);
+  local_78 = *puVar6;
+  local_70 = *(float *)(puVar6 + 1);
+  pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+  if (pAVar1 != (AirPlaneGameManager_o *)0x0) {
+    fVar10 = (float)(pAVar1->fields).curLevel * (__this->fields).speed * DAT_182365d50 +
+             (__this->fields).speed;
+    fVar11 = (float)local_78 * fVar10;
+    fVar12 = local_78._4_4_ * fVar10;
+    fVar10 = local_70 * fVar10;
+    fVar9 = (float)(*DAT_1826cb4a8)();
+    if (lVar5 != 0) {
+      local_78 = CONCAT44(fVar9 * fVar12,fVar11 * fVar9);
+      local_70 = fVar9 * fVar10;
+      UnityEngine_Transform__Translate(lVar5,&local_78);
+      lVar5 = (*DAT_1826cdc30)(__this);
+      if (lVar5 != 0) {
+        local_78 = 0;
+        local_70 = 0.0;
+        (*DAT_1826cb250)(lVar5);
+        pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+        if (pAVar1 != (AirPlaneGameManager_o *)0x0) {
+          if (local_78._4_4_ < (float)(pAVar1->fields).destoryMin) {
+            AirPlaneEnemy__PushPool(__this,(MethodInfo *)0x0);
+          }
+          if ((__this->fields).isDead == false) {
+            return;
+          }
+          fVar10 = (__this->fields).timer;
+          fVar11 = (float)(*DAT_1826cb4a8)();
+          fVar11 = fVar11 + fVar10;
+          (__this->fields).timer = fVar11;
+          pUVar2 = (__this->fields).sprites;
+          if (pUVar2 != (UnityEngine_Sprite_array *)0x0) {
+            uVar8 = (int)(fVar11 / (DAT_182365f50 / (float)(__this->fields).fps)) %
+                    (int)pUVar2->max_length;
+            pUVar3 = (__this->fields).SR;
+            if (pUVar3 != (UnityEngine_UI_Image_o *)0x0) {
+              UnityEngine_UI_Image__set_sprite(pUVar3);
+              pUVar2 = (__this->fields).sprites;
+              if (pUVar2 != (UnityEngine_Sprite_array *)0x0) {
+                if (uVar8 != (int)pUVar2->max_length - 1U) {
+                  return;
+                }
+                if ((__this->fields).type == 2) {
+                  pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+                  if (pAVar1 == (AirPlaneGameManager_o *)0x0) goto LAB_180554fe3;
+                  AirPlaneGameManager__set_Score
+                            (pAVar1,(pAVar1->fields)._score + 1,(MethodInfo *)0x0);
+                }
+                if ((__this->fields).type == 3) {
+                  pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+                  if (pAVar1 == (AirPlaneGameManager_o *)0x0) goto LAB_180554fe3;
+                  AirPlaneGameManager__set_Score
+                            (pAVar1,(pAVar1->fields)._score + 2,(MethodInfo *)0x0);
+                }
+                if ((__this->fields).type == 4) {
+                  pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+                  if (pAVar1 == (AirPlaneGameManager_o *)0x0) goto LAB_180554fe3;
+                  AirPlaneGameManager__set_Score
+                            (pAVar1,(pAVar1->fields)._score + 5,(MethodInfo *)0x0);
+                }
+                AirPlaneEnemy__PushPool(__this,(MethodInfo *)0x0);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180554fe3:
+}
+
+
+// ==== AirPlaneEnemy$$BeHit @ 180555060   [residue 1]
+void AirPlaneEnemy__BeHit(AirPlaneEnemy_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  UnityEngine_AudioClip_o *pUVar3;
+  FrameWork_GameManager_o *pFVar4;
+  FrameWork_AudioManager_o *__this_00;
+  char cVar5;
+
+  piVar1 = &(__this->fields).hp;
+  *piVar1 = *piVar1 + -1;
+  iVar2 = (__this->fields).hp;
+  (__this->fields).isDead = iVar2 < 1;
+  if (iVar2 < 1) {
+    pUVar3 = (__this->fields).auClip;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar5 = UnityEngine_Object__op_Inequality(pUVar3,0);
+    if (cVar5 != '\0') {
+      pFVar4 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      FrameWork_AudioManager__PlaySound(__this_00,(__this->fields).auClip,(MethodInfo *)0x0);
+    }
+  }
+  return;
+}
+
+
+// ==== AirPlaneEnemy$$PushPool @ 180555150   [residue 1]
+void AirPlaneEnemy__PushPool(AirPlaneEnemy_o *__this,MethodInfo *method)
+
+{
+  int32_t type;
+  UnityEngine_UI_Image_o *pUVar1;
+  AirPlaneGameManager_o *pAVar2;
+  AirPlanePool_o *__this_00;
+  code *pcVar3;
+  UnityEngine_GameObject_o *obj;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isDead = false;
+  (__this->fields).timer = 0.0;
+  (__this->fields).hp = (__this->fields)._hpOri;
+  pUVar1 = (__this->fields).SR;
+  if (pUVar1 != (UnityEngine_UI_Image_o *)0x0) {
+    UnityEngine_UI_Image__set_sprite(pUVar1,(__this->fields)._spOri,0);
+    pAVar2 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+    if (pAVar2 != (AirPlaneGameManager_o *)0x0) {
+      __this_00 = (pAVar2->fields).pool;
+      type = (__this->fields).type;
+      obj = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+      if (__this_00 != (AirPlanePool_o *)0x0) {
+        AirPlanePool__Push(__this_00,type,obj,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== AirPlaneEnemy$$OnTriggerEnter2D @ 180555270   [residue 1]
+void AirPlaneEnemy__OnTriggerEnter2D
+               (AirPlaneEnemy_o *__this,UnityEngine_Collider2D_o *other,MethodInfo *method)
+
+{
+  AirPlaneGameManager_o *pAVar1;
+  char cVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_res20;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res20 = 0;
+  pAVar1 = AirPlaneGameManager_TypeInfo->static_fields->Instance;
+  if (pAVar1 != (AirPlaneGameManager_o *)0x0) {
+    if ((pAVar1->fields).gameState != 0) {
+      return;
+    }
+    if (other != (UnityEngine_Collider2D_o *)0x0) {
+      lVar4 = (*DAT_1826cda70)(other);
+      if (lVar4 != 0) {
+        cVar2 = UnityEngine_GameObject__TryGetComponent<object>
+                          (lVar4,&local_res20,
+                           Method_UnityEngine_GameObject_TryGetComponent<AirPlaneSeniorTrigger>__);
+        if (cVar2 == '\0') {
+          return;
+        }
+        (__this->fields).isDead = true;
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== AirPlaneEnemy$$.ctor @ 180555380   [residue 0]
+void AirPlaneEnemy___ctor(AirPlaneEnemy_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).type = 2;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826ce7a8": "UnityEngine.Random::Range(System.Single,System.Single)", "1826cdc30": "UnityEngine.Component::get_transform()", "1826cb4a8": "UnityEngine.Time::get_deltaTime()", "1826cda70": "UnityEngine.Component::get_gameObject()"}

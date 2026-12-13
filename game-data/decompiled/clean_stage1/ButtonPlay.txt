@@ -1,0 +1,18 @@
+// ==== ButtonPlay$$OnButtonClick @ 180876290   [residue 1]
+void ButtonPlay__OnButtonClick(ButtonPlay_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) == 0) || ((CUtils_TypeInfo->_2).cctor_finished != 0)) {
+    return;
+  }
+  FUN_180125050();
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,2587 @@
+// ==== SurfTheInternet.<NewApp>d__71$$MoveNext @ 180019a90   [residue 1]
+void SurfTheInternet_<NewApp>d__71__MoveNext
+               (SurfTheInternet__NewApp_d__71_o *__this,MethodInfo *method)
+
+{
+  FUN_1807f4080(&(__this->fields).__t__builder.fields.m_coreState);
+  return;
+}
+
+
+// ==== SurfTheInternet.<ShowNewTipPanel>d__57$$MoveNext @ 180019aa0   [residue 1]
+void SurfTheInternet_<ShowNewTipPanel>d__57__MoveNext
+               (SurfTheInternet__ShowNewTipPanel_d__57_o *__this,MethodInfo *method)
+
+{
+  FUN_1807f4300(&(__this->fields).__t__builder.fields.m_coreState);
+  return;
+}
+
+
+// ==== SurfTheInternet$$get_Money @ 18047a150   [residue 1]
+float SurfTheInternet__get_Money(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  return ((float)(__this->fields).unitMoney / DAT_1823666b0) * (float)(__this->fields).nowTime;
+}
+
+
+// ==== SurfTheInternet$$HidePanel @ 18047a180   [residue 0]
+void SurfTheInternet__HidePanel(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,0x79,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$OnWillShowPanel @ 18047a230   [residue 0]
+void SurfTheInternet__OnWillShowPanel(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__set_EnvirSwitch(__this_00,false,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$ShowNewTipPanel @ 18047a2d0   [residue 5]
+void SurfTheInternet__ShowNewTipPanel(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  SurfTheInternet_o *local_20;
+  undefined8 local_18;
+
+  local_44 = 0;
+  local_18 = 0;
+  local_20 = __this;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_18047a38b;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_18047a38b:
+  uStack_60 = 0;
+  uStack_58 = 0;
+  uStack_50 = 0;
+  local_68._0_4_ = SUB84(plVar2,0);
+  local_68._4_4_ = (undefined4)((ulonglong)plVar2 >> 0x20);
+  local_40 = (undefined4)local_68;
+  uStack_3c = local_68._4_4_;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  local_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  local_48 = 0xffffffff;
+  local_68 = plVar2;
+  FUN_181ca0f30(&local_68,&local_48,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<SurfTheInternet_<ShowNewTipPanel>d__57>__
+               );
+  return;
+}
+
+
+// ==== SurfTheInternet$$ShowPanel @ 18047a3f0   [residue 64]
+void SurfTheInternet__ShowPanel
+               (SurfTheInternet_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  int iVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_PlayerManager_o *pFVar3;
+  EmotionSystem_o *pEVar4;
+  EveryFunWorkInfo_array *pEVar5;
+  EveryFunWorkInfo_o *pEVar6;
+  FrameWork_MessageManager_o *__this_00;
+  PlayerDataSystem_o *pPVar7;
+  PlayerDataModel_o *pPVar8;
+  PlayerConf_o *pPVar9;
+  UnityEngine_UI_Image_o *pUVar10;
+  UnityEngine_Sprite_array *pUVar11;
+  UnityEngine_Transform_o *pUVar12;
+  UnityEngine_UI_Button_o *pUVar13;
+  Il2CppClass *pIVar14;
+  Il2CppClass *pIVar15;
+  void *pvVar16;
+  FrameWork_CoroutineManager_o *__this_01;
+  intptr_t *piVar17;
+  char cVar18;
+  System_ValueTuple_bool__bool__o SVar19;
+  uint uVar20;
+  int32_t iVar21;
+  System_Object_array *pSVar22;
+  Il2CppObject *pIVar23;
+  longlong lVar24;
+  undefined8 uVar25;
+  longlong *plVar26;
+  undefined8 uVar27;
+  undefined8 uVar28;
+  code *pcVar29;
+  System_DateTime_Fields SVar30;
+  System_String_o *pSVar31;
+  System_Action_o *pCallback;
+  UnityEngine_Transform_array *pUVar32;
+  System_String_o *pSVar33;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar34;
+  undefined8 *puVar35;
+  int32_t iVar36;
+  Il2CppObject *pIVar37;
+  System_DateTime_Fields local_res10;
+  undefined8 local_a8;
+  undefined8 uStack_a0;
+  undefined8 uStack_98;
+  undefined8 uStack_90;
+  undefined4 local_88;
+  undefined4 uStack_84;
+  undefined4 uStack_80;
+  undefined4 uStack_7c;
+  undefined4 local_78;
+  undefined4 uStack_74;
+  undefined4 uStack_70;
+  undefined4 uStack_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 local_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  SurfTheInternet_o *local_40;
+  undefined8 local_38;
+
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+      (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0)) &&
+     (pEVar4 = (pFVar3->fields).emotionSystem, pEVar4 != (EmotionSystem_o *)0x0)) {
+    SVar19 = EmotionSystem__JudgeIsDayFunWork(pEVar4,8,(MethodInfo *)0x0);
+    if ((SVar19.fields.Item1 != false) && (SVar19.fields.Item2 == false)) {
+      if ((((OptionValue_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((OptionValue_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050(OptionValue_TypeInfo);
+      }
+      iVar36 = OptionValue_TypeInfo->static_fields->EveryFunWorkAddEmotionValue;
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+          (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 == (FrameWork_PlayerManager_o *)0x0))
+         || (pEVar4 = (pFVar3->fields).emotionSystem, pEVar4 == (EmotionSystem_o *)0x0))
+      goto LAB_18047b37d;
+      uVar20 = 0;
+      do {
+        pEVar5 = (pEVar4->fields).EveryFunWork;
+        pEVar6 = pEVar5->m_Items[(int)uVar20];
+        if (pEVar6 == (EveryFunWorkInfo_o *)0x0) goto LAB_18047b37d;
+        if ((pEVar6->fields).workid == 8) {
+          (pEVar6->fields).isfinish = true;
+        }
+        uVar20 = uVar20 + 1;
+      } while ((int)uVar20 < 2);
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar2 == (FrameWork_GameManager_o *)0x0) goto LAB_18047b37d;
+      __this_00 = (pFVar2->fields).m_MessageManager;
+      pSVar22 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+      local_res10.dateData._0_4_ = 2;
+      pIVar23 = (Il2CppObject *)FUN_18011de60(PlayerAttribute_TypeInfo,&local_res10);
+      pSVar22->m_Items[0] = pIVar23;
+      uVar25 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+      pIVar23 = (Il2CppObject *)System_Number__FormatInt32(iVar36,0,uVar25);
+      pSVar22->m_Items[1] = pIVar23;
+      if (__this_00 == (FrameWork_MessageManager_o *)0x0) goto LAB_18047b37d;
+      FrameWork_MessageManager__DelayDispatchMessage(__this_00,0xbb9,pSVar22,(MethodInfo *)0x0);
+    }
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+         (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0)) &&
+        (pPVar7 = (pFVar3->fields).GetPlayerDataSystem, pPVar7 != (PlayerDataSystem_o *)0x0)) &&
+       (pPVar8 = (pPVar7->fields).model, pPVar8 != (PlayerDataModel_o *)0x0)) {
+      if ((pPVar8->fields).isFinancialNews != false) {
+        local_64 = 0;
+        local_38 = 0;
+        local_40 = __this;
+        lVar24 = System_Threading_Thread__get_CurrentThread(0);
+        if (((*(longlong *)(lVar24 + 0x40) != 0) &&
+            (plVar26 = *(longlong **)(*(longlong *)(lVar24 + 0x40) + 0x18),
+            plVar26 != (longlong *)0x0)) ||
+           (plVar26 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0),
+           plVar26 != (longlong *)0x0)) {
+          (**(code **)(*plVar26 + 400))(plVar26,*(undefined8 *)(*plVar26 + 0x198));
+        }
+        uStack_a0 = 0;
+        uStack_98 = 0;
+        uStack_90 = 0;
+        local_a8._0_4_ = SUB84(plVar26,0);
+        local_a8._4_4_ = (undefined4)((ulonglong)plVar26 >> 0x20);
+        local_60 = (undefined4)local_a8;
+        uStack_5c = local_a8._4_4_;
+        uStack_58 = 0;
+        uStack_54 = 0;
+        local_50 = 0;
+        uStack_4c = 0;
+        uStack_48 = 0;
+        uStack_44 = 0;
+        local_68 = 0xffffffff;
+        local_a8 = plVar26;
+        FUN_181ca0f30(&local_88,&local_68,
+                      Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<SurfTheInternet_<ShowNewTipPanel>d__57>__
+                     );
+        pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+            (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 == (FrameWork_PlayerManager_o *)0x0))
+           || ((pPVar7 = (pFVar3->fields).GetPlayerDataSystem, pPVar7 == (PlayerDataSystem_o *)0x0
+               || (pPVar8 = (pPVar7->fields).model, pPVar8 == (PlayerDataModel_o *)0x0))))
+        goto LAB_18047b37d;
+        (pPVar8->fields).isFinancialNews = false;
+      }
+      local_res10.dateData = local_res10.dateData & 0xffffffff00000000;
+      (__this->fields).isWangBa = false;
+      iVar36 = 0;
+      if ((objs != (System_Object_array *)0x0) && (objs->max_length != 0)) {
+        pIVar23 = objs->m_Items[0];
+        if (pIVar23 == (Il2CppObject *)0x0) goto LAB_18047b37d;
+        uVar25 = (*pIVar23->klass->vtable[3].methodPtr)(pIVar23,pIVar23->klass->vtable[3].method);
+        uVar27 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+        cVar18 = System_Number__TryParseInt32(uVar25,7,uVar27,&local_res10,0);
+        iVar36 = (int32_t)local_res10.dateData;
+        if ((cVar18 != '\0') &&
+           ((__this->fields).isWangBa = true, (int32_t)local_res10.dateData < 0)) {
+          iVar36 = 0;
+        }
+      }
+      SurfTheInternet__InitOtherBtn(__this,(MethodInfo *)0x0);
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+          (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0))
+         && (pPVar9 = (pFVar3->fields).PlayerConf, pPVar9 != (PlayerConf_o *)0x0)) {
+        local_res10.dateData = (pPVar9->fields).NowTime.fields.dateData;
+        iVar21 = FUN_18149a4a0(&local_res10,2);
+        (__this->fields).month = iVar21;
+        iVar21 = FUN_18149a4a0(&local_res10,3);
+        (__this->fields).day = iVar21;
+        pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+            (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0))
+           && (pPVar9 = (pFVar3->fields).PlayerConf, pPVar9 != (PlayerConf_o *)0x0)) {
+          iVar21 = (pPVar9->fields).hour;
+          (__this->fields).hh = iVar21;
+          pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+              (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0
+              )) && (pPVar9 = (pFVar3->fields).PlayerConf, pPVar9 != (PlayerConf_o *)0x0)) {
+            iVar1 = (pPVar9->fields).Seconds;
+            (__this->fields).ss = iVar1;
+            (__this->fields).mm = (iVar1 % 0xe10) / 0x3c;
+            local_res10.dateData._0_4_ = iVar21;
+            uVar27 = FUN_18011de60(int_TypeInfo,&local_res10);
+            local_res10.dateData._0_4_ = (__this->fields).mm;
+            uVar28 = FUN_18011de60(int_TypeInfo,&local_res10);
+            local_res10.dateData._0_4_ = iVar36;
+            FUN_18011de60(int_TypeInfo,&local_res10);
+            uVar25 = STR_ShowPanel____0___1________2__2722570;
+            local_a8 = (longlong *)0x0;
+            uStack_a0 = 0;
+            uStack_98 = 0;
+            uStack_90 = 0;
+            FUN_181695030(&local_a8,uVar27,uVar28);
+            local_88 = (undefined4)local_a8;
+            uStack_84 = local_a8._4_4_;
+            uStack_80 = (undefined4)uStack_a0;
+            uStack_7c = uStack_a0._4_4_;
+            local_78 = (undefined4)uStack_98;
+            uStack_74 = uStack_98._4_4_;
+            uStack_70 = (undefined4)uStack_90;
+            uStack_6c = uStack_90._4_4_;
+            uVar25 = System_String__FormatHelper(0,uVar25);
+            if ((((UnityEngine_Debug_TypeInfo->_2).bitflags2 & 2) != 0) &&
+               ((UnityEngine_Debug_TypeInfo->_2).cctor_finished == 0)) {
+              FUN_180125050();
+            }
+            UnityEngine_Debug__Log(uVar25,0);
+            pUVar10 = (__this->fields).bg;
+            pUVar11 = (__this->fields).bgArr;
+            if ((__this->fields).isWangBa == false) {
+              if (pUVar11 != (UnityEngine_Sprite_array *)0x0) {
+                if (pUVar10 != (UnityEngine_UI_Image_o *)0x0) {
+                  UnityEngine_UI_Image__set_sprite();
+                  SurfTheInternet__RefreshTime(__this,(MethodInfo *)0x0);
+                  uVar20 = 0;
+                  pUVar32 = (__this->fields).wangbaTrans;
+                  if (pUVar32 != (UnityEngine_Transform_array *)0x0) {
+                    do {
+                      if ((int)pUVar32->max_length <= (int)uVar20) {
+                        uVar20 = 0;
+                        pUVar32 = (__this->fields).jialiTrans;
+                        if (pUVar32 != (UnityEngine_Transform_array *)0x0) goto LAB_18047ab70;
+                        break;
+                      }
+                      pUVar12 = pUVar32->m_Items[(int)uVar20];
+                      if (pUVar12 == (UnityEngine_Transform_o *)0x0) break;
+                      lVar24 = (*DAT_1826cda70)(pUVar12);
+                      if (lVar24 == 0) break;
+                      (*DAT_1826ccce0)(lVar24,0);
+                      uVar20 = uVar20 + 1;
+                      pUVar32 = (__this->fields).wangbaTrans;
+                    } while (pUVar32 != (UnityEngine_Transform_array *)0x0);
+                  }
+                }
+              }
+            }
+            else if (pUVar11 != (UnityEngine_Sprite_array *)0x0) {
+              if (pUVar10 != (UnityEngine_UI_Image_o *)0x0) {
+                UnityEngine_UI_Image__set_sprite(pUVar10,pUVar11->m_Items[0],0);
+                (__this->fields).nowTime = iVar36;
+                (__this->fields).isBtn = false;
+                SurfTheInternet__RefreshTime(__this,(MethodInfo *)0x0);
+                pUVar12 = (__this->fields).zdPanel;
+                if (pUVar12 != (UnityEngine_Transform_o *)0x0) {
+                  lVar24 = (*DAT_1826cda70)(pUVar12);
+                  if (lVar24 != 0) {
+                    (*DAT_1826ccce0)(lVar24,1);
+                    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                    if (pFVar2 != (FrameWork_GameManager_o *)0x0) {
+                      __this_01 = (pFVar2->fields).m_CoroutineManager;
+                      pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+                      piVar17 = Method_SurfTheInternet_<JudgeTimeOver>b__64_0__;
+                      (pCallback->fields).super.super.method_ptr =
+                           *Method_SurfTheInternet_<JudgeTimeOver>b__64_0__;
+                      (pCallback->fields).super.super.method = (intptr_t)piVar17;
+                      (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+                      if (__this_01 != (FrameWork_CoroutineManager_o *)0x0) {
+                        FrameWork_CoroutineManager__CallDelay
+                                  (__this_01,DAT_182365dcc,pCallback,(MethodInfo *)0x0);
+                        uVar20 = 0;
+                        pUVar32 = (__this->fields).jialiTrans;
+                        if (pUVar32 != (UnityEngine_Transform_array *)0x0) {
+                          do {
+                            if ((int)pUVar32->max_length <= (int)uVar20) {
+                              uVar20 = 0;
+                              pUVar32 = (__this->fields).wangbaTrans;
+                              if (pUVar32 != (UnityEngine_Transform_array *)0x0) goto LAB_18047b080;
+                              break;
+                            }
+                            pUVar12 = pUVar32->m_Items[(int)uVar20];
+                            if (pUVar12 == (UnityEngine_Transform_o *)0x0) break;
+                            lVar24 = (*DAT_1826cda70)(pUVar12);
+                            if (lVar24 == 0) break;
+                            (*DAT_1826ccce0)(lVar24,0);
+                            uVar20 = uVar20 + 1;
+                            pUVar32 = (__this->fields).jialiTrans;
+                          } while (pUVar32 != (UnityEngine_Transform_array *)0x0);
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  goto LAB_18047b37d;
+  while( true ) {
+    pUVar12 = pUVar32->m_Items[(int)uVar20];
+    if (pUVar12 == (UnityEngine_Transform_o *)0x0) break;
+    lVar24 = (*DAT_1826cda70)(pUVar12);
+    if (lVar24 == 0) break;
+    (*DAT_1826ccce0)(lVar24,1);
+    uVar20 = uVar20 + 1;
+    pUVar32 = (__this->fields).jialiTrans;
+    if (pUVar32 == (UnityEngine_Transform_array *)0x0) break;
+LAB_18047ab70:
+    if ((int)pUVar32->max_length <= (int)uVar20) {
+      pUVar13 = (__this->fields).ExitBtn;
+      if (pUVar13 != (UnityEngine_UI_Button_o *)0x0) {
+        lVar24 = (*DAT_1826cdc30)(pUVar13);
+        if (lVar24 != 0) {
+          lVar24 = (*DAT_1826cac48)(lVar24,0);
+          if (lVar24 != 0) {
+            plVar26 = (longlong *)
+                      UnityEngine_Component__GetComponent<Renderer>
+                                (lVar24,Method_UnityEngine_Component_GetComponent<Text>__);
+            if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+               ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+              FUN_180125050();
+            }
+            SVar30.dateData = (uint64_t)LanguageTools__get_Inst((MethodInfo *)0x0);
+            local_res10.dateData = SVar30.dateData;
+            pSVar22 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+            pIVar23 = STR____2722580;
+            if (pSVar22 != (System_Object_array *)0x0) {
+              if (STR____2722580 != (Il2CppObject *)0x0) {
+                pIVar14 = (((pSVar22->obj).klass)->_1).element_class;
+                pIVar15 = STR____2722580->klass;
+                cVar18 = FUN_180110520(pIVar14,pIVar15);
+                if (cVar18 == '\0') {
+                  if (((pIVar15->_2).bitflags2 & 8) == 0) {
+LAB_18047b4a3:
+                    uVar25 = FUN_18015bd40();
+                  }
+                  if ((((((pIVar14->_2).flags & 0x20) == 0) &&
+                       (cVar18 = *(char *)((longlong)&(pIVar14->_1).byval_arg.bits + 2),
+                       cVar18 != '\x13')) && (cVar18 != '\x1e')) ||
+                     (((pvVar16 = (pIVar14->_1).interopData, pvVar16 == (void *)0x0 ||
+                       (*(longlong *)((longlong)pvVar16 + 0x28) == 0)) ||
+                      (lVar24 = FUN_180137c50(pIVar23), lVar24 == 0)))) {
+                    pIVar37 = (Il2CppObject *)0x0;
+                    if (pIVar14 == DAT_1826be1d8) {
+                      pIVar37 = pIVar23;
+                    }
+                    if (pIVar37 == (Il2CppObject *)0x0) goto LAB_18047b4a3;
+                  }
+                }
+                SVar30.dateData = local_res10.dateData;
+              }
+              pSVar22->m_Items[0] = STR____2722580;
+              if ((LanguageTools_o *)SVar30.dateData != (LanguageTools_o *)0x0) {
+                pSVar31 = LanguageTools__GetLanguage
+                                    ((LanguageTools_o *)SVar30.dateData,pSVar22,(MethodInfo *)0x0);
+                pSVar33 = STR__270fd88;
+                if (pSVar31 != (System_String_o *)0x0) {
+                  pSVar33 = pSVar31;
+                }
+                if (plVar26 != (longlong *)0x0) {
+                  (**(code **)(*plVar26 + 0x5e0))(plVar26,pSVar33,*(undefined8 *)(*plVar26 + 0x5e8))
+                  ;
+                  pUVar13 = (__this->fields).ExitBtn;
+                  if ((pUVar13 != (UnityEngine_UI_Button_o *)0x0) &&
+                     (pUVar34 = (pUVar13->fields).m_OnClick,
+                     pUVar34 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar34,0);
+                    pUVar13 = (__this->fields).ExitBtn;
+                    if (pUVar13 != (UnityEngine_UI_Button_o *)0x0) {
+                      pUVar34 = (pUVar13->fields).m_OnClick;
+                      lVar24 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                      puVar35 = Method_SurfTheInternet_<ShowPanel>b__59_1__;
+                      goto LAB_18047b32b;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      break;
+    }
+  }
+  goto LAB_18047b37d;
+  while( true ) {
+    pUVar12 = pUVar32->m_Items[(int)uVar20];
+    if (pUVar12 == (UnityEngine_Transform_o *)0x0) break;
+    lVar24 = (*DAT_1826cda70)(pUVar12);
+    if (lVar24 == 0) break;
+    (*DAT_1826ccce0)(lVar24,1);
+    uVar20 = uVar20 + 1;
+    pUVar32 = (__this->fields).wangbaTrans;
+    if (pUVar32 == (UnityEngine_Transform_array *)0x0) break;
+LAB_18047b080:
+    if ((int)pUVar32->max_length <= (int)uVar20) {
+      pUVar13 = (__this->fields).ExitBtn;
+      if (pUVar13 != (UnityEngine_UI_Button_o *)0x0) {
+        lVar24 = (*DAT_1826cdc30)(pUVar13);
+        if (lVar24 != 0) {
+          lVar24 = (*DAT_1826cac48)(lVar24,0);
+          if (lVar24 != 0) {
+            plVar26 = (longlong *)
+                      UnityEngine_Component__GetComponent<Renderer>
+                                (lVar24,Method_UnityEngine_Component_GetComponent<Text>__);
+            if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+               ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+              FUN_180125050();
+            }
+            SVar30.dateData = (uint64_t)LanguageTools__get_Inst((MethodInfo *)0x0);
+            local_res10.dateData = SVar30.dateData;
+            pSVar22 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+            pIVar23 = STR____2722580;
+            if (pSVar22 != (System_Object_array *)0x0) {
+              if (STR____2722580 != (Il2CppObject *)0x0) {
+                pIVar14 = (((pSVar22->obj).klass)->_1).element_class;
+                pIVar15 = STR____2722580->klass;
+                cVar18 = FUN_180110520(pIVar14,pIVar15);
+                if (cVar18 == '\0') {
+                  if (((pIVar15->_2).bitflags2 & 8) == 0) {
+LAB_18047b5ab:
+                    uVar25 = FUN_18015bd40();
+                  }
+                  if (((((((pIVar14->_2).flags & 0x20) == 0) &&
+                        (cVar18 = *(char *)((longlong)&(pIVar14->_1).byval_arg.bits + 2),
+                        cVar18 != '\x13')) && (cVar18 != '\x1e')) ||
+                      ((pvVar16 = (pIVar14->_1).interopData, pvVar16 == (void *)0x0 ||
+                       (*(longlong *)((longlong)pvVar16 + 0x28) == 0)))) ||
+                     (lVar24 = FUN_180137c50(pIVar23), lVar24 == 0)) {
+                    pIVar37 = (Il2CppObject *)0x0;
+                    if (pIVar14 == DAT_1826be1d8) {
+                      pIVar37 = pIVar23;
+                    }
+                    if (pIVar37 == (Il2CppObject *)0x0) goto LAB_18047b5ab;
+                  }
+                }
+                SVar30.dateData = local_res10.dateData;
+              }
+              pSVar22->m_Items[0] = STR____2722580;
+              if ((LanguageTools_o *)SVar30.dateData != (LanguageTools_o *)0x0) {
+                pSVar31 = LanguageTools__GetLanguage
+                                    ((LanguageTools_o *)SVar30.dateData,pSVar22,(MethodInfo *)0x0);
+                pSVar33 = STR__270fd88;
+                if (pSVar31 != (System_String_o *)0x0) {
+                  pSVar33 = pSVar31;
+                }
+                if (plVar26 != (longlong *)0x0) {
+                  (**(code **)(*plVar26 + 0x5e0))(plVar26,pSVar33,*(undefined8 *)(*plVar26 + 0x5e8))
+                  ;
+                  pUVar13 = (__this->fields).ExitBtn;
+                  if ((pUVar13 != (UnityEngine_UI_Button_o *)0x0) &&
+                     (pUVar34 = (pUVar13->fields).m_OnClick,
+                     pUVar34 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar34,0);
+                    pUVar13 = (__this->fields).ExitBtn;
+                    if (pUVar13 != (UnityEngine_UI_Button_o *)0x0) {
+                      pUVar34 = (pUVar13->fields).m_OnClick;
+                      lVar24 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                      puVar35 = Method_SurfTheInternet_<ShowPanel>b__59_0__;
+LAB_18047b32b:
+                      *(undefined8 *)(lVar24 + 0x10) = *puVar35;
+                      *(undefined8 **)(lVar24 + 0x28) = puVar35;
+                      *(SurfTheInternet_o **)(lVar24 + 0x20) = __this;
+                      if (pUVar34 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                        UnityEngine_Events_UnityEvent__AddListener(pUVar34,lVar24,0);
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      break;
+    }
+  }
+LAB_18047b37d:
+}
+
+
+// ==== SurfTheInternet$$Refresh @ 18047b5c0   [residue 4]
+void SurfTheInternet__Refresh(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar3;
+  code *pcVar4;
+  longlong lVar5;
+  System_Action_o *pCallback;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isBtn = false;
+  SurfTheInternet__RefreshTime(__this,(MethodInfo *)0x0);
+  pUVar1 = (__this->fields).zdPanel;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(pUVar1);
+    if (lVar5 != 0) {
+      (*DAT_1826ccce0)(lVar5,1);
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar2 != (FrameWork_GameManager_o *)0x0) {
+        __this_00 = (pFVar2->fields).m_CoroutineManager;
+        pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<JudgeTimeOver>b__64_0__;
+        (pCallback->fields).super.super.method_ptr =
+             *Method_SurfTheInternet_<JudgeTimeOver>b__64_0__;
+        (pCallback->fields).super.super.method = (intptr_t)piVar3;
+        (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+        if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+          FrameWork_CoroutineManager__CallDelay(__this_00,DAT_182365dcc,pCallback,(MethodInfo *)0x0)
+          ;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$RefreshTime @ 18047b740   [residue 7]
+void SurfTheInternet__RefreshTime(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  UnityEngine_UI_Text_o *pUVar2;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  longlong lVar3;
+  Il2CppObject *pIVar4;
+  System_String_o *pSVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  int32_t local_res8 [2];
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+
+  pUVar1 = (__this->fields).TimeText;
+  if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+  pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,3);
+  if (pars != (System_Object_array *)0x0) {
+    pars->m_Items[0] = STR__0___1___2706d98;
+    local_res8[0] = (__this->fields).month;
+    pIVar4 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res8);
+    pars->m_Items[1] = pIVar4;
+    local_res8[0] = (__this->fields).day;
+    pIVar4 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res8);
+    pars->m_Items[2] = pIVar4;
+    if (__this_00 != (LanguageTools_o *)0x0) {
+      pSVar5 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0);
+      local_res8[0] = (__this->fields).hh;
+      uVar6 = FUN_18011de60(int_TypeInfo,local_res8);
+      local_res8[0] = (__this->fields).mm;
+      uVar7 = FUN_18011de60(int_TypeInfo,local_res8);
+      uVar8 = STR__0___1_D2___2_D2__2721f08;
+      local_58 = 0;
+      uStack_50 = 0;
+      local_48 = 0;
+      uStack_40 = 0;
+      FUN_181695030(&local_58,pSVar5,uVar6,uVar7);
+      local_38 = (undefined4)local_58;
+      uStack_34 = local_58._4_4_;
+      uStack_30 = (undefined4)uStack_50;
+      uStack_2c = uStack_50._4_4_;
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      uVar8 = System_String__FormatHelper(0,uVar8,&local_38,0);
+      if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+        (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+                  (pUVar1,uVar8,(pUVar1->klass->vtable)._75_set_text.method);
+        pUVar1 = (__this->fields).daobanTimeText;
+        pUVar2 = (__this->fields).TimeText;
+        if ((pUVar2 != (UnityEngine_UI_Text_o *)0x0) &&
+           (uVar8 = (*(pUVar2->klass->vtable)._74_get_text.methodPtr)
+                              (pUVar2,(pUVar2->klass->vtable)._74_get_text.method),
+           pUVar1 != (UnityEngine_UI_Text_o *)0x0)) {
+          (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+                    (pUVar1,uVar8,(pUVar1->klass->vtable)._75_set_text.method);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$get_GetRemainingTime @ 18047ba50   [residue 0]
+bool SurfTheInternet__get_GetRemainingTime(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PlayerConf_o *pPVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  return (float)(__this->fields).unitMoney < (pPVar3->fields)._money;
+}
+
+
+// ==== SurfTheInternet$$JudgeTimeOver @ 18047bb00   [residue 4]
+void SurfTheInternet__JudgeTimeOver(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar3;
+  code *pcVar4;
+  longlong lVar5;
+  System_Action_o *pCallback;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).zdPanel;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(pUVar1);
+    if (lVar5 != 0) {
+      (*DAT_1826ccce0)(lVar5,1);
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar2 != (FrameWork_GameManager_o *)0x0) {
+        __this_00 = (pFVar2->fields).m_CoroutineManager;
+        pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<JudgeTimeOver>b__64_0__;
+        (pCallback->fields).super.super.method_ptr =
+             *Method_SurfTheInternet_<JudgeTimeOver>b__64_0__;
+        (pCallback->fields).super.super.method = (intptr_t)piVar3;
+        (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+        if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+          FrameWork_CoroutineManager__CallDelay(__this_00,DAT_182365dcc,pCallback,(MethodInfo *)0x0)
+          ;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$BtnDisabled @ 18047bc70   [residue 0]
+void SurfTheInternet__BtnDisabled
+               (SurfTheInternet_o *__this,UnityEngine_UI_Button_o *btn,bool _enable,
+               MethodInfo *method)
+
+{
+  UnityEngine_UI_Selectable__set_interactable(btn,_enable,0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$ShowPanel @ 18047bca0   [residue 6]
+void SurfTheInternet__ShowPanel
+               (SurfTheInternet_o *__this,UnityEngine_Transform_o *trans,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).showTrans;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar3 = (*DAT_1826cda70)(pUVar1);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,1);
+      if (trans != (UnityEngine_Transform_o *)0x0) {
+        pUVar1 = (__this->fields).showTrans;
+        (*DAT_1826cb658)(trans,pUVar1,1);
+        (*DAT_1826cb600)(trans);
+        lVar3 = (*DAT_1826cda70)(trans);
+        if (lVar3 != 0) {
+          (*DAT_1826ccce0)(lVar3,1);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$ThisHidePanel @ 18047beb0   [residue 7]
+void SurfTheInternet__ThisHidePanel
+               (SurfTheInternet_o *__this,UnityEngine_Transform_o *trans,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  char cVar2;
+  int iVar3;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  int iVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  iVar7 = 0;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(trans,0,0);
+  if (cVar2 == '\0') {
+    while (pUVar1 = (__this->fields).showTrans, pUVar1 != (UnityEngine_Transform_o *)0x0) {
+      iVar3 = (*DAT_1826ca918)(pUVar1);
+      if (iVar3 <= iVar7) {
+        return;
+      }
+      pUVar1 = (__this->fields).showTrans;
+      if (pUVar1 == (UnityEngine_Transform_o *)0x0) break;
+      lVar5 = (*DAT_1826cac48)(pUVar1);
+      if (lVar5 == 0) break;
+      lVar5 = (*DAT_1826cda70)(lVar5);
+      if (lVar5 == 0) break;
+      (*DAT_1826ccce0)(lVar5);
+      iVar7 = iVar7 + 1;
+    }
+  }
+  else if (trans != (UnityEngine_Transform_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(trans);
+    if (lVar5 != 0) {
+      (*DAT_1826ccce0)(lVar5,0);
+      return;
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$InitOtherBtn @ 18047c170   [residue 18]
+void SurfTheInternet__InitOtherBtn(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  UnityEngine_UI_Button_array *pUVar3;
+  undefined8 *puVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).DaobanIcon;
+  if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+     (pUVar2 = (pUVar1->fields).m_OnClick,
+     pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+    pUVar1 = (__this->fields).DaobanIcon;
+    if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+      pUVar2 = (pUVar1->fields).m_OnClick;
+      lVar5 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+      puVar4 = Method_SurfTheInternet_<InitOtherBtn>b__69_0__;
+      *(undefined8 *)(lVar5 + 0x10) = *Method_SurfTheInternet_<InitOtherBtn>b__69_0__;
+      *(undefined8 **)(lVar5 + 0x28) = puVar4;
+      *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+      if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar5,0);
+        pUVar3 = (__this->fields).gamesIcon;
+        if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+          if ((pUVar3->m_Items[0] != (UnityEngine_UI_Button_o *)0x0) &&
+             (pUVar2 = (pUVar3->m_Items[0]->fields).m_OnClick,
+             pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+            UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+            pUVar3 = (__this->fields).gamesIcon;
+            if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+              if (pUVar3->m_Items[0] != (UnityEngine_UI_Button_o *)0x0) {
+                pUVar2 = (pUVar3->m_Items[0]->fields).m_OnClick;
+                lVar5 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                puVar4 = Method_SurfTheInternet_<InitOtherBtn>b__69_1__;
+                *(undefined8 *)(lVar5 + 0x10) = *Method_SurfTheInternet_<InitOtherBtn>b__69_1__;
+                *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                  UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar5,0);
+                  pUVar3 = (__this->fields).gamesIcon;
+                  if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                    if ((pUVar3->m_Items[1] != (UnityEngine_UI_Button_o *)0x0) &&
+                       (pUVar2 = (pUVar3->m_Items[1]->fields).m_OnClick,
+                       pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                      UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+                      pUVar3 = (__this->fields).gamesIcon;
+                      if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                        if (pUVar3->m_Items[1] != (UnityEngine_UI_Button_o *)0x0) {
+                          pUVar2 = (pUVar3->m_Items[1]->fields).m_OnClick;
+                          lVar5 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                          puVar4 = Method_SurfTheInternet_<InitOtherBtn>b__69_2__;
+                          *(undefined8 *)(lVar5 + 0x10) =
+                               *Method_SurfTheInternet_<InitOtherBtn>b__69_2__;
+                          *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                          *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                          if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                            UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar5,0);
+                            pUVar3 = (__this->fields).gamesIcon;
+                            if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                              if ((pUVar3->m_Items[2] != (UnityEngine_UI_Button_o *)0x0) &&
+                                 (pUVar2 = (pUVar3->m_Items[2]->fields).m_OnClick,
+                                 pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                                UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+                                pUVar3 = (__this->fields).gamesIcon;
+                                if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                                  if (pUVar3->m_Items[2] != (UnityEngine_UI_Button_o *)0x0) {
+                                    pUVar2 = (pUVar3->m_Items[2]->fields).m_OnClick;
+                                    lVar5 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                                    puVar4 = Method_SurfTheInternet_<InitOtherBtn>b__69_3__;
+                                    *(undefined8 *)(lVar5 + 0x10) =
+                                         *Method_SurfTheInternet_<InitOtherBtn>b__69_3__;
+                                    *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                                    *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                                    if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                    {
+                                      UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar5,0);
+                                      pUVar3 = (__this->fields).gamesIcon;
+                                      if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                                        if ((pUVar3->m_Items[3] != (UnityEngine_UI_Button_o *)0x0)
+                                           && (pUVar2 = (pUVar3->m_Items[3]->fields).m_OnClick,
+                                              pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o
+                                                         *)0x0)) {
+                                          UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                    (pUVar2,0);
+                                          pUVar3 = (__this->fields).gamesIcon;
+                                          if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                                            if (pUVar3->m_Items[3] != (UnityEngine_UI_Button_o *)0x0
+                                               ) {
+                                              pUVar2 = (pUVar3->m_Items[3]->fields).m_OnClick;
+                                              lVar5 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                              puVar4 =
+                                              Method_SurfTheInternet_<InitOtherBtn>b__69_4__;
+                                              *(undefined8 *)(lVar5 + 0x10) =
+                                                   *Method_SurfTheInternet_<InitOtherBtn>b__69_4__;
+                                              *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                                              *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                                              if (pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                              {
+                                                UnityEngine_Events_UnityEvent__AddListener
+                                                          (pUVar2,lVar5,0);
+                                                pUVar3 = (__this->fields).gamesIcon;
+                                                if (pUVar3 != (UnityEngine_UI_Button_array *)0x0) {
+                                                  if ((pUVar3->m_Items[4] !=
+                                                       (UnityEngine_UI_Button_o *)0x0) &&
+                                                     (pUVar2 = (pUVar3->m_Items[4]->fields).
+                                                               m_OnClick,
+                                                     pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0))
+                                                  {
+
+                                                  UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                            (pUVar2,0);
+                                                  pUVar3 = (__this->fields).gamesIcon;
+                                                  if (pUVar3 != (UnityEngine_UI_Button_array *)0x0)
+                                                  {
+                                                    if (pUVar3->m_Items[4] !=
+                                                        (UnityEngine_UI_Button_o *)0x0) {
+                                                      pUVar2 = (pUVar3->m_Items[4]->fields).
+                                                               m_OnClick;
+                                                      lVar5 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                                  puVar4 =
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_5__;
+                                                  *(undefined8 *)(lVar5 + 0x10) =
+                                                       *
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_5__;
+                                                  *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                                                  *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                                                  if (pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                                  {
+                                                    UnityEngine_Events_UnityEvent__AddListener
+                                                              (pUVar2,lVar5,0);
+                                                    pUVar1 = (__this->fields).pcExitBtn;
+                                                    if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0)
+                                                       && (pUVar2 = (pUVar1->fields).m_OnClick,
+                                                          pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0))
+                                                  {
+
+                                                  UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                            (pUVar2,0);
+                                                  pUVar1 = (__this->fields).pcExitBtn;
+                                                  if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                                                    pUVar2 = (pUVar1->fields).m_OnClick;
+                                                    lVar5 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                                  puVar4 =
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_6__;
+                                                  *(undefined8 *)(lVar5 + 0x10) =
+                                                       *
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_6__;
+                                                  *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                                                  *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                                                  if (pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                                  {
+                                                    UnityEngine_Events_UnityEvent__AddListener
+                                                              (pUVar2,lVar5,0);
+                                                    pUVar1 = (__this->fields).videoExitBtn;
+                                                    if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0)
+                                                       && (pUVar2 = (pUVar1->fields).m_OnClick,
+                                                          pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0))
+                                                  {
+
+                                                  UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                            (pUVar2,0);
+                                                  pUVar1 = (__this->fields).videoExitBtn;
+                                                  if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                                                    pUVar2 = (pUVar1->fields).m_OnClick;
+                                                    lVar5 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                                  puVar4 =
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_7__;
+                                                  *(undefined8 *)(lVar5 + 0x10) =
+                                                       *
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_7__;
+                                                  *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                                                  *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                                                  if (pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                                  {
+                                                    UnityEngine_Events_UnityEvent__AddListener
+                                                              (pUVar2,lVar5,0);
+                                                    pUVar1 = (__this->fields).gameExitBtn;
+                                                    if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0)
+                                                       && (pUVar2 = (pUVar1->fields).m_OnClick,
+                                                          pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0))
+                                                  {
+
+                                                  UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                            (pUVar2,0);
+                                                  pUVar1 = (__this->fields).gameExitBtn;
+                                                  if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                                                    pUVar2 = (pUVar1->fields).m_OnClick;
+                                                    lVar5 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                                  puVar4 =
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_8__;
+                                                  *(undefined8 *)(lVar5 + 0x10) =
+                                                       *
+                                                  Method_SurfTheInternet_<InitOtherBtn>b__69_8__;
+                                                  *(undefined8 **)(lVar5 + 0x28) = puVar4;
+                                                  *(SurfTheInternet_o **)(lVar5 + 0x20) = __this;
+                                                  if (pUVar2 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                                  {
+                                                    UnityEngine_Events_UnityEvent__AddListener
+                                                              (pUVar2,lVar5,0);
+                                                    return;
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$OnInit @ 18047c790   [residue 12]
+void SurfTheInternet__OnInit(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  NewAppPanel_o *__this_00;
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  undefined8 *puVar3;
+  longlong lVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  FrameWork_BasePanel__OnInit((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  __this_00 = (__this->fields).newsAppPanel;
+  if (__this_00 != (NewAppPanel_o *)0x0) {
+    NewAppPanel__Init(__this_00,(MethodInfo *)0x0);
+    pUVar1 = (__this->fields).WangDianIcon;
+    if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+       (pUVar2 = (pUVar1->fields).m_OnClick,
+       pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+      UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+      pUVar1 = (__this->fields).WangDianIcon;
+      if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+        pUVar2 = (pUVar1->fields).m_OnClick;
+        lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        puVar3 = Method_SurfTheInternet_<OnInit>b__70_0__;
+        *(undefined8 *)(lVar4 + 0x10) = *Method_SurfTheInternet_<OnInit>b__70_0__;
+        *(undefined8 **)(lVar4 + 0x28) = puVar3;
+        *(SurfTheInternet_o **)(lVar4 + 0x20) = __this;
+        if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+          UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+          pUVar1 = (__this->fields).PCIcon;
+          if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+             (pUVar2 = (pUVar1->fields).m_OnClick,
+             pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+            UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+            pUVar1 = (__this->fields).PCIcon;
+            if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+              pUVar2 = (pUVar1->fields).m_OnClick;
+              lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+              puVar3 = Method_SurfTheInternet_<OnInit>b__70_1__;
+              *(undefined8 *)(lVar4 + 0x10) = *Method_SurfTheInternet_<OnInit>b__70_1__;
+              *(undefined8 **)(lVar4 + 0x28) = puVar3;
+              *(SurfTheInternet_o **)(lVar4 + 0x20) = __this;
+              if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+                pUVar1 = (__this->fields).VideoIcon;
+                if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+                   (pUVar2 = (pUVar1->fields).m_OnClick,
+                   pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                  UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+                  pUVar1 = (__this->fields).VideoIcon;
+                  if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                    pUVar2 = (pUVar1->fields).m_OnClick;
+                    lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                    puVar3 = Method_SurfTheInternet_<OnInit>b__70_2__;
+                    *(undefined8 *)(lVar4 + 0x10) = *Method_SurfTheInternet_<OnInit>b__70_2__;
+                    *(undefined8 **)(lVar4 + 0x28) = puVar3;
+                    *(SurfTheInternet_o **)(lVar4 + 0x20) = __this;
+                    if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                      UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+                      pUVar1 = (__this->fields).GameIcon;
+                      if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+                         (pUVar2 = (pUVar1->fields).m_OnClick,
+                         pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                        UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+                        pUVar1 = (__this->fields).GameIcon;
+                        if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                          pUVar2 = (pUVar1->fields).m_OnClick;
+                          lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                          puVar3 = Method_SurfTheInternet_<OnInit>b__70_3__;
+                          *(undefined8 *)(lVar4 + 0x10) = *Method_SurfTheInternet_<OnInit>b__70_3__;
+                          *(undefined8 **)(lVar4 + 0x28) = puVar3;
+                          *(SurfTheInternet_o **)(lVar4 + 0x20) = __this;
+                          if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                            UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+                            pUVar1 = (__this->fields).NewIcon;
+                            if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+                               (pUVar2 = (pUVar1->fields).m_OnClick,
+                               pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                              UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+                              pUVar1 = (__this->fields).NewIcon;
+                              if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                                pUVar2 = (pUVar1->fields).m_OnClick;
+                                lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                                puVar3 = Method_SurfTheInternet_<OnInit>b__70_4__;
+                                *(undefined8 *)(lVar4 + 0x10) =
+                                     *Method_SurfTheInternet_<OnInit>b__70_4__;
+                                *(undefined8 **)(lVar4 + 0x28) = puVar3;
+                                *(SurfTheInternet_o **)(lVar4 + 0x20) = __this;
+                                if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                                  UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+                                  pUVar1 = (__this->fields).backBtn;
+                                  if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+                                     (pUVar2 = (pUVar1->fields).m_OnClick,
+                                     pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                                    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+                                    pUVar1 = (__this->fields).backBtn;
+                                    if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+                                      pUVar2 = (pUVar1->fields).m_OnClick;
+                                      lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo)
+                                      ;
+                                      puVar3 = Method_SurfTheInternet_<OnInit>b__70_5__;
+                                      *(undefined8 *)(lVar4 + 0x10) =
+                                           *Method_SurfTheInternet_<OnInit>b__70_5__;
+                                      *(undefined8 **)(lVar4 + 0x28) = puVar3;
+                                      *(SurfTheInternet_o **)(lVar4 + 0x20) = __this;
+                                      if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)
+                                                    0x0) {
+                                        UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+                                        return;
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$NewApp @ 18047cac0   [residue 5]
+void SurfTheInternet__NewApp(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  SurfTheInternet_o *local_20;
+  undefined8 local_18;
+
+  local_44 = 0;
+  local_18 = 0;
+  local_20 = __this;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_18047cb7b;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_18047cb7b:
+  uStack_60 = 0;
+  uStack_58 = 0;
+  uStack_50 = 0;
+  local_68._0_4_ = SUB84(plVar2,0);
+  local_68._4_4_ = (undefined4)((ulonglong)plVar2 >> 0x20);
+  local_40 = (undefined4)local_68;
+  uStack_3c = local_68._4_4_;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  local_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  local_48 = 0xffffffff;
+  local_68 = plVar2;
+  FUN_181ca0e40(&local_68,&local_48,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<SurfTheInternet_<NewApp>d__71>__
+               );
+  return;
+}
+
+
+// ==== SurfTheInternet$$<ShowPanel>b__59_0 @ 18047cbe0   [residue 0]
+void SurfTheInternet__<ShowPanel>b__59_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  SurfTheInternet__IsClickEsc(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$IsClickEsc @ 18047cbf0   [residue 17]
+void SurfTheInternet__IsClickEsc(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  NewAppPanel_o *__this_01;
+  FrameWork_UIManager_o *__this_02;
+  undefined8 *puVar2;
+  char cVar3;
+  int iVar4;
+  code *pcVar5;
+  longlong lVar6;
+  UnityEngine_Transform_o *pUVar7;
+  System_Object_array *objs;
+  LanguageTools_o *__this_03;
+  System_Object_array *pars;
+  System_String_o *pSVar8;
+  Il2CppObject *pIVar9;
+  undefined8 uVar10;
+
+  pUVar7 = (__this->fields).showTrans;
+  if (pUVar7 != (UnityEngine_Transform_o *)0x0) {
+    iVar4 = (*DAT_1826ca918)(pUVar7);
+    do {
+      iVar4 = iVar4 + -1;
+      if (iVar4 < 0) {
+        pUVar7 = (UnityEngine_Transform_o *)0x0;
+        goto LAB_18047cd8b;
+      }
+      pUVar7 = (__this->fields).showTrans;
+      if (pUVar7 == (UnityEngine_Transform_o *)0x0) goto LAB_18047d02b;
+      lVar6 = (*DAT_1826cac48)(pUVar7);
+      if (lVar6 == 0) goto LAB_18047d02b;
+      lVar6 = (*DAT_1826cda70)(lVar6);
+      if (lVar6 == 0) goto LAB_18047d02b;
+      cVar3 = (*DAT_1826cc8b0)(lVar6);
+    } while (cVar3 == '\0');
+    pUVar7 = (__this->fields).showTrans;
+    if (pUVar7 != (UnityEngine_Transform_o *)0x0) {
+      pUVar7 = (UnityEngine_Transform_o *)UnityEngine_Transform__GetChild(pUVar7,iVar4);
+LAB_18047cd8b:
+      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      cVar3 = UnityEngine_Object__op_Equality(pUVar7,0);
+      if (cVar3 == '\0') {
+        SurfTheInternet__ThisHidePanel(__this,pUVar7,(MethodInfo *)0x0);
+      }
+      else if ((__this->fields).ESC == false) {
+        (__this->fields).ESC = true;
+        pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if ((__this->fields).isWangBa == false) {
+          if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+             (__this_00 = (pFVar1->fields).m_AudioManager,
+             __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+            FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+            SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+            __this_01 = (__this->fields).newsAppPanel;
+            if (__this_01 != (NewAppPanel_o *)0x0) {
+              NewAppPanel__Hide(__this_01,(MethodInfo *)0x0);
+              SurfTheInternet__ThisHidePanel
+                        (__this,(UnityEngine_Transform_o *)0x0,(MethodInfo *)0x0);
+              SurfTheInternet__SmallOverAction(__this,(MethodInfo *)0x0);
+              return;
+            }
+          }
+        }
+        else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+          __this_02 = (pFVar1->fields).m_UIManager;
+          objs = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,3);
+          if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+             ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+            FUN_180125050();
+          }
+          __this_03 = LanguageTools__get_Inst((MethodInfo *)0x0);
+          pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+          if (pars != (System_Object_array *)0x0) {
+            pars->m_Items[0] = STR____________________2722048;
+            if ((__this_03 != (LanguageTools_o *)0x0) &&
+               (pSVar8 = LanguageTools__GetLanguage(__this_03,pars,(MethodInfo *)0x0),
+               objs != (System_Object_array *)0x0)) {
+              objs->m_Items[0] = (Il2CppObject *)pSVar8;
+              pIVar9 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+              puVar2 = Method_SurfTheInternet_<IsClickEsc>b__73_0__;
+              pIVar9[1].klass = (Il2CppClass *)*Method_SurfTheInternet_<IsClickEsc>b__73_0__;
+              pIVar9[2].monitor = puVar2;
+              pIVar9[2].klass = (Il2CppClass *)__this;
+              lVar6 = FUN_18011e180(pIVar9,(((objs->obj).klass)->_1).element_class);
+              objs->m_Items[1] = pIVar9;
+              pIVar9 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+              puVar2 = Method_SurfTheInternet_<IsClickEsc>b__73_1__;
+              pIVar9[1].klass = (Il2CppClass *)*Method_SurfTheInternet_<IsClickEsc>b__73_1__;
+              pIVar9[2].monitor = puVar2;
+              pIVar9[2].klass = (Il2CppClass *)__this;
+              lVar6 = FUN_18011e180(pIVar9,(((objs->obj).klass)->_1).element_class);
+              objs->m_Items[2] = pIVar9;
+              if (__this_02 != (FrameWork_UIManager_o *)0x0) {
+                FrameWork_UIManager__ShowPanel(__this_02,0xc,false,objs,(MethodInfo *)0x0);
+                return;
+              }
+            }
+          }
+        }
+        goto LAB_18047d02b;
+      }
+      return;
+    }
+  }
+LAB_18047d02b:
+}
+
+
+// ==== SurfTheInternet$$GetShowPanelNow @ 18047d100   [residue 7]
+UnityEngine_Transform_o *
+SurfTheInternet__GetShowPanelNow(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  int iVar2;
+  code *pcVar3;
+  longlong lVar4;
+  UnityEngine_Transform_o *pUVar5;
+  undefined8 uVar6;
+
+  pUVar5 = (__this->fields).showTrans;
+  if (pUVar5 != (UnityEngine_Transform_o *)0x0) {
+    iVar2 = (*DAT_1826ca918)(pUVar5);
+    do {
+      iVar2 = iVar2 + -1;
+      if (iVar2 < 0) {
+        return (UnityEngine_Transform_o *)0x0;
+      }
+      pUVar5 = (__this->fields).showTrans;
+      if (pUVar5 == (UnityEngine_Transform_o *)0x0) goto LAB_18047d251;
+      lVar4 = (*DAT_1826cac48)(pUVar5);
+      if (lVar4 == 0) goto LAB_18047d251;
+      lVar4 = (*DAT_1826cda70)(lVar4);
+      if (lVar4 == 0) goto LAB_18047d251;
+      cVar1 = (*DAT_1826cc8b0)(lVar4);
+    } while (cVar1 == '\0');
+    pUVar5 = (__this->fields).showTrans;
+    if (pUVar5 != (UnityEngine_Transform_o *)0x0) {
+      pUVar5 = (UnityEngine_Transform_o *)UnityEngine_Transform__GetChild(pUVar5,iVar2,0);
+      return pUVar5;
+    }
+  }
+LAB_18047d251:
+}
+
+
+// ==== SurfTheInternet$$GameOver @ 18047d2c0   [residue 0]
+void SurfTheInternet__GameOver(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  NewAppPanel_o *__this_00;
+
+  __this_00 = (__this->fields).newsAppPanel;
+  NewAppPanel__Hide(__this_00,(MethodInfo *)0x0);
+  SurfTheInternet__ThisHidePanel(__this,(UnityEngine_Transform_o *)0x0,(MethodInfo *)0x0);
+  SurfTheInternet__SmallOverAction(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$Update @ 18047d300   [residue 9]
+void SurfTheInternet__Update(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *__this_01;
+  undefined8 *puVar2;
+  char cVar3;
+  code *pcVar4;
+  System_Object_array *objs;
+  LanguageTools_o *__this_02;
+  System_Object_array *pars;
+  longlong lVar5;
+  System_String_o *pSVar6;
+  Il2CppObject *pIVar7;
+  undefined8 uVar8;
+
+  if ((__this->fields).ESC == false) {
+    cVar3 = (*DAT_1826d4a60)(0x1b);
+    if (cVar3 != '\0') {
+      SurfTheInternet__IsClickEsc(__this,(MethodInfo *)0x0);
+    }
+    if ((__this->fields).ESC == false) {
+      cVar3 = (*DAT_1826d4a70)(1);
+      if ((cVar3 != '\0') && ((__this->fields).ESC == false)) {
+        (__this->fields).ESC = true;
+        pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if ((__this->fields).isWangBa == false) {
+          if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+             (__this_00 = (pFVar1->fields).m_AudioManager,
+             __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+            FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+            SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+            SurfTheInternet__GameOver(__this,(MethodInfo *)0x0);
+            return;
+          }
+        }
+        else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+          __this_01 = (pFVar1->fields).m_UIManager;
+          objs = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,3);
+          if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+             ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+            FUN_180125050();
+          }
+          __this_02 = LanguageTools__get_Inst((MethodInfo *)0x0);
+          pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+          if (pars != (System_Object_array *)0x0) {
+            pars->m_Items[0] = STR____________________2722048;
+            if ((__this_02 != (LanguageTools_o *)0x0) &&
+               (pSVar6 = LanguageTools__GetLanguage(__this_02,pars,(MethodInfo *)0x0),
+               objs != (System_Object_array *)0x0)) {
+              objs->m_Items[0] = (Il2CppObject *)pSVar6;
+              pIVar7 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+              puVar2 = Method_SurfTheInternet_<Update>b__77_0__;
+              pIVar7[1].klass = (Il2CppClass *)*Method_SurfTheInternet_<Update>b__77_0__;
+              pIVar7[2].monitor = puVar2;
+              pIVar7[2].klass = (Il2CppClass *)__this;
+              lVar5 = FUN_18011e180(pIVar7,(((objs->obj).klass)->_1).element_class);
+              objs->m_Items[1] = pIVar7;
+              pIVar7 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+              puVar2 = Method_SurfTheInternet_<Update>b__77_1__;
+              pIVar7[1].klass = (Il2CppClass *)*Method_SurfTheInternet_<Update>b__77_1__;
+              pIVar7[2].monitor = puVar2;
+              pIVar7[2].klass = (Il2CppClass *)__this;
+              lVar5 = FUN_18011e180(pIVar7,(((objs->obj).klass)->_1).element_class);
+              objs->m_Items[2] = pIVar7;
+              if (__this_01 != (FrameWork_UIManager_o *)0x0) {
+                FrameWork_UIManager__ShowPanel(__this_01,0xc,false,objs,(MethodInfo *)0x0);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== SurfTheInternet$$ReleaseSmallGame @ 18047d6e0   [residue 3]
+void SurfTheInternet__ReleaseSmallGame(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  FrameWork_MessageManager_o *__this_01;
+  System_Object_array *pSVar2;
+  Il2CppObject *pIVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined1 local_res18 [16];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_UIManager;
+    pSVar2 = (System_Object_array *)
+             Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                       (Method_System_Array_Empty<object>__);
+    if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+      FrameWork_UIManager__ShowPanel(__this_00,7,false,pSVar2,(MethodInfo *)0x0);
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        __this_01 = (pFVar1->fields).m_MessageManager;
+        pSVar2 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+        local_res18[0] = 1;
+        pIVar3 = (Il2CppObject *)FUN_18011de60(bool_TypeInfo,local_res18);
+        if (pSVar2 != (System_Object_array *)0x0) {
+          if (pIVar3 != (Il2CppObject *)0x0) {
+            lVar4 = FUN_18011e180(pIVar3,(((pSVar2->obj).klass)->_1).element_class);
+          }
+          pSVar2->m_Items[0] = pIVar3;
+          if (__this_01 != (FrameWork_MessageManager_o *)0x0) {
+            FrameWork_MessageManager__DelayDispatchMessage
+                      (__this_01,0x138a,pSVar2,(MethodInfo *)0x0);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$SmallOverAction @ 18047d860   [residue 3]
+void SurfTheInternet__SmallOverAction(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *__this_01;
+  FrameWork_MessageManager_o *__this_02;
+  FrameWork_SceneManager_o *__this_03;
+  System_Object_array *pSVar2;
+  Il2CppObject *pIVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined1 local_res18 [16];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__set_EnvirSwitch(__this_00,true,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      __this_01 = (pFVar1->fields).m_UIManager;
+      pSVar2 = (System_Object_array *)
+               Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                         (Method_System_Array_Empty<object>__);
+      if (__this_01 != (FrameWork_UIManager_o *)0x0) {
+        FrameWork_UIManager__ShowPanel(__this_01,7,false,pSVar2,(MethodInfo *)0x0);
+        pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+          __this_02 = (pFVar1->fields).m_MessageManager;
+          pSVar2 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+          local_res18[0] = 1;
+          pIVar3 = (Il2CppObject *)FUN_18011de60(bool_TypeInfo,local_res18);
+          if (pSVar2 != (System_Object_array *)0x0) {
+            if (pIVar3 != (Il2CppObject *)0x0) {
+              lVar4 = FUN_18011e180(pIVar3,(((pSVar2->obj).klass)->_1).element_class);
+            }
+            pSVar2->m_Items[0] = pIVar3;
+            if (__this_02 != (FrameWork_MessageManager_o *)0x0) {
+              FrameWork_MessageManager__DelayDispatchMessage
+                        (__this_02,0x138a,pSVar2,(MethodInfo *)0x0);
+              pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+              if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+                 (__this_03 = (pFVar1->fields).m_SceneManager,
+                 __this_03 != (FrameWork_SceneManager_o *)0x0)) {
+                FrameWork_SceneManager__CheckTaskTrigger(__this_03,(MethodInfo *)0x0);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<ShowNewTipPanel>b__57_0 @ 18047da90   [residue 2]
+void SurfTheInternet__<ShowNewTipPanel>b__57_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  SurfTheInternet__NewApp(__this,(MethodInfo *)0x0);
+  pUVar1 = (__this->fields).GuangGaoPanel;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar3 = (*DAT_1826cda70)(pUVar1);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,0);
+      return;
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<ShowPanel>b__59_1 @ 18047db50   [residue 0]
+void SurfTheInternet__<ShowPanel>b__59_1(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  NewAppPanel_o *__this_01;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+    SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+    __this_01 = (__this->fields).newsAppPanel;
+    if (__this_01 != (NewAppPanel_o *)0x0) {
+      NewAppPanel__Hide(__this_01,(MethodInfo *)0x0);
+      SurfTheInternet__ThisHidePanel(__this,(UnityEngine_Transform_o *)0x0,(MethodInfo *)0x0);
+      SurfTheInternet__SmallOverAction(__this,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<JudgeTimeOver>b__64_0 @ 18047dc30   [residue 12]
+void SurfTheInternet__<JudgeTimeOver>b__64_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_PlayerManager_o *pFVar4;
+  PlayerConf_o *pPVar5;
+  UnityEngine_Transform_o *pUVar6;
+  undefined8 *puVar7;
+  char cVar8;
+  code *pcVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar8 = UnityEngine_Object__op_Inequality(__this,0,0);
+  if (cVar8 == '\0') {
+    return;
+  }
+  lVar10 = (*DAT_1826cda70)(__this);
+  if (lVar10 == 0) goto LAB_18047df07;
+  cVar8 = (*DAT_1826cc8b0)(lVar10);
+  if (cVar8 == '\0') {
+    return;
+  }
+  if ((float)(__this->fields).nowTime <= 0.0) {
+    pUVar1 = (__this->fields).continueBtn;
+    if ((pUVar1 == (UnityEngine_UI_Button_o *)0x0) ||
+       (pUVar2 = (pUVar1->fields).m_OnClick,
+       pUVar2 == (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) goto LAB_18047df07;
+    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+    pUVar1 = (__this->fields).continueBtn;
+    if (pUVar1 == (UnityEngine_UI_Button_o *)0x0) goto LAB_18047df07;
+    pUVar2 = (pUVar1->fields).m_OnClick;
+    lVar10 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+    puVar7 = Method_SurfTheInternet_<JudgeTimeOver>b__64_1__;
+    *(undefined8 *)(lVar10 + 0x10) = *Method_SurfTheInternet_<JudgeTimeOver>b__64_1__;
+    *(undefined8 **)(lVar10 + 0x28) = puVar7;
+    *(SurfTheInternet_o **)(lVar10 + 0x20) = __this;
+    if (pUVar2 == (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) goto LAB_18047df07;
+    UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar10);
+    pUVar1 = (__this->fields).continueBtn;
+    pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((((pFVar3 == (FrameWork_GameManager_o *)0x0) ||
+         (pFVar4 = (pFVar3->fields).m_PlayerManager, pFVar4 == (FrameWork_PlayerManager_o *)0x0)) ||
+        (pPVar5 = (pFVar4->fields).PlayerConf, pPVar5 == (PlayerConf_o *)0x0)) ||
+       (pUVar1 == (UnityEngine_UI_Button_o *)0x0)) goto LAB_18047df07;
+    UnityEngine_UI_Selectable__set_interactable
+              (pUVar1,CONCAT71((int7)((ulonglong)pPVar5 >> 8),
+                               (float)(__this->fields).unitMoney < (pPVar5->fields)._money));
+    SurfTheInternet__ShowPanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+  }
+  pUVar6 = (__this->fields).zdPanel;
+  if (pUVar6 != (UnityEngine_Transform_o *)0x0) {
+    lVar10 = (*DAT_1826cda70)(pUVar6);
+    if (lVar10 != 0) {
+      UnityEngine_GameObject__SetActive(lVar10,0,0);
+      return;
+    }
+  }
+LAB_18047df07:
+}
+
+
+// ==== SurfTheInternet$$<JudgeTimeOver>b__64_1 @ 18047df40   [residue 6]
+void SurfTheInternet__<JudgeTimeOver>b__64_1(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_MessageManager_o *__this_00;
+  System_Object_array *pParam;
+  Il2CppObject *pIVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  int32_t local_res18 [2];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar2 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar2->fields).m_MessageManager;
+    pParam = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+    local_res18[0] = 0;
+    pIVar3 = (Il2CppObject *)FUN_18011de60(PlayerAttribute_TypeInfo,local_res18);
+    if (pParam != (System_Object_array *)0x0) {
+      if (pIVar3 != (Il2CppObject *)0x0) {
+        lVar4 = FUN_18011e180(pIVar3,(((pParam->obj).klass)->_1).element_class);
+      }
+      pParam->m_Items[0] = pIVar3;
+      local_res18[0] = (__this->fields).unitMoney;
+      uVar5 = FUN_18011de60(int_TypeInfo,local_res18);
+      uVar6 = STR___0__2732c30;
+      local_48 = 0;
+      uStack_40 = 0;
+      local_38 = 0;
+      uStack_30 = 0;
+      FUN_181694ea0(&local_48,uVar5);
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      local_18 = (undefined4)local_38;
+      uStack_14 = local_38._4_4_;
+      uStack_10 = (undefined4)uStack_30;
+      uStack_c = uStack_30._4_4_;
+      pIVar3 = (Il2CppObject *)System_String__FormatHelper(0,uVar6,&local_28);
+      if (pIVar3 != (Il2CppObject *)0x0) {
+        lVar4 = FUN_18011e180(pIVar3,(((pParam->obj).klass)->_1).element_class);
+      }
+      pParam->m_Items[1] = pIVar3;
+      if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+        FrameWork_MessageManager__DelayDispatchMessage(__this_00,0xbb9,pParam,(MethodInfo *)0x0);
+        SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+        piVar1 = &(__this->fields).nowTime;
+        *piVar1 = *piVar1 + 0x3c;
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_0 @ 18047e150   [residue 2]
+void SurfTheInternet__<InitOtherBtn>b__69_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  UnityEngine_Transform_o *pUVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    SurfTheInternet__ThisHidePanel(__this,(__this->fields).GamePanel,(MethodInfo *)0x0);
+    pUVar2 = (__this->fields).DaobanPanel;
+    if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+      lVar4 = (*DAT_1826cda70)(pUVar2);
+      if (lVar4 != 0) {
+        (*DAT_1826ccce0)(lVar4,1);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_1 @ 18047e2a0   [residue 5]
+void SurfTheInternet__<InitOtherBtn>b__69_1(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *pFVar2;
+  intptr_t *piVar3;
+  System_Object_array *pSVar4;
+  System_Action_o *act;
+  Il2CppObject *pIVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  int32_t local_res18 [4];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).isWangBa == false) {
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_UIManager;
+        pSVar4 = (System_Object_array *)
+                 Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                           (Method_System_Array_Empty<object>__);
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0x94,false,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+    else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      pFVar2 = (pFVar1->fields).m_UIManager;
+      if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      act = SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_9;
+      if (act == (System_Action_o *)0x0) {
+        if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar5 = (Il2CppObject *)SurfTheInternet_<>c_TypeInfo->static_fields->__9;
+        act = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_9__;
+        (act->fields).super.super.method_ptr = *Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_9__;
+        (act->fields).super.super.method = (intptr_t)piVar3;
+        (act->fields).super.super.m_target = pIVar5;
+        SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_9 = act;
+      }
+      pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      local_res18[0] = (__this->fields).nowTime;
+      pIVar5 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+      if (pSVar4 != (System_Object_array *)0x0) {
+        pSVar4->m_Items[0] = pIVar5;
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0x94,act,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_2 @ 18047e500   [residue 5]
+void SurfTheInternet__<InitOtherBtn>b__69_2(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *pFVar2;
+  intptr_t *piVar3;
+  System_Object_array *pSVar4;
+  System_Action_o *act;
+  Il2CppObject *pIVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  int32_t local_res18 [4];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).isWangBa == false) {
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_UIManager;
+        pSVar4 = (System_Object_array *)
+                 Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                           (Method_System_Array_Empty<object>__);
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xad,false,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+    else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      pFVar2 = (pFVar1->fields).m_UIManager;
+      if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      act = SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_10;
+      if (act == (System_Action_o *)0x0) {
+        if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar5 = (Il2CppObject *)SurfTheInternet_<>c_TypeInfo->static_fields->__9;
+        act = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_10__;
+        (act->fields).super.super.method_ptr = *Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_10__;
+        (act->fields).super.super.method = (intptr_t)piVar3;
+        (act->fields).super.super.m_target = pIVar5;
+        SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_10 = act;
+      }
+      pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      local_res18[0] = (__this->fields).nowTime;
+      pIVar5 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+      if (pSVar4 != (System_Object_array *)0x0) {
+        pSVar4->m_Items[0] = pIVar5;
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xad,act,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_3 @ 18047e760   [residue 5]
+void SurfTheInternet__<InitOtherBtn>b__69_3(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *pFVar2;
+  intptr_t *piVar3;
+  System_Object_array *pSVar4;
+  System_Action_o *act;
+  Il2CppObject *pIVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  int32_t local_res18 [4];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).isWangBa == false) {
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_UIManager;
+        pSVar4 = (System_Object_array *)
+                 Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                           (Method_System_Array_Empty<object>__);
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xba,false,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+    else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      pFVar2 = (pFVar1->fields).m_UIManager;
+      if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      act = SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_11;
+      if (act == (System_Action_o *)0x0) {
+        if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar5 = (Il2CppObject *)SurfTheInternet_<>c_TypeInfo->static_fields->__9;
+        act = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_11__;
+        (act->fields).super.super.method_ptr = *Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_11__;
+        (act->fields).super.super.method = (intptr_t)piVar3;
+        (act->fields).super.super.m_target = pIVar5;
+        SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_11 = act;
+      }
+      pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      local_res18[0] = (__this->fields).nowTime;
+      pIVar5 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+      if (pSVar4 != (System_Object_array *)0x0) {
+        pSVar4->m_Items[0] = pIVar5;
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xba,act,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_4 @ 18047e9c0   [residue 5]
+void SurfTheInternet__<InitOtherBtn>b__69_4(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *pFVar2;
+  intptr_t *piVar3;
+  System_Object_array *pSVar4;
+  System_Action_o *act;
+  Il2CppObject *pIVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  int32_t local_res18 [4];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).isWangBa == false) {
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_UIManager;
+        pSVar4 = (System_Object_array *)
+                 Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                           (Method_System_Array_Empty<object>__);
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xd7,false,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+    else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      pFVar2 = (pFVar1->fields).m_UIManager;
+      if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      act = SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_12;
+      if (act == (System_Action_o *)0x0) {
+        if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar5 = (Il2CppObject *)SurfTheInternet_<>c_TypeInfo->static_fields->__9;
+        act = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_12__;
+        (act->fields).super.super.method_ptr = *Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_12__;
+        (act->fields).super.super.method = (intptr_t)piVar3;
+        (act->fields).super.super.m_target = pIVar5;
+        SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_12 = act;
+      }
+      pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      local_res18[0] = (__this->fields).nowTime;
+      pIVar5 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+      if (pSVar4 != (System_Object_array *)0x0) {
+        pSVar4->m_Items[0] = pIVar5;
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xd7,act,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_5 @ 18047ec20   [residue 5]
+void SurfTheInternet__<InitOtherBtn>b__69_5(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *pFVar2;
+  intptr_t *piVar3;
+  System_Object_array *pSVar4;
+  System_Action_o *act;
+  Il2CppObject *pIVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  int32_t local_res18 [4];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).isWangBa == false) {
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_UIManager;
+        pSVar4 = (System_Object_array *)
+                 Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                           (Method_System_Array_Empty<object>__);
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xe4,false,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+    else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      pFVar2 = (pFVar1->fields).m_UIManager;
+      if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      act = SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_13;
+      if (act == (System_Action_o *)0x0) {
+        if ((((SurfTheInternet_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((SurfTheInternet_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar5 = (Il2CppObject *)SurfTheInternet_<>c_TypeInfo->static_fields->__9;
+        act = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_13__;
+        (act->fields).super.super.method_ptr = *Method_SurfTheInternet_<>c_<InitOtherBtn>b__69_13__;
+        (act->fields).super.super.method = (intptr_t)piVar3;
+        (act->fields).super.super.m_target = pIVar5;
+        SurfTheInternet_<>c_TypeInfo->static_fields->__9__69_13 = act;
+      }
+      pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      local_res18[0] = (__this->fields).nowTime;
+      pIVar5 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+      if (pSVar4 != (System_Object_array *)0x0) {
+        pSVar4->m_Items[0] = pIVar5;
+        if (pFVar2 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(pFVar2,0xe4,act,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_6 @ 18047ee80   [residue 0]
+void SurfTheInternet__<InitOtherBtn>b__69_6(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+  SurfTheInternet__ThisHidePanel(__this,(__this->fields).PCPanel,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_7 @ 18047ef30   [residue 0]
+void SurfTheInternet__<InitOtherBtn>b__69_7(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+  SurfTheInternet__ThisHidePanel(__this,(__this->fields).VideoPanel,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<InitOtherBtn>b__69_8 @ 18047efe0   [residue 0]
+void SurfTheInternet__<InitOtherBtn>b__69_8(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+  SurfTheInternet__ThisHidePanel(__this,(__this->fields).GamePanel,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<OnInit>b__70_0 @ 18047f090   [residue 7]
+void SurfTheInternet__<OnInit>b__70_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PlayerDataSystem_o *__this_00;
+  FrameWork_AudioManager_o *__this_01;
+  bool bVar3;
+  System_Object_array *objs;
+  Il2CppObject *pIVar4;
+  longlong lVar5;
+  LanguageTools_o *__this_02;
+  System_Object_array *pars;
+  System_String_o *pSVar6;
+  undefined8 uVar7;
+  FrameWork_UIManager_o *__this_03;
+  int32_t panelName;
+  undefined4 local_res18 [4];
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+      (pFVar2 = (pFVar1->fields).m_PlayerManager, pFVar2 != (FrameWork_PlayerManager_o *)0x0)) &&
+     (__this_00 = (pFVar2->fields).GetPlayerDataSystem, __this_00 != (PlayerDataSystem_o *)0x0)) {
+    bVar3 = PlayerDataSystem__isHoldId(__this_00,0x13,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (bVar3) {
+      if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+         (__this_01 = (pFVar1->fields).m_AudioManager, __this_01 != (FrameWork_AudioManager_o *)0x0)
+         ) {
+        FrameWork_AudioManager__PlaySound
+                  (__this_01,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+        pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if ((__this->fields).isWangBa == false) {
+          if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+            __this_03 = (pFVar1->fields).m_UIManager;
+            objs = (System_Object_array *)
+                   Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                             (Method_System_Array_Empty<object>__);
+            if (__this_03 != (FrameWork_UIManager_o *)0x0) {
+              panelName = 0x93;
+LAB_18047f1d7:
+              FrameWork_UIManager__ShowPanel(__this_03,panelName,false,objs,(MethodInfo *)0x0);
+              return;
+            }
+          }
+        }
+        else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+          __this_03 = (pFVar1->fields).m_UIManager;
+          objs = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+          local_res18[0] = 1;
+          pIVar4 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+          if (objs != (System_Object_array *)0x0) {
+            objs->m_Items[0] = pIVar4;
+            if (__this_03 != (FrameWork_UIManager_o *)0x0) {
+              panelName = 0x93;
+              goto LAB_18047f1d7;
+            }
+          }
+        }
+      }
+    }
+    else if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      __this_03 = (pFVar1->fields).m_UIManager;
+      objs = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      __this_02 = LanguageTools__get_Inst((MethodInfo *)0x0);
+      pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      if (pars != (System_Object_array *)0x0) {
+        pars->m_Items[0] = STR___________27227d0;
+        if ((__this_02 != (LanguageTools_o *)0x0) &&
+           (pSVar6 = LanguageTools__GetLanguage(__this_02,pars,(MethodInfo *)0x0),
+           objs != (System_Object_array *)0x0)) {
+          objs->m_Items[0] = (Il2CppObject *)pSVar6;
+          if (__this_03 != (FrameWork_UIManager_o *)0x0) {
+            panelName = 0xc1;
+            goto LAB_18047f1d7;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<OnInit>b__70_1 @ 18047f3f0   [residue 6]
+void SurfTheInternet__<OnInit>b__70_1(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  UnityEngine_UI_Text_o *pUVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  LanguageTools_o *pLVar5;
+  System_Object_array *pSVar6;
+  longlong lVar7;
+  System_String_o *pSVar8;
+  Il2CppObject *pIVar9;
+  System_String_o *pSVar10;
+  float local_res18 [4];
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+    pUVar2 = (__this->fields).reSumText;
+    local_res18[0] =
+         ((float)(__this->fields).unitMoney / DAT_1823666b0) * (float)(__this->fields).nowTime;
+    uVar4 = FUN_18011de60(float_TypeInfo,local_res18);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pSVar6 != (System_Object_array *)0x0) {
+      pSVar6->m_Items[0] = STR___27223b8;
+      if (pLVar5 != (LanguageTools_o *)0x0) {
+        pSVar8 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+        uVar3 = STR__0_F0__1__2722d70;
+        local_68 = 0;
+        uStack_60 = 0;
+        local_58 = 0;
+        uStack_50 = 0;
+        FUN_181694f60(&local_68,uVar4,pSVar8);
+        local_48 = local_68;
+        uStack_40 = uStack_60;
+        local_38 = local_58;
+        uStack_30 = uStack_50;
+        uVar4 = System_String__FormatHelper(0,uVar3,&local_48,0);
+        if (pUVar2 != (UnityEngine_UI_Text_o *)0x0) {
+          (*(pUVar2->klass->vtable)._75_set_text.methodPtr)
+                    (pUVar2,uVar4,(pUVar2->klass->vtable)._75_set_text.method);
+          pUVar2 = (__this->fields).reSumTimeText;
+          pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+          pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+          if (pSVar6 != (System_Object_array *)0x0) {
+            pSVar6->m_Items[0] = STR______0____27227f8;
+            System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+            pIVar9 = (Il2CppObject *)System_Number__FormatSingle();
+            pSVar6->m_Items[1] = pIVar9;
+            if (pLVar5 != (LanguageTools_o *)0x0) {
+              pSVar10 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+              pSVar8 = STR__270fd88;
+              if (pSVar10 != (System_String_o *)0x0) {
+                pSVar8 = pSVar10;
+              }
+              if (pUVar2 != (UnityEngine_UI_Text_o *)0x0) {
+                (*(pUVar2->klass->vtable)._75_set_text.methodPtr)(pUVar2,pSVar8);
+                SurfTheInternet__ShowPanel(__this,(__this->fields).PCPanel,(MethodInfo *)0x0);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<OnInit>b__70_2 @ 18047f770   [residue 0]
+void SurfTheInternet__<OnInit>b__70_2(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+  SurfTheInternet__ShowPanel(__this,(__this->fields).VideoPanel,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<OnInit>b__70_3 @ 18047f820   [residue 0]
+void SurfTheInternet__<OnInit>b__70_3(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_SurfTheInter_Click_2722508,(MethodInfo *)0x0);
+  SurfTheInternet__ShowPanel(__this,(__this->fields).GamePanel,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<OnInit>b__70_4 @ 18047f8d0   [residue 0]
+void SurfTheInternet__<OnInit>b__70_4(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  SurfTheInternet__NewApp(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<OnInit>b__70_5 @ 18047f8e0   [residue 0]
+void SurfTheInternet__<OnInit>b__70_5(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  NewAppPanel_o *__this_01;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+    SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+    __this_01 = (__this->fields).newsAppPanel;
+    if (__this_01 != (NewAppPanel_o *)0x0) {
+      NewAppPanel__Hide(__this_01,(MethodInfo *)0x0);
+      SurfTheInternet__ThisHidePanel(__this,(UnityEngine_Transform_o *)0x0,(MethodInfo *)0x0);
+      SurfTheInternet__SmallOverAction(__this,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<NewApp>b__71_0 @ 18047f9c0   [residue 0]
+void SurfTheInternet__<NewApp>b__71_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  NewAppPanel_o *__this_00;
+
+  __this_00 = (__this->fields).newsAppPanel;
+  NewAppPanel__Show(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SurfTheInternet$$<IsClickEsc>b__73_0 @ 18047f9f0   [residue 0]
+void SurfTheInternet__<IsClickEsc>b__73_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  NewAppPanel_o *__this_01;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+    SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+    __this_01 = (__this->fields).newsAppPanel;
+    if (__this_01 != (NewAppPanel_o *)0x0) {
+      NewAppPanel__Hide(__this_01,(MethodInfo *)0x0);
+      SurfTheInternet__ThisHidePanel(__this,(UnityEngine_Transform_o *)0x0,(MethodInfo *)0x0);
+      SurfTheInternet__SmallOverAction(__this,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== SurfTheInternet$$<Update>b__77_1 @ 18047fad0   [residue 0]
+void SurfTheInternet__<Update>b__77_1(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).ESC = false;
+  return;
+}
+
+
+// ==== SurfTheInternet$$<Update>b__77_0 @ 18047fae0   [residue 0]
+void SurfTheInternet__<Update>b__77_0(SurfTheInternet_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  NewAppPanel_o *__this_01;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+    SurfTheInternet__ThisHidePanel(__this,(__this->fields).ReSumPanel,(MethodInfo *)0x0);
+    __this_01 = (__this->fields).newsAppPanel;
+    if (__this_01 != (NewAppPanel_o *)0x0) {
+      NewAppPanel__Hide(__this_01,(MethodInfo *)0x0);
+      SurfTheInternet__ThisHidePanel(__this,(UnityEngine_Transform_o *)0x0,(MethodInfo *)0x0);
+      SurfTheInternet__SmallOverAction(__this,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== SurfTheInternet.<>c$$.cctor @ 1807f4000   [residue 1]
+void SurfTheInternet_<>c___cctor(MethodInfo *method)
+
+{
+  SurfTheInternet___c_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (SurfTheInternet___c_o *)FUN_18011e230(SurfTheInternet_<>c_TypeInfo);
+  SurfTheInternet_<>c_TypeInfo->static_fields->__9 = pSVar1;
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826cdc30": "UnityEngine.Component::get_transform()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826cb600": "UnityEngine.Transform::SetAsLastSibling()", "1826ca918": "UnityEngine.Transform::get_childCount()", "1826cc8b0": "UnityEngine.GameObject::get_activeInHierarchy()", "1826d4a60": "UnityEngine.Input::GetKeyDownInt(UnityEngine.KeyCode)", "1826d4a70": "UnityEngine.Input::GetMouseButtonDown(System.Int32)"}

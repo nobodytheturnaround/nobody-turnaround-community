@@ -1,0 +1,89 @@
+// ==== PauseDialog$$Start @ 1806380f0   [residue 2]
+void PauseDialog__Start(PauseDialog_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Toggle_o *pUVar1;
+  intptr_t *piVar2;
+  System_Action_o *pSVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  Dialog__Start((Dialog_o *)__this,(MethodInfo *)0x0);
+  pSVar3 = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+  piVar2 = Method_PauseDialog_MenuClick__;
+  (pSVar3->fields).super.super.method_ptr = *Method_PauseDialog_MenuClick__;
+  (pSVar3->fields).super.super.method = (intptr_t)piVar2;
+  (pSVar3->fields).super.super.m_target = (Il2CppObject *)__this;
+  (__this->fields).super.onYesClick = pSVar3;
+  pSVar3 = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+  piVar2 = Method_PauseDialog_ContinueClick__;
+  (pSVar3->fields).super.super.method_ptr = *Method_PauseDialog_ContinueClick__;
+  (pSVar3->fields).super.super.method = (intptr_t)piVar2;
+  (pSVar3->fields).super.super.m_target = (Il2CppObject *)__this;
+  (__this->fields).super.onNoClick = pSVar3;
+  pUVar1 = (__this->fields).music;
+  if ((Music_TypeInfo->static_fields->instance != (Music_o *)0x0) &&
+     (pUVar1 != (UnityEngine_UI_Toggle_o *)0x0)) {
+    UnityEngine_UI_Toggle__Set(pUVar1,1,1,0);
+    pUVar1 = (__this->fields).sound;
+    if ((Sound_TypeInfo->static_fields->instance != (Sound_o *)0x0) &&
+       (pUVar1 != (UnityEngine_UI_Toggle_o *)0x0)) {
+      UnityEngine_UI_Toggle__Set(pUVar1,1,1,0);
+      return;
+    }
+  }
+}
+
+
+// ==== PauseDialog$$GotoMenu @ 180638220   [residue 1]
+void PauseDialog__GotoMenu(PauseDialog_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  PauseDialog__SaveSetting(__this,(MethodInfo *)0x0);
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) == 0) || ((CUtils_TypeInfo->_2).cctor_finished != 0)) {
+    return;
+  }
+  FUN_180125050();
+  return;
+}
+
+
+// ==== PauseDialog$$ContinueClick @ 1806382c0   [residue 0]
+void PauseDialog__ContinueClick(PauseDialog_o *__this,MethodInfo *method)
+
+{
+  PauseDialog__SaveSetting(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== PauseDialog$$SaveSetting @ 1806382d0   [residue 0]
+void PauseDialog__SaveSetting(PauseDialog_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== PauseDialog$$OnToggleChanged @ 180638380   [residue 0]
+void PauseDialog__OnToggleChanged(PauseDialog_o *__this,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

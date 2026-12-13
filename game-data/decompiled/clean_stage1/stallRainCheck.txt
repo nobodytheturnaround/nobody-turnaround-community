@@ -1,0 +1,126 @@
+// ==== stallRainCheck$$Awake @ 181782f40   [residue 1]
+void stallRainCheck__Awake(stallRainCheck_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  intptr_t *piVar2;
+  FrameWork_MessageCallback_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pCallback = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar2 = Method_stallRainCheck____________;
+    (pCallback->fields).super.super.method_ptr =
+         *Method_stallRainCheck____________;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__AddHandler(__this_00,0x13aa,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== stallRainCheck$$��������� @ 181783010   [residue 3]
+void stallRainCheck___________
+               (stallRainCheck_o *__this,System_Object_array *pars,MethodInfo *method)
+
+{
+  RainSkyController_o *__this_00;
+  bool bVar1;
+  code *pcVar2;
+  UnityEngine_GameObject_o *pUVar3;
+  undefined8 uVar4;
+
+  if ((((RainSkyController_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((RainSkyController_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(RainSkyController_TypeInfo);
+  }
+  __this_00 = RainSkyController_TypeInfo->static_fields->Inst;
+  bVar1 = RainSkyController__isRain(__this_00,(MethodInfo *)0x0);
+  if (bVar1) {
+    pUVar3 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+    Extension__SetVisable(pUVar3,(__this->fields).isRainShow,(MethodInfo *)0x0);
+    return;
+  }
+  pUVar3 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+  Extension__SetVisable(pUVar3,(__this->fields).isRainShow == false,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== stallRainCheck$$Start @ 181783170   [residue 3]
+void stallRainCheck__Start(stallRainCheck_o *__this,MethodInfo *method)
+
+{
+  RainSkyController_o *__this_00;
+  bool bVar1;
+  code *pcVar2;
+  UnityEngine_GameObject_o *pUVar3;
+  undefined8 uVar4;
+
+  Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>(Method_System_Array_Empty<object>__)
+  ;
+  if ((((RainSkyController_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((RainSkyController_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(RainSkyController_TypeInfo);
+  }
+  __this_00 = RainSkyController_TypeInfo->static_fields->Inst;
+  bVar1 = RainSkyController__isRain(__this_00,(MethodInfo *)0x0);
+  if (bVar1) {
+    pUVar3 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+    Extension__SetVisable(pUVar3,(__this->fields).isRainShow,(MethodInfo *)0x0);
+    return;
+  }
+  pUVar3 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+  Extension__SetVisable(pUVar3,(__this->fields).isRainShow == false,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== stallRainCheck$$OnDestroy @ 181783340   [residue 2]
+void stallRainCheck__OnDestroy(stallRainCheck_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  intptr_t *piVar2;
+  char cVar3;
+  FrameWork_MessageCallback_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Equality(pFVar1,0,0);
+  if (cVar3 != '\0') {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pCallback = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar2 = Method_stallRainCheck____________;
+    (pCallback->fields).super.super.method_ptr =
+         *Method_stallRainCheck____________;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__RemoveHandler(__this_00,0x13aa,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()"}

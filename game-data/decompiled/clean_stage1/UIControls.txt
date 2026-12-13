@@ -1,0 +1,29 @@
+// ==== UIControls$$Awake @ 180990fe0   [residue 2]
+void UIControls__Awake(UIControls_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  undefined8 *puVar3;
+  longlong lVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).btnBack;
+  if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+    pUVar2 = (pUVar1->fields).m_OnClick;
+    lVar4 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+    puVar3 = Method_UIControls_<Awake>b__1_0__;
+    *(undefined8 *)(lVar4 + 0x10) = *Method_UIControls_<Awake>b__1_0__;
+    *(undefined8 **)(lVar4 + 0x28) = puVar3;
+    *(UIControls_o **)(lVar4 + 0x20) = __this;
+    if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+      UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar4,0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

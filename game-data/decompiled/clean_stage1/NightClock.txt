@@ -1,0 +1,37 @@
+// ==== NightClock$$ShowPanel @ 180514d70   [residue 2]
+void NightClock__ShowPanel(NightClock_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar2;
+  System_Action_o *pCallback;
+
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  (__this->fields).super.isLock = true;
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_CoroutineManager;
+    pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+    piVar2 = Method_NightClock_<ShowPanel>b__1_0__;
+    (pCallback->fields).super.super.method_ptr = *Method_NightClock_<ShowPanel>b__1_0__;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+      FrameWork_CoroutineManager__CallDelay(__this_00,DAT_18236609c,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== NightClock$$<ShowPanel>b__1_0 @ 180514e60   [residue 0]
+void NightClock__<ShowPanel>b__1_0(NightClock_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).super.isLock = false;
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,1102 @@
+// ==== WareThrowPanelViewCom$$get_UButtonLeft_Transform @ 181cb9be0   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UButtonLeft_Transform(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UButtonLeft_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cb9d78:
+    return (__this->fields).m_UButtonLeft_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Days_UButtonLeft_272a6c8;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UButtonLeft_Transform = pUVar3;
+        goto LAB_181cb9d78;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UButtonLeft_Button @ 181cb9de0   [residue 4]
+UnityEngine_UI_Button_o *
+WareThrowPanelViewCom__get_UButtonLeft_Button(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UButtonLeft_Button;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Days_UButtonLeft_272a6c8,
+                        Method_UIFindHelper_FindDeepChild<Button>__);
+    (__this->fields).m_UButtonLeft_Button = (UnityEngine_UI_Button_o *)pUVar5;
+  }
+  return (__this->fields).m_UButtonLeft_Button;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UButtonLeft_Image @ 181cb9f80   [residue 4]
+UnityEngine_UI_Image_o *
+WareThrowPanelViewCom__get_UButtonLeft_Image(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UButtonLeft_Image;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Days_UButtonLeft_272a6c8,
+                        Method_UIFindHelper_FindDeepChild<Image>__);
+    (__this->fields).m_UButtonLeft_Image = (UnityEngine_UI_Image_o *)pUVar5;
+  }
+  return (__this->fields).m_UButtonLeft_Image;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UButtonRight_Transform @ 181cba120   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UButtonRight_Transform
+          (WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UButtonRight_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cba2b8:
+    return (__this->fields).m_UButtonRight_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Days_UButtonRight_27210a8;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UButtonRight_Transform = pUVar3;
+        goto LAB_181cba2b8;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UButtonRight_Button @ 181cba320   [residue 4]
+UnityEngine_UI_Button_o *
+WareThrowPanelViewCom__get_UButtonRight_Button(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UButtonRight_Button;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Days_UButtonRight_27210a8,
+                        Method_UIFindHelper_FindDeepChild<Button>__);
+    (__this->fields).m_UButtonRight_Button = (UnityEngine_UI_Button_o *)pUVar5;
+  }
+  return (__this->fields).m_UButtonRight_Button;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UButtonRight_Image @ 181cba4c0   [residue 4]
+UnityEngine_UI_Image_o *
+WareThrowPanelViewCom__get_UButtonRight_Image(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UButtonRight_Image;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Days_UButtonRight_27210a8,
+                        Method_UIFindHelper_FindDeepChild<Image>__);
+    (__this->fields).m_UButtonRight_Image = (UnityEngine_UI_Image_o *)pUVar5;
+  }
+  return (__this->fields).m_UButtonRight_Image;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UNumber_Transform @ 181cba660   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UNumber_Transform(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UNumber_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cba7f8:
+    return (__this->fields).m_UNumber_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Days_UNumber_2719590;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UNumber_Transform = pUVar3;
+        goto LAB_181cba7f8;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UNumber_Text @ 181cba860   [residue 4]
+UnityEngine_UI_Text_o *
+WareThrowPanelViewCom__get_UNumber_Text(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UNumber_Text;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Days_UNumber_2719590,Method_UIFindHelper_FindDeepChild<Text>__);
+    (__this->fields).m_UNumber_Text = (UnityEngine_UI_Text_o *)pUVar5;
+  }
+  return (__this->fields).m_UNumber_Text;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UNumber_InputField @ 181cbaa00   [residue 4]
+UnityEngine_UI_InputField_o *
+WareThrowPanelViewCom__get_UNumber_InputField(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_InputField_o *pUVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar4 = (__this->fields).m_UNumber_InputField;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+    if (cVar1 != '\0') {
+      pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar3;
+    }
+    pUVar3 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+    pUVar4 = (UnityEngine_UI_InputField_o *)
+             UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Days_UNumber_2719590,
+                        Method_UIFindHelper_FindDeepChild<InputField>__);
+    (__this->fields).m_UNumber_InputField = pUVar4;
+  }
+  return (__this->fields).m_UNumber_InputField;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UTips_Transform @ 181cbaba0   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UTips_Transform(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UTips_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cbad38:
+    return (__this->fields).m_UTips_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_UTips_27354a8;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UTips_Transform = pUVar3;
+        goto LAB_181cbad38;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UTips_Text @ 181cbada0   [residue 4]
+UnityEngine_UI_Text_o *
+WareThrowPanelViewCom__get_UTips_Text(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UTips_Text;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_UTips_27354a8,Method_UIFindHelper_FindDeepChild<Text>__);
+    (__this->fields).m_UTips_Text = (UnityEngine_UI_Text_o *)pUVar5;
+  }
+  return (__this->fields).m_UTips_Text;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDConfirm_Transform @ 181cbaf40   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UDConfirm_Transform(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UDConfirm_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cbb0d8:
+    return (__this->fields).m_UDConfirm_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_UDConfirm_2703040;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UDConfirm_Transform = pUVar3;
+        goto LAB_181cbb0d8;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDConfirm_Button @ 181cbb140   [residue 4]
+UnityEngine_UI_Button_o *
+WareThrowPanelViewCom__get_UDConfirm_Button(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDConfirm_Button;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_UDConfirm_2703040,Method_UIFindHelper_FindDeepChild<Button>__);
+    (__this->fields).m_UDConfirm_Button = (UnityEngine_UI_Button_o *)pUVar5;
+  }
+  return (__this->fields).m_UDConfirm_Button;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDConfirm_Image @ 181cbb2e0   [residue 4]
+UnityEngine_UI_Image_o *
+WareThrowPanelViewCom__get_UDConfirm_Image(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDConfirm_Image;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_UDConfirm_2703040,Method_UIFindHelper_FindDeepChild<Image>__);
+    (__this->fields).m_UDConfirm_Image = (UnityEngine_UI_Image_o *)pUVar5;
+  }
+  return (__this->fields).m_UDConfirm_Image;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDCancel_Transform @ 181cbb490   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UDCancel_Transform(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UDCancel_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cbb62e:
+    return (__this->fields).m_UDCancel_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_UDCancel_2703600;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UDCancel_Transform = pUVar3;
+        goto LAB_181cbb62e;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDCancel_Button @ 181cbb690   [residue 4]
+UnityEngine_UI_Button_o *
+WareThrowPanelViewCom__get_UDCancel_Button(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDCancel_Button;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_UDCancel_2703600,Method_UIFindHelper_FindDeepChild<Button>__);
+    (__this->fields).m_UDCancel_Button = (UnityEngine_UI_Button_o *)pUVar5;
+  }
+  return (__this->fields).m_UDCancel_Button;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDCancel_Image @ 181cbb840   [residue 4]
+UnityEngine_UI_Image_o *
+WareThrowPanelViewCom__get_UDCancel_Image(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDCancel_Image;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_UDCancel_2703600,Method_UIFindHelper_FindDeepChild<Image>__);
+    (__this->fields).m_UDCancel_Image = (UnityEngine_UI_Image_o *)pUVar5;
+  }
+  return (__this->fields).m_UDCancel_Image;
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDIcon_Transform @ 181cbb9f0   [residue 6]
+UnityEngine_Transform_o *
+WareThrowPanelViewCom__get_UDIcon_Transform(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UDIcon_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_181cbbb8e:
+    return (__this->fields).m_UDIcon_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_wuping_UDIcon_2703850;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UDIcon_Transform = pUVar3;
+        goto LAB_181cbbb8e;
+      }
+    }
+  }
+}
+
+
+// ==== WareThrowPanelViewCom$$get_UDIcon_Image @ 181cbbbf0   [residue 4]
+UnityEngine_UI_Image_o *
+WareThrowPanelViewCom__get_UDIcon_Image(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDIcon_Image;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_wuping_UDIcon_2703850,Method_UIFindHelper_FindDeepChild<Image>__
+                       );
+    (__this->fields).m_UDIcon_Image = (UnityEngine_UI_Image_o *)pUVar5;
+  }
+  return (__this->fields).m_UDIcon_Image;
+}
+
+
+// ==== WareThrowPanelViewCom$$Awake @ 181cbbda0   [residue 27]
+void WareThrowPanelViewCom__Awake(WareThrowPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  System_String_o *pSVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  UnityEngine_GameObject_o *pUVar5;
+  UnityEngine_UI_Toggle_o *pUVar6;
+  UnityEngine_UI_InputField_o *pUVar7;
+  undefined8 uVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+  (__this->fields).uiTransform = pUVar3;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    pSVar1 = STR_Days_UButtonLeft_272a6c8;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,pSVar1,0);
+        (__this->fields).m_UButtonLeft_Transform = pUVar3;
+        pUVar3 = (__this->fields).uiTransform;
+        if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+          pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+          pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                             (pUVar5,STR_Days_UButtonLeft_272a6c8,
+                              Method_UIFindHelper_FindDeepChild<Button>__);
+          (__this->fields).m_UButtonLeft_Button = (UnityEngine_UI_Button_o *)pUVar6;
+          pUVar3 = (__this->fields).uiTransform;
+          if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+            pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+            pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                               (pUVar5,STR_Days_UButtonLeft_272a6c8,
+                                Method_UIFindHelper_FindDeepChild<Image>__);
+            (__this->fields).m_UButtonLeft_Image = (UnityEngine_UI_Image_o *)pUVar6;
+            pUVar3 = (__this->fields).uiTransform;
+            if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+              lVar4 = (*DAT_1826cda70)(pUVar3);
+              pSVar1 = STR_Days_UButtonRight_27210a8;
+              if (lVar4 != 0) {
+                lVar4 = (*DAT_1826cbf40)(lVar4);
+                if (lVar4 != 0) {
+                  pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                  (__this->fields).m_UButtonRight_Transform = pUVar3;
+                  pUVar3 = (__this->fields).uiTransform;
+                  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                    pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                    pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                       (pUVar5,STR_Days_UButtonRight_27210a8,
+                                        Method_UIFindHelper_FindDeepChild<Button>__);
+                    (__this->fields).m_UButtonRight_Button = (UnityEngine_UI_Button_o *)pUVar6;
+                    pUVar3 = (__this->fields).uiTransform;
+                    if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                      pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                      pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                         (pUVar5,STR_Days_UButtonRight_27210a8,
+                                          Method_UIFindHelper_FindDeepChild<Image>__);
+                      (__this->fields).m_UButtonRight_Image = (UnityEngine_UI_Image_o *)pUVar6;
+                      pUVar3 = (__this->fields).uiTransform;
+                      if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                        lVar4 = (*DAT_1826cda70)(pUVar3);
+                        pSVar1 = STR_Days_UNumber_2719590;
+                        if (lVar4 != 0) {
+                          lVar4 = (*DAT_1826cbf40)(lVar4);
+                          if (lVar4 != 0) {
+                            pUVar3 = (UnityEngine_Transform_o *)
+                                     UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                            (__this->fields).m_UNumber_Transform = pUVar3;
+                            pUVar3 = (__this->fields).uiTransform;
+                            if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                              pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                              pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                 (pUVar5,STR_Days_UNumber_2719590,
+                                                  Method_UIFindHelper_FindDeepChild<Text>__);
+                              (__this->fields).m_UNumber_Text = (UnityEngine_UI_Text_o *)pUVar6;
+                              pUVar3 = (__this->fields).uiTransform;
+                              if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                                pUVar7 = (UnityEngine_UI_InputField_o *)
+                                         UIFindHelper__FindDeepChild<Toggle>
+                                                   (pUVar5,STR_Days_UNumber_2719590,
+                                                    Method_UIFindHelper_FindDeepChild<InputField>__)
+                                ;
+                                (__this->fields).m_UNumber_InputField = pUVar7;
+                                pUVar3 = (__this->fields).uiTransform;
+                                if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                  lVar4 = (*DAT_1826cda70)(pUVar3);
+                                  pSVar1 = STR_UTips_27354a8;
+                                  if (lVar4 != 0) {
+                                    lVar4 = (*DAT_1826cbf40)(lVar4);
+                                    if (lVar4 != 0) {
+                                      pUVar3 = (UnityEngine_Transform_o *)
+                                               UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                                      (__this->fields).m_UTips_Transform = pUVar3;
+                                      pUVar3 = (__this->fields).uiTransform;
+                                      if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                        pUVar5 = (UnityEngine_GameObject_o *)
+                                                 (*DAT_1826cda70)(pUVar3);
+                                        pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                           (pUVar5,STR_UTips_27354a8,
+
+                                                  Method_UIFindHelper_FindDeepChild<Text>__);
+                                        (__this->fields).m_UTips_Text =
+                                             (UnityEngine_UI_Text_o *)pUVar6;
+                                        pUVar3 = (__this->fields).uiTransform;
+                                        if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                          lVar4 = (*DAT_1826cda70)(pUVar3);
+                                          pSVar1 = STR_UDConfirm_2703040;
+                                          if (lVar4 != 0) {
+                                            lVar4 = (*DAT_1826cbf40)(lVar4);
+                                            if (lVar4 != 0) {
+                                              pUVar3 = (UnityEngine_Transform_o *)
+                                                       UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                                              (__this->fields).m_UDConfirm_Transform = pUVar3;
+                                              pUVar3 = (__this->fields).uiTransform;
+                                              if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                pUVar5 = (UnityEngine_GameObject_o *)
+                                                         (*DAT_1826cda70)(pUVar3);
+                                                pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                                   (pUVar5,STR_UDConfirm_2703040,
+
+                                                  Method_UIFindHelper_FindDeepChild<Button>__);
+                                                (__this->fields).m_UDConfirm_Button =
+                                                     (UnityEngine_UI_Button_o *)pUVar6;
+                                                pUVar3 = (__this->fields).uiTransform;
+                                                if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                  pUVar5 = (UnityEngine_GameObject_o *)
+                                                           (*DAT_1826cda70)(pUVar3);
+                                                  pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                                     (pUVar5,STR_UDConfirm_2703040,
+
+                                                  Method_UIFindHelper_FindDeepChild<Image>__);
+                                                  (__this->fields).m_UDConfirm_Image =
+                                                       (UnityEngine_UI_Image_o *)pUVar6;
+                                                  pUVar3 = (__this->fields).uiTransform;
+                                                  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                  lVar4 = (*DAT_1826cda70)(pUVar3);
+                                                  pSVar1 = STR_UDCancel_2703600;
+                                                  if (lVar4 != 0) {
+                                                  lVar4 = (*DAT_1826cbf40)(lVar4);
+                                                  if (lVar4 != 0) {
+                                                    pUVar3 = (UnityEngine_Transform_o *)
+                                                             UnityEngine_Transform__Find
+                                                                       (lVar4,pSVar1,0);
+                                                    (__this->fields).m_UDCancel_Transform = pUVar3;
+                                                    pUVar3 = (__this->fields).uiTransform;
+                                                    if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                  pUVar5 = (UnityEngine_GameObject_o *)
+                                                           (*DAT_1826cda70)(pUVar3);
+                                                  pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                                     (pUVar5,STR_UDCancel_2703600,
+
+                                                  Method_UIFindHelper_FindDeepChild<Button>__);
+                                                  (__this->fields).m_UDCancel_Button =
+                                                       (UnityEngine_UI_Button_o *)pUVar6;
+                                                  pUVar3 = (__this->fields).uiTransform;
+                                                  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                  pUVar5 = (UnityEngine_GameObject_o *)
+                                                           (*DAT_1826cda70)(pUVar3);
+                                                  pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                                     (pUVar5,STR_UDCancel_2703600,
+
+                                                  Method_UIFindHelper_FindDeepChild<Image>__);
+                                                  (__this->fields).m_UDCancel_Image =
+                                                       (UnityEngine_UI_Image_o *)pUVar6;
+                                                  pUVar3 = (__this->fields).uiTransform;
+                                                  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                  lVar4 = (*DAT_1826cda70)(pUVar3);
+                                                  pSVar1 = STR_wuping_UDIcon_2703850;
+                                                  if (lVar4 != 0) {
+                                                  lVar4 = (*DAT_1826cbf40)(lVar4);
+                                                  if (lVar4 != 0) {
+                                                    pUVar3 = (UnityEngine_Transform_o *)
+                                                             UnityEngine_Transform__Find
+                                                                       (lVar4,pSVar1,0);
+                                                    (__this->fields).m_UDIcon_Transform = pUVar3;
+                                                    pUVar3 = (__this->fields).uiTransform;
+                                                    if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                                  pUVar5 = (UnityEngine_GameObject_o *)
+                                                           (*DAT_1826cda70)(pUVar3);
+                                                  pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                                     (pUVar5,
+                                                  STR_wuping_UDIcon_2703850,
+                                                  Method_UIFindHelper_FindDeepChild<Image>__);
+                                                  (__this->fields).m_UDIcon_Image =
+                                                       (UnityEngine_UI_Image_o *)pUVar6;
+                                                  return;
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cda70": "UnityEngine.Component::get_gameObject()", "1826cbf40": "UnityEngine.GameObject::get_transform()"}

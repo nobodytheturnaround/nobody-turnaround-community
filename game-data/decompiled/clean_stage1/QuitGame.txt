@@ -1,0 +1,28 @@
+// ==== QuitGame$$Awake @ 181ced2a0   [residue 0]
+void QuitGame__Awake(QuitGame_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  QuitGame_TypeInfo->static_fields->instance = __this;
+  return;
+}
+
+
+// ==== QuitGame$$ShowConfirmDialog @ 181ced320   [residue 0]
+void QuitGame__ShowConfirmDialog(QuitGame_o *__this,MethodInfo *method)
+
+{
+  DialogController_o *__this_00;
+  Dialog_o *dialog;
+
+  __this_00 = DialogController_TypeInfo->static_fields->instance;
+  dialog = DialogController__GetDialog(__this_00,2,(MethodInfo *)0x0);
+  DialogController__ShowDialog(__this_00,dialog,1,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

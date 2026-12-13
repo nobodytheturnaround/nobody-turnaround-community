@@ -1,0 +1,10 @@
+// ==== GameConfig$$.ctor @ 180788f30   [residue 0]
+void GameConfig___ctor(GameConfig_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).continueTime = 0x1e;
+  return;
+}
+
+
+// ICALLS {}

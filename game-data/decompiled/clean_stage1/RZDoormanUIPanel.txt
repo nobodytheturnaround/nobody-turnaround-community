@@ -1,0 +1,1790 @@
+// ==== RZDoormanUIPanel$$ShowPanel @ 181d9fa90   [residue 0]
+void RZDoormanUIPanel__ShowPanel
+               (RZDoormanUIPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  RZDoormanUIPanel__ResetUI(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel$$SetStartTrans @ 181d9fab0   [residue 3]
+void RZDoormanUIPanel__SetStartTrans(RZDoormanUIPanel_o *__this,bool isShow,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  System_Collections_Generic_List_Transform__o *pSVar4;
+  longlong lVar5;
+  uint uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar6 = 0;
+  pSVar4 = (__this->fields).StartTrans;
+  if (pSVar4 != (System_Collections_Generic_List_Transform__o *)0x0) {
+    lVar5 = 0x20;
+    do {
+      if ((pSVar4->fields)._size <= (int)uVar6) {
+        return;
+      }
+      lVar2 = *(longlong *)((longlong)((pSVar4->fields)._items)->m_Items + lVar5 + -0x20);
+      if (lVar2 == 0) break;
+      lVar2 = (*DAT_1826cda70)(lVar2);
+      if (lVar2 == 0) break;
+      (*DAT_1826ccce0)(lVar2,isShow);
+      uVar6 = uVar6 + 1;
+      lVar5 = lVar5 + 8;
+      pSVar4 = (__this->fields).StartTrans;
+    } while (pSVar4 != (System_Collections_Generic_List_Transform__o *)0x0);
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$SetTimeValue @ 181d9fc40   [residue 0]
+void RZDoormanUIPanel__SetTimeValue(RZDoormanUIPanel_o *__this,int32_t val,MethodInfo *method)
+
+{
+  (__this->fields).timeValMax = val;
+  (__this->fields).timeVal = 4;
+  return;
+}
+
+
+// ==== RZDoormanUIPanel$$SetCountdown @ 181d9fc60   [residue 2]
+void RZDoormanUIPanel__SetCountdown(RZDoormanUIPanel_o *__this,bool isTrue,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).tipTrans;
+  (__this->fields).isShowCountdown = isTrue;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar3 = (*DAT_1826cda70)(pUVar1);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,isTrue);
+      return;
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ResetUI @ 181d9fd20   [residue 22]
+void RZDoormanUIPanel__ResetUI(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_RectTransform_o *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  RZNPCContentSay_o *pRVar3;
+  UnityEngine_UI_Image_o *pUVar4;
+  UnityEngine_UI_Text_o *pUVar5;
+  DoormanGameManager_o *__this_00;
+  UnityEngine_Animator_o *pUVar6;
+  UnityEngine_UI_Button_o *pUVar7;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar8;
+  code *pcVar9;
+  longlong lVar10;
+  DoormanData_o *pDVar11;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  undefined8 *puVar14;
+  float local_res8 [2];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  pUVar1 = (__this->fields).smallGameGuideContent;
+  if ((((UnityEngine_UI_LayoutRebuilder_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_UI_LayoutRebuilder_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_UI_LayoutRebuilder__ForceRebuildLayoutImmediate(pUVar1,0);
+  pUVar2 = (__this->fields).GetFGoodTrans;
+  if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+    lVar10 = (*DAT_1826cda70)(pUVar2);
+    if (lVar10 != 0) {
+      (*DAT_1826ccce0)(lVar10,0);
+      pUVar2 = (__this->fields).GetFMissTrans;
+      if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+        lVar10 = (*DAT_1826cda70)(pUVar2);
+        if (lVar10 != 0) {
+          (*DAT_1826ccce0)(lVar10,0);
+          pRVar3 = (__this->fields).npccsay;
+          if (pRVar3 != (RZNPCContentSay_o *)0x0) {
+            lVar10 = (*DAT_1826cda70)(pRVar3);
+            if (lVar10 != 0) {
+              (*DAT_1826ccce0)(lVar10,0);
+              pUVar2 = (__this->fields).tipTrans;
+              if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+                lVar10 = (*DAT_1826cda70)(pUVar2);
+                if (lVar10 != 0) {
+                  (*DAT_1826ccce0)(lVar10,0);
+                  pUVar2 = (__this->fields).noticeTrans;
+                  if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+                    lVar10 = (*DAT_1826cda70)(pUVar2);
+                    if (lVar10 != 0) {
+                      (*DAT_1826ccce0)(lVar10,0);
+                      pUVar4 = (__this->fields).BlankScreen;
+                      if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+                        lVar10 = (*DAT_1826cda70)(pUVar4);
+                        if (lVar10 != 0) {
+                          (*DAT_1826ccce0)(lVar10,0);
+                          pUVar5 = (__this->fields).countdownText;
+                          if (pUVar5 != (UnityEngine_UI_Text_o *)0x0) {
+                            lVar10 = (*DAT_1826cda70)(pUVar5);
+                            if (lVar10 != 0) {
+                              (*DAT_1826ccce0)(lVar10);
+                              pUVar5 = (__this->fields).countdownText;
+                              __this_00 = DoormanGameManager_TypeInfo->static_fields->SP;
+                              if (__this_00 != (DoormanGameManager_o *)0x0) {
+                                pDVar11 = DoormanGameManager__get_Data(__this_00,(MethodInfo *)0x0);
+                                if (pDVar11 != (DoormanData_o *)0x0) {
+                                  local_res8[0] = (pDVar11->fields).duration;
+                                  uVar12 = FUN_18011de60(float_TypeInfo,local_res8);
+                                  uVar13 = STR__0__26dbc50;
+                                  local_48 = 0;
+                                  uStack_40 = 0;
+                                  local_38 = 0;
+                                  uStack_30 = 0;
+                                  FUN_181694ea0(&local_48,uVar12);
+                                  local_28 = (undefined4)local_48;
+                                  uStack_24 = local_48._4_4_;
+                                  uStack_20 = (undefined4)uStack_40;
+                                  uStack_1c = uStack_40._4_4_;
+                                  local_18 = (undefined4)local_38;
+                                  uStack_14 = local_38._4_4_;
+                                  uStack_10 = (undefined4)uStack_30;
+                                  uStack_c = uStack_30._4_4_;
+                                  uVar13 = System_String__FormatHelper(0,uVar13,&local_28,0);
+                                  if (pUVar5 != (UnityEngine_UI_Text_o *)0x0) {
+                                    (*(pUVar5->klass->vtable)._75_set_text.methodPtr)
+                                              (pUVar5,uVar13,
+                                               (pUVar5->klass->vtable)._75_set_text.method);
+                                    (__this->fields).isOverTime = false;
+                                    (__this->fields).isTask = false;
+                                    (__this->fields).isShowCountdown = false;
+                                    pUVar6 = (__this->fields).countdownAnima;
+                                    if (pUVar6 != (UnityEngine_Animator_o *)0x0) {
+                                      (*DAT_1826cdea0)(pUVar6,0);
+                                      pUVar4 = (__this->fields).countdownImg;
+                                      if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+                                        local_48._0_4_ = (__this->fields).StartColor.fields.r;
+                                        local_48._4_4_ = (__this->fields).StartColor.fields.g;
+                                        uStack_40._0_4_ = (__this->fields).StartColor.fields.b;
+                                        uStack_40._4_4_ = (__this->fields).StartColor.fields.a;
+                                        (*(pUVar4->klass->vtable)._23_set_color.methodPtr)
+                                                  (pUVar4,&local_48,
+                                                   (pUVar4->klass->vtable)._23_set_color.method);
+                                        RZDoormanUIPanel__HideTipFollow(__this,(MethodInfo *)0x0);
+                                        pUVar4 = (__this->fields).BlankScreen;
+                                        if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+                                          puVar14 = (undefined8 *)
+                                                    (*(pUVar4->klass->vtable)._22_get_color.
+                                                      methodPtr)(&local_48,pUVar4,
+                                                                 (pUVar4->klass->vtable).
+                                                                 _22_get_color.method);
+                                          local_48 = *puVar14;
+                                          uStack_40 = puVar14[1] & 0xffffffff;
+                                          pUVar4 = (__this->fields).BlankScreen;
+                                          if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+                                            uStack_40 = puVar14[1] & 0xffffffff;
+                                            (*(pUVar4->klass->vtable)._23_set_color.methodPtr)
+                                                      (pUVar4,&local_48,
+                                                       (pUVar4->klass->vtable)._23_set_color.method)
+                                            ;
+                                            pUVar7 = (__this->fields).nextBtn;
+                                            if (pUVar7 != (UnityEngine_UI_Button_o *)0x0) {
+                                              pUVar8 = (pUVar7->fields).m_OnClick;
+                                              lVar10 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                              puVar14 = Method_RZDoormanUIPanel_NextBtn__;
+                                              *(undefined8 *)(lVar10 + 0x10) =
+                                                   *Method_RZDoormanUIPanel_NextBtn__;
+                                              *(undefined8 **)(lVar10 + 0x28) = puVar14;
+                                              *(RZDoormanUIPanel_o **)(lVar10 + 0x20) = __this;
+                                              if (pUVar8 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                              {
+                                                UnityEngine_Events_UnityEvent__AddListener
+                                                          (pUVar8,lVar10,0);
+                                                pUVar7 = (__this->fields).cancelBtn;
+                                                if (pUVar7 != (UnityEngine_UI_Button_o *)0x0) {
+                                                  pUVar8 = (pUVar7->fields).m_OnClick;
+                                                  lVar10 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                                  puVar14 = Method_RZDoormanUIPanel_CancelBtn__;
+                                                  *(undefined8 *)(lVar10 + 0x10) =
+                                                       *Method_RZDoormanUIPanel_CancelBtn__;
+                                                  *(undefined8 **)(lVar10 + 0x28) = puVar14;
+                                                  *(RZDoormanUIPanel_o **)(lVar10 + 0x20) = __this;
+                                                  if (pUVar8 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                                  {
+                                                    UnityEngine_Events_UnityEvent__AddListener
+                                                              (pUVar8,lVar10,0);
+                                                    pUVar5 = (__this->fields).wagesText;
+                                                    if (pUVar5 != (UnityEngine_UI_Text_o *)0x0) {
+                                                      (*(pUVar5->klass->vtable)._75_set_text.
+                                                        methodPtr)(pUVar5,STR_0_26d6b90,
+                                                                   (pUVar5->klass->vtable).
+                                                                   _75_set_text.method);
+                                                      return;
+                                                    }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$Update @ 181da04e0   [residue 6]
+void RZDoormanUIPanel__Update(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  DoormanGameManager_o *pDVar2;
+  UnityEngine_UI_Text_o *pUVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  float local_res8 [2];
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+
+  if ((__this->fields).isShowCountdown != false) {
+    pDVar2 = DoormanGameManager_TypeInfo->static_fields->SP;
+    if (pDVar2 == (DoormanGameManager_o *)0x0) goto LAB_181da0700;
+    if ((pDVar2->fields)._IsEnable != false) {
+      pUVar3 = (__this->fields).tipTime;
+      pDVar2 = DoormanGameManager_TypeInfo->static_fields->SP;
+      if (pDVar2 == (DoormanGameManager_o *)0x0) goto LAB_181da0700;
+      fVar1 = (pDVar2->fields).countdownTime;
+      local_res8[0] = (float)(*DAT_1826cb258)();
+      local_res8[0] = fVar1 - local_res8[0];
+      uVar5 = FUN_18011de60(float_TypeInfo,local_res8);
+      uVar6 = STR__0_N0_s_26f1a50;
+      local_58 = 0;
+      uStack_50 = 0;
+      local_48 = 0;
+      uStack_40 = 0;
+      FUN_181694ea0(&local_58,uVar5);
+      local_38 = (undefined4)local_58;
+      uStack_34 = local_58._4_4_;
+      uStack_30 = (undefined4)uStack_50;
+      uStack_2c = uStack_50._4_4_;
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      uVar6 = System_String__FormatHelper(0,uVar6,&local_38,0);
+      if (pUVar3 == (UnityEngine_UI_Text_o *)0x0) goto LAB_181da0700;
+      (*(pUVar3->klass->vtable)._75_set_text.methodPtr)
+                (pUVar3,uVar6,(pUVar3->klass->vtable)._75_set_text.method);
+    }
+  }
+  pDVar2 = DoormanGameManager_TypeInfo->static_fields->SP;
+  if (pDVar2 != (DoormanGameManager_o *)0x0) {
+    if ((pDVar2->fields)._IsEnable != false) {
+      RZDoormanUIPanel__Loading(__this,(MethodInfo *)0x0);
+    }
+    return;
+  }
+LAB_181da0700:
+}
+
+
+// ==== RZDoormanUIPanel$$EndUI @ 181da0710   [residue 1]
+void RZDoormanUIPanel__EndUI(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).countdownAnima;
+  (__this->fields).isOverTime = false;
+  (*DAT_1826cdea0)(pUVar1,0);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel$$Loading @ 181da0780   [residue 7]
+void RZDoormanUIPanel__Loading(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  UnityEngine_UI_Text_o *pUVar2;
+  DoormanGameManager_o *pDVar3;
+  UnityEngine_UI_Image_o *pUVar4;
+  UnityEngine_Animator_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  DoormanData_o *pDVar8;
+  UnityEngine_Color_o *pUVar9;
+  code *pcVar10;
+  float fVar11;
+  float local_res8 [2];
+  UnityEngine_Color_Fields local_58;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  float local_38;
+  float fStack_34;
+  float fStack_30;
+  float fStack_2c;
+  undefined8 local_28;
+  undefined8 uStack_20;
+
+  pUVar2 = (__this->fields).countdownText;
+  pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+  if (pDVar3 != (DoormanGameManager_o *)0x0) {
+    local_res8[0] = DoormanGameManager__get_NowTime(pDVar3,(MethodInfo *)0x0);
+    uVar6 = FUN_18011de60(float_TypeInfo,local_res8);
+    uVar7 = STR__0_N0__271ac18;
+    local_58.r = 0.0;
+    local_58.g = 0.0;
+    local_58.b = 0.0;
+    local_58.a = 0.0;
+    local_48 = 0;
+    uStack_40 = 0;
+    FUN_181694ea0(&local_58,uVar6);
+    local_38 = local_58.r;
+    fStack_34 = local_58.g;
+    fStack_30 = local_58.b;
+    fStack_2c = local_58.a;
+    local_28 = local_48;
+    uStack_20 = uStack_40;
+    uVar7 = System_String__FormatHelper(0,uVar7,&local_38,0);
+    if (pUVar2 != (UnityEngine_UI_Text_o *)0x0) {
+      (*(pUVar2->klass->vtable)._75_set_text.methodPtr)
+                (pUVar2,uVar7,(pUVar2->klass->vtable)._75_set_text.method);
+      pUVar4 = (__this->fields).countdownImg;
+      pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+      if (pDVar3 != (DoormanGameManager_o *)0x0) {
+        DoormanGameManager__get_NowTime(pDVar3,(MethodInfo *)0x0);
+        pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+        if (((pDVar3 != (DoormanGameManager_o *)0x0) &&
+            (pDVar8 = DoormanGameManager__get_Data(pDVar3,(MethodInfo *)0x0),
+            pDVar8 != (DoormanData_o *)0x0)) && (pUVar4 != (UnityEngine_UI_Image_o *)0x0)) {
+          UnityEngine_UI_Image__set_fillAmount(pUVar4);
+          pUVar4 = (__this->fields).countdownImg;
+          if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+            pUVar9 = UnityEngine_Color__HSVToRGB
+                               ((UnityEngine_Color_o *)&local_58,
+                                ((pUVar4->fields).m_FillAmount * DAT_18236670c) / DAT_1823667a8,
+                                DAT_182365f50,DAT_182365f50,true,(MethodInfo *)0x0);
+            uVar7._0_4_ = (pUVar9->fields).r;
+            uVar7._4_4_ = (pUVar9->fields).g;
+            uVar6._0_4_ = (pUVar9->fields).b;
+            uVar6._4_4_ = (pUVar9->fields).a;
+            pUVar2 = (__this->fields).countdownText;
+            if (pUVar2 != (UnityEngine_UI_Text_o *)0x0) {
+              local_58._0_8_ = uVar7;
+              local_58._8_8_ = uVar6;
+              (*(pUVar2->klass->vtable)._23_set_color.methodPtr)
+                        (pUVar2,&local_58,(pUVar2->klass->vtable)._23_set_color.method);
+              pUVar4 = (__this->fields).countdownImg;
+              if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+                local_58._0_8_ = uVar7;
+                local_58._8_8_ = uVar6;
+                (*(pUVar4->klass->vtable)._23_set_color.methodPtr)
+                          (pUVar4,&local_58,(pUVar4->klass->vtable)._23_set_color.method);
+                pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+                if (pDVar3 != (DoormanGameManager_o *)0x0) {
+                  fVar11 = DoormanGameManager__get_NowTime(pDVar3,(MethodInfo *)0x0);
+                  iVar1 = (__this->fields).overtime;
+                  if ((float)iVar1 < fVar11) {
+                    return;
+                  }
+                  (__this->fields).overtime = iVar1 + -1;
+                  pUVar5 = (__this->fields).countdownAnima;
+                  if (pUVar5 != (UnityEngine_Animator_o *)0x0) {
+                    (*DAT_1826cdea0)(pUVar5,1);
+                    pUVar5 = (__this->fields).countdownAnima;
+                    if (pUVar5 != (UnityEngine_Animator_o *)0x0) {
+                      UnityEngine_Animator__Play(pUVar5,STR__270fd88,0,0,0);
+                      return;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$SetCountDownAnimaCom @ 181da0a90   [residue 1]
+void RZDoormanUIPanel__SetCountDownAnimaCom
+               (RZDoormanUIPanel_o *__this,bool isShow,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined7 in_register_00000011;
+
+  pUVar1 = (__this->fields).countdownAnima;
+  (*DAT_1826cdea0)(pUVar1,isShow);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel$$ShowNPCContentSay @ 181da0b00   [residue 2]
+void RZDoormanUIPanel__ShowNPCContentSay
+               (RZDoormanUIPanel_o *__this,System_String_o *word,UnityEngine_Vector3_o *pos,
+               MethodInfo *method)
+
+{
+  RZNPCContentSay_o *pRVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  UnityEngine_Vector3_Fields local_18;
+
+  pRVar1 = (__this->fields).npccsay;
+  if (pRVar1 != (RZNPCContentSay_o *)0x0) {
+    lVar3 = (*DAT_1826cda70)(pRVar1);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,1);
+      pRVar1 = (__this->fields).npccsay;
+      if (pRVar1 != (RZNPCContentSay_o *)0x0) {
+        local_18.x = (pos->fields).x;
+        local_18.y = (pos->fields).y;
+        local_18.z = (pos->fields).z;
+        RZNPCContentSay__Show(pRVar1,word,(UnityEngine_Vector3_o *)&local_18,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$Countdown @ 181da0c10   [residue 3]
+void RZDoormanUIPanel__Countdown(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_UI_Text_o *pUVar2;
+  DoormanGameManager_o *pDVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  float local_res8 [2];
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+
+  pUVar2 = (__this->fields).tipTime;
+  pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+  if (pDVar3 != (DoormanGameManager_o *)0x0) {
+    fVar1 = (pDVar3->fields).countdownTime;
+    local_res8[0] = (float)(*DAT_1826cb258)();
+    local_res8[0] = fVar1 - local_res8[0];
+    uVar5 = FUN_18011de60(float_TypeInfo,local_res8);
+    uVar6 = STR__0_N0_s_26f1a50;
+    local_58 = 0;
+    uStack_50 = 0;
+    local_48 = 0;
+    uStack_40 = 0;
+    FUN_181694ea0(&local_58,uVar5);
+    local_38 = (undefined4)local_58;
+    uStack_34 = local_58._4_4_;
+    uStack_30 = (undefined4)uStack_50;
+    uStack_2c = uStack_50._4_4_;
+    local_28 = (undefined4)local_48;
+    uStack_24 = local_48._4_4_;
+    uStack_20 = (undefined4)uStack_40;
+    uStack_1c = uStack_40._4_4_;
+    uVar6 = System_String__FormatHelper(0,uVar6,&local_38,0);
+    if (pUVar2 != (UnityEngine_UI_Text_o *)0x0) {
+      (*(pUVar2->klass->vtable)._75_set_text.methodPtr)
+                (pUVar2,uVar6,(pUVar2->klass->vtable)._75_set_text.method);
+      return;
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowTask @ 181da0d90   [residue 21]
+void RZDoormanUIPanel__ShowTask
+               (RZDoormanUIPanel_o *__this,int32_t count,int32_t number,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  UnityEngine_GameObject_o *pUVar2;
+  UnityEngine_Transform_o *pUVar3;
+  DoormanGameManager_o *pDVar4;
+  longlong *plVar5;
+  LanguageTools_o *pLVar6;
+  System_Object_array *pSVar7;
+  longlong lVar8;
+  System_String_o *pSVar9;
+  Il2CppObject *pIVar10;
+  longlong lVar11;
+  undefined8 uVar12;
+  code *pcVar13;
+  undefined8 uVar14;
+  UnityEngine_UI_Text_o *pUVar15;
+  MethodInfo *pMVar16;
+  UnityEngine_UI_Text_c *pUVar17;
+  float local_res10 [2];
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+
+  if (count < number) {
+    pUVar15 = (__this->fields).TaskText;
+    plVar5 = (longlong *)FUN_18010dcc0(object___TypeInfo,8);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pSVar7 != (System_Object_array *)0x0) {
+      pSVar7->m_Items[0] = STR______2710cb0;
+      if ((pLVar6 != (LanguageTools_o *)0x0) &&
+         (pSVar9 = LanguageTools__GetLanguage(pLVar6,pSVar7,(MethodInfo *)0x0),
+         plVar5 != (longlong *)0x0)) {
+        plVar5[4] = (longlong)pSVar9;
+        plVar5[5] = STR_____26dc0e0;
+        pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+        pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+        if (pSVar7 != (System_Object_array *)0x0) {
+          pSVar7->m_Items[0] = STR____0_____2723558;
+          local_res10[0] = (float)number;
+          pIVar10 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res10);
+          pSVar7->m_Items[1] = pIVar10;
+          plVar5[6] = (longlong)pSVar9;
+          plVar5[7] = STR____26d6710;
+          local_res10[0] = (float)count;
+          lVar8 = FUN_18011de60(int_TypeInfo,local_res10);
+          plVar5[8] = lVar8;
+          plVar5[9] = STR___2712dd8;
+          local_res10[0] = (float)number;
+          lVar8 = FUN_18011de60(int_TypeInfo,local_res10);
+          plVar5[10] = lVar8;
+          plVar5[0xb] = STR___27058c8;
+          uVar12 = System_String__Concat(plVar5,0);
+          if (pUVar15 == (UnityEngine_UI_Text_o *)0x0) goto LAB_181da165f;
+          pUVar17 = pUVar15->klass;
+          pMVar16 = (pUVar17->vtable)._75_set_text.method;
+LAB_181da1171:
+          (*(pUVar17->vtable)._75_set_text.methodPtr)(pUVar15,uVar12,pMVar16);
+          return;
+        }
+      }
+    }
+  }
+  else {
+    if ((__this->fields).isTask == false) {
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if ((pFVar1 == (FrameWork_GameManager_o *)0x0) ||
+         (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 == (FrameWork_AudioManager_o *)0x0)
+         ) goto LAB_181da165f;
+      FrameWork_AudioManager__PlaySound(__this_00,STR_MissionAccomplished_26fb9a8,(MethodInfo *)0x0)
+      ;
+      pUVar2 = (__this->fields).TaskEff;
+      pUVar3 = (__this->fields).TaskTrans;
+      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      lVar8 = UnityEngine_Object__Instantiate<object>(pUVar2,pUVar3);
+      if ((lVar8 == 0) ||
+         (lVar8 = UnityEngine_GameObject__GetComponent<Renderer>
+                            (lVar8,Method_UnityEngine_GameObject_GetComponent<ParticleSystem>__),
+         lVar8 == 0)) goto LAB_181da165f;
+      (*DAT_1826d25c0)(lVar8,1);
+    }
+    (__this->fields).isTask = true;
+    pUVar15 = (__this->fields).TaskText;
+    plVar5 = (longlong *)FUN_18010dcc0(string___TypeInfo,6);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pSVar7 != (System_Object_array *)0x0) {
+      pSVar7->m_Items[0] = STR______2710cb0;
+      if ((pLVar6 != (LanguageTools_o *)0x0) &&
+         (pSVar9 = LanguageTools__GetLanguage(pLVar6,pSVar7,(MethodInfo *)0x0),
+         plVar5 != (longlong *)0x0)) {
+        plVar5[4] = (longlong)pSVar9;
+        plVar5[5] = STR_____26dc0e0;
+        pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+        pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+        if (pSVar7 != (System_Object_array *)0x0) {
+          pSVar7->m_Items[0] = STR____0_____2723558;
+          local_res10[0] = (float)number;
+          pIVar10 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res10);
+          pSVar7->m_Items[1] = pIVar10;
+          if (pLVar6 != (LanguageTools_o *)0x0) {
+            pSVar9 = LanguageTools__GetLanguage(pLVar6,pSVar7,(MethodInfo *)0x0);
+            plVar5[6] = (longlong)pSVar9;
+            plVar5[7] = STR____26d6710;
+            pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+            pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+            if (pSVar7 != (System_Object_array *)0x0) {
+              pSVar7->m_Items[0] = STR_____2711230;
+              if (pLVar6 != (LanguageTools_o *)0x0) {
+                pSVar9 = LanguageTools__GetLanguage(pLVar6,pSVar7,(MethodInfo *)0x0);
+                plVar5[8] = (longlong)pSVar9;
+                plVar5[9] = STR___27058c8;
+                uVar12 = System_String__Concat(plVar5,0);
+                if (pUVar15 != (UnityEngine_UI_Text_o *)0x0) {
+                  (*(pUVar15->klass->vtable)._75_set_text.methodPtr)
+                            (pUVar15,uVar12,(pUVar15->klass->vtable)._75_set_text.method);
+                  pUVar15 = (__this->fields).wagesText;
+                  pDVar4 = DoormanGameManager_TypeInfo->static_fields->SP;
+                  if (pDVar4 != (DoormanGameManager_o *)0x0) {
+                    local_res10[0] =
+                         SmallBaseManager__GetBaseMoney
+                                   ((pDVar4->fields).super.workID,(MethodInfo *)0x0);
+                    uVar14 = FUN_18011de60(float_TypeInfo,local_res10);
+                    uVar12 = STR__0_N0__271ac18;
+                    local_68 = 0;
+                    uStack_60 = 0;
+                    local_58 = 0;
+                    uStack_50 = 0;
+                    FUN_181694ea0(&local_68,uVar14);
+                    local_48 = (undefined4)local_68;
+                    uStack_44 = local_68._4_4_;
+                    uStack_40 = (undefined4)uStack_60;
+                    uStack_3c = uStack_60._4_4_;
+                    local_38 = (undefined4)local_58;
+                    uStack_34 = local_58._4_4_;
+                    uStack_30 = (undefined4)uStack_50;
+                    uStack_2c = uStack_50._4_4_;
+                    uVar12 = System_String__FormatHelper(0,uVar12,&local_48,0);
+                    if (pUVar15 != (UnityEngine_UI_Text_o *)0x0) {
+                      pUVar17 = pUVar15->klass;
+                      pMVar16 = (pUVar17->vtable)._75_set_text.method;
+                      goto LAB_181da1171;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_181da165f:
+}
+
+
+// ==== RZDoormanUIPanel$$ShowGoodTips @ 181da1910   [residue 12]
+void RZDoormanUIPanel__ShowGoodTips
+               (RZDoormanUIPanel_o *__this,System_String_o *word,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar4;
+  Il2CppObject *pIVar5;
+  Il2CppClass *pIVar6;
+  code *pcVar7;
+  longlong lVar8;
+  undefined8 *puVar9;
+  longlong *plVar10;
+  System_Action_o *pCallback;
+  undefined8 uVar11;
+  undefined8 local_38;
+  undefined4 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pIVar5 = (Il2CppObject *)FUN_18011e230(RZDoormanUIPanel_<>c__DisplayClass57_0_TypeInfo);
+  pUVar1 = (__this->fields).GoodTips;
+  pUVar2 = (__this->fields).GoodTipsTrans;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  pIVar6 = (Il2CppClass *)
+           UnityEngine_Object__Instantiate<object>
+                     (pUVar1,pUVar2,Method_UnityEngine_Object_Instantiate<GameObject>__);
+  if ((pIVar5 != (Il2CppObject *)0x0) && (pIVar5[1].klass = pIVar6, pIVar6 != (Il2CppClass *)0x0)) {
+    lVar8 = (*DAT_1826cbf40)(pIVar6);
+    if ((((UnityEngine_Vector3_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Vector3_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    puVar9 = (undefined8 *)UnityEngine_Vector3__get_zero(&local_28,0);
+    if (lVar8 != 0) {
+      local_38 = *puVar9;
+      local_30 = *(undefined4 *)(puVar9 + 1);
+      (*DAT_1826ca9c0)(lVar8,&local_38);
+      pIVar6 = pIVar5[1].klass;
+      if (pIVar6 != (Il2CppClass *)0x0) {
+        lVar8 = (*DAT_1826cbf40)(pIVar6);
+        if (lVar8 != 0) {
+          lVar8 = (*DAT_1826cac48)(lVar8,1);
+          if (lVar8 != 0) {
+            plVar10 = (longlong *)
+                      UnityEngine_Component__GetComponent<Renderer>
+                                (lVar8,Method_UnityEngine_Component_GetComponent<Text>__);
+            if (plVar10 != (longlong *)0x0) {
+              (**(code **)(*plVar10 + 0x5e0))(plVar10,word,*(undefined8 *)(*plVar10 + 0x5e8));
+              if (pIVar5[1].klass != (Il2CppClass *)0x0) {
+                lVar8 = UnityEngine_GameObject__GetComponent<Renderer>
+                                  (pIVar5[1].klass,
+                                   Method_UnityEngine_GameObject_GetComponent<Animator>__);
+                pIVar6 = pIVar5[1].klass;
+                if (pIVar6 != (Il2CppClass *)0x0) {
+                  (*DAT_1826ccce0)(pIVar6,1);
+                  if (lVar8 != 0) {
+                    UnityEngine_Animator__Play(lVar8,STR__270fd88,0,0,0);
+                    pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                    if (pFVar3 != (FrameWork_GameManager_o *)0x0) {
+                      __this_00 = (pFVar3->fields).m_CoroutineManager;
+                      pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+                      piVar4 = Method_RZDoormanUIPanel_<>c__DisplayClass57_0_<ShowGoodTips>b__0__;
+                      (pCallback->fields).super.super.method_ptr =
+                           *Method_RZDoormanUIPanel_<>c__DisplayClass57_0_<ShowGoodTips>b__0__;
+                      (pCallback->fields).super.super.method = (intptr_t)piVar4;
+                      (pCallback->fields).super.super.m_target = pIVar5;
+                      if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+                        FrameWork_CoroutineManager__CallDelay
+                                  (__this_00,DAT_182365fc8,pCallback,(MethodInfo *)0x0);
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowAddKPIAnima @ 181da1cb0   [residue 16]
+void RZDoormanUIPanel__ShowAddKPIAnima
+               (RZDoormanUIPanel_o *__this,float money,int32_t addmoney,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  UnityEngine_Transform_o *pUVar3;
+  FrameWork_GameManager_o *pFVar4;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar5;
+  Il2CppObject *pIVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  Il2CppClass *pIVar9;
+  code *pcVar10;
+  longlong lVar11;
+  longlong *plVar12;
+  System_Action_o *pCallback;
+  float local_res10 [2];
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+
+  pIVar6 = (Il2CppObject *)FUN_18011e230(RZDoormanUIPanel_<>c__DisplayClass58_0_TypeInfo);
+  pUVar1 = (__this->fields).kpiText;
+  local_res10[0] = money;
+  if ((float)(int)money < money) {
+    uVar7 = FUN_18011de60(float_TypeInfo,local_res10);
+    uVar8 = STR__0_F1__272edb0;
+  }
+  else {
+    uVar7 = FUN_18011de60(float_TypeInfo,local_res10);
+    uVar8 = STR__0_F0__2726b78;
+  }
+  local_78 = 0;
+  uStack_70 = 0;
+  local_68 = 0;
+  uStack_60 = 0;
+  FUN_181694ea0(&local_78,uVar7);
+  local_58 = local_78;
+  uStack_50 = uStack_70;
+  local_48 = (undefined4)local_68;
+  uStack_44 = local_68._4_4_;
+  uStack_40 = (undefined4)uStack_60;
+  uStack_3c = uStack_60._4_4_;
+  uVar8 = System_String__FormatHelper(0,uVar8,&local_58,0);
+  if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+    (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+              (pUVar1,uVar8,(pUVar1->klass->vtable)._75_set_text.method);
+    pUVar2 = (__this->fields).EffObj;
+    pUVar3 = (__this->fields).EffTrans;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pIVar9 = (Il2CppClass *)
+             UnityEngine_Object__Instantiate<object>
+                       (pUVar2,pUVar3,Method_UnityEngine_Object_Instantiate<GameObject>__);
+    if ((pIVar6 != (Il2CppObject *)0x0) && (pIVar6[1].klass = pIVar9, pIVar9 != (Il2CppClass *)0x0))
+    {
+      lVar11 = (*DAT_1826cbf40)(pIVar9);
+      if (lVar11 != 0) {
+        lVar11 = (*DAT_1826cac48)(lVar11,0);
+        if (lVar11 != 0) {
+          plVar12 = (longlong *)
+                    UnityEngine_Component__GetComponent<Renderer>
+                              (lVar11,Method_UnityEngine_Component_GetComponent<Text>__);
+          local_res10[0] = (float)addmoney;
+          uVar7 = FUN_18011de60(int_TypeInfo,local_res10);
+          uVar8 = STR___0__2721e20;
+          local_78 = 0;
+          uStack_70 = 0;
+          local_68 = 0;
+          uStack_60 = 0;
+          FUN_181694ea0(&local_78,uVar7);
+          local_58 = local_78;
+          uStack_50 = uStack_70;
+          local_48 = (undefined4)local_68;
+          uStack_44 = local_68._4_4_;
+          uStack_40 = (undefined4)uStack_60;
+          uStack_3c = uStack_60._4_4_;
+          uVar8 = System_String__FormatHelper(0,uVar8,&local_58,0);
+          if (plVar12 != (longlong *)0x0) {
+            (**(code **)(*plVar12 + 0x5e0))(plVar12,uVar8,*(undefined8 *)(*plVar12 + 0x5e8));
+            pIVar9 = pIVar6[1].klass;
+            if (pIVar9 != (Il2CppClass *)0x0) {
+              lVar11 = (*DAT_1826cbf40)(pIVar9);
+              if (lVar11 != 0) {
+                lVar11 = (*DAT_1826cac48)(lVar11,0);
+                if (lVar11 != 0) {
+                  plVar12 = (longlong *)
+                            UnityEngine_Component__GetComponent<Renderer>
+                                      (lVar11,Method_UnityEngine_Component_GetComponent<Text>__);
+                  if (plVar12 != (longlong *)0x0) {
+                    local_78._0_4_ = (__this->fields).StartColor.fields.r;
+                    local_78._4_4_ = (__this->fields).StartColor.fields.g;
+                    uStack_70._0_4_ = (__this->fields).StartColor.fields.b;
+                    uStack_70._4_4_ = (__this->fields).StartColor.fields.a;
+                    (**(code **)(*plVar12 + 0x2a0))
+                              (plVar12,&local_78,*(undefined8 *)(*plVar12 + 0x2a8));
+                    if (pIVar6[1].klass != (Il2CppClass *)0x0) {
+                      lVar11 = UnityEngine_GameObject__GetComponent<Renderer>
+                                         (pIVar6[1].klass,
+                                          Method_UnityEngine_GameObject_GetComponent<Animator>__);
+                      if (lVar11 != 0) {
+                        (*DAT_1826cdea0)(lVar11,1);
+                        UnityEngine_Animator__Play(lVar11,STR__270fd88,0,0,0);
+                        pFVar4 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                        if (pFVar4 != (FrameWork_GameManager_o *)0x0) {
+                          __this_00 = (pFVar4->fields).m_CoroutineManager;
+                          pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+                          piVar5 =
+                          Method_RZDoormanUIPanel_<>c__DisplayClass58_0_<ShowAddKPIAnima>b__0__;
+                          (pCallback->fields).super.super.method_ptr =
+                               *
+                               Method_RZDoormanUIPanel_<>c__DisplayClass58_0_<ShowAddKPIAnima>b__0__
+                          ;
+                          (pCallback->fields).super.super.method = (intptr_t)piVar5;
+                          (pCallback->fields).super.super.m_target = pIVar6;
+                          if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+                            FrameWork_CoroutineManager__CallDelay
+                                      (__this_00,DAT_182365fc8,pCallback,(MethodInfo *)0x0);
+                            return;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowDelKPIAnima @ 181da2140   [residue 16]
+void RZDoormanUIPanel__ShowDelKPIAnima
+               (RZDoormanUIPanel_o *__this,float money,int32_t delmoney,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  UnityEngine_Transform_o *pUVar3;
+  FrameWork_GameManager_o *pFVar4;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar5;
+  Il2CppObject *pIVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  Il2CppClass *pIVar9;
+  code *pcVar10;
+  longlong lVar11;
+  longlong *plVar12;
+  System_Action_o *pCallback;
+  float local_res10 [2];
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+
+  pIVar6 = (Il2CppObject *)FUN_18011e230(RZDoormanUIPanel_<>c__DisplayClass59_0_TypeInfo);
+  pUVar1 = (__this->fields).kpiText;
+  local_res10[0] = money;
+  if ((float)(int)money < money) {
+    uVar7 = FUN_18011de60(float_TypeInfo,local_res10);
+    uVar8 = STR__0_F1__272edb0;
+  }
+  else {
+    uVar7 = FUN_18011de60(float_TypeInfo,local_res10);
+    uVar8 = STR__0_F0__2726b78;
+  }
+  local_78 = 0;
+  uStack_70 = 0;
+  local_68 = 0;
+  uStack_60 = 0;
+  FUN_181694ea0(&local_78,uVar7);
+  local_58 = local_78;
+  uStack_50 = uStack_70;
+  local_48 = (undefined4)local_68;
+  uStack_44 = local_68._4_4_;
+  uStack_40 = (undefined4)uStack_60;
+  uStack_3c = uStack_60._4_4_;
+  uVar8 = System_String__FormatHelper(0,uVar8,&local_58,0);
+  if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+    (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+              (pUVar1,uVar8,(pUVar1->klass->vtable)._75_set_text.method);
+    pUVar2 = (__this->fields).EffObj;
+    pUVar3 = (__this->fields).EffTrans;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pIVar9 = (Il2CppClass *)
+             UnityEngine_Object__Instantiate<object>
+                       (pUVar2,pUVar3,Method_UnityEngine_Object_Instantiate<GameObject>__);
+    if ((pIVar6 != (Il2CppObject *)0x0) && (pIVar6[1].klass = pIVar9, pIVar9 != (Il2CppClass *)0x0))
+    {
+      lVar11 = (*DAT_1826cbf40)(pIVar9);
+      if (lVar11 != 0) {
+        lVar11 = (*DAT_1826cac48)(lVar11,0);
+        if (lVar11 != 0) {
+          plVar12 = (longlong *)
+                    UnityEngine_Component__GetComponent<Renderer>
+                              (lVar11,Method_UnityEngine_Component_GetComponent<Text>__);
+          local_res10[0] = (float)delmoney;
+          uVar7 = FUN_18011de60(int_TypeInfo,local_res10);
+          uVar8 = STR___0__2732c30;
+          local_78 = 0;
+          uStack_70 = 0;
+          local_68 = 0;
+          uStack_60 = 0;
+          FUN_181694ea0(&local_78,uVar7);
+          local_58 = local_78;
+          uStack_50 = uStack_70;
+          local_48 = (undefined4)local_68;
+          uStack_44 = local_68._4_4_;
+          uStack_40 = (undefined4)uStack_60;
+          uStack_3c = uStack_60._4_4_;
+          uVar8 = System_String__FormatHelper(0,uVar8,&local_58,0);
+          if (plVar12 != (longlong *)0x0) {
+            (**(code **)(*plVar12 + 0x5e0))(plVar12,uVar8,*(undefined8 *)(*plVar12 + 0x5e8));
+            pIVar9 = pIVar6[1].klass;
+            if (pIVar9 != (Il2CppClass *)0x0) {
+              lVar11 = (*DAT_1826cbf40)(pIVar9);
+              if (lVar11 != 0) {
+                lVar11 = (*DAT_1826cac48)(lVar11,0);
+                if (lVar11 != 0) {
+                  plVar12 = (longlong *)
+                            UnityEngine_Component__GetComponent<Renderer>
+                                      (lVar11,Method_UnityEngine_Component_GetComponent<Text>__);
+                  if (plVar12 != (longlong *)0x0) {
+                    local_78._0_4_ = (__this->fields).EndColor.fields.r;
+                    local_78._4_4_ = (__this->fields).EndColor.fields.g;
+                    uStack_70._0_4_ = (__this->fields).EndColor.fields.b;
+                    uStack_70._4_4_ = (__this->fields).EndColor.fields.a;
+                    (**(code **)(*plVar12 + 0x2a0))
+                              (plVar12,&local_78,*(undefined8 *)(*plVar12 + 0x2a8));
+                    if (pIVar6[1].klass != (Il2CppClass *)0x0) {
+                      lVar11 = UnityEngine_GameObject__GetComponent<Renderer>
+                                         (pIVar6[1].klass,
+                                          Method_UnityEngine_GameObject_GetComponent<Animator>__);
+                      if (lVar11 != 0) {
+                        (*DAT_1826cdea0)(lVar11,1);
+                        UnityEngine_Animator__Play(lVar11,STR__270fd88,0,0,0);
+                        pFVar4 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                        if (pFVar4 != (FrameWork_GameManager_o *)0x0) {
+                          __this_00 = (pFVar4->fields).m_CoroutineManager;
+                          pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+                          piVar5 =
+                          Method_RZDoormanUIPanel_<>c__DisplayClass59_0_<ShowDelKPIAnima>b__0__;
+                          (pCallback->fields).super.super.method_ptr =
+                               *
+                               Method_RZDoormanUIPanel_<>c__DisplayClass59_0_<ShowDelKPIAnima>b__0__
+                          ;
+                          (pCallback->fields).super.super.method = (intptr_t)piVar5;
+                          (pCallback->fields).super.super.m_target = pIVar6;
+                          if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+                            FrameWork_CoroutineManager__CallDelay
+                                      (__this_00,DAT_182365fc8,pCallback,(MethodInfo *)0x0);
+                            return;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ResetBlankScreen @ 181da25d0   [residue 0]
+void RZDoormanUIPanel__ResetBlankScreen(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  undefined8 *puVar2;
+  undefined8 local_18;
+  ulonglong uStack_10;
+
+  pUVar1 = (__this->fields).BlankScreen;
+  if (pUVar1 != (UnityEngine_UI_Image_o *)0x0) {
+    puVar2 = (undefined8 *)
+             (*(pUVar1->klass->vtable)._22_get_color.methodPtr)
+                       (&local_18,pUVar1,(pUVar1->klass->vtable)._22_get_color.method);
+    pUVar1 = (__this->fields).BlankScreen;
+    local_18 = *puVar2;
+    uStack_10 = puVar2[1] & 0xffffffff;
+    if (pUVar1 != (UnityEngine_UI_Image_o *)0x0) {
+      uStack_10 = puVar2[1] & 0xffffffff;
+      (*(pUVar1->klass->vtable)._23_set_color.methodPtr)
+                (pUVar1,&local_18,(pUVar1->klass->vtable)._23_set_color.method);
+      return;
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowSleepNotice @ 181da2650   [residue 10]
+void RZDoormanUIPanel__ShowSleepNotice(RZDoormanUIPanel_o *__this,int32_t val,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  UnityEngine_UI_Text_o *pUVar2;
+  UnityEngine_UI_Button_o *pUVar3;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  System_String_o *pSVar8;
+  undefined4 local_res8 [2];
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+
+  pUVar1 = (__this->fields).noticeTrans;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(pUVar1);
+    if (lVar5 != 0) {
+      (*DAT_1826ccce0)(lVar5,1);
+      (__this->fields).timeValMax = val;
+      (__this->fields).timeVal = 4;
+      pUVar2 = (__this->fields).timeText;
+      local_res8[0] = 4;
+      uVar6 = FUN_18011de60(int_TypeInfo,local_res8);
+      uVar7 = STR__0__26dbc50;
+      local_58 = 0;
+      uStack_50 = 0;
+      local_48 = 0;
+      uStack_40 = 0;
+      FUN_181694ea0(&local_58,uVar6);
+      local_38 = (undefined4)local_58;
+      uStack_34 = local_58._4_4_;
+      uStack_30 = (undefined4)uStack_50;
+      uStack_2c = uStack_50._4_4_;
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      uVar7 = System_String__FormatHelper(0,uVar7,&local_38,0);
+      if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+      pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      if (pars != (System_Object_array *)0x0) {
+        pars->m_Items[0] = STR____2708f28;
+        if (__this_00 != (LanguageTools_o *)0x0) {
+          pSVar8 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0);
+          uVar7 = System_String__Concat(uVar7,pSVar8,0);
+          if (pUVar2 != (UnityEngine_UI_Text_o *)0x0) {
+            (*(pUVar2->klass->vtable)._75_set_text.methodPtr)
+                      (pUVar2,uVar7,(pUVar2->klass->vtable)._75_set_text.method);
+            pUVar3 = (__this->fields).addBtn;
+            if (pUVar3 != (UnityEngine_UI_Button_o *)0x0) {
+              lVar5 = (*DAT_1826cda70)(pUVar3);
+              if (lVar5 != 0) {
+                (*DAT_1826ccce0)(lVar5,0);
+                pUVar3 = (__this->fields).subBtn;
+                if (pUVar3 != (UnityEngine_UI_Button_o *)0x0) {
+                  lVar5 = (*DAT_1826cda70)(pUVar3);
+                  if (lVar5 != 0) {
+                    (*DAT_1826ccce0)(lVar5,0);
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$����� @ 181da2a30   [residue 6]
+void RZDoormanUIPanel_______(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  int iVar3;
+  UnityEngine_UI_Button_o *pUVar4;
+  UnityEngine_UI_Text_o *pUVar5;
+  code *pcVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  System_String_o *pSVar10;
+  int32_t local_res8 [2];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  piVar1 = &(__this->fields).timeVal;
+  *piVar1 = *piVar1 + 1;
+  pUVar4 = (__this->fields).addBtn;
+  if (pUVar4 != (UnityEngine_UI_Button_o *)0x0) {
+    lVar7 = (*DAT_1826cda70)(pUVar4);
+    iVar2 = (__this->fields).timeValMax;
+    iVar3 = (__this->fields).timeVal;
+    if (lVar7 != 0) {
+      (*DAT_1826ccce0)(lVar7,iVar3 < iVar2);
+      pUVar5 = (__this->fields).timeText;
+      local_res8[0] = (__this->fields).timeVal;
+      uVar8 = FUN_18011de60(int_TypeInfo,local_res8);
+      uVar9 = STR__0__26dbc50;
+      local_48 = 0;
+      uStack_40 = 0;
+      local_38 = 0;
+      uStack_30 = 0;
+      FUN_181694ea0(&local_48,uVar8);
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      local_18 = (undefined4)local_38;
+      uStack_14 = local_38._4_4_;
+      uStack_10 = (undefined4)uStack_30;
+      uStack_c = uStack_30._4_4_;
+      uVar9 = System_String__FormatHelper(0,uVar9,&local_28,0);
+      if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+      pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      if (pars != (System_Object_array *)0x0) {
+        pars->m_Items[0] = STR____2708f28;
+        if (__this_00 != (LanguageTools_o *)0x0) {
+          pSVar10 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0);
+          uVar9 = System_String__Concat(uVar9,pSVar10,0);
+          if (pUVar5 != (UnityEngine_UI_Text_o *)0x0) {
+            (*(pUVar5->klass->vtable)._75_set_text.methodPtr)
+                      (pUVar5,uVar9,(pUVar5->klass->vtable)._75_set_text.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$SubTo @ 181da2cc0   [residue 6]
+void RZDoormanUIPanel__SubTo(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  UnityEngine_UI_Button_o *pUVar3;
+  UnityEngine_UI_Text_o *pUVar4;
+  code *pcVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  System_String_o *pSVar9;
+  int32_t local_res8 [2];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  piVar1 = &(__this->fields).timeVal;
+  *piVar1 = *piVar1 + -1;
+  pUVar3 = (__this->fields).subBtn;
+  if (pUVar3 != (UnityEngine_UI_Button_o *)0x0) {
+    lVar6 = (*DAT_1826cda70)(pUVar3);
+    iVar2 = (__this->fields).timeVal;
+    if (lVar6 != 0) {
+      (*DAT_1826ccce0)(lVar6,1 < iVar2);
+      pUVar4 = (__this->fields).timeText;
+      local_res8[0] = (__this->fields).timeVal;
+      uVar7 = FUN_18011de60(int_TypeInfo,local_res8);
+      uVar8 = STR__0__26dbc50;
+      local_48 = 0;
+      uStack_40 = 0;
+      local_38 = 0;
+      uStack_30 = 0;
+      FUN_181694ea0(&local_48,uVar7);
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      local_18 = (undefined4)local_38;
+      uStack_14 = local_38._4_4_;
+      uStack_10 = (undefined4)uStack_30;
+      uStack_c = uStack_30._4_4_;
+      uVar8 = System_String__FormatHelper(0,uVar8,&local_28,0);
+      if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+      pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+      if (pars != (System_Object_array *)0x0) {
+        pars->m_Items[0] = STR____2708f28;
+        if (__this_00 != (LanguageTools_o *)0x0) {
+          pSVar9 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0);
+          uVar8 = System_String__Concat(uVar8,pSVar9,0);
+          if (pUVar4 != (UnityEngine_UI_Text_o *)0x0) {
+            (*(pUVar4->klass->vtable)._75_set_text.methodPtr)
+                      (pUVar4,uVar8,(pUVar4->klass->vtable)._75_set_text.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$NextBtn @ 181da2f40   [residue 6]
+void RZDoormanUIPanel__NextBtn(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  DoormanGameManager_o *pDVar3;
+  code *pcVar4;
+  longlong lVar5;
+  DoormanData_o *pDVar6;
+  undefined8 uVar7;
+  ulonglong uVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).countdownText;
+  if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(pUVar1);
+    if (lVar5 != 0) {
+      (*DAT_1826ccce0)(lVar5,0);
+      pUVar2 = (__this->fields).noticeTrans;
+      if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+        lVar5 = (*DAT_1826cda70)(pUVar2);
+        if (lVar5 != 0) {
+          (*DAT_1826ccce0)(lVar5,0);
+          (*DAT_1826cef00)(1);
+          pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+          if (pDVar3 != (DoormanGameManager_o *)0x0) {
+            uVar8 = 0;
+            pDVar6 = DoormanGameManager__get_Data(pDVar3,(MethodInfo *)0x0);
+            if (pDVar6 != (DoormanData_o *)0x0) {
+              pDVar3 = DoormanGameManager_TypeInfo->static_fields->SP;
+              if (pDVar3 != (DoormanGameManager_o *)0x0) {
+                (*(pDVar3->klass->vtable)._7_GameOver.methodPtr)
+                          (pDVar3,CONCAT71((int7)(uVar8 >> 8),1),
+                           (pDVar3->klass->vtable)._7_GameOver.method);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$CancelBtn @ 181da3200   [residue 2]
+void RZDoormanUIPanel__CancelBtn(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  DoormanGameManager_o *__this_00;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).noticeTrans;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    lVar3 = (*DAT_1826cda70)(pUVar1);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,0);
+      __this_00 = DoormanGameManager_TypeInfo->static_fields->SP;
+      if (__this_00 != (DoormanGameManager_o *)0x0) {
+        DoormanGameManager__SceneContinue(__this_00,0.0,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowTipFollow @ 181da3330   [residue 6]
+void RZDoormanUIPanel__ShowTipFollow
+               (RZDoormanUIPanel_o *__this,UnityEngine_Transform_o *_trans,
+               UnityEngine_Events_UnityAction_o *action,MethodInfo *method)
+
+{
+  UIFollowCom_o *pUVar1;
+  DoormanGameManager_o *pDVar2;
+  code *pcVar3;
+  longlong lVar4;
+  UnityEngine_Transform_o *_canvas;
+  undefined8 uVar5;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pUVar1 = (__this->fields).followCom;
+  lVar4 = (*DAT_1826cdc30)(__this);
+  if (lVar4 != 0) {
+    _canvas = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+    pDVar2 = DoormanGameManager_TypeInfo->static_fields->SP;
+    if ((pDVar2 != (DoormanGameManager_o *)0x0) && (pUVar1 != (UIFollowCom_o *)0x0)) {
+      UIFollowCom__ShowUI(pUVar1,_trans,_canvas,(pDVar2->fields).Camera,(MethodInfo *)0x0);
+      pUVar1 = (__this->fields).followCom;
+      if (pUVar1 != (UIFollowCom_o *)0x0) {
+        lVar4 = UnityEngine_Component__GetComponent<Renderer>
+                          (pUVar1,Method_UnityEngine_Component_GetComponent<Button>__);
+        if ((lVar4 != 0) && (*(longlong *)(lVar4 + 0xf8) != 0)) {
+          UnityEngine_Events_UnityEvent__AddListener(*(longlong *)(lVar4 + 0xf8),action,0);
+          lVar4 = FUN_18011e230(RZDoormanUIPanel_<DelayShowFollowCom>d__69_TypeInfo);
+          *(undefined4 *)(lVar4 + 0x10) = 0;
+          *(RZDoormanUIPanel_o **)(lVar4 + 0x20) = __this;
+          UnityEngine_MonoBehaviour__StartCoroutine(__this,lVar4,0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$DelayShowFollowCom @ 181da3560   [residue 2]
+System_Collections_IEnumerator_o *
+RZDoormanUIPanel__DelayShowFollowCom(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  System_Collections_IEnumerator_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_IEnumerator_o *)
+           FUN_18011e230(RZDoormanUIPanel_<DelayShowFollowCom>d__69_TypeInfo);
+  *(undefined4 *)&pSVar1[1].klass = 0;
+  pSVar1[2].klass = (System_Collections_IEnumerator_c *)__this;
+  return pSVar1;
+}
+
+
+// ==== RZDoormanUIPanel$$HideTipFollow @ 181da35f0   [residue 2]
+void RZDoormanUIPanel__HideTipFollow(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UIFollowCom_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).followCom;
+  if (pUVar1 != (UIFollowCom_o *)0x0) {
+    (pUVar1->fields).isUpdate = false;
+    pUVar1 = (__this->fields).followCom;
+    if (pUVar1 != (UIFollowCom_o *)0x0) {
+      lVar3 = (*DAT_1826cda70)(pUVar1);
+      if (lVar3 != 0) {
+        (*DAT_1826ccce0)(lVar3,0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowGoodUI @ 181da36b0   [residue 4]
+void RZDoormanUIPanel__ShowGoodUI(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_AudioManager_o *__this_00;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+
+  pUVar1 = (__this->fields).GetFGoodAnima;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826cdea0)(pUVar1,1);
+    pUVar1 = (__this->fields).GetFGoodAnima;
+    if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+      UnityEngine_Animator__Play(pUVar1,STR__270fd88,0,DAT_182366b58,0);
+      pUVar2 = (__this->fields).GetFGoodTrans;
+      if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+        lVar5 = (*DAT_1826cda70)(pUVar2);
+        if (lVar5 != 0) {
+          (*DAT_1826ccce0)(lVar5,1);
+          pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if ((pFVar3 != (FrameWork_GameManager_o *)0x0) &&
+             (__this_00 = (pFVar3->fields).m_AudioManager,
+             __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+            FrameWork_AudioManager__PlaySound(__this_00,STR_TopGreen_26dbff0,(MethodInfo *)0x0);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowMissUI @ 181da3890   [residue 4]
+void RZDoormanUIPanel__ShowMissUI(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_AudioManager_o *__this_00;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+
+  pUVar1 = (__this->fields).GetFMissAnima;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826cdea0)(pUVar1,1);
+    pUVar1 = (__this->fields).GetFMissAnima;
+    if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+      UnityEngine_Animator__Play(pUVar1,STR__270fd88,0,DAT_182366b58,0);
+      pUVar2 = (__this->fields).GetFMissTrans;
+      if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+        lVar5 = (*DAT_1826cda70)(pUVar2);
+        if (lVar5 != 0) {
+          (*DAT_1826ccce0)(lVar5,1);
+          pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if ((pFVar3 != (FrameWork_GameManager_o *)0x0) &&
+             (__this_00 = (pFVar3->fields).m_AudioManager,
+             __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+            FrameWork_AudioManager__PlaySound(__this_00,STR_TopRed_2732798,(MethodInfo *)0x0);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel$$ShowEndUIPanel @ 181da3a70   [residue 0]
+void RZDoormanUIPanel__ShowEndUIPanel(RZDoormanUIPanel_o *__this,bool isWin,MethodInfo *method)
+
+{
+  DoormanGameManager_o *pDVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar1 = DoormanGameManager_TypeInfo->static_fields->SP;
+  (*(pDVar1->klass->vtable)._7_GameOver.methodPtr)
+            (pDVar1,(ulonglong)isWin,(pDVar1->klass->vtable)._7_GameOver.method);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel$$ShowWinUIPanel @ 181da3b10   [residue 1]
+void RZDoormanUIPanel__ShowWinUIPanel(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  DoormanGameManager_o *pDVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar1 = DoormanGameManager_TypeInfo->static_fields->SP;
+  (*(pDVar1->klass->vtable)._7_GameOver.methodPtr)
+            (pDVar1,CONCAT71((int7)((ulonglong)method >> 8),1),
+             (pDVar1->klass->vtable)._7_GameOver.method);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel$$.ctor @ 181da3ba0   [residue 0]
+void RZDoormanUIPanel___ctor(RZDoormanUIPanel_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).overtime = 10;
+  (__this->fields).super.panelType = 1;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel.<>c__DisplayClass57_0$$<ShowGoodTips>b__0 @ 181da3bc0   [residue 1]
+void RZDoormanUIPanel_<>c__DisplayClass57_0__<ShowGoodTips>b__0
+               (RZDoormanUIPanel___c__DisplayClass57_0_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).obj;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Object__Destroy(pUVar1,0);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel.<>c__DisplayClass58_0$$<ShowAddKPIAnima>b__0 @ 181da3c60   [residue 1]
+void RZDoormanUIPanel_<>c__DisplayClass58_0__<ShowAddKPIAnima>b__0
+               (RZDoormanUIPanel___c__DisplayClass58_0_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).obj;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Object__Destroy(pUVar1,0);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel.<>c__DisplayClass59_0$$<ShowDelKPIAnima>b__0 @ 181da3d00   [residue 1]
+void RZDoormanUIPanel_<>c__DisplayClass59_0__<ShowDelKPIAnima>b__0
+               (RZDoormanUIPanel___c__DisplayClass59_0_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).obj;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Object__Destroy(pUVar1,0);
+  return;
+}
+
+
+// ==== RZDoormanUIPanel.<DelayShowFollowCom>d__69$$MoveNext @ 181da3da0   [residue 1]
+bool RZDoormanUIPanel_<DelayShowFollowCom>d__69__MoveNext
+               (RZDoormanUIPanel__DelayShowFollowCom_d__69_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  RZDoormanUIPanel_o *pRVar2;
+  UIFollowCom_o *pUVar3;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+
+  iVar1 = (__this->fields).__1__state;
+  if (iVar1 == 0) {
+    (__this->fields).__2__current = (Il2CppObject *)0x0;
+    (__this->fields).__1__state = 1;
+    return true;
+  }
+  if (iVar1 != 1) {
+    return false;
+  }
+  pRVar2 = (__this->fields).__4__this;
+  (__this->fields).__1__state = -1;
+  if ((pRVar2 != (RZDoormanUIPanel_o *)0x0) &&
+     (pUVar3 = (pRVar2->fields).followCom, pUVar3 != (UIFollowCom_o *)0x0)) {
+    lVar5 = (*DAT_1826cda70)(pUVar3);
+    if (lVar5 != 0) {
+      UnityEngine_GameObject__SetActive(lVar5,1,0);
+      return false;
+    }
+  }
+}
+
+
+// ==== RZDoormanUIPanel.<DelayShowFollowCom>d__69$$System.Collections.IEnumerator.Reset @ 181da3e60   [residue 0]
+void RZDoormanUIPanel_<DelayShowFollowCom>d__69__System_Collections_IEnumerator_Reset
+               (RZDoormanUIPanel__DelayShowFollowCom_d__69_o *__this,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+
+  uVar1 = thunk_FUN_18011e230(System_NotSupportedException_TypeInfo);
+  System_NotSupportedException___ctor(uVar1,0);
+                Method_RZDoormanUIPanel_<DelayShowFollowCom>d__69_System_Collections_IEnumerator_Reset__
+               );
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826cb258": "UnityEngine.Time::get_time()", "1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826d25c0": "UnityEngine.ParticleSystem::Play(System.Boolean)", "1826cbf40": "UnityEngine.GameObject::get_transform()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826cdc30": "UnityEngine.Component::get_transform()", "1826cabe8": "UnityEngine.Transform::GetParent()"}

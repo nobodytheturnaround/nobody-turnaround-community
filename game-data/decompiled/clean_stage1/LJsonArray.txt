@@ -1,0 +1,754 @@
+// ==== LOLMini.LJsonArray$$get_Value @ 180326880   [residue 0]
+Il2CppObject * LOLMini_LJsonArray__get_Value(LOLMini_LJsonArray_o *__this,MethodInfo *method)
+
+{
+  return (Il2CppObject *)__this;
+}
+
+
+// ==== LOLMini.LJsonArray$$.ctor @ 180ec32f0   [residue 1]
+void LOLMini_LJsonArray___ctor(LOLMini_LJsonArray_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_LJsonValue__o *)
+           FUN_18011e230(System_Collections_Generic_List<LJsonValue>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<LJsonValue>__ctor__);
+  (__this->fields).value = pSVar1;
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$get_Type @ 180ec3390   [residue 0]
+int32_t LOLMini_LJsonArray__get_Type(LOLMini_LJsonArray_o *__this,MethodInfo *method)
+
+{
+  return 10;
+}
+
+
+// ==== LOLMini.LJsonArray$$get_Count @ 180ec33a0   [residue 0]
+int32_t LOLMini_LJsonArray__get_Count(LOLMini_LJsonArray_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  return (pSVar1->fields)._size;
+}
+
+
+// ==== LOLMini.LJsonArray$$Clear @ 180ec3420   [residue 0]
+void LOLMini_LJsonArray__Clear(LOLMini_LJsonArray_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  System_Collections_Generic_List_LJsonValue__o *pSVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar3 = (__this->fields).value;
+  iVar2 = (pSVar3->fields)._size;
+  if (0 < iVar2) {
+    System_Array__Clear((pSVar3->fields)._items,0,iVar2,0);
+    (pSVar3->fields)._size = 0;
+  }
+  piVar1 = &(pSVar3->fields)._version;
+  *piVar1 = *piVar1 + 1;
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$RemoveAt @ 180ec34c0   [residue 0]
+void LOLMini_LJsonArray__RemoveAt(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  System_Collections_Generic_List<SerieData>__RemoveAt
+            (pSVar1,index,Method_System_Collections_Generic_List<LJsonValue>_RemoveAt__);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$Remove @ 180ec3550   [residue 6]
+void LOLMini_LJsonArray__Remove
+               (LOLMini_LJsonArray_o *__this,LOLMini_LJsonValue_o *val,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 *puVar2;
+  longlong lVar3;
+  int iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar3 = Method_System_Collections_Generic_List<LJsonValue>_Remove__;
+  pSVar1 = (__this->fields).value;
+  puVar2 = *(undefined8 **)
+            (*(longlong *)
+              (*(longlong *)(Method_System_Collections_Generic_List<LJsonValue>_Remove__ + 0x18) +
+              0xc0) + 0x110);
+  iVar4 = (*(code *)*puVar2)(pSVar1,val,puVar2);
+  if (-1 < iVar4) {
+    puVar2 = *(undefined8 **)(*(longlong *)(*(longlong *)(lVar3 + 0x18) + 0xc0) + 0x120);
+    (*(code *)*puVar2)(pSVar1,iVar4,puVar2);
+  }
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$get_Item @ 180ec3630   [residue 0]
+LOLMini_LJsonValue_o *
+LOLMini_LJsonArray__get_Item(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  return ((pSVar1->fields)._items)->m_Items[index];
+}
+
+
+// ==== LOLMini.LJsonArray$$set_Item @ 180ec36d0   [residue 0]
+void LOLMini_LJsonArray__set_Item
+               (LOLMini_LJsonArray_o *__this,int32_t index,LOLMini_LJsonValue_o *value,
+               MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  System_Collections_Generic_List_LJsonValue__o *pSVar2;
+  LOLMini_LJsonValue_array *pLVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (__this->fields).value;
+  if (pSVar2 != (System_Collections_Generic_List_LJsonValue__o *)0x0) {
+    pLVar3 = (pSVar2->fields)._items;
+    if (pLVar3 != (LOLMini_LJsonValue_array *)0x0) {
+      pLVar3->m_Items[index] = value;
+      piVar1 = &(pSVar2->fields)._version;
+      *piVar1 = *piVar1 + 1;
+      return;
+    }
+  }
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec37a0   [residue 0]
+void LOLMini_LJsonArray__AddValue
+               (LOLMini_LJsonArray_o *__this,LOLMini_LJsonValue_o *val,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  System_Collections_Generic_List<lossItemInfo>__Add
+            (pSVar1,val,Method_System_Collections_Generic_List<LJsonValue>_Add__);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$SetValue @ 180ec3840   [residue 0]
+void LOLMini_LJsonArray__SetValue
+               (LOLMini_LJsonArray_o *__this,int32_t index,LOLMini_LJsonValue_o *val,
+               MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  System_Collections_Generic_List_LJsonValue__o *pSVar2;
+  LOLMini_LJsonValue_array *pLVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (__this->fields).value;
+  if (pSVar2 != (System_Collections_Generic_List_LJsonValue__o *)0x0) {
+    pLVar3 = (pSVar2->fields)._items;
+    if (pLVar3 != (LOLMini_LJsonValue_array *)0x0) {
+      pLVar3->m_Items[index] = val;
+      piVar1 = &(pSVar2->fields)._version;
+      *piVar1 = *piVar1 + 1;
+      return;
+    }
+  }
+}
+
+
+// ==== LOLMini.LJsonArray$$InsertValue @ 180ec3910   [residue 0]
+void LOLMini_LJsonArray__InsertValue
+               (LOLMini_LJsonArray_o *__this,int32_t index,LOLMini_LJsonValue_o *val,
+               MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  System_Collections_Generic_List<SerieData>__Insert
+            (pSVar1,index,val,Method_System_Collections_Generic_List<LJsonValue>_Insert__);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec39b0   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,bool val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3a60   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,int8_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,(int)val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3b10   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,uint8_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,(uint)val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3bc0   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,int16_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,(int)val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3c70   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,uint16_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,(uint)val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3d20   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,int32_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3dd0   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,uint32_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3e80   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,int64_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3f30   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,uint64_t val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec3fe0   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,float val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec4090   [residue 1]
+void LOLMini_LJsonArray__AddValue(LOLMini_LJsonArray_o *__this,double val,MethodInfo *method)
+
+{
+  LOLMini_LJsonDataValue_o *__this_00;
+
+  __this_00 = (LOLMini_LJsonDataValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+  LOLMini_LJsonDataValue___ctor(__this_00,val,(MethodInfo *)0x0);
+  LOLMini_LJsonArray__AddValue(__this,(LOLMini_LJsonValue_o *)__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec4140   [residue 2]
+void LOLMini_LJsonArray__AddValue
+               (LOLMini_LJsonArray_o *__this,System_String_o *val,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *val_00;
+
+  if (val != (System_String_o *)0x0) {
+    val_00 = (LOLMini_LJsonValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+    *(undefined4 *)&val_00[1].klass = 2;
+    val_00[1].monitor = val;
+    LOLMini_LJsonArray__AddValue(__this,val_00,(MethodInfo *)0x0);
+    return;
+  }
+  pSVar1 = (__this->fields).value;
+  System_Collections_Generic_List<lossItemInfo>__Add
+            (pSVar1,0,Method_System_Collections_Generic_List<LJsonValue>_Add__);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$AddValue @ 180ec4210   [residue 2]
+void LOLMini_LJsonArray__AddValue
+               (LOLMini_LJsonArray_o *__this,System_Byte_array *val,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *val_00;
+
+  if (val != (System_Byte_array *)0x0) {
+    val_00 = (LOLMini_LJsonValue_o *)FUN_18011e230(LOLMini_LJsonDataValue_TypeInfo);
+    *(undefined4 *)&val_00[1].klass = 0xb;
+    val_00[1].monitor = val;
+    LOLMini_LJsonArray__AddValue(__this,val_00,(MethodInfo *)0x0);
+    return;
+  }
+  pSVar1 = (__this->fields).value;
+  System_Collections_Generic_List<lossItemInfo>__Add
+            (pSVar1,0,Method_System_Collections_Generic_List<LJsonValue>_Add__);
+  return;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetBool @ 180ec42e0   [residue 0]
+bool LOLMini_LJsonArray__GetBool(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  bool bVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return false;
+  }
+  bVar2 = LOLMini_LJsonValue__ToBool(__this_00,(MethodInfo *)0x0);
+  return bVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetSByte @ 180ec43a0   [residue 0]
+int8_t LOLMini_LJsonArray__GetSByte(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  int32_t iVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  iVar2 = LOLMini_LJsonValue__ToInt(__this_00,(MethodInfo *)0x0);
+  return (int8_t)iVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetByte @ 180ec4460   [residue 0]
+uint8_t LOLMini_LJsonArray__GetByte(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  uint32_t uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  uVar2 = LOLMini_LJsonValue__ToUInt(__this_00,(MethodInfo *)0x0);
+  return (uint8_t)uVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetShort @ 180ec4520   [residue 0]
+int16_t LOLMini_LJsonArray__GetShort(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  int32_t iVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  iVar2 = LOLMini_LJsonValue__ToInt(__this_00,(MethodInfo *)0x0);
+  return (int16_t)iVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetUShort @ 180ec45f0   [residue 0]
+uint16_t LOLMini_LJsonArray__GetUShort
+                   (LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  uint32_t uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  uVar2 = LOLMini_LJsonValue__ToUInt(__this_00,(MethodInfo *)0x0);
+  return (uint16_t)uVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetInt @ 180ec46c0   [residue 0]
+int32_t LOLMini_LJsonArray__GetInt(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  int32_t iVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  iVar2 = LOLMini_LJsonValue__ToInt(__this_00,(MethodInfo *)0x0);
+  return iVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetUInt @ 180ec4780   [residue 0]
+uint32_t LOLMini_LJsonArray__GetUInt(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  uint32_t uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  uVar2 = LOLMini_LJsonValue__ToUInt(__this_00,(MethodInfo *)0x0);
+  return uVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetLong @ 180ec4840   [residue 0]
+int64_t LOLMini_LJsonArray__GetLong(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  int64_t iVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  iVar2 = LOLMini_LJsonValue__ToLong(__this_00,(MethodInfo *)0x0);
+  return iVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetULong @ 180ec4900   [residue 0]
+uint64_t LOLMini_LJsonArray__GetULong(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  uint64_t uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0;
+  }
+  uVar2 = LOLMini_LJsonValue__ToULong(__this_00,(MethodInfo *)0x0);
+  return uVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetFloat @ 180ec49c0   [residue 0]
+float LOLMini_LJsonArray__GetFloat(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  float fVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0.0;
+  }
+  fVar2 = LOLMini_LJsonValue__ToFloat(__this_00,(MethodInfo *)0x0);
+  return fVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetDouble @ 180ec4a80   [residue 0]
+double LOLMini_LJsonArray__GetDouble(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  double dVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return 0.0;
+  }
+  dVar2 = LOLMini_LJsonValue__ToDouble(__this_00,(MethodInfo *)0x0);
+  return dVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetString @ 180ec4b40   [residue 0]
+System_String_o *
+LOLMini_LJsonArray__GetString(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *pLVar2;
+  System_String_o *pSVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  pLVar2 = ((pSVar1->fields)._items)->m_Items[index];
+  if (pLVar2 == (LOLMini_LJsonValue_o *)0x0) {
+    return (System_String_o *)0x0;
+  }
+  pSVar3 = (System_String_o *)
+           (*(pLVar2->klass->vtable)._3_ToString.methodPtr)
+                     (pLVar2,(pLVar2->klass->vtable)._3_ToString.method);
+  return pSVar3;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetSafeString @ 180ec4c00   [residue 0]
+System_String_o *
+LOLMini_LJsonArray__GetSafeString(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *pLVar2;
+  System_String_o *pSVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  pLVar2 = ((pSVar1->fields)._items)->m_Items[index];
+  if ((pLVar2 == (LOLMini_LJsonValue_o *)0x0) ||
+     (pSVar3 = (System_String_o *)
+               (*(pLVar2->klass->vtable)._3_ToString.methodPtr)
+                         (pLVar2,(pLVar2->klass->vtable)._3_ToString.method),
+     pSVar3 == (System_String_o *)0x0)) {
+    return STR__270fd88;
+  }
+  return pSVar3;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetObject @ 180ec4cc0   [residue 0]
+LOLMini_LJsonObject_o *
+LOLMini_LJsonArray__GetObject(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  LOLMini_LJsonObject_o *pLVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return (LOLMini_LJsonObject_o *)0x0;
+  }
+  pLVar2 = LOLMini_LJsonValue__ToObject(__this_00,(MethodInfo *)0x0);
+  return pLVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetArray @ 180ec4d80   [residue 0]
+LOLMini_LJsonArray_o *
+LOLMini_LJsonArray__GetArray(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  LOLMini_LJsonArray_o *pLVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return (LOLMini_LJsonArray_o *)0x0;
+  }
+  pLVar2 = LOLMini_LJsonValue__ToArray(__this_00,(MethodInfo *)0x0);
+  return pLVar2;
+}
+
+
+// ==== LOLMini.LJsonArray$$GetBinary @ 180ec4e40   [residue 0]
+System_Byte_array *
+LOLMini_LJsonArray__GetBinary(LOLMini_LJsonArray_o *__this,int32_t index,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_LJsonValue__o *pSVar1;
+  LOLMini_LJsonValue_o *__this_00;
+  System_Byte_array *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).value;
+  __this_00 = ((pSVar1->fields)._items)->m_Items[index];
+  if (__this_00 == (LOLMini_LJsonValue_o *)0x0) {
+    return (System_Byte_array *)0x0;
+  }
+  pSVar2 = LOLMini_LJsonValue__ToBinary(__this_00,(MethodInfo *)0x0);
+  return pSVar2;
+}
+
+
+// ICALLS {}

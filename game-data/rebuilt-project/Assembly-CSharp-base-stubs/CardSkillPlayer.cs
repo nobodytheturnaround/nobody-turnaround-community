@@ -1,0 +1,209 @@
+using System.Collections.Generic;
+using SmallGame;
+using UnityEngine;
+
+public class CardSkillPlayer
+{
+	public int maxRoundPoint;
+
+	private int point;
+
+	public string name;
+
+	public Dictionary<int, CardSkillCard> cards;
+
+	public int[] odds;
+
+	public bool useBuff;
+
+	public int[] place;
+
+	public List<CSCard> handCards;
+
+	public CSCard nowCard;
+
+	public bool IsPlayer;
+
+	public int HP
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int curRoundPoint
+	{
+		get
+		{
+			return default;
+		}
+		set
+		{
+		}
+	}
+
+	public int RandomRank
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int RandomRankHigh
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int RandomRankLow
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int BoardCardNumber
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public bool HaveLeaderBuff(int _buffID)
+	{
+		return default;
+	}
+
+	public void ReserPlayer()
+	{
+	}
+
+	public bool AllowIntoBattle()
+	{
+		return default;
+	}
+
+	public bool AllowIntoAttack()
+	{
+		return default;
+	}
+
+	public void DelBuff(int rank, int cardID)
+	{
+	}
+
+	public CardSkillCard GetCard(int key)
+	{
+		return null;
+	}
+
+	public void DelHandCards(int cardID)
+	{
+	}
+
+	public int GetHandCardIndex(int cardID)
+	{
+		return default;
+	}
+
+	public void HandToBoard(int rank, int cnt)
+	{
+	}
+
+	public void HandToBoard(int rank, CSCard card)
+	{
+	}
+
+	public void AddHandCards(CSCard card)
+	{
+	}
+
+	public void SetLeaderCard(int rank, CSCard card)
+	{
+	}
+
+	public void ShowUnderAreaAim(int[] skillArr, int[] attackArr)
+	{
+	}
+
+	public void StopUnderAreaAim()
+	{
+	}
+
+	public void UnderHit(int[] cardIDs, int other)
+	{
+	}
+
+	public void UnderBuff(int[] cardIds, List<CardBuff> buffs)
+	{
+	}
+
+	public void UnderAttack(int[] cardIDs, int attack)
+	{
+	}
+
+	public void UnderAttack(int cardID, int attack)
+	{
+	}
+
+	public void UnderBuff(int[] cardIDs, int ranks, int skillID, int hp = 0, int att = 0, int pr = 0)
+	{
+	}
+
+	public void UnderBuff(int cardID, int rank, int skillID, int hp, int att, int pr)
+	{
+	}
+
+	public int[] GetHorizontal(int rank)
+	{
+		return null;
+	}
+
+	public int[] GetVertical(int rank)
+	{
+		return null;
+	}
+
+	public int[] GetTwoXTwo(int rank)
+	{
+		return null;
+	}
+
+	private int getRank(int i)
+	{
+		return default;
+	}
+
+	private int getPlacePos(int rank)
+	{
+		return default;
+	}
+
+	public int GetRank(int start, int end)
+	{
+		return default;
+	}
+
+	public int GetAttackRank(int start, int end)
+	{
+		return default;
+	}
+
+	public CardSkillPlayer(Transform transfrom, bool isPlayer)
+	{
+	}
+
+	public void ResetAttack()
+	{
+	}
+
+	public void ResetCard()
+	{
+	}
+}

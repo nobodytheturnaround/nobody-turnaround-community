@@ -1,0 +1,196 @@
+// ==== TriggerNodeData$$FromTriggerData @ 1809758b0   [residue 25]
+TriggerNodeData_o *
+TriggerNodeData__FromTriggerData
+          (TriggerNodeConf_o *c,System_Collections_Generic_List_StallBirthNode__o *nodelist,
+          MethodInfo *method)
+
+{
+  uint uVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  StallBirthNode_o *pSVar3;
+  char cVar4;
+  TriggerNodeData_o *pTVar5;
+  System_Collections_Generic_List_string__o *pSVar6;
+  System_Collections_Generic_List_DialogEventModel__o *pSVar7;
+  code *pcVar8;
+  longlong lVar9;
+  undefined8 *puVar10;
+  undefined8 uVar11;
+  uint uVar12;
+  undefined8 local_68;
+  float local_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+
+  uVar12 = 0;
+  pTVar5 = (TriggerNodeData_o *)FUN_18011e230(TriggerNodeData_TypeInfo);
+  pSVar6 = (System_Collections_Generic_List_string__o *)
+           FUN_18011e230(System_Collections_Generic_List<string>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar6,Method_System_Collections_Generic_List<string>__ctor__);
+  (pTVar5->fields).taskcondition = pSVar6;
+  pSVar7 = (System_Collections_Generic_List_DialogEventModel__o *)
+           FUN_18011e230(System_Collections_Generic_List<DialogEventModel>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar7,Method_System_Collections_Generic_List<DialogEventModel>__ctor__);
+  (pTVar5->fields).dialogEventModels = pSVar7;
+  if (c != (TriggerNodeConf_o *)0x0) {
+    lVar9 = (*DAT_1826cdc30)(c);
+    if (lVar9 != 0) {
+      local_68 = 0;
+      local_60 = 0.0;
+      (*DAT_1826cade8)(lVar9,&local_68);
+      (pTVar5->fields).pos.fields.x = (float)(undefined4)local_68;
+      (pTVar5->fields).pos.fields.y = (float)local_68._4_4_;
+      (pTVar5->fields).pos.fields.z = local_60;
+      (pTVar5->fields).xscale = (c->fields).XScale;
+      (pTVar5->fields).yscale = (c->fields).YScale;
+      (pTVar5->fields).zscale = (c->fields).ZScale;
+      pUVar2 = (c->fields).player;
+      if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+        lVar9 = (*DAT_1826cbf40)(pUVar2);
+        if (lVar9 != 0) {
+          local_68 = 0;
+          local_60 = 0.0;
+          (*DAT_1826cade8)(lVar9,&local_68);
+          (pTVar5->fields).targetpos.fields.x = (float)(undefined4)local_68;
+          (pTVar5->fields).targetpos.fields.y = (float)local_68._4_4_;
+          (pTVar5->fields).targetpos.fields.z = local_60;
+          pUVar2 = (c->fields).player;
+          if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+            lVar9 = (*DAT_1826cbf40)(pUVar2);
+            if (lVar9 != 0) {
+              local_58 = 0;
+              uStack_50 = 0;
+              (*DAT_1826cadb0)(lVar9,&local_58);
+              local_48 = local_58;
+              uStack_40 = uStack_50;
+              puVar10 = (undefined8 *)FUN_181726830(&local_68,&local_48);
+              uVar11 = *puVar10;
+              (pTVar5->fields).endAngle.fields.x = (float)(int)uVar11;
+              (pTVar5->fields).endAngle.fields.y = (float)(int)((ulonglong)uVar11 >> 0x20);
+              (pTVar5->fields).endAngle.fields.z = *(float *)(puVar10 + 1);
+              pUVar2 = (c->fields).NPCTarget;
+              if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+                lVar9 = (*DAT_1826cbf40)(pUVar2);
+                if (lVar9 != 0) {
+                  local_68 = 0;
+                  local_60 = 0.0;
+                  (*DAT_1826cade8)(lVar9,&local_68);
+                  (pTVar5->fields).npcpos.fields.x = (float)(undefined4)local_68;
+                  (pTVar5->fields).npcpos.fields.y = (float)local_68._4_4_;
+                  (pTVar5->fields).npcpos.fields.z = local_60;
+                  pUVar2 = (c->fields).NPCTarget;
+                  if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+                    lVar9 = (*DAT_1826cbf40)(pUVar2);
+                    if (lVar9 != 0) {
+                      local_58 = 0;
+                      uStack_50 = 0;
+                      (*DAT_1826cadb0)(lVar9,&local_58);
+                      local_48 = local_58;
+                      uStack_40 = uStack_50;
+                      puVar10 = (undefined8 *)FUN_181726830(&local_68,&local_48);
+                      uVar11 = *puVar10;
+                      (pTVar5->fields).npcAngle.fields.x = (float)(int)uVar11;
+                      (pTVar5->fields).npcAngle.fields.y = (float)(int)((ulonglong)uVar11 >> 0x20);
+                      (pTVar5->fields).npcAngle.fields.z = *(float *)(puVar10 + 1);
+                      (pTVar5->fields).taskcondition = (c->fields).taskcondition;
+                      (pTVar5->fields).dialogEventModels = (c->fields).dialogEventModels;
+                      (pTVar5->fields).isOpenTransition = (c->fields).isOpenTransition;
+                      (pTVar5->fields).animPrefab = (c->fields).animPrefab;
+                      (pTVar5->fields).Conf = (c->fields).npcConf;
+                      (pTVar5->fields).animtime = (c->fields).animtime;
+                      (pTVar5->fields).clip = (c->fields).clip;
+                      (pTVar5->fields).clipdelaytime = (c->fields).clipdelay;
+                      (pTVar5->fields).isDestroyNPC = (c->fields).isDestroyNPC;
+                      (pTVar5->fields).isMachineNPCPos = (c->fields).isMachineNPCPos;
+                      lVar9 = (*DAT_1826cdc30)(c);
+                      if (lVar9 != 0) {
+                        lVar9 = (*DAT_1826cac48)(lVar9,0);
+                        if (lVar9 != 0) {
+                          lVar9 = (*DAT_1826cdc30)(lVar9);
+                          if (lVar9 != 0) {
+                            local_68 = 0;
+                            local_60 = 0.0;
+                            (*DAT_1826cb250)(lVar9,&local_68);
+                            (pTVar5->fields).childpos.fields.x = (float)(undefined4)local_68;
+                            (pTVar5->fields).childpos.fields.y = (float)local_68._4_4_;
+                            (pTVar5->fields).childpos.fields.z = local_60;
+                            pSVar3 = (c->fields).triggernpc;
+                            if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                               ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+                              FUN_180125050();
+                            }
+                            cVar4 = UnityEngine_Object__op_Inequality(pSVar3,0,0);
+                            if (cVar4 == '\0') {
+                              (pTVar5->fields).triggernpcindex = -1;
+                            }
+                            else {
+                              if (nodelist ==
+                                  (System_Collections_Generic_List_StallBirthNode__o *)0x0)
+                              goto LAB_180975efa;
+                              lVar9 = 0x20;
+                              for (; uVar1 = (nodelist->fields)._size, (int)uVar12 < (int)uVar1;
+                                  uVar12 = uVar12 + 1) {
+                                uVar11 = *(undefined8 *)
+                                          ((longlong)((nodelist->fields)._items)->m_Items +
+                                          lVar9 + -0x20);
+                                pSVar3 = (c->fields).triggernpc;
+                                if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                                   ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+                                  FUN_180125050();
+                                }
+                                cVar4 = UnityEngine_Object__op_Equality(uVar11,pSVar3,0);
+                                if (cVar4 != '\0') {
+                                  (pTVar5->fields).triggernpcindex = uVar12;
+                                  return pTVar5;
+                                }
+                                lVar9 = lVar9 + 8;
+                              }
+                            }
+                            return pTVar5;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180975efa:
+}
+
+
+// ==== TriggerNodeData$$.ctor @ 180976050   [residue 2]
+void TriggerNodeData___ctor(TriggerNodeData_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_string__o *pSVar1;
+  System_Collections_Generic_List_DialogEventModel__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_string__o *)
+           FUN_18011e230(System_Collections_Generic_List<string>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<string>__ctor__);
+  (__this->fields).taskcondition = pSVar1;
+  pSVar2 = (System_Collections_Generic_List_DialogEventModel__o *)
+           FUN_18011e230(System_Collections_Generic_List<DialogEventModel>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar2,Method_System_Collections_Generic_List<DialogEventModel>__ctor__);
+  (__this->fields).dialogEventModels = pSVar2;
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cbf40": "UnityEngine.GameObject::get_transform()"}

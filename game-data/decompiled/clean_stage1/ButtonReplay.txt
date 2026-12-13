@@ -1,0 +1,67 @@
+// ==== ButtonReplay$$OnButtonClick @ 1808764f0   [residue 1]
+void ButtonReplay__OnButtonClick(ButtonReplay_o *__this,MethodInfo *method)
+
+{
+  DialogController_o *__this_00;
+  intptr_t *piVar1;
+  System_Action_o *onYesListener;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  if ((__this->fields).showConfirmDialog == false) {
+    ButtonReplay__Replay(__this,(MethodInfo *)0x0);
+    return;
+  }
+  onYesListener = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+  piVar1 = Method_ButtonReplay_<OnButtonClick>b__2_0__;
+  (onYesListener->fields).super.super.method_ptr = *Method_ButtonReplay_<OnButtonClick>b__2_0__;
+  (onYesListener->fields).super.super.method = (intptr_t)piVar1;
+  (onYesListener->fields).super.super.m_target = (Il2CppObject *)__this;
+  __this_00 = DialogController_TypeInfo->static_fields->instance;
+  DialogController__ShowYesNoDialog
+            (__this_00,(System_String_o *)0x0,STR_Do_you_want_to_replay_the_game___270b3a8,
+             onYesListener,(System_Action_o *)0x0,2,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ButtonReplay$$Replay @ 1808765f0   [residue 4]
+void ButtonReplay__Replay(ButtonReplay_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_SceneManagement_Scene_o UVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) != 0) && ((CUtils_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  if ((((UnityEngine_SceneManagement_SceneManager_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_SceneManagement_SceneManager_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UVar1 = UnityEngine_SceneManagement_SceneManager__GetActiveScene((MethodInfo *)0x0);
+  (*DAT_1826cb548)(UVar1.fields.m_Handle);
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) == 0) || ((CUtils_TypeInfo->_2).cctor_finished != 0)) {
+    return;
+  }
+  FUN_180125050();
+  return;
+}
+
+
+// ==== ButtonReplay$$<OnButtonClick>b__2_0 @ 180876750   [residue 0]
+void ButtonReplay__<OnButtonClick>b__2_0(ButtonReplay_o *__this,MethodInfo *method)
+
+{
+  ButtonReplay__Replay(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,43 @@
+// ==== StallStinkyTofuAudioSoure$$Awake @ 180470110   [residue 0]
+void StallStinkyTofuAudioSoure__Awake(StallStinkyTofuAudioSoure_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  StallStinkyTofuAudioSoure_TypeInfo->static_fields->SP = __this;
+  return;
+}
+
+
+// ==== StallStinkyTofuAudioSoure$$OnDestroy @ 180470190   [residue 0]
+void StallStinkyTofuAudioSoure__OnDestroy(StallStinkyTofuAudioSoure_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  StallStinkyTofuAudioSoure_TypeInfo->static_fields->SP = (StallStinkyTofuAudioSoure_o *)0x0;
+  return;
+}
+
+
+// ==== StallStinkyTofuAudioSoure$$SetMute @ 180470210   [residue 1]
+void StallStinkyTofuAudioSoure__SetMute
+               (StallStinkyTofuAudioSoure_o *__this,bool isMute,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined7 in_register_00000011;
+
+  pUVar1 = (__this->fields).m_audio;
+  (*DAT_1826d4270)(pUVar1,isMute);
+  return;
+}
+
+
+// ICALLS {"1826d4270": "UnityEngine.AudioSource::set_mute(System.Boolean)"}

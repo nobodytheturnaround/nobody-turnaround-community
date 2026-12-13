@@ -1,0 +1,208 @@
+﻿using System.Collections.Generic;
+using FrameWork;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class RZBearUIPanel : BasePanel
+{
+
+	public RectTransform smallGameGuideContent;
+
+	public List<Transform> StartTrans;
+
+	public GameObject tooltipsObj;
+
+	public GameObject TaskEff;
+
+	public Transform TaskTrans;
+
+	public Button GuideCloseBtn;
+
+	public Button CloseBtn;
+
+	public Button HelpBtn;
+
+	public Transform EffTrans;
+
+	public GameObject EffObj;
+
+	public Text TaskText;
+
+	public Text wagesText;
+
+	public Text kpiText;
+
+	public Text JiChuGongZi;
+
+	public Text JiangJin;
+
+	public Text RenWuTiXing;
+
+	public Text ExplainText;
+
+	public Transform countdownTrans;
+
+	public Image countdownImg;
+
+	public Text countdownText;
+
+	public Animator countdownAnima;
+
+	public Transform EffBearTrans;
+
+	public Transform EffBearEnglishTrans;
+
+	public Sprite[] judgewords;
+
+	public Sprite[] englishjudgewords;
+
+	public Sprite keyCodeSprite;
+
+	public Sprite keyCodeHotSprite;
+
+	public Sprite bgSprite;
+
+	public Sprite bgHotSprite;
+
+	public GameObject DecisionObj;
+
+	public Transform DecisionTrans;
+
+	public RectTransform DecRangeTrans;
+
+	public Transform EnergyBarTrans;
+
+	public Transform CircleEffTrans;
+
+	public Transform BarEffTrans;
+
+	internal Animator EnergyBarAnim;
+
+	public Image EnergyBarImg;
+
+	public Transform ComboTrans;
+
+	public Text ComboNumText;
+
+	public Animator ComboAnimator;
+
+	internal int overtime;
+
+	internal bool isShowCountdown;
+
+	internal bool isOverTime;
+
+	public int rangeAge;
+
+	internal bool[,] obf7_1;
+
+	internal Vector2Int[,] dicPos;
+
+	internal bool isTask;
+
+	internal bool isStop;
+
+	public override void ShowPanel(params object[] objs)
+	{
+	}
+
+	public void ResetUI()
+	{
+	}
+
+	public void SetTrans(bool isShow)
+	{
+	}
+
+	internal void InitRangeArr()
+	{
+	}
+
+	public void ShowEffBear()
+	{
+	}
+
+	public void ResetDicRangeArr(Vector2Int v2i)
+	{
+	}
+
+	internal Vector2Int RandomRangePos()
+	{
+		return default;
+	}
+
+	internal void Update()
+	{
+		// AUTOGEN RZBearUIPanel.Update
+		BearGameManager pBVar1 = default;
+		pBVar1 = BearGameManager.SP;
+		if (pBVar1.enable == false) {
+			return;
+		}
+		this.Loading();
+		return;
+		// END-AUTOGEN
+	}
+
+	public void ShowTime(float time)
+	{
+	}
+
+	internal void Loading()
+	{
+	}
+
+	public void ShowEnergyBarFillAmount(float number, float time = 0.1f)
+	{
+	}
+
+	public void ShowAddCombo(int cnt)
+	{
+	}
+
+	internal void ShowSubCombo()
+	{
+	}
+
+	public void ShowHot(bool isHot)
+	{
+	}
+
+	public BearDecisionBox CreateDecisionBox(BearTime _timeCom, bool _hot)
+	{
+		return null;
+	}
+
+	public void ShowTask(int count, int achieve)
+	{
+	}
+
+	public void ShowAddKPIAnima(float money, float addmoney)
+	{
+	}
+
+	public void OnStop()
+	{
+	}
+
+	public void OnContinue()
+	{
+		// AUTOGEN RZBearUIPanel.OnContinue
+		UnityEngine.Animator pUVar1 = default;
+		if (this.isStop != false) {
+			pUVar1 = this.countdownAnima;
+			pUVar1.enabled = true;
+			this.isStop = false;
+		}
+		return;
+		// END-AUTOGEN
+	}
+
+	public RZBearUIPanel()
+	{
+	}
+
+	internal void _003CShowEffBear_003Eb__50_0()
+	{
+	}
+}

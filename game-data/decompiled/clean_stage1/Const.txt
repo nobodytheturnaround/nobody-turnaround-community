@@ -1,0 +1,29 @@
+// ==== Const$$.cctor @ 1806c68c0   [residue 2]
+void Const___cctor(MethodInfo *method)
+
+{
+  System_String_array *pSVar1;
+  longlong lVar2;
+  System_Int32_array *pSVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  Const_TypeInfo->static_fields->NUM_WORLD = 4;
+  pSVar1 = (System_String_array *)FUN_18010dcc0(string___TypeInfo,4);
+  pSVar1->m_Items[0] = STR_BEGINNER_26de6d8;
+  pSVar1->m_Items[1] = STR_ADVANCED_26de9f0;
+  pSVar1->m_Items[2] = STR_MASTER_26decd8;
+  pSVar1->m_Items[3] = STR_EXPERT_26de8a0;
+  Const_TypeInfo->static_fields->WORLD_NAMES = pSVar1;
+  pSVar3 = (System_Int32_array *)FUN_18010dcc0(int___TypeInfo,8);
+  System_Runtime_CompilerServices_RuntimeHelpers__InitializeArray
+            (pSVar3,Field_<PrivateImplementationDetails>_9199C0B8C644E9479FDD24E95F95DC9C36450DE7,0)
+  ;
+  Const_TypeInfo->static_fields->UNLOCK_STARS = pSVar3;
+  return;
+}
+
+
+// ICALLS {}

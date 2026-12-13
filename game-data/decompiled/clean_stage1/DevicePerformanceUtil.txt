@@ -1,0 +1,50 @@
+// ==== DevicePerformanceUtil$$isLowDevice @ 1803d06c0   [residue 3]
+bool DevicePerformanceUtil__isLowDevice(MethodInfo *method)
+
+{
+  int iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  iVar1 = (*DAT_1826cb228)();
+  if (iVar1 < 5) {
+    return true;
+  }
+  iVar1 = (*DAT_1826caaa8)();
+  if (iVar1 < 0x1801) {
+    iVar1 = (*DAT_1826caaa8)();
+    if (199 < iVar1) {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+// ==== DevicePerformanceUtil$$isMediumDevice @ 1803d07a0   [residue 4]
+bool DevicePerformanceUtil__isMediumDevice(MethodInfo *method)
+
+{
+  int iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  iVar1 = (*DAT_1826caaa8)();
+  if (iVar1 < 0x3001) {
+    iVar1 = (*DAT_1826caaa8)();
+    if (199 < iVar1) {
+      return true;
+    }
+  }
+  iVar1 = (*DAT_1826cad58)();
+  if (iVar1 < 0x1801) {
+    iVar1 = (*DAT_1826cad58)();
+    if (199 < iVar1) {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+// ICALLS {"1826cb228": "UnityEngine.SystemInfo::GetProcessorCount()", "1826caaa8": "UnityEngine.SystemInfo::GetPhysicalMemoryMB()", "1826cad58": "UnityEngine.SystemInfo::GetGraphicsMemorySize()"}

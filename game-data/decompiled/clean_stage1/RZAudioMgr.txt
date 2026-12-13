@@ -1,0 +1,33 @@
+// ==== RZAudioMgr$$PlaySound @ 181cef750   [residue 0]
+void RZAudioMgr__PlaySound(RZAudioMgr_o *__this,System_String_o *audioName,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,audioName,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== RZAudioMgr$$StopSound @ 181cef7f0   [residue 1]
+void RZAudioMgr__StopSound(RZAudioMgr_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *pFVar2;
+  UnityEngine_AudioSource_o *pUVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  (*DAT_1826d4280)(pUVar3,1);
+  return;
+}
+
+
+// ICALLS {"1826d4280": "UnityEngine.AudioSource::Stop(System.Boolean)"}

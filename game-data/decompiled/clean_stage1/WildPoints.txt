@@ -1,0 +1,10 @@
+// ==== LOLMini.WildPoints$$.ctor @ 180275a10   [residue 0]
+void LOLMini_WildPoints___ctor(LOLMini_WildPoints_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {}

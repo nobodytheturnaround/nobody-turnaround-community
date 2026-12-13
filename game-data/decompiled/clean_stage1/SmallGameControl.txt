@@ -1,0 +1,325 @@
+// ==== SmallGameControl$$Init @ 18048deb0   [residue 1]
+void SmallGameControl__Init(MethodInfo *method)
+
+{
+  int iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_fzkzKey_271f180;
+  iVar1 = (*DAT_1826cf108)(uVar3,0);
+  SmallGameControl_TypeInfo->static_fields->FzkzOption = iVar1 == 1;
+  return;
+}
+
+
+// ==== SmallGameControl$$getF @ 18048df80   [residue 3]
+bool SmallGameControl__getF(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+  }
+  else {
+    cVar1 = (*DAT_1826d4a70)(0);
+    if (cVar1 != '\0') {
+      return true;
+    }
+  }
+  DAT_1826d4a60 = pcVar3;
+LAB_18048e065:
+  uVar2 = (*DAT_1826d4a60)(0x66);
+  return (bool)uVar2;
+}
+
+
+// ==== SmallGameControl$$getUp @ 18048e0c0   [residue 4]
+bool SmallGameControl__getUp(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    cVar1 = (*DAT_1826d4a60)(0x111);
+    if (cVar1 == '\0') {
+      uVar2 = (*DAT_1826d4a60)(0x77);
+      return (bool)uVar2;
+    }
+  }
+  else {
+    cVar1 = (*DAT_1826d4a60)(0x111);
+    if (cVar1 == '\0') {
+      cVar1 = (*DAT_1826d4a60)(0x77);
+      if (cVar1 == '\0') {
+        uVar2 = UnityEngine_Input__GetKeyDown(0x161,0);
+        return (bool)uVar2;
+      }
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$getDown @ 18048e270   [residue 4]
+bool SmallGameControl__getDown(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    cVar1 = (*DAT_1826d4a60)(0x112);
+    if (cVar1 == '\0') {
+      uVar2 = (*DAT_1826d4a60)(0x73);
+      return (bool)uVar2;
+    }
+  }
+  else {
+    cVar1 = (*DAT_1826d4a60)(0x112);
+    if (cVar1 == '\0') {
+      cVar1 = (*DAT_1826d4a60)(0x73);
+      if (cVar1 == '\0') {
+        uVar2 = UnityEngine_Input__GetKeyDown(0x15e,0);
+        return (bool)uVar2;
+      }
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$getLeft @ 18048e420   [residue 4]
+bool SmallGameControl__getLeft(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    cVar1 = (*DAT_1826d4a60)(0x114);
+    if (cVar1 == '\0') {
+      uVar2 = (*DAT_1826d4a60)(0x61);
+      return (bool)uVar2;
+    }
+  }
+  else {
+    cVar1 = (*DAT_1826d4a60)(0x114);
+    if (cVar1 == '\0') {
+      cVar1 = (*DAT_1826d4a60)(0x61);
+      if (cVar1 == '\0') {
+        uVar2 = UnityEngine_Input__GetKeyDown(0x160,0);
+        return (bool)uVar2;
+      }
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$getRight @ 18048e5d0   [residue 4]
+bool SmallGameControl__getRight(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    cVar1 = (*DAT_1826d4a60)(0x113);
+    if (cVar1 == '\0') {
+      uVar2 = (*DAT_1826d4a60)(100);
+      return (bool)uVar2;
+    }
+  }
+  else {
+    cVar1 = (*DAT_1826d4a60)(0x113);
+    if (cVar1 == '\0') {
+      cVar1 = (*DAT_1826d4a60)(100);
+      if (cVar1 == '\0') {
+        uVar2 = UnityEngine_Input__GetKeyDown(0x15f,0);
+        return (bool)uVar2;
+      }
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$danceSpace @ 18048e780   [residue 3]
+bool SmallGameControl__danceSpace(MethodInfo *method)
+
+{
+  undefined1 uVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    uVar1 = (*DAT_1826d4a60)(0x20);
+    return (bool)uVar1;
+  }
+  cVar2 = (*DAT_1826d4a60)(0x20);
+  if (cVar2 == '\0') {
+    cVar2 = (*DAT_1826d4a60)(0x162);
+    if (cVar2 == '\0') {
+      uVar1 = UnityEngine_Input__GetKeyDown(0x163,0);
+      return (bool)uVar1;
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$getShift @ 18048e8e0   [residue 4]
+bool SmallGameControl__getShift(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    cVar1 = (*DAT_1826d4a60)(0x130);
+    if (cVar1 == '\0') {
+      uVar2 = (*DAT_1826d4a60)(0x12f);
+      return (bool)uVar2;
+    }
+  }
+  else {
+    cVar1 = (*DAT_1826d4a70)(1);
+    if (cVar1 == '\0') {
+      cVar1 = (*DAT_1826d4a60)(0x130);
+      if (cVar1 == '\0') {
+        uVar2 = UnityEngine_Input__GetKeyDown(0x12f,0);
+        return (bool)uVar2;
+      }
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$getShiftUp @ 18048ea90   [residue 4]
+bool SmallGameControl__getShiftUp(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+    cVar1 = (*DAT_1826d4ad0)(0x130);
+    if (cVar1 == '\0') {
+      uVar2 = (*DAT_1826d4ad0)(0x12f);
+      return (bool)uVar2;
+    }
+  }
+  else {
+    cVar1 = (*DAT_1826d4af0)(1);
+    if (cVar1 == '\0') {
+      cVar1 = (*DAT_1826d4ad0)(0x130);
+      if (cVar1 == '\0') {
+        uVar2 = UnityEngine_Input__GetKeyUp(0x12f,0);
+        return (bool)uVar2;
+      }
+    }
+  }
+  return true;
+}
+
+
+// ==== SmallGameControl$$getSpace @ 18048ec40   [residue 3]
+bool SmallGameControl__getSpace(MethodInfo *method)
+
+{
+  char cVar1;
+  undefined1 uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (SmallGameControl_TypeInfo->static_fields->FzkzOption == false) {
+  }
+  else {
+    cVar1 = (*DAT_1826d4a70)(1);
+    if (cVar1 != '\0') {
+      return true;
+    }
+  }
+  DAT_1826d4a60 = pcVar3;
+LAB_18048ed28:
+  uVar2 = (*DAT_1826d4a60)(0x20);
+  return (bool)uVar2;
+}
+
+
+// ==== SmallGameControl$$getMouse0 @ 18048ed80   [residue 1]
+bool SmallGameControl__getMouse0(MethodInfo *method)
+
+{
+  undefined1 uVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  uVar1 = (*DAT_1826d4a70)(0);
+  return (bool)uVar1;
+}
+
+
+// ==== SmallGameControl$$getMouse1 @ 18048edd0   [residue 1]
+bool SmallGameControl__getMouse1(MethodInfo *method)
+
+{
+  undefined1 uVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  uVar1 = (*DAT_1826d4a70)(1);
+  return (bool)uVar1;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)", "1826d4a70": "UnityEngine.Input::GetMouseButtonDown(System.Int32)", "1826d4a60": "UnityEngine.Input::GetKeyDownInt(UnityEngine.KeyCode)", "1826d4ad0": "UnityEngine.Input::GetKeyUpInt(UnityEngine.KeyCode)", "1826d4af0": "UnityEngine.Input::GetMouseButtonUp(System.Int32)"}

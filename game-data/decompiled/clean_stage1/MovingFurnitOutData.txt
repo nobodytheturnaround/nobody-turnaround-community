@@ -1,0 +1,33 @@
+// ==== MovingFurnitOutData$$FromTakeOutData @ 18075c3b0   [residue 3]
+MovingFurnitOutData_o *
+MovingFurnitOutData__FromTakeOutData(MovingFurnitureConfig_o *n,MethodInfo *method)
+
+{
+  MovingFurnitOutData_o *pMVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  ulonglong local_20;
+  undefined8 local_18;
+
+  pMVar1 = (MovingFurnitOutData_o *)FUN_18011e230(MovingFurnitOutData_TypeInfo);
+  if (n != (MovingFurnitureConfig_o *)0x0) {
+    lVar3 = (*DAT_1826cdc30)(n);
+    if (lVar3 != 0) {
+      local_28 = 0;
+      local_20 = local_20 & 0xffffffff00000000;
+      (*DAT_1826cade8)(lVar3,&local_28);
+      if (pMVar1 != (MovingFurnitOutData_o *)0x0) {
+        (pMVar1->fields).pos.fields.x = (float)(undefined4)local_28;
+        (pMVar1->fields).pos.fields.y = (float)local_28._4_4_;
+        (pMVar1->fields).pos.fields.z = (float)local_20;
+        (pMVar1->fields).pCConf = (n->fields).PCConf;
+        return pMVar1;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

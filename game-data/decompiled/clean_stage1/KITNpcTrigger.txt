@@ -1,0 +1,59 @@
+// ==== KITNpcTrigger$$OnTriggerEnter @ 180968290   [residue 6]
+void KITNpcTrigger__OnTriggerEnter
+               (KITNpcTrigger_o *__this,UnityEngine_Collider_o *other,MethodInfo *method)
+
+{
+  RZKitchen_RZKITGameManager_o *pRVar1;
+  char cVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (other != (UnityEngine_Collider_o *)0x0) {
+    lVar4 = (*DAT_1826cdc30)(other);
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cabe8)(lVar4);
+      if (lVar4 != 0) {
+        lVar4 = UnityEngine_Component__GetComponent<Renderer>(lVar4);
+        if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        cVar2 = UnityEngine_Object__op_Equality(lVar4,0,0);
+        if (cVar2 != '\0') {
+          lVar4 = UnityEngine_Component__GetComponent<Renderer>(other);
+        }
+        if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        cVar2 = UnityEngine_Object__op_Inequality(lVar4,0,0);
+        if (cVar2 == '\0') {
+          return;
+        }
+        if (lVar4 != 0) {
+          uVar5 = *(undefined8 *)(lVar4 + 0x60);
+          if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+             ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+            FUN_180125050();
+          }
+          UnityEngine_Object__op_Inequality(uVar5,0,0);
+          if (*(RZKITPlayerCtrl_o **)(lVar4 + 0x18) != (RZKITPlayerCtrl_o *)0x0) {
+            RZKITPlayerCtrl__OnStop(*(RZKITPlayerCtrl_o **)(lVar4 + 0x18),(MethodInfo *)0x0);
+            pRVar1 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+            if (pRVar1 != (RZKitchen_RZKITGameManager_o *)0x0) {
+              (pRVar1->fields).isEnable = false;
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cabe8": "UnityEngine.Transform::GetParent()"}

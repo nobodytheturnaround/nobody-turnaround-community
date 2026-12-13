@@ -1,0 +1,23 @@
+// ==== PhoneConf$$.ctor @ 18035d870   [residue 1]
+void PhoneConf___ctor(PhoneConf_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_PhoneSelect__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).Beizhu = STR__270fd88;
+  (__this->fields).moring = true;
+  (__this->fields).PreEnterUi = 1;
+  (__this->fields).isHouNightSettment = 1;
+  pSVar1 = (System_Collections_Generic_List_PhoneSelect__o *)
+           FUN_18011e230(System_Collections_Generic_List<PhoneSelect>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<PhoneSelect>__ctor__);
+  (__this->fields).selectsconditionlist = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

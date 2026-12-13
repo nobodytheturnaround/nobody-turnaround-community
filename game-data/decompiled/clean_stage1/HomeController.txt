@@ -1,0 +1,88 @@
+// ==== HomeController$$Awake @ 1807bcf50   [residue 1]
+void HomeController__Awake(HomeController_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  HomeController_TypeInfo->static_fields->instance = __this;
+  if ((((iTween_TypeInfo->_2).bitflags2 & 2) != 0) && ((iTween_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(iTween_TypeInfo);
+  }
+  iTween_TypeInfo->static_fields->dimensionMode = 0;
+  return;
+}
+
+
+// ==== HomeController$$OnPlayClick @ 1807bd060   [residue 1]
+void HomeController__OnPlayClick(HomeController_o *__this,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+  Superpow_Utils__GetGameMode((MethodInfo *)0x0);
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) == 0) || ((CUtils_TypeInfo->_2).cctor_finished != 0)) {
+    return;
+  }
+  FUN_180125050();
+  return;
+}
+
+
+// ==== HomeController$$OnFacebookClick @ 1807bd110   [residue 3]
+void HomeController__OnFacebookClick(HomeController_o *__this,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+  System_String_o *pSVar1;
+  GameConfig_o *pGVar2;
+  undefined8 uVar3;
+  code *pcVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  if (__this_00 != (Sound_o *)0x0) {
+    Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+    pGVar2 = ConfigController__get_Config((MethodInfo *)0x0);
+    if (pGVar2 != (GameConfig_o *)0x0) {
+      pSVar1 = (pGVar2->fields).facebookPageID;
+      if ((((CUtils_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((CUtils_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      uVar3 = System_String__Concat(STR_https___www_facebook_com__2727910,pSVar1,0);
+      (*DAT_1826ce030)(uVar3);
+      if ((((CUtils_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((CUtils_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      System_String__Concat(STR_like_page__2727428,pSVar1,0);
+      return;
+    }
+  }
+}
+
+
+// ==== HomeController$$OnRemoveAdsClick @ 1807bd320   [residue 1]
+void HomeController__OnRemoveAdsClick(HomeController_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((UnityEngine_Debug_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Debug_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Debug__LogError(STR_Please_enable__import_and_install_Un_2720628,0);
+  return;
+}
+
+
+// ICALLS {"1826ce030": "UnityEngine.Application::OpenURL(System.String)"}

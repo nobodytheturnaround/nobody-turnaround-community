@@ -1,0 +1,21 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class MahjongButtonAnimTrigger : MonoBehaviour, IPointerEnterHandler, IEventSystemHandler, IPointerExitHandler
+{
+	private void OnEnable()
+	{
+	}
+
+	public void OnPointerEnter(PointerEventData eventData)
+	{
+	}
+
+	public void OnPointerExit(PointerEventData eventData)
+	{
+	}
+
+	public MahjongButtonAnimTrigger()
+	{
+	}
+}

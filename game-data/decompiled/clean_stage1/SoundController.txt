@@ -1,0 +1,127 @@
+// ==== SoundController$$Awake @ 180461700   [residue 0]
+void SoundController__Awake(SoundController_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_AudioSource_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<AudioSource>__);
+  (__this->fields).audioSource = pUVar1;
+  return;
+}
+
+
+// ==== SoundController$$PlayRandomCueStrikeSound @ 180461780   [residue 1]
+void SoundController__PlayRandomCueStrikeSound(SoundController_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioClip_array *pUVar1;
+  UnityEngine_AudioSource_o *pUVar2;
+  il2cpp_array_size_t iVar3;
+  uint uVar4;
+  code *pcVar5;
+  undefined8 uVar6;
+
+  pUVar1 = (__this->fields).soundCueStrikes;
+  pUVar2 = (__this->fields).audioSource;
+  if (pUVar1 != (UnityEngine_AudioClip_array *)0x0) {
+    iVar3 = pUVar1->max_length;
+    uVar4 = (*DAT_1826cef00)(0,(int)iVar3);
+    if (pUVar2 != (UnityEngine_AudioSource_o *)0x0) {
+      UnityEngine_AudioSource__PlayOneShot(pUVar2,pUVar1->m_Items[(int)uVar4],0);
+      return;
+    }
+  }
+}
+
+
+// ==== SoundController$$PlayBallCollisionSound @ 180461830   [residue 5]
+void SoundController__PlayBallCollisionSound
+               (SoundController_o *__this,float velocity,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  il2cpp_array_size_t iVar2;
+  uint uVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  UnityEngine_AudioClip_array *pUVar6;
+
+  pUVar1 = (__this->fields).audioSource;
+  if (velocity <= DAT_182365f50) {
+    pUVar6 = (__this->fields).soundBallCollisionLight;
+    if (pUVar6 == (UnityEngine_AudioClip_array *)0x0) goto LAB_1804618fa;
+    iVar2 = pUVar6->max_length;
+    uVar3 = (*DAT_1826cef00)(0,(int)iVar2);
+  }
+  else {
+    pUVar6 = (__this->fields).soundBallCollisionHard;
+    if (pUVar6 == (UnityEngine_AudioClip_array *)0x0) goto LAB_1804618fa;
+    iVar2 = pUVar6->max_length;
+    uVar3 = (*DAT_1826cef00)(0,(int)iVar2);
+  }
+  if (pUVar1 != (UnityEngine_AudioSource_o *)0x0) {
+    UnityEngine_AudioSource__PlayOneShot(pUVar1,pUVar6->m_Items[(int)uVar3],0);
+    return;
+  }
+LAB_1804618fa:
+}
+
+
+// ==== SoundController$$PlayBallPottedSound @ 180461950   [residue 1]
+void SoundController__PlayBallPottedSound(SoundController_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioClip_array *pUVar1;
+  UnityEngine_AudioSource_o *pUVar2;
+  il2cpp_array_size_t iVar3;
+  uint uVar4;
+  code *pcVar5;
+  undefined8 uVar6;
+
+  pUVar1 = (__this->fields).soundBallPotted;
+  pUVar2 = (__this->fields).audioSource;
+  if (pUVar1 != (UnityEngine_AudioClip_array *)0x0) {
+    iVar3 = pUVar1->max_length;
+    uVar4 = (*DAT_1826cef00)(0,(int)iVar3);
+    if (pUVar2 != (UnityEngine_AudioSource_o *)0x0) {
+      UnityEngine_AudioSource__PlayOneShot(pUVar2,pUVar1->m_Items[(int)uVar4],0);
+      return;
+    }
+  }
+}
+
+
+// ==== SoundController$$PlayBallPlacedOnTable @ 180461a00   [residue 0]
+void SoundController__PlayBallPlacedOnTable(SoundController_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+
+  pUVar1 = (__this->fields).audioSource;
+  UnityEngine_AudioSource__PlayOneShot(pUVar1,(__this->fields).soundPlaceCueBall,0);
+  return;
+}
+
+
+// ==== SoundController$$GetRandomSound @ 180461a30   [residue 1]
+UnityEngine_AudioClip_o *
+SoundController__GetRandomSound(UnityEngine_AudioClip_array *clipArray,MethodInfo *method)
+
+{
+  il2cpp_array_size_t iVar1;
+  uint uVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  iVar1 = clipArray->max_length;
+  uVar2 = (*DAT_1826cef00)(0,(int)iVar1);
+  return clipArray->m_Items[(int)uVar2];
+}
+
+
+// ICALLS {"1826cef00": "UnityEngine.Random::RandomRangeInt(System.Int32,System.Int32)"}

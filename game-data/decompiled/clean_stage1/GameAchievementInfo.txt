@@ -1,0 +1,38 @@
+// ==== GameAchievementInfo$$get_Config @ 1807878a0   [residue 0]
+GameAchievement_o *
+GameAchievementInfo__get_Config(GameAchievementInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  GameAchievement_o *pGVar2;
+
+  if ((__this->fields)._config == (GameAchievement_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pGVar2 = FrameWork_DataManager__GetAchievementInfo
+                       (__this_00,(__this->fields).configId,(MethodInfo *)0x0);
+    (__this->fields)._config = pGVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ==== GameAchievementInfo$$isAllowReceiveReward @ 180787950   [residue 0]
+bool GameAchievementInfo__isAllowReceiveReward(GameAchievementInfo_o *__this,MethodInfo *method)
+
+{
+  GameAchievement_o *pGVar1;
+
+  pGVar1 = GameAchievementInfo__get_Config(__this,(MethodInfo *)0x0);
+  if (pGVar1 != (GameAchievement_o *)0x0) {
+    pGVar1 = GameAchievementInfo__get_Config(__this,(MethodInfo *)0x0);
+    if ((((pGVar1->fields).isSteam != 1) && ((__this->fields).isUnlock != false)) &&
+       ((__this->fields).isReward == false)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+
+// ICALLS {}

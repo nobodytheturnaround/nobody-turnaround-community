@@ -1,0 +1,77 @@
+// ==== SingPicCom$$Init @ 18074e2c0   [residue 3]
+void SingPicCom__Init(SingPicCom_o *__this,SingGameUIPanel_o *uipanel,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  intptr_t *piVar3;
+  undefined8 *puVar4;
+  SmallGamePointerEvent_o *pSVar5;
+  System_Action_PointerEventData__o *pSVar6;
+  longlong lVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).UIPanel = uipanel;
+  pSVar5 = (SmallGamePointerEvent_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<SmallGamePointerEvent>__);
+  (__this->fields).OnEvent = pSVar5;
+  pSVar6 = (System_Action_PointerEventData__o *)
+           FUN_18011e230(System_Action<PointerEventData>_TypeInfo);
+  piVar3 = Method_SingPicCom_OnClick__;
+  (pSVar6->fields).super.super.method_ptr = *Method_SingPicCom_OnClick__;
+  (pSVar6->fields).super.super.method = (intptr_t)piVar3;
+  (pSVar6->fields).super.super.m_target = (Il2CppObject *)__this;
+  if (pSVar5 != (SmallGamePointerEvent_o *)0x0) {
+    (pSVar5->fields).OnClick = pSVar6;
+    pUVar1 = (__this->fields).CheckBtn;
+    if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+       (pUVar2 = (pUVar1->fields).m_OnClick,
+       pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+      UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+      pUVar1 = (__this->fields).CheckBtn;
+      if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+        pUVar2 = (pUVar1->fields).m_OnClick;
+        lVar7 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        puVar4 = Method_SingPicCom_<Init>b__6_0__;
+        *(undefined8 *)(lVar7 + 0x10) = *Method_SingPicCom_<Init>b__6_0__;
+        *(undefined8 **)(lVar7 + 0x28) = puVar4;
+        *(SingPicCom_o **)(lVar7 + 0x20) = __this;
+        if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+          UnityEngine_Events_UnityEvent__AddListener(pUVar2,lVar7,0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SingPicCom$$OnClick @ 18074e3e0   [residue 0]
+void SingPicCom__OnClick(SingPicCom_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData
+                        ,MethodInfo *method)
+
+{
+  SingGameUIPanel_o *__this_00;
+
+  __this_00 = (__this->fields).UIPanel;
+  SingGameUIPanel__OnClick(__this_00,(__this->fields).Index,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SingPicCom$$<Init>b__6_0 @ 18074e410   [residue 0]
+void SingPicCom__<Init>b__6_0(SingPicCom_o *__this,MethodInfo *method)
+
+{
+  SingGameUIPanel_o *__this_00;
+
+  __this_00 = (__this->fields).UIPanel;
+  SingGameUIPanel__OnCheck(__this_00,(__this->fields).Index,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,656 @@
+// ==== GasStationPanelViewCom$$get_UMyMoney_Transform @ 1805e2760   [residue 6]
+UnityEngine_Transform_o *
+GasStationPanelViewCom__get_UMyMoney_Transform(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UMyMoney_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_1805e28ef:
+    return (__this->fields).m_UMyMoney_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Bg_PersonalMoney_UMyMoney_26f9628;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UMyMoney_Transform = pUVar3;
+        goto LAB_1805e28ef;
+      }
+    }
+  }
+}
+
+
+// ==== GasStationPanelViewCom$$get_UMyMoney_Text @ 1805e2950   [residue 4]
+UnityEngine_UI_Text_o *
+GasStationPanelViewCom__get_UMyMoney_Text(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UMyMoney_Text;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Bg_PersonalMoney_UMyMoney_26f9628,
+                        Method_UIFindHelper_FindDeepChild<Text>__);
+    (__this->fields).m_UMyMoney_Text = (UnityEngine_UI_Text_o *)pUVar5;
+  }
+  return (__this->fields).m_UMyMoney_Text;
+}
+
+
+// ==== GasStationPanelViewCom$$get_UOilPrice_Transform @ 1805e2ae0   [residue 6]
+UnityEngine_Transform_o *
+GasStationPanelViewCom__get_UOilPrice_Transform(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UOilPrice_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_1805e2c6f:
+    return (__this->fields).m_UOilPrice_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Bg_OilPrice_UOilPrice_26f92b0;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UOilPrice_Transform = pUVar3;
+        goto LAB_1805e2c6f;
+      }
+    }
+  }
+}
+
+
+// ==== GasStationPanelViewCom$$get_UOilPrice_Text @ 1805e2cd0   [residue 4]
+UnityEngine_UI_Text_o *
+GasStationPanelViewCom__get_UOilPrice_Text(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UOilPrice_Text;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Bg_OilPrice_UOilPrice_26f92b0,
+                        Method_UIFindHelper_FindDeepChild<Text>__);
+    (__this->fields).m_UOilPrice_Text = (UnityEngine_UI_Text_o *)pUVar5;
+  }
+  return (__this->fields).m_UOilPrice_Text;
+}
+
+
+// ==== GasStationPanelViewCom$$get_UDConsumeMoney_Transform @ 1805e2e60   [residue 6]
+UnityEngine_Transform_o *
+GasStationPanelViewCom__get_UDConsumeMoney_Transform
+          (GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UDConsumeMoney_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_1805e2fef:
+    return (__this->fields).m_UDConsumeMoney_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Bg_Money_UDConsumeMoney_26f9550;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UDConsumeMoney_Transform = pUVar3;
+        goto LAB_1805e2fef;
+      }
+    }
+  }
+}
+
+
+// ==== GasStationPanelViewCom$$get_UDConsumeMoney_Text @ 1805e3050   [residue 4]
+UnityEngine_UI_Text_o *
+GasStationPanelViewCom__get_UDConsumeMoney_Text(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDConsumeMoney_Text;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Bg_Money_UDConsumeMoney_26f9550,
+                        Method_UIFindHelper_FindDeepChild<Text>__);
+    (__this->fields).m_UDConsumeMoney_Text = (UnityEngine_UI_Text_o *)pUVar5;
+  }
+  return (__this->fields).m_UDConsumeMoney_Text;
+}
+
+
+// ==== GasStationPanelViewCom$$get_UOilQuantity_Transform @ 1805e31e0   [residue 6]
+UnityEngine_Transform_o *
+GasStationPanelViewCom__get_UOilQuantity_Transform
+          (GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UOilQuantity_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_1805e336f:
+    return (__this->fields).m_UOilQuantity_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Bg_Oil_UOilQuantity_26f9648;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UOilQuantity_Transform = pUVar3;
+        goto LAB_1805e336f;
+      }
+    }
+  }
+}
+
+
+// ==== GasStationPanelViewCom$$get_UOilQuantity_Text @ 1805e33d0   [residue 4]
+UnityEngine_UI_Text_o *
+GasStationPanelViewCom__get_UOilQuantity_Text(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UOilQuantity_Text;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Bg_Oil_UOilQuantity_26f9648,
+                        Method_UIFindHelper_FindDeepChild<Text>__);
+    (__this->fields).m_UOilQuantity_Text = (UnityEngine_UI_Text_o *)pUVar5;
+  }
+  return (__this->fields).m_UOilQuantity_Text;
+}
+
+
+// ==== GasStationPanelViewCom$$get_UDCloseBtn_Transform @ 1805e3560   [residue 6]
+UnityEngine_Transform_o *
+GasStationPanelViewCom__get_UDCloseBtn_Transform
+          (GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (__this->fields).m_UDCloseBtn_Transform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 == '\0') {
+LAB_1805e36ef:
+    return (__this->fields).m_UDCloseBtn_Transform;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar3,0,0);
+  if (cVar1 != '\0') {
+    pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    (__this->fields).uiTransform = pUVar3;
+  }
+  pUVar3 = (__this->fields).uiTransform;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    uVar5 = STR_Bg_UDCloseBtn_26f92a0;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,uVar5,0);
+        (__this->fields).m_UDCloseBtn_Transform = pUVar3;
+        goto LAB_1805e36ef;
+      }
+    }
+  }
+}
+
+
+// ==== GasStationPanelViewCom$$get_UDCloseBtn_Button @ 1805e3750   [residue 4]
+UnityEngine_UI_Button_o *
+GasStationPanelViewCom__get_UDCloseBtn_Button(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDCloseBtn_Button;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Bg_UDCloseBtn_26f92a0,
+                        Method_UIFindHelper_FindDeepChild<Button>__);
+    (__this->fields).m_UDCloseBtn_Button = (UnityEngine_UI_Button_o *)pUVar5;
+  }
+  return (__this->fields).m_UDCloseBtn_Button;
+}
+
+
+// ==== GasStationPanelViewCom$$get_UDCloseBtn_Image @ 1805e38e0   [residue 4]
+UnityEngine_UI_Image_o *
+GasStationPanelViewCom__get_UDCloseBtn_Image(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Image_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  UnityEngine_Transform_o *pUVar4;
+  UnityEngine_GameObject_o *_target;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).m_UDCloseBtn_Image;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (__this->fields).uiTransform;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+    if (cVar2 != '\0') {
+      pUVar4 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+      (__this->fields).uiTransform = pUVar4;
+    }
+    pUVar4 = (__this->fields).uiTransform;
+    _target = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar4);
+    pUVar5 = UIFindHelper__FindDeepChild<Toggle>
+                       (_target,STR_Bg_UDCloseBtn_26f92a0,Method_UIFindHelper_FindDeepChild<Image>__
+                       );
+    (__this->fields).m_UDCloseBtn_Image = (UnityEngine_UI_Image_o *)pUVar5;
+  }
+  return (__this->fields).m_UDCloseBtn_Image;
+}
+
+
+// ==== GasStationPanelViewCom$$Awake @ 1805e3a70   [residue 17]
+void GasStationPanelViewCom__Awake(GasStationPanelViewCom_o *__this,MethodInfo *method)
+
+{
+  System_String_o *pSVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  UnityEngine_GameObject_o *pUVar5;
+  UnityEngine_UI_Toggle_o *pUVar6;
+  undefined8 uVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar3 = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+  (__this->fields).uiTransform = pUVar3;
+  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar3);
+    pSVar1 = STR_Bg_PersonalMoney_UMyMoney_26f9628;
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cbf40)(lVar4);
+      if (lVar4 != 0) {
+        pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,pSVar1,0);
+        (__this->fields).m_UMyMoney_Transform = pUVar3;
+        pUVar3 = (__this->fields).uiTransform;
+        if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+          pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+          pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                             (pUVar5,STR_Bg_PersonalMoney_UMyMoney_26f9628,
+                              Method_UIFindHelper_FindDeepChild<Text>__);
+          (__this->fields).m_UMyMoney_Text = (UnityEngine_UI_Text_o *)pUVar6;
+          pUVar3 = (__this->fields).uiTransform;
+          if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+            lVar4 = (*DAT_1826cda70)(pUVar3);
+            pSVar1 = STR_Bg_OilPrice_UOilPrice_26f92b0;
+            if (lVar4 != 0) {
+              lVar4 = (*DAT_1826cbf40)(lVar4);
+              if (lVar4 != 0) {
+                pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                (__this->fields).m_UOilPrice_Transform = pUVar3;
+                pUVar3 = (__this->fields).uiTransform;
+                if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                  pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                  pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                     (pUVar5,STR_Bg_OilPrice_UOilPrice_26f92b0,
+                                      Method_UIFindHelper_FindDeepChild<Text>__);
+                  (__this->fields).m_UOilPrice_Text = (UnityEngine_UI_Text_o *)pUVar6;
+                  pUVar3 = (__this->fields).uiTransform;
+                  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                    lVar4 = (*DAT_1826cda70)(pUVar3);
+                    pSVar1 = STR_Bg_Money_UDConsumeMoney_26f9550;
+                    if (lVar4 != 0) {
+                      lVar4 = (*DAT_1826cbf40)(lVar4);
+                      if (lVar4 != 0) {
+                        pUVar3 = (UnityEngine_Transform_o *)
+                                 UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                        (__this->fields).m_UDConsumeMoney_Transform = pUVar3;
+                        pUVar3 = (__this->fields).uiTransform;
+                        if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                          pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                          pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                             (pUVar5,STR_Bg_Money_UDConsumeMoney_26f9550,
+                                              Method_UIFindHelper_FindDeepChild<Text>__);
+                          (__this->fields).m_UDConsumeMoney_Text = (UnityEngine_UI_Text_o *)pUVar6;
+                          pUVar3 = (__this->fields).uiTransform;
+                          if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                            lVar4 = (*DAT_1826cda70)(pUVar3);
+                            pSVar1 = STR_Bg_Oil_UOilQuantity_26f9648;
+                            if (lVar4 != 0) {
+                              lVar4 = (*DAT_1826cbf40)(lVar4);
+                              if (lVar4 != 0) {
+                                pUVar3 = (UnityEngine_Transform_o *)
+                                         UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                                (__this->fields).m_UOilQuantity_Transform = pUVar3;
+                                pUVar3 = (__this->fields).uiTransform;
+                                if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                  pUVar5 = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(pUVar3);
+                                  pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                     (pUVar5,STR_Bg_Oil_UOilQuantity_26f9648,
+                                                      Method_UIFindHelper_FindDeepChild<Text>__);
+                                  (__this->fields).m_UOilQuantity_Text =
+                                       (UnityEngine_UI_Text_o *)pUVar6;
+                                  pUVar3 = (__this->fields).uiTransform;
+                                  if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                    lVar4 = (*DAT_1826cda70)(pUVar3);
+                                    pSVar1 = STR_Bg_UDCloseBtn_26f92a0;
+                                    if (lVar4 != 0) {
+                                      lVar4 = (*DAT_1826cbf40)(lVar4);
+                                      if (lVar4 != 0) {
+                                        pUVar3 = (UnityEngine_Transform_o *)
+                                                 UnityEngine_Transform__Find(lVar4,pSVar1,0);
+                                        (__this->fields).m_UDCloseBtn_Transform = pUVar3;
+                                        pUVar3 = (__this->fields).uiTransform;
+                                        if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                          pUVar5 = (UnityEngine_GameObject_o *)
+                                                   (*DAT_1826cda70)(pUVar3);
+                                          pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                             (pUVar5,STR_Bg_UDCloseBtn_26f92a0,
+
+                                                  Method_UIFindHelper_FindDeepChild<Button>__);
+                                          (__this->fields).m_UDCloseBtn_Button =
+                                               (UnityEngine_UI_Button_o *)pUVar6;
+                                          pUVar3 = (__this->fields).uiTransform;
+                                          if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+                                            pUVar5 = (UnityEngine_GameObject_o *)
+                                                     (*DAT_1826cda70)(pUVar3);
+                                            pUVar6 = UIFindHelper__FindDeepChild<Toggle>
+                                                               (pUVar5,STR_Bg_UDCloseBtn_26f92a0,
+
+                                                  Method_UIFindHelper_FindDeepChild<Image>__);
+                                            (__this->fields).m_UDCloseBtn_Image =
+                                                 (UnityEngine_UI_Image_o *)pUVar6;
+                                            return;
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cda70": "UnityEngine.Component::get_gameObject()", "1826cbf40": "UnityEngine.GameObject::get_transform()"}

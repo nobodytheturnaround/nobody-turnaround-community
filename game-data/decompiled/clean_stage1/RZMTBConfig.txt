@@ -1,0 +1,14 @@
+// ==== RZMTBConfig$$.cctor @ 180a127e0   [residue 0]
+void RZMTBConfig___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  RZMTBConfig_TypeInfo->static_fields->debuglog = STR__270fd88;
+  return;
+}
+
+
+// ICALLS {}

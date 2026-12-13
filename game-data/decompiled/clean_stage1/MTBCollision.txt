@@ -1,0 +1,51 @@
+// ==== MTBCollision$$OnTriggerEnter @ 1806f6480   [residue 1]
+void MTBCollision__OnTriggerEnter
+               (MTBCollision_o *__this,UnityEngine_Collider_o *other,MethodInfo *method)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar2 = UnityEngine_Component__GetComponent<Renderer>
+                    (other,Method_UnityEngine_Component_GetComponent<RZMTBPlayer>__);
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Inequality(uVar2,0,0);
+  if (cVar1 != '\0') {
+    (__this->fields).IsTrigger = true;
+  }
+  return;
+}
+
+
+// ==== MTBCollision$$OnTriggerExit @ 1806f6550   [residue 1]
+void MTBCollision__OnTriggerExit
+               (MTBCollision_o *__this,UnityEngine_Collider_o *other,MethodInfo *method)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar2 = UnityEngine_Component__GetComponent<Renderer>
+                    (other,Method_UnityEngine_Component_GetComponent<RZMTBPlayer>__);
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Inequality(uVar2,0,0);
+  if (cVar1 != '\0') {
+    (__this->fields).IsTrigger = false;
+  }
+  return;
+}
+
+
+// ICALLS {}

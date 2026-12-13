@@ -1,0 +1,46 @@
+// ==== BRICKTakeCtrl$$Start @ 180a5fb00   [residue 0]
+void BRICKTakeCtrl__Start(BRICKTakeCtrl_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Collider_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Collider_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Collider>__);
+  (__this->fields).Colliders = pUVar1;
+  return;
+}
+
+
+// ==== BRICKTakeCtrl$$Init @ 180a5fb80   [residue 1]
+void BRICKTakeCtrl__Init(BRICKTakeCtrl_o *__this,MethodInfo *method)
+
+{
+  uint uVar1;
+  BrickGameManager_o *pBVar2;
+  RZBrickUIPanel_o *pRVar3;
+  BIKUIFollow_array *pBVar4;
+  code *pcVar5;
+  UnityEngine_Transform_o *_target;
+  undefined8 uVar6;
+
+  pBVar2 = BrickGameManager_TypeInfo->static_fields->SP;
+  if (pBVar2 != (BrickGameManager_o *)0x0) {
+    pRVar3 = (pBVar2->fields).UIPanel;
+    uVar1 = (__this->fields).brickState;
+    _target = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    if ((pRVar3 != (RZBrickUIPanel_o *)0x0) &&
+       (pBVar4 = (pRVar3->fields).BIKSFollows, pBVar4 != (BIKUIFollow_array *)0x0)) {
+      if (pBVar4->m_Items[(int)uVar1] != (BIKUIFollow_o *)0x0) {
+        BIKUIFollow__Init(pBVar4->m_Items[(int)uVar1],_target,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

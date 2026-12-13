@@ -1,0 +1,57 @@
+// ==== CityMaterialRef$$EnableRain @ 181d4b040   [residue 0]
+void CityMaterialRef__EnableRain(CityMaterialRef_o *__this,MethodInfo *method)
+
+{
+  uint uVar1;
+  UnityEngine_Material_array *pUVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar4 = 0;
+  pUVar2 = (__this->fields).materials;
+  if (pUVar2 != (UnityEngine_Material_array *)0x0) {
+    while( true ) {
+      uVar1 = (uint)pUVar2->max_length;
+      if ((int)uVar1 <= (int)uVar4) {
+        return;
+      }
+      if (pUVar2->m_Items[(int)uVar4] == (UnityEngine_Material_o *)0x0) break;
+      UnityEngine_Material__SetInt(pUVar2->m_Items[(int)uVar4],STR__Raindropsint_26fb958,4);
+      uVar4 = uVar4 + 1;
+    }
+  }
+}
+
+
+// ==== CityMaterialRef$$DisAbleRain @ 181d4b110   [residue 0]
+void CityMaterialRef__DisAbleRain(CityMaterialRef_o *__this,MethodInfo *method)
+
+{
+  uint uVar1;
+  UnityEngine_Material_array *pUVar2;
+  undefined8 uVar3;
+  uint uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar4 = 0;
+  pUVar2 = (__this->fields).materials;
+  if (pUVar2 != (UnityEngine_Material_array *)0x0) {
+    while( true ) {
+      uVar1 = (uint)pUVar2->max_length;
+      if ((int)uVar1 <= (int)uVar4) {
+        return;
+      }
+      if (pUVar2->m_Items[(int)uVar4] == (UnityEngine_Material_o *)0x0) break;
+      UnityEngine_Material__SetInt(pUVar2->m_Items[(int)uVar4],STR__Raindropsint_26fb958,0,0);
+      uVar4 = uVar4 + 1;
+    }
+  }
+}
+
+
+// ICALLS {}

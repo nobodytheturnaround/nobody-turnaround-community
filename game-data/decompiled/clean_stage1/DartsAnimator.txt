@@ -1,0 +1,326 @@
+// ==== DartsAnimator$$get_getchildPos @ 1803c06b0   [residue 3]
+UnityEngine_Vector3_o *
+DartsAnimator__get_getchildPos
+          (UnityEngine_Vector3_o *__return_storage_ptr__,DartsAnimator_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cac48)(lVar2,0);
+    if (lVar2 != 0) {
+      local_18 = 0;
+      local_10 = 0.0;
+      (*DAT_1826cade8)(lVar2,&local_18);
+      (__return_storage_ptr__->fields).x = (float)(undefined4)local_18;
+      (__return_storage_ptr__->fields).y = (float)local_18._4_4_;
+      (__return_storage_ptr__->fields).z = local_10;
+      return __return_storage_ptr__;
+    }
+  }
+}
+
+
+// ==== DartsAnimator$$set_getchildPos @ 1803c07e0   [residue 3]
+void DartsAnimator__set_getchildPos
+               (DartsAnimator_o *__this,UnityEngine_Vector3_o *value,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cac48)(lVar2,0);
+    if (lVar2 != 0) {
+      local_18._0_4_ = (value->fields).x;
+      local_18._4_4_ = (value->fields).y;
+      local_10 = (value->fields).z;
+      (*DAT_1826cb220)(lVar2,&local_18);
+      return;
+    }
+  }
+}
+
+
+// ==== DartsAnimator$$get_getPos @ 1803c08f0   [residue 2]
+UnityEngine_Vector3_o *
+DartsAnimator__get_getPos
+          (UnityEngine_Vector3_o *__return_storage_ptr__,DartsAnimator_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  local_18 = 0;
+  local_10 = 0.0;
+  (*DAT_1826cade8)(lVar2,&local_18);
+  (__return_storage_ptr__->fields).x = (float)(undefined4)local_18;
+  (__return_storage_ptr__->fields).y = (float)local_18._4_4_;
+  (__return_storage_ptr__->fields).z = local_10;
+  return __return_storage_ptr__;
+}
+
+
+// ==== DartsAnimator$$set_getPos @ 1803c09c0   [residue 2]
+void DartsAnimator__set_getPos
+               (DartsAnimator_o *__this,UnityEngine_Vector3_o *value,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  local_18._0_4_ = (value->fields).x;
+  local_18._4_4_ = (value->fields).y;
+  local_10 = (value->fields).z;
+  (*DAT_1826cb220)(lVar2,&local_18);
+  return;
+}
+
+
+// ==== DartsAnimator$$get_getchildloaclPos @ 1803c0a80   [residue 3]
+UnityEngine_Vector3_o *
+DartsAnimator__get_getchildloaclPos
+          (UnityEngine_Vector3_o *__return_storage_ptr__,DartsAnimator_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cac48)(lVar2,0);
+    if (lVar2 != 0) {
+      local_18 = 0;
+      local_10 = 0.0;
+      (*DAT_1826cb250)(lVar2,&local_18);
+      (__return_storage_ptr__->fields).x = (float)(undefined4)local_18;
+      (__return_storage_ptr__->fields).y = (float)local_18._4_4_;
+      (__return_storage_ptr__->fields).z = local_10;
+      return __return_storage_ptr__;
+    }
+  }
+}
+
+
+// ==== DartsAnimator$$set_getchildloaclPos @ 1803c0bb0   [residue 3]
+void DartsAnimator__set_getchildloaclPos
+               (DartsAnimator_o *__this,UnityEngine_Vector3_o *value,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cac48)(lVar2,0);
+    if (lVar2 != 0) {
+      local_18._0_4_ = (value->fields).x;
+      local_18._4_4_ = (value->fields).y;
+      local_10 = (value->fields).z;
+      (*DAT_1826ca9c0)(lVar2,&local_18);
+      return;
+    }
+  }
+}
+
+
+// ==== DartsAnimator$$set_getchildloaclAngle @ 1803c0cc0   [residue 2]
+void DartsAnimator__set_getchildloaclAngle
+               (DartsAnimator_o *__this,UnityEngine_Vector3_o *value,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_18;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cac48)(lVar2,0);
+    if (lVar2 != 0) {
+      local_10 = (value->fields).z;
+      local_18._0_4_ = (value->fields).x;
+      local_18._4_4_ = (value->fields).y;
+      UnityEngine_Transform__set_localEulerAngles(lVar2,&local_18,0);
+      return;
+    }
+  }
+}
+
+
+// ==== DartsAnimator$$SetPlay @ 1803c0da0   [residue 11]
+void DartsAnimator__SetPlay
+               (DartsAnimator_o *__this,float time,UnityEngine_Events_UnityAction_o *action,
+               MethodInfo *method)
+
+{
+  undefined4 uVar1;
+  intptr_t *piVar2;
+  code *pcVar3;
+  longlong lVar4;
+  UnityEngine_Events_UnityAction_o *pUVar5;
+  undefined8 uVar6;
+  undefined4 uVar7;
+  float fVar8;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+
+  uVar7 = (*DAT_1826ce7a8)(DAT_182366a28,0);
+  uVar1 = DAT_182366aa0;
+  fVar8 = (float)(*DAT_1826ce7a8)(DAT_1823669e0,0);
+  local_50 = CONCAT44(local_50._4_4_,fVar8);
+  (__this->fields).targetAngle.fields.x = (float)uVar7;
+  (__this->fields).targetAngle.fields.y = (float)uVar1;
+  (__this->fields).targetAngle.fields.z = fVar8;
+  lVar4 = (*DAT_1826cdc30)(__this);
+  if (lVar4 != 0) {
+    lVar4 = (*DAT_1826cac48)(lVar4,0);
+    if (lVar4 != 0) {
+      local_58 = CONCAT44(uVar1,uVar7);
+      local_50 = CONCAT44(local_50._4_4_,fVar8);
+      UnityEngine_Transform__set_localEulerAngles(lVar4,&local_58,0);
+      (__this->fields).targetTime = time;
+      (__this->fields).startTime = 0.0;
+      if (action != (UnityEngine_Events_UnityAction_o *)0x0) {
+        pUVar5 = (UnityEngine_Events_UnityAction_o *)
+                 FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        piVar2 = Method_UnityEngine_Events_UnityAction_Invoke__;
+        (pUVar5->fields).super.super.method_ptr = *Method_UnityEngine_Events_UnityAction_Invoke__;
+        (pUVar5->fields).super.super.method = (intptr_t)piVar2;
+        (pUVar5->fields).super.super.m_target = (Il2CppObject *)action;
+        (__this->fields).m_action = pUVar5;
+      }
+      return;
+    }
+  }
+}
+
+
+// ==== DartsAnimator$$OnPlay @ 1803c1000   [residue 0]
+void DartsAnimator__OnPlay(DartsAnimator_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).isPlay = false;
+  (__this->fields).isUpdate = true;
+  return;
+}
+
+
+// ==== DartsAnimator$$Update @ 1803c1010   [residue 9]
+void DartsAnimator__Update(DartsAnimator_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_TimerCallback_o *__this_01;
+  code *pcVar3;
+  UnityEngine_Vector3_o *pUVar4;
+  undefined8 uVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  UnityEngine_Vector3_Fields local_88;
+  undefined1 local_78 [16];
+  undefined8 local_68;
+
+  if ((__this->fields).isUpdate != false) {
+    fVar7 = (__this->fields).startTime;
+    fVar6 = (float)(*DAT_1826cb4a8)();
+    fVar6 = fVar6 + fVar7;
+    (__this->fields).startTime = fVar6;
+    fVar9 = DAT_182365f50;
+    fVar7 = (__this->fields).targetTime;
+    if (fVar7 <= fVar6) {
+      local_88.x = (__this->fields).targetPos.fields.x;
+      local_88.y = (__this->fields).targetPos.fields.y;
+      local_88.z = (__this->fields).targetPos.fields.z;
+      DartsAnimator__set_getchildloaclPos
+                (__this,(UnityEngine_Vector3_o *)&local_88,(MethodInfo *)0x0);
+      (__this->fields).isUpdate = false;
+      __this_01 = (FrameWork_TimerCallback_o *)(__this->fields).m_action;
+      if (__this_01 != (FrameWork_TimerCallback_o *)0x0) {
+        FrameWork_TimerCallback__Invoke(__this_01,(MethodInfo *)0x0);
+      }
+    }
+    else {
+      fVar6 = (DAT_182365f50 / fVar7) * fVar6;
+      pUVar4 = DartsAnimator__get_getchildloaclPos
+                         ((UnityEngine_Vector3_o *)&local_88,__this,(MethodInfo *)0x0);
+      fVar7 = (pUVar4->fields).x;
+      pUVar4 = DartsAnimator__get_getchildloaclPos
+                         ((UnityEngine_Vector3_o *)local_78,__this,(MethodInfo *)0x0);
+      local_88.x = (pUVar4->fields).x;
+      local_88.y = (pUVar4->fields).y;
+      local_88.z = (pUVar4->fields).z;
+      fVar1 = (__this->fields).targetPos.fields.x;
+      fVar8 = ((__this->fields).targetPos.fields.z - local_88.z) * fVar6 * fVar6 + local_88.z;
+      if (fVar6 * _DAT_18236611c <= fVar9) {
+        fVar9 = fVar6 * _DAT_18236611c;
+      }
+      if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      local_88.x = (fVar1 - fVar7) * fVar6 * fVar6 + fVar7;
+      fVar7 = (float)FUN_180268d30(fVar9 * DAT_182366180);
+      local_88.y = fVar7 * DAT_182365db4;
+      local_88.z = fVar8;
+      DartsAnimator__set_getchildloaclPos
+                (__this,(UnityEngine_Vector3_o *)&local_88,(MethodInfo *)0x0);
+      pUVar4 = DartsAnimator__get_getchildloaclPos
+                         ((UnityEngine_Vector3_o *)local_78,__this,(MethodInfo *)0x0);
+      local_88.x = (pUVar4->fields).x;
+      local_88.y = (pUVar4->fields).y;
+      local_88.z = (pUVar4->fields).z;
+      fVar7 = (float)FUN_181c174b0(&local_88);
+      if ((fVar7 <= DAT_182365c58) && ((__this->fields).isPlay == false)) {
+        (__this->fields).isPlay = true;
+        pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        FrameWork_AudioManager__PlaySound(__this_00,STR_DartsHit_26db930,(MethodInfo *)0x0);
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== DartsAnimator$$.ctor @ 1803c12c0   [residue 0]
+void DartsAnimator___ctor(DartsAnimator_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).targetPos.fields.x = 0.0;
+  (__this->fields).targetPos.fields.y = 0.0;
+  (__this->fields).targetPos.fields.z = 0.0;
+  UnityEngine_Component___ctor(0,0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826ce7a8": "UnityEngine.Random::Range(System.Single,System.Single)", "1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

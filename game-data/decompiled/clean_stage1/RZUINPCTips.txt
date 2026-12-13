@@ -1,0 +1,94 @@
+// ==== RZUINPCTips$$Init @ 1805c1410   [residue 14]
+void RZUINPCTips__Init(RZUINPCTips_o *__this,MethodInfo *method)
+
+{
+  RZMoveTheBoxPanel_o *pRVar1;
+  RZUIFollow_o *pRVar2;
+  code *pcVar3;
+  longlong lVar4;
+  UnityEngine_Transform_o *pUVar5;
+  undefined8 uVar6;
+
+  pRVar1 = (__this->fields).panel;
+  pRVar2 = (__this->fields).moveandpick;
+  if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+    lVar4 = (*DAT_1826cdc30)(pRVar1);
+    if (lVar4 != 0) {
+      pUVar5 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+      if (pRVar2 != (RZUIFollow_o *)0x0) {
+        RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+        pRVar1 = (__this->fields).panel;
+        pRVar2 = (__this->fields).movetwo;
+        if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+          lVar4 = (*DAT_1826cdc30)(pRVar1);
+          if (lVar4 != 0) {
+            pUVar5 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+            if (pRVar2 != (RZUIFollow_o *)0x0) {
+              RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+              pRVar1 = (__this->fields).panel;
+              pRVar2 = (__this->fields).put;
+              if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+                lVar4 = (*DAT_1826cdc30)(pRVar1);
+                if (lVar4 != 0) {
+                  pUVar5 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+                  if (pRVar2 != (RZUIFollow_o *)0x0) {
+                    RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+                    pRVar1 = (__this->fields).panel;
+                    pRVar2 = (__this->fields).puttwo;
+                    if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+                      lVar4 = (*DAT_1826cdc30)(pRVar1);
+                      if (lVar4 != 0) {
+                        pUVar5 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+                        if (pRVar2 != (RZUIFollow_o *)0x0) {
+                          RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+                          pRVar1 = (__this->fields).panel;
+                          pRVar2 = (__this->fields).rotate;
+                          if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+                            lVar4 = (*DAT_1826cdc30)(pRVar1);
+                            if (lVar4 != 0) {
+                              pUVar5 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+                              if (pRVar2 != (RZUIFollow_o *)0x0) {
+                                RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+                                pRVar1 = (__this->fields).panel;
+                                pRVar2 = (__this->fields).cube;
+                                if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+                                  lVar4 = (*DAT_1826cdc30)(pRVar1);
+                                  if (lVar4 != 0) {
+                                    pUVar5 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar4);
+                                    if (pRVar2 != (RZUIFollow_o *)0x0) {
+                                      RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+                                      pRVar2 = (__this->fields).box;
+                                      pRVar1 = (__this->fields).panel;
+                                      if (pRVar1 != (RZMoveTheBoxPanel_o *)0x0) {
+                                        lVar4 = (*DAT_1826cdc30)(pRVar1);
+                                        if (lVar4 != 0) {
+                                          pUVar5 = (UnityEngine_Transform_o *)
+                                                   (*DAT_1826cabe8)(lVar4);
+                                          if (pRVar2 != (RZUIFollow_o *)0x0) {
+                                            RZUIFollow__Init(pRVar2,pUVar5,(MethodInfo *)0x0);
+                                            return;
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cabe8": "UnityEngine.Transform::GetParent()"}

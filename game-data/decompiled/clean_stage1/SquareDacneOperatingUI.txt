@@ -1,0 +1,269 @@
+// ==== SquareDacneOperatingUI$$Init @ 180464650   [residue 6]
+void SquareDacneOperatingUI__Init
+               (SquareDacneOperatingUI_o *__this,UnityEngine_Events_UnityAction_o *action,
+               MethodInfo *method)
+
+{
+  UnityEngine_Transform_array *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  longlong lVar3;
+  code *pcVar4;
+  UnityEngine_Events_UnityEvent_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar3 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+  if (lVar3 != 0) {
+    (*DAT_1826cdea0)(lVar3,1);
+    lVar3 = UnityEngine_Component__GetComponent<Renderer>
+                      (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+    if (lVar3 != 0) {
+      UnityEngine_Animator__Play(lVar3,STR__270fd88,0,0,0);
+      pUVar5 = (UnityEngine_Events_UnityEvent_o *)
+               FUN_18011e230(UnityEngine_Events_UnityEvent_TypeInfo);
+      (pUVar5->fields).m_InvokeArray = (System_Object_array *)0x0;
+      UnityEngine_Events_UnityEventBase___ctor(pUVar5,0);
+      (__this->fields).m_event = pUVar5;
+      UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar5,0);
+      pUVar5 = (__this->fields).m_event;
+      if (pUVar5 != (UnityEngine_Events_UnityEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__AddListener(pUVar5,action,0);
+        pUVar1 = (__this->fields).Tips;
+        if (pUVar1 != (UnityEngine_Transform_array *)0x0) {
+          pUVar2 = pUVar1->m_Items[0];
+          if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+            lVar3 = (*DAT_1826cda70)(pUVar2);
+            if (lVar3 != 0) {
+              (*DAT_1826ccce0)(lVar3,1);
+              pUVar1 = (__this->fields).Tips;
+              if (pUVar1 != (UnityEngine_Transform_array *)0x0) {
+                pUVar2 = pUVar1->m_Items[1];
+                if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+                  lVar3 = (*DAT_1826cda70)(pUVar2);
+                  if (lVar3 != 0) {
+                    (*DAT_1826ccce0)(lVar3,0);
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SquareDacneOperatingUI$$Update @ 180464940   [residue 0]
+void SquareDacneOperatingUI__Update(SquareDacneOperatingUI_o *__this,MethodInfo *method)
+
+{
+  if ((__this->fields).isUpdate == false) {
+    return;
+  }
+  SquareDacneOperatingUI__Loading(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SquareDacneOperatingUI$$Loading @ 180464950   [residue 26]
+void SquareDacneOperatingUI__Loading(SquareDacneOperatingUI_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  UnityEngine_Animator_array *pUVar2;
+  UnityEngine_Animator_o *pUVar3;
+  UnityEngine_Transform_array *pUVar4;
+  UnityEngine_GameObject_o *pUVar5;
+  FrameWork_GameManager_o *pFVar6;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar7;
+  bool bVar8;
+  undefined4 uVar9;
+  code *pcVar10;
+  longlong lVar11;
+  System_Action_o *pCallback;
+  undefined8 uVar12;
+  uint uVar13;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar13 = 0;
+  if (((__this->fields).operating1 != false) &&
+     (bVar8 = SmallGameControl__getUp((MethodInfo *)0x0), bVar8)) {
+    (__this->fields).isUpdate = false;
+    (__this->fields).operating1 = false;
+    pUVar1 = (__this->fields).AnText;
+    if (pUVar1 == (UnityEngine_Transform_o *)0x0) goto LAB_180464f40;
+    lVar11 = (*DAT_1826cda70)(pUVar1);
+    if (lVar11 == 0) goto LAB_180464f40;
+    UnityEngine_GameObject__SetActive(lVar11,0,0);
+    lVar11 = UnityEngine_Component__GetComponent<Renderer>
+                       (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+    if (lVar11 == 0) goto LAB_180464f40;
+    UnityEngine_Behaviour__set_enabled(lVar11,0,0);
+    pUVar2 = (__this->fields).MusicalNotes;
+    pUVar3 = pUVar2->m_Items[0];
+    if (pUVar3 == (UnityEngine_Animator_o *)0x0) goto LAB_180464f40;
+    lVar11 = (*DAT_1826cda70)(pUVar3);
+    if (lVar11 == 0) goto LAB_180464f40;
+    UnityEngine_GameObject__SetActive(lVar11,0,0);
+    pUVar3 = (__this->fields).NoteAnimator;
+    if (pUVar3 == (UnityEngine_Animator_o *)0x0) goto LAB_180464f40;
+    UnityEngine_Behaviour__set_enabled(pUVar3,1,0);
+    pUVar3 = (__this->fields).NoteAnimator;
+    if (pUVar3 == (UnityEngine_Animator_o *)0x0) goto LAB_180464f40;
+    UnityEngine_Animator__Play(pUVar3,STR__270fd88,0,0,0);
+    pUVar4 = (__this->fields).Tips;
+    pUVar1 = pUVar4->m_Items[0];
+    if (pUVar1 == (UnityEngine_Transform_o *)0x0) goto LAB_180464f40;
+    lVar11 = (*DAT_1826cda70)(pUVar1);
+    if (lVar11 == 0) goto LAB_180464f40;
+    UnityEngine_GameObject__SetActive(lVar11,0,0);
+    pUVar4 = (__this->fields).Tips;
+    pUVar1 = pUVar4->m_Items[1];
+    if (pUVar1 == (UnityEngine_Transform_o *)0x0) goto LAB_180464f40;
+    lVar11 = (*DAT_1826cda70)(pUVar1);
+    if (lVar11 == 0) goto LAB_180464f40;
+    UnityEngine_GameObject__SetActive(lVar11,1,0);
+    pUVar2 = (__this->fields).MusicalNotes;
+    if (pUVar2->m_Items[1] == (UnityEngine_Animator_o *)0x0) goto LAB_180464f40;
+    UnityEngine_Behaviour__set_enabled(pUVar2->m_Items[1],1,0);
+    pUVar2 = (__this->fields).MusicalNotes;
+    if (pUVar2->m_Items[1] == (UnityEngine_Animator_o *)0x0) goto LAB_180464f40;
+    UnityEngine_Animator__Play(pUVar2->m_Items[1],STR__270fd88,0,0,0);
+  }
+  if (((__this->fields).operating2 == false) ||
+     (bVar8 = SmallGameControl__danceSpace((MethodInfo *)0x0), !bVar8)) {
+    return;
+  }
+  (__this->fields).isUpdate = false;
+  (__this->fields).operating2 = false;
+  pUVar3 = (__this->fields).SpaceAnimator;
+  if (pUVar3 != (UnityEngine_Animator_o *)0x0) {
+    lVar11 = (*DAT_1826cda70)(pUVar3);
+    if (lVar11 != 0) {
+      UnityEngine_GameObject__SetActive(lVar11,0,0);
+      pUVar2 = (__this->fields).MusicalNotes;
+      if (pUVar2 != (UnityEngine_Animator_array *)0x0) {
+        pUVar3 = pUVar2->m_Items[1];
+        if (pUVar3 != (UnityEngine_Animator_o *)0x0) {
+          lVar11 = (*DAT_1826cda70)(pUVar3);
+          if (lVar11 != 0) {
+            UnityEngine_GameObject__SetActive(lVar11,0,0);
+            pUVar5 = (__this->fields).BG;
+            if (pUVar5 != (UnityEngine_GameObject_o *)0x0) {
+              UnityEngine_GameObject__SetActive(pUVar5,0,0);
+              pFVar6 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+              if (pFVar6 != (FrameWork_GameManager_o *)0x0) {
+                __this_00 = (pFVar6->fields).m_CoroutineManager;
+                pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+                piVar7 = Method_SquareDacneOperatingUI_<Loading>b__14_0__;
+                (pCallback->fields).super.super.method_ptr =
+                     *Method_SquareDacneOperatingUI_<Loading>b__14_0__;
+                (pCallback->fields).super.super.method = (intptr_t)piVar7;
+                (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+                if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+                  FrameWork_CoroutineManager__CallDelay
+                            (__this_00,DAT_182365e44,pCallback,(MethodInfo *)0x0);
+                  pUVar2 = (__this->fields).EndAnimator;
+                  while (pUVar2 != (UnityEngine_Animator_array *)0x0) {
+                    if ((int)pUVar2->max_length <= (int)uVar13) {
+                      return;
+                    }
+                    pUVar3 = pUVar2->m_Items[(int)uVar13];
+                    if (pUVar3 == (UnityEngine_Animator_o *)0x0) break;
+                    lVar11 = (*DAT_1826cda70)(pUVar3);
+                    if (lVar11 == 0) break;
+                    (*DAT_1826ccce0)(lVar11,1);
+                    pUVar2 = (__this->fields).EndAnimator;
+                    pUVar3 = pUVar2->m_Items[(int)uVar13];
+                    if (pUVar3 == (UnityEngine_Animator_o *)0x0) break;
+                    (*DAT_1826cdea0)(pUVar3,1);
+                    uVar12 = STR__270fd88;
+                    pUVar2 = (__this->fields).EndAnimator;
+                    pUVar3 = pUVar2->m_Items[(int)uVar13];
+                    if (pUVar3 == (UnityEngine_Animator_o *)0x0) break;
+                    uVar9 = (*DAT_1826d1b88)(uVar12);
+                    (*DAT_1826d19c8)(pUVar3,uVar9,0,0);
+                    uVar13 = uVar13 + 1;
+                    pUVar2 = (__this->fields).EndAnimator;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180464f40:
+}
+
+
+// ==== SquareDacneOperatingUI$$Operating2Animator1End @ 1804650d0   [residue 3]
+void SquareDacneOperatingUI__Operating2Animator1End
+               (SquareDacneOperatingUI_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).SpaceAnimator;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    lVar3 = (*DAT_1826cda70)(pUVar1);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,1);
+      pUVar1 = (__this->fields).SpaceAnimator;
+      if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+        (*DAT_1826cdea0)(pUVar1,1);
+        pUVar1 = (__this->fields).SpaceAnimator;
+        if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+          UnityEngine_Animator__Play(pUVar1,STR__270fd88,0,0,0);
+          (__this->fields).operating2 = true;
+          (__this->fields).isUpdate = true;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SquareDacneOperatingUI$$AnimatorMid @ 180465270   [residue 0]
+void SquareDacneOperatingUI__AnimatorMid(SquareDacneOperatingUI_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).isUpdate = true;
+  (__this->fields).operating1 = true;
+  (__this->fields).operating2 = false;
+  return;
+}
+
+
+// ==== SquareDacneOperatingUI$$<Loading>b__14_0 @ 180465280   [residue 0]
+void SquareDacneOperatingUI__<Loading>b__14_0(SquareDacneOperatingUI_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Events_UnityEvent_o *pUVar1;
+
+  pUVar1 = (__this->fields).m_event;
+  if (pUVar1 == (UnityEngine_Events_UnityEvent_o *)0x0) {
+    return;
+  }
+  UnityEngine_Events_UnityEvent__Invoke(pUVar1,0);
+  return;
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

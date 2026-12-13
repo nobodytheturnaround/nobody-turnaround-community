@@ -1,0 +1,161 @@
+// ==== FrameWork._MessageHandlerCollection$$get_Count @ 180774380   [residue 0]
+int32_t FrameWork__MessageHandlerCollection__get_Count
+                  (FrameWork__MessageHandlerCollection_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_MessageCallback__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).m_HandlerList;
+  return (pSVar1->fields)._size;
+}
+
+
+// ==== FrameWork._MessageHandlerCollection$$.ctor @ 180774400   [residue 1]
+void FrameWork__MessageHandlerCollection___ctor
+               (FrameWork__MessageHandlerCollection_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_MessageCallback__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_MessageCallback__o *)
+           FUN_18011e230(System_Collections_Generic_List<MessageCallback>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<MessageCallback>__ctor__);
+  (__this->fields).m_HandlerList = pSVar1;
+  return;
+}
+
+
+// ==== FrameWork._MessageHandlerCollection$$AddHandler @ 1807744a0   [residue 1]
+void FrameWork__MessageHandlerCollection__AddHandler
+               (FrameWork__MessageHandlerCollection_o *__this,FrameWork_MessageCallback_o *pCallback
+               ,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_MessageCallback__o *pSVar1;
+  char cVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).m_HandlerList;
+  if (pSVar1 == (System_Collections_Generic_List_MessageCallback__o *)0x0) {
+LAB_180774549:
+  }
+  cVar2 = System_Collections_Generic_List<Node>__Contains
+                    (pSVar1,pCallback,
+                     Method_System_Collections_Generic_List<MessageCallback>_Contains__);
+  if (cVar2 == '\0') {
+    pSVar1 = (__this->fields).m_HandlerList;
+    if (pSVar1 == (System_Collections_Generic_List_MessageCallback__o *)0x0) goto LAB_180774549;
+    System_Collections_Generic_List<lossItemInfo>__Add
+              (pSVar1,pCallback,Method_System_Collections_Generic_List<MessageCallback>_Add__);
+  }
+  return;
+}
+
+
+// ==== FrameWork._MessageHandlerCollection$$RemoveHandler @ 180774550   [residue 7]
+void FrameWork__MessageHandlerCollection__RemoveHandler
+               (FrameWork__MessageHandlerCollection_o *__this,FrameWork_MessageCallback_o *pCallback
+               ,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_MessageCallback__o *pSVar1;
+  undefined8 *puVar2;
+  longlong lVar3;
+  char cVar4;
+  int iVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).m_HandlerList;
+  if (pSVar1 == (System_Collections_Generic_List_MessageCallback__o *)0x0) {
+LAB_180774639:
+  }
+  cVar4 = System_Collections_Generic_List<Node>__Contains
+                    (pSVar1,pCallback,
+                     Method_System_Collections_Generic_List<MessageCallback>_Contains__);
+  lVar3 = Method_System_Collections_Generic_List<MessageCallback>_Remove__;
+  if (cVar4 != '\0') {
+    pSVar1 = (__this->fields).m_HandlerList;
+    if (pSVar1 == (System_Collections_Generic_List_MessageCallback__o *)0x0) goto LAB_180774639;
+    puVar2 = *(undefined8 **)
+              (*(longlong *)
+                (*(longlong *)
+                  (Method_System_Collections_Generic_List<MessageCallback>_Remove__ + 0x18) + 0xc0)
+              + 0x110);
+    iVar5 = (*(code *)*puVar2)(pSVar1,pCallback,puVar2);
+    if (-1 < iVar5) {
+      puVar2 = *(undefined8 **)(*(longlong *)(*(longlong *)(lVar3 + 0x18) + 0xc0) + 0x120);
+      (*(code *)*puVar2)(pSVar1,iVar5,puVar2);
+    }
+  }
+  return;
+}
+
+
+// ==== FrameWork._MessageHandlerCollection$$DispatchMessage @ 180774640   [residue 0]
+void FrameWork__MessageHandlerCollection__DispatchMessage
+               (FrameWork__MessageHandlerCollection_o *__this,System_Object_array *pParam,
+               MethodInfo *method)
+
+{
+  FrameWork_MessageCallback_o *__this_00;
+  System_Collections_Generic_List_MessageCallback__o *pSVar1;
+  uint uVar2;
+  longlong lVar3;
+
+  uVar2 = 0;
+  pSVar1 = (__this->fields).m_HandlerList;
+  if (pSVar1 != (System_Collections_Generic_List_MessageCallback__o *)0x0) {
+    lVar3 = 0x20;
+    do {
+      if ((pSVar1->fields)._size <= (int)uVar2) {
+        return;
+      }
+      __this_00 = *(FrameWork_MessageCallback_o **)
+                   ((longlong)((pSVar1->fields)._items)->m_Items + lVar3 + -0x20);
+      if (__this_00 == (FrameWork_MessageCallback_o *)0x0) break;
+      FrameWork_MessageCallback__Invoke(__this_00,pParam,(MethodInfo *)0x0);
+      uVar2 = uVar2 + 1;
+      lVar3 = lVar3 + 8;
+      pSVar1 = (__this->fields).m_HandlerList;
+    } while (pSVar1 != (System_Collections_Generic_List_MessageCallback__o *)0x0);
+  }
+}
+
+
+// ==== FrameWork._MessageHandlerCollection$$Dispose @ 180774730   [residue 0]
+void FrameWork__MessageHandlerCollection__Dispose
+               (FrameWork__MessageHandlerCollection_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  System_Collections_Generic_List_MessageCallback__o *pSVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar3 = (__this->fields).m_HandlerList;
+  iVar2 = (pSVar3->fields)._size;
+  if (0 < iVar2) {
+    System_Array__Clear((pSVar3->fields)._items,0,iVar2,0);
+    (pSVar3->fields)._size = 0;
+  }
+  piVar1 = &(pSVar3->fields)._version;
+  *piVar1 = *piVar1 + 1;
+  (__this->fields).m_HandlerList = (System_Collections_Generic_List_MessageCallback__o *)0x0;
+  return;
+}
+
+
+// ICALLS {}

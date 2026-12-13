@@ -1,0 +1,22 @@
+// ==== CookDishCfg$$Init @ 1806c73b0   [residue 1]
+void CookDishCfg__Init(CookDishCfg_o *__this,MethodInfo *method)
+
+{
+  System_String_o *word;
+  System_Int32_array *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  word = (__this->fields).ingredientTypeArray;
+  if ((((RZInsert_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((RZInsert_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  pSVar1 = RZInsert__StringToIntArray(word,(MethodInfo *)0x0);
+  (__this->fields).ingredArray = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,295 @@
+// ==== ClawTest$$get_fbspeed @ 1806befe0   [residue 1]
+float ClawTest__get_fbspeed(ClawTest_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).moveSpeed * DAT_182365d18 * _DAT_182365ed0;
+}
+
+
+// ==== ClawTest$$get_lrspeed @ 1806bf000   [residue 1]
+float ClawTest__get_lrspeed(ClawTest_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).moveSpeed * DAT_182365d18;
+}
+
+
+// ==== ClawTest$$Update @ 1806bf010   [residue 2]
+void ClawTest__Update(ClawTest_o *__this,MethodInfo *method)
+
+{
+  ClawCraneCamera_o *__this_00;
+  char cVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  if ((__this->fields).IsUpdate == false) {
+    return;
+  }
+  cVar1 = (*DAT_1826d4a70)(1);
+  if (cVar1 != '\0') {
+    __this_00 = (__this->fields).cameraCtrl;
+    ClawCraneCamera__ClickChangeBtn(__this_00,(MethodInfo *)0x0);
+  }
+  (*DAT_1826d4a60)(0x20);
+  ClawTest__OnCtrl(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ClawTest$$Loading @ 1806bf0e0   [residue 2]
+void ClawTest__Loading(ClawTest_o *__this,MethodInfo *method)
+
+{
+  ClawCraneCamera_o *__this_00;
+  char cVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  cVar1 = (*DAT_1826d4a70)(1);
+  if (cVar1 != '\0') {
+    __this_00 = (__this->fields).cameraCtrl;
+    ClawCraneCamera__ClickChangeBtn(__this_00,(MethodInfo *)0x0);
+  }
+  (*DAT_1826d4a60)(0x20);
+  ClawTest__OnCtrl(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ClawTest$$Controller @ 1806bf1a0   [residue 2]
+void ClawTest__Controller(ClawTest_o *__this,MethodInfo *method)
+
+{
+  ClawCraneCamera_o *__this_00;
+  char cVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  cVar1 = (*DAT_1826d4a70)(1);
+  if (cVar1 != '\0') {
+    __this_00 = (__this->fields).cameraCtrl;
+    ClawCraneCamera__ClickChangeBtn(__this_00,(MethodInfo *)0x0);
+  }
+  (*DAT_1826d4a60)(0x20);
+  return;
+}
+
+
+// ==== ClawTest$$OnCtrl @ 1806bf250   [residue 8]
+void ClawTest__OnCtrl(ClawTest_o *__this,MethodInfo *method)
+
+{
+  ClawCraneCamera_o *pCVar1;
+  UnityEngine_Animator_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  float lr;
+  float fVar5;
+  float fVar6;
+  float fb;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+
+  uVar4 = STR_Horizontal_26f4fb8;
+  lr = (float)(*DAT_1826d4a90)(uVar4);
+  uVar4 = STR_Vertical_26f5448;
+  fVar5 = (float)(*DAT_1826d4a90)(uVar4);
+  pCVar1 = (__this->fields).cameraCtrl;
+  if (pCVar1 != (ClawCraneCamera_o *)0x0) {
+    fb = fVar5;
+    if ((pCVar1->fields).IsChange != false) {
+      fb = lr * DAT_182366964;
+      lr = fVar5;
+    }
+    fVar5 = (__this->fields).lastlr;
+    fVar6 = (float)(*DAT_1826cb4a8)();
+    if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    fVar5 = (float)UnityEngine_Mathf__Lerp(lr,fVar5,fVar6 * DAT_182366598);
+    (__this->fields).lastlr = fVar5;
+    fVar5 = (__this->fields).lastfb;
+    fVar6 = (float)(*DAT_1826cb4a8)();
+    fVar5 = (float)UnityEngine_Mathf__Lerp(fb,fVar5,fVar6 * DAT_182366598);
+    (__this->fields).lastfb = fVar5;
+    pUVar2 = (__this->fields).ClawAim;
+    if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+      UnityEngine_Animator__SetFloatString(pUVar2,STR_lr_26de180,(__this->fields).lastlr);
+      pUVar2 = (__this->fields).ClawAim;
+      if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+        UnityEngine_Animator__SetFloatString(pUVar2,STR_fb_26de770,(__this->fields).lastfb);
+        (__this->fields).lastlr = lr;
+        (__this->fields).lastfb = fb;
+        if ((lr != 0.0) || (fb != 0.0)) {
+          ClawTest__OnMove(__this,lr,fb,(MethodInfo *)0x0);
+        }
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== ClawTest$$OnMove @ 1806bf510   [residue 17]
+void ClawTest__OnMove(ClawTest_o *__this,float lr,float fb,MethodInfo *method)
+
+{
+  float *pfVar1;
+  UnityEngine_Transform_o *pUVar2;
+  UnityEngine_Transform_o *pUVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  float fVar6;
+  float fVar7;
+  undefined8 local_78;
+  undefined4 local_70;
+  undefined8 local_68;
+  float local_60;
+  undefined8 local_58;
+  float local_50;
+
+  fVar7 = (__this->fields).moveSpeed * DAT_182365d18 * _DAT_182365ed0;
+  fVar6 = (float)(*DAT_1826cb4a8)();
+  pUVar2 = (__this->fields).OrbitalFB;
+  if (pUVar2 == (UnityEngine_Transform_o *)0x0) goto LAB_1806bf88c;
+  local_68 = 0;
+  local_60 = 0.0;
+  (*DAT_1826cb250)(pUVar2,&local_68);
+  fVar7 = fVar7 * fb * fVar6 + local_60;
+  if ((fVar7 < (__this->fields).maxZ) &&
+     (pfVar1 = &(__this->fields).minZ, *pfVar1 <= fVar7 && fVar7 != *pfVar1)) {
+    pUVar2 = (__this->fields).OrbitalFB;
+    if (pUVar2 == (UnityEngine_Transform_o *)0x0) goto LAB_1806bf88c;
+    local_58 = 0;
+    local_50 = 0.0;
+    (*DAT_1826cb250)(pUVar2,&local_58);
+    pUVar3 = (__this->fields).OrbitalFB;
+    if (pUVar3 == (UnityEngine_Transform_o *)0x0) goto LAB_1806bf88c;
+    local_78 = 0;
+    local_70 = 0;
+    (*DAT_1826cb250)(pUVar3,&local_78);
+    local_58 = CONCAT44(local_78._4_4_,(int)local_58);
+    local_50 = fVar7;
+    (*DAT_1826ca9c0)(pUVar2,&local_58);
+  }
+  fVar7 = (__this->fields).moveSpeed * DAT_182365d18;
+  fVar6 = (float)(*DAT_1826cb4a8)();
+  pUVar2 = (__this->fields).OrbitalLR;
+  if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+    local_58 = 0;
+    local_50 = 0.0;
+    (*DAT_1826cb250)(pUVar2,&local_58);
+    fVar7 = fVar7 * lr * fVar6 + (float)local_58;
+    if (((__this->fields).maxX <= fVar7) ||
+       (pfVar1 = &(__this->fields).minX, fVar7 < *pfVar1 || fVar7 == *pfVar1)) {
+      return;
+    }
+    pUVar2 = (__this->fields).OrbitalLR;
+    if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+      local_68 = 0;
+      local_60 = 0.0;
+      (*DAT_1826cb250)(pUVar2,&local_68);
+      pUVar3 = (__this->fields).OrbitalLR;
+      if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+        local_78 = 0;
+        local_70 = 0;
+        (*DAT_1826cb250)(pUVar3,&local_78);
+        local_58 = CONCAT44(local_68._4_4_,fVar7);
+        local_50 = (float)local_70;
+        (*DAT_1826ca9c0)(pUVar2,&local_58);
+        return;
+      }
+    }
+  }
+LAB_1806bf88c:
+}
+
+
+// ==== ClawTest$$ControllerEnd @ 1806bf980   [residue 0]
+void ClawTest__ControllerEnd(ClawTest_o *__this,MethodInfo *method)
+
+{
+  ClawCraneCamera_o *__this_00;
+
+  (__this->fields).IsUpdate = false;
+  __this_00 = (__this->fields).cameraCtrl;
+  if ((__this_00->fields).IsChange == false) {
+    return;
+  }
+  ClawCraneCamera__ClickChangeBtn(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ClawTest$$OpenConnect @ 1806bf9b0   [residue 2]
+void ClawTest__OpenConnect(ClawTest_o *__this,MethodInfo *method)
+
+{
+  float time;
+  float angle;
+  undefined8 uVar1;
+  ClawConnectRigid_array *pCVar2;
+  uint uVar3;
+
+  angle = DAT_182366a48;
+  time = DAT_182365e44;
+  pCVar2 = (__this->fields).Connects;
+  uVar3 = 0;
+  if (pCVar2 != (ClawConnectRigid_array *)0x0) {
+    do {
+      if ((int)pCVar2->max_length <= (int)uVar3) {
+        return;
+      }
+      if (pCVar2->m_Items[(int)uVar3] == (ClawConnectRigid_o *)0x0) break;
+      ClawConnectRigid__OnMove
+                (pCVar2->m_Items[(int)uVar3],time,angle,(UnityEngine_Events_UnityAction_o *)0x0,
+                 (MethodInfo *)0x0);
+      pCVar2 = (__this->fields).Connects;
+      uVar3 = uVar3 + 1;
+    } while (pCVar2 != (ClawConnectRigid_array *)0x0);
+  }
+}
+
+
+// ==== ClawTest$$HoldConnect @ 1806bfa70   [residue 1]
+void ClawTest__HoldConnect(ClawTest_o *__this,MethodInfo *method)
+
+{
+  float time;
+  undefined8 uVar1;
+  ClawConnectRigid_array *pCVar2;
+  uint uVar3;
+
+  time = DAT_182365dcc;
+  pCVar2 = (__this->fields).Connects;
+  uVar3 = 0;
+  if (pCVar2 != (ClawConnectRigid_array *)0x0) {
+    do {
+      if ((int)pCVar2->max_length <= (int)uVar3) {
+        return;
+      }
+      if (pCVar2->m_Items[(int)uVar3] == (ClawConnectRigid_o *)0x0) break;
+      ClawConnectRigid__OnMove
+                (pCVar2->m_Items[(int)uVar3],time,0.0,(UnityEngine_Events_UnityAction_o *)0x0,
+                 (MethodInfo *)0x0);
+      pCVar2 = (__this->fields).Connects;
+      uVar3 = uVar3 + 1;
+    } while (pCVar2 != (ClawConnectRigid_array *)0x0);
+  }
+}
+
+
+// ==== ClawTest$$.ctor @ 1806bfb10   [residue 0]
+void ClawTest___ctor(ClawTest_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).IsUpdate = true;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826d4a70": "UnityEngine.Input::GetMouseButtonDown(System.Int32)", "1826d4a60": "UnityEngine.Input::GetKeyDownInt(UnityEngine.KeyCode)", "1826d4a90": "UnityEngine.Input::GetAxis(System.String)", "1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

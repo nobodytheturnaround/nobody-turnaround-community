@@ -1,0 +1,72 @@
+// ==== NPCRandomMaterial$$OnEnable @ 180502410   [residue 6]
+void NPCRandomMaterial__OnEnable(NPCRandomMaterial_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  UnityEngine_Material_array *pUVar2;
+  UnityEngine_GameObject_o *pUVar3;
+  char cVar4;
+  uint uVar5;
+  longlong lVar6;
+  code *pcVar7;
+  longlong lVar8;
+  longlong *plVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  uint uVar12;
+  UnityEngine_Material_o *pUVar13;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  uVar12 = 0;
+  pUVar2 = (__this->fields).matarrays;
+  if (pUVar2 == (UnityEngine_Material_array *)0x0) {
+LAB_18050268b:
+  }
+  if (pUVar2->max_length != 0) {
+    pUVar3 = (__this->fields).meshRender;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar4 = UnityEngine_Object__op_Inequality(pUVar3,0,0);
+    if (cVar4 != '\0') {
+      pUVar3 = (__this->fields).meshRender;
+      if ((pUVar3 != (UnityEngine_GameObject_o *)0x0) &&
+         (lVar6 = UnityEngine_GameObject__GetComponent<Renderer>
+                            (pUVar3,
+                             Method_UnityEngine_GameObject_GetComponent<SkinnedMeshRenderer>__),
+         lVar6 != 0)) {
+        lVar8 = (*DAT_1826ce748)(lVar6);
+        if (lVar8 != 0) {
+          iVar1 = *(int *)(lVar8 + 0x18);
+          plVar9 = (longlong *)FUN_18010dcc0(UnityEngine_Material___TypeInfo,iVar1);
+          if (0 < iVar1) {
+            do {
+              if (uVar12 == 0) {
+                pUVar2 = (__this->fields).matarrays;
+                pUVar13 = pUVar2->m_Items[(int)uVar5];
+                lVar8 = 0x20;
+              }
+              else {
+                lVar10 = UnityEngine_Renderer__get_materials(lVar6,0);
+                lVar8 = (longlong)(int)uVar12 * 8 + 0x20;
+                pUVar13 = *(UnityEngine_Material_o **)(lVar8 + lVar10);
+              }
+              *(UnityEngine_Material_o **)(lVar8 + (longlong)plVar9) = pUVar13;
+              uVar12 = uVar12 + 1;
+            } while ((int)uVar12 < iVar1);
+          }
+          (*DAT_1826cef30)(lVar6,plVar9);
+          return;
+        }
+      }
+      goto LAB_18050268b;
+    }
+  }
+  return;
+}
+
+
+// ICALLS {"1826ce748": "UnityEngine.Renderer::GetMaterialArray()"}

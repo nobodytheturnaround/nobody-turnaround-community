@@ -1,0 +1,120 @@
+// ==== CircleHollowedOut$$Start @ 181d4acb0   [residue 8]
+void CircleHollowedOut__Start(CircleHollowedOut_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  char cVar2;
+  code *pcVar3;
+  longlong lVar4;
+  longlong *plVar5;
+  UnityEngine_Material_o *pUVar6;
+  undefined8 uVar7;
+  int iVar8;
+  longlong *plVar9;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar4 = (*DAT_1826cdc30)(__this);
+  if ((lVar4 == 0) ||
+     (plVar5 = (longlong *)
+               UnityEngine_Component__GetComponent<Renderer>
+                         (lVar4,Method_UnityEngine_Component_GetComponent<Image>__),
+     plVar5 == (longlong *)0x0)) {
+LAB_181d4ae63:
+  }
+  pUVar6 = (UnityEngine_Material_o *)
+           (**(code **)(*plVar5 + 0x330))(plVar5,*(undefined8 *)(*plVar5 + 0x338));
+  (__this->fields).super.material = pUVar6;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar6,0,0);
+  if (cVar2 != '\0') {
+    pUVar6 = (__this->fields).super.material;
+    if (pUVar6 == (UnityEngine_Material_o *)0x0) goto LAB_181d4ae63;
+    lVar4 = UnityEngine_Object__get_name(pUVar6,0);
+    if (lVar4 != STR_CircleGuide_2724328) {
+      if (((lVar4 != 0) && (STR_CircleGuide_2724328 != 0)) &&
+         (iVar8 = *(int *)(lVar4 + 0x10), iVar8 == *(int *)(STR_CircleGuide_2724328 + 0x10))) {
+        plVar5 = (longlong *)(lVar4 + 0x14);
+        plVar9 = (longlong *)(STR_CircleGuide_2724328 + 0x14);
+        for (; 0xb < iVar8; iVar8 = iVar8 + -0xc) {
+          if (((*plVar5 != *plVar9) || (plVar5[1] != plVar9[1])) || (plVar5[2] != plVar9[2])) {
+            bVar1 = false;
+            goto LAB_181d4ae50;
+          }
+          plVar5 = plVar5 + 3;
+          plVar9 = plVar9 + 3;
+        }
+        if (0 < iVar8) {
+          lVar4 = (longlong)plVar9 - (longlong)plVar5;
+          do {
+            if ((int)*plVar5 != *(int *)(lVar4 + (longlong)plVar5)) break;
+            plVar5 = (longlong *)((longlong)plVar5 + 4);
+            iVar8 = iVar8 + -2;
+          } while (0 < iVar8);
+        }
+        bVar1 = iVar8 < 1;
+LAB_181d4ae50:
+        if (bVar1) {
+          return;
+        }
+      }
+      uVar7 = thunk_FUN_18011e230(System_Exception_TypeInfo);
+      System_Exception___ctor(uVar7,STR________________26fbc10,0);
+    }
+  }
+  return;
+}
+
+
+// ==== CircleHollowedOut$$hollowedOut @ 181d4aec0   [residue 0]
+void CircleHollowedOut__hollowedOut(CircleHollowedOut_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Vector3_array *pUVar1;
+  UnityEngine_Material_o *pUVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  hollowedOutBase__hollowedOut((hollowedOutBase_o *)__this,(MethodInfo *)0x0);
+  pUVar1 = (__this->fields).super.targetCorners;
+  if (pUVar1 != (UnityEngine_Vector3_array *)0x0) {
+    pUVar2 = (__this->fields).super.material;
+    if (pUVar2 != (UnityEngine_Material_o *)0x0) {
+      UnityEngine_Material__SetFloat(pUVar2,STR__Slider_2721350,(__this->fields).r,0);
+      return;
+    }
+  }
+}
+
+
+// ==== CircleHollowedOut$$Update @ 181d4af80   [residue 1]
+void CircleHollowedOut__Update(CircleHollowedOut_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_RectTransform_o *pUVar1;
+  char cVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).super.target;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    (*(__this->klass->vtable)._5_hollowedOut.methodPtr)
+              (__this,(__this->klass->vtable)._5_hollowedOut.method);
+  }
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

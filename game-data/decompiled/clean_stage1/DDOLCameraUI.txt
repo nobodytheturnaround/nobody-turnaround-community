@@ -1,0 +1,70 @@
+// ==== DDOLCameraUI$$OnEnable @ 18061fa00   [residue 2]
+void DDOLCameraUI__OnEnable(DDOLCameraUI_o *__this,MethodInfo *method)
+
+{
+  intptr_t *piVar1;
+  UnityEngine_Events_UnityAction_Scene__LoadSceneMode__o *value;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  value = (UnityEngine_Events_UnityAction_Scene__LoadSceneMode__o *)
+          FUN_18011e230(UnityEngine_Events_UnityAction<Scene,_LoadSceneMode>_TypeInfo);
+  piVar1 = Method_DDOLCameraUI_OnLevelFinishedLoading__;
+  (value->fields).super.super.method_ptr = *Method_DDOLCameraUI_OnLevelFinishedLoading__;
+  (value->fields).super.super.method = (intptr_t)piVar1;
+  (value->fields).super.super.m_target = (Il2CppObject *)__this;
+  if ((((UnityEngine_SceneManagement_SceneManager_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_SceneManagement_SceneManager_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_SceneManagement_SceneManager__add_sceneLoaded(value,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== DDOLCameraUI$$OnDisable @ 18061fac0   [residue 2]
+void DDOLCameraUI__OnDisable(DDOLCameraUI_o *__this,MethodInfo *method)
+
+{
+  intptr_t *piVar1;
+  UnityEngine_Events_UnityAction_Scene__LoadSceneMode__o *value;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  value = (UnityEngine_Events_UnityAction_Scene__LoadSceneMode__o *)
+          FUN_18011e230(UnityEngine_Events_UnityAction<Scene,_LoadSceneMode>_TypeInfo);
+  piVar1 = Method_DDOLCameraUI_OnLevelFinishedLoading__;
+  (value->fields).super.super.method_ptr = *Method_DDOLCameraUI_OnLevelFinishedLoading__;
+  (value->fields).super.super.method = (intptr_t)piVar1;
+  (value->fields).super.super.m_target = (Il2CppObject *)__this;
+  if ((((UnityEngine_SceneManagement_SceneManager_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_SceneManagement_SceneManager_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_SceneManagement_SceneManager__remove_sceneLoaded(value,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== DDOLCameraUI$$SetCamera @ 18061fb80   [residue 2]
+void DDOLCameraUI__SetCamera(DDOLCameraUI_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<Canvas>__);
+  uVar3 = (*DAT_1826cdb48)();
+  (*DAT_1826d3d40)(lVar1,uVar3);
+  return;
+}
+
+
+// ICALLS {"1826cdb48": "UnityEngine.Camera::get_main()", "1826d3d40": "UnityEngine.Canvas::set_worldCamera(UnityEngine.Camera)"}

@@ -1,0 +1,98 @@
+// ==== NotificationAlert$$Start @ 18090cd00   [residue 2]
+void NotificationAlert__Start(NotificationAlert_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  char cVar2;
+  undefined1 uVar3;
+  UnityEngine_Animator_o *pUVar4;
+  code *pcVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar4 = (__this->fields).anim;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+  if (cVar2 != '\0') {
+    pUVar4 = (UnityEngine_Animator_o *)
+             UnityEngine_Component__GetComponent<Renderer>
+                       (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+    (__this->fields).anim = pUVar4;
+  }
+  uVar3 = (*(__this->klass->vtable)._5_IsNotificationAlertVisible.methodPtr)
+                    (__this,(__this->klass->vtable)._5_IsNotificationAlertVisible.method);
+  pUVar1 = (__this->fields).notificationObj;
+  (*DAT_1826ccce0)(pUVar1,uVar3);
+  return;
+}
+
+
+// ==== NotificationAlert$$OnAlertNotification @ 18090ce20   [residue 2]
+void NotificationAlert__OnAlertNotification(NotificationAlert_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  UnityEngine_Animator_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).notificationObj;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(pUVar1,1);
+    uVar4 = STR_show_26dbb78;
+    pUVar2 = (__this->fields).anim;
+    if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+      (*DAT_1826d1a40)(pUVar2,uVar4,1);
+      UnityEngine_MonoBehaviour__InvokeDelayed
+                (__this,STR_OnAlertComplete_26f9f50,(__this->fields).showAnimationTime,0,0);
+      return;
+    }
+  }
+}
+
+
+// ==== NotificationAlert$$OnAlertComplete @ 18090cf70   [residue 2]
+void NotificationAlert__OnAlertComplete(NotificationAlert_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).anim;
+  if (pUVar1 == (UnityEngine_Animator_o *)0x0) {
+LAB_18090d049:
+  }
+  cVar2 = (*DAT_1826ce4d8)(pUVar1);
+  if (cVar2 != '\0') {
+    pUVar1 = (__this->fields).anim;
+    if (pUVar1 == (UnityEngine_Animator_o *)0x0) goto LAB_18090d049;
+    UnityEngine_Animator__SetBoolString(pUVar1,STR_show_26dbb78,0,0);
+  }
+  return;
+}
+
+
+// ==== NotificationAlert$$.ctor @ 18090d050   [residue 0]
+void NotificationAlert___ctor(NotificationAlert_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).showAnimationTime = 5.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826ce4d8": "UnityEngine.Behaviour::get_isActiveAndEnabled()"}

@@ -1,0 +1,241 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+public class KITChopPlayer : MonoBehaviour
+{
+	internal RZKITPlayerCtrl playerCtrl;
+
+	[SerializeField]
+	internal float moveSpeed;
+
+	[SerializeField]
+	internal List<KITVegeVo> LeftVegesVo;
+
+	[SerializeField]
+	internal List<KITVegeVo> RightVegesVo;
+
+	internal Dictionary<int, KITVegeVo> LeftDicVegesVo;
+
+	internal Dictionary<int, KITVegeVo> RightDicVegesVo;
+
+	internal List<int> VegesId;
+
+	[DisplayOnly]
+	public int maxegenum;
+
+	[DisplayOnly]
+	public bool isUpdate;
+
+	[DisplayOnly]
+	public KITChopWork tarWorkCom;
+
+	[DisplayOnly]
+	public int tarFoodCom;
+
+	public Collider TriggerColiider;
+
+	internal bool isChop;
+
+	[DisplayOnly]
+	public bool isCut;
+
+	[DisplayOnly]
+	public bool isAnimator;
+
+	public bool IsGetVeges
+	{
+		get
+		{
+			// AUTOGEN KITChopPlayer.get_IsGetVeges
+			System.Collections.Generic.List<int> pSVar1 = default;
+			pSVar1 = this.VegesId;
+			return pSVar1.Count < this.maxegenum;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	public void AddVeges(int foodID)
+	{
+	}
+
+	public void HideVeges()
+	{
+	}
+
+	public void DelVeges()
+	{
+	}
+
+	public void touckFood(int foodID)
+	{
+	}
+
+	internal bool GetIsPutDown(KITChopWork com)
+	{
+		return default;
+	}
+
+	public void touchWork(KITChopWork com)
+	{
+	}
+
+	internal void Start()
+	{
+	}
+
+	public void InitPlayer()
+	{
+	}
+
+	internal void Update()
+	{
+	}
+
+	internal void Loading()
+	{
+		// AUTOGEN KITChopPlayer.Loading
+		RZKITPlayerCtrl __this_00 = default;
+		if (this.isUpdate == false) {
+			return;
+		}
+		this.OnCtrl();
+		__this_00 = this.playerCtrl;
+		__this_00.HandleCharacterMovement();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void OnCtrl()
+	{
+	}
+
+	internal void PlayPutDownToCabinetAnimaEnd()
+	{
+		// AUTOGEN KITChopPlayer.PlayPutDownToCabinetAnimaEnd
+		RZKITChopUIPanel __this_00 = default;
+		RZKITPlayerCtrl __this_01 = default;
+		KITChopGameManager pKVar1 = default;
+		pKVar1 = KITChopGameManager.SP;
+		if ((pKVar1 != null) && (Comma.Seq(__this_00 = pKVar1.UIPanel, __this_00 != null))) {
+			__this_00.HidePutDownTips();
+			this.isUpdate = true;
+			__this_01 = this.playerCtrl;
+			if (__this_01 != null) {
+				__this_01.OnContinue();
+				this.isAnimator = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void PlayPutDownToBoardAnimaEnd()
+	{
+	}
+
+	public void OnActive()
+	{
+	}
+
+	public void OnUnActive()
+	{
+		// AUTOGEN KITChopPlayer.OnUnActive
+		this.HideVeges();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void PlayPickUpAnimaEnd()
+	{
+		// AUTOGEN KITChopPlayer.PlayPickUpAnimaEnd
+		RZKITChopUIPanel __this_00 = default;
+		RZKITPlayerCtrl __this_01 = default;
+		KITChopGameManager pKVar1 = default;
+		pKVar1 = KITChopGameManager.SP;
+		if ((pKVar1 != null) && (Comma.Seq(__this_00 = pKVar1.UIPanel, __this_00 != null))) {
+			__this_00.HidePickUpTips();
+			this.isUpdate = true;
+			__this_01 = this.playerCtrl;
+			if (__this_01 != null) {
+				__this_01.OnContinue();
+				this.isAnimator = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public Vector3[] BoxColliderBertexPositionsArray()
+	{
+		return null;
+	}
+
+	public void ShowHandWithFood(int foodID, bool isLeft)
+	{
+	}
+
+	public void HideHandWithFood(int foodID, bool isLeft)
+	{
+	}
+
+	public void AllStop()
+	{
+		// AUTOGEN KITChopPlayer.AllStop
+		RZKITPlayerCtrl pRVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pRVar1 = this.playerCtrl;
+		this.isUpdate = false;
+		pUVar2.enabled = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void AllContinue()
+	{
+		// AUTOGEN KITChopPlayer.AllContinue
+		RZKITPlayerCtrl pRVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pRVar1 = this.playerCtrl;
+		this.isUpdate = true;
+		pUVar2.enabled = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnStop()
+	{
+		// AUTOGEN KITChopPlayer.OnStop
+		RZKITPlayerCtrl __this_00 = default;
+		this.isUpdate = false;
+		__this_00 = this.playerCtrl;
+		__this_00.OnStop();
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnContinue()
+	{
+		// AUTOGEN KITChopPlayer.OnContinue
+		RZKITPlayerCtrl __this_00 = default;
+		this.isUpdate = true;
+		__this_00 = this.playerCtrl;
+		__this_00.OnContinue();
+		return;
+		// END-AUTOGEN
+	}
+
+	public void KnifeOver()
+	{
+		// AUTOGEN KITChopPlayer.KnifeOver
+		KITChopWork pKVar1 = default;
+		pKVar1 = this.tarWorkCom;
+		pKVar1.isOccupied = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	public KITChopPlayer()
+	{
+	}
+}

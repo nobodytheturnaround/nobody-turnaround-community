@@ -1,0 +1,32 @@
+// ==== PathNodeData$$FromNodeData @ 180637270   [residue 3]
+PathNodeData_o * PathNodeData__FromNodeData(PathNode_o *n,MethodInfo *method)
+
+{
+  PathNodeData_o *pPVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  ulonglong local_20;
+  undefined8 local_18;
+
+  pPVar1 = (PathNodeData_o *)FUN_18011e230(PathNodeData_TypeInfo);
+  if (n != (PathNode_o *)0x0) {
+    lVar3 = (*DAT_1826cdc30)(n);
+    if (lVar3 != 0) {
+      local_28 = 0;
+      local_20 = local_20 & 0xffffffff00000000;
+      (*DAT_1826cade8)(lVar3,&local_28);
+      if (pPVar1 != (PathNodeData_o *)0x0) {
+        (pPVar1->fields).pos.fields.x = (float)(undefined4)local_28;
+        (pPVar1->fields).pos.fields.y = (float)local_28._4_4_;
+        (pPVar1->fields).pos.fields.z = (float)local_20;
+        (pPVar1->fields).LineIndex = (n->fields).lineindex;
+        return pPVar1;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

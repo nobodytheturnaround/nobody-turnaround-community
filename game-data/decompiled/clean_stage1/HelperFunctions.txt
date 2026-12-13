@@ -1,0 +1,337 @@
+// ==== HelperFunctions$$GetRandomTablePosition @ 1807b6320   [residue 5]
+UnityEngine_Vector3_o *
+HelperFunctions__GetRandomTablePosition
+          (UnityEngine_Vector3_o *__return_storage_ptr__,MethodInfo *method)
+
+{
+  float fVar1;
+  float fVar2;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(HelperFunctions_TypeInfo);
+  }
+  fVar2 = HelperFunctions_TypeInfo->static_fields->Table150BoundsX;
+  fVar1 = (float)UnityEngine_Random__Range(fVar2 - DAT_182365e4c,fVar2 + DAT_182365e4c,0);
+  fVar2 = HelperFunctions_TypeInfo->static_fields->Table150BoundsX;
+  fVar2 = (float)UnityEngine_Random__Range(fVar2 - DAT_182365f74,fVar2 + DAT_182365f74,0);
+  (__return_storage_ptr__->fields).x = fVar1;
+  (__return_storage_ptr__->fields).y = 0.0;
+  (__return_storage_ptr__->fields).z = fVar2;
+  return __return_storage_ptr__;
+}
+
+
+// ==== HelperFunctions$$GetBoundsClampedPosition @ 1807b6430   [residue 6]
+UnityEngine_Vector3_o *
+HelperFunctions__GetBoundsClampedPosition
+          (UnityEngine_Vector3_o *__return_storage_ptr__,UnityEngine_Vector3_o *positionToClamp,
+          MethodInfo *method)
+
+{
+  undefined4 uVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+
+  fVar4 = (positionToClamp->fields).x;
+  if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  fVar5 = HelperFunctions_TypeInfo->static_fields->Table150BoundsX;
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(UnityEngine_Mathf_TypeInfo);
+  }
+  fVar2 = fVar5 + DAT_182365e48;
+  fVar5 = fVar5 - DAT_182365e48;
+  if ((fVar5 <= fVar4) && (fVar5 = fVar4, fVar2 < fVar4)) {
+    fVar5 = fVar2;
+  }
+  uVar1 = (positionToClamp->fields).y;
+  fVar2 = (positionToClamp->fields).z;
+  fVar4 = HelperFunctions_TypeInfo->static_fields->Table150BoundsX;
+  fVar3 = fVar4 + DAT_182365f70;
+  fVar4 = fVar4 - DAT_182365f70;
+  if ((fVar4 <= fVar2) && (fVar4 = fVar2, fVar3 < fVar2)) {
+    fVar4 = fVar3;
+  }
+  (__return_storage_ptr__->fields).x = fVar5;
+  (__return_storage_ptr__->fields).y = (float)uVar1;
+  (__return_storage_ptr__->fields).z = fVar4;
+  return __return_storage_ptr__;
+}
+
+
+// ==== HelperFunctions$$IsInBounds @ 1807b65a0   [residue 11]
+bool HelperFunctions__IsInBounds
+               (UnityEngine_Vector3_o *positionToTest,bool subtractBallRadius,MethodInfo *method)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+
+  if (subtractBallRadius) {
+    fVar2 = DAT_182365e48;
+    fVar3 = DAT_182365f70;
+  }
+  else {
+    fVar2 = DAT_182365e4c;
+    fVar3 = DAT_182365f74;
+  }
+  fVar1 = (positionToTest->fields).x;
+  if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  if ((float)((uint)fVar2 ^ DAT_182367740) <=
+      fVar1 - HelperFunctions_TypeInfo->static_fields->Table150BoundsX) {
+    if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    if (fVar1 - HelperFunctions_TypeInfo->static_fields->Table150BoundsX <= fVar2) {
+      fVar2 = (positionToTest->fields).z;
+      local_50._0_4_ = fVar2;
+      if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      if ((float)((uint)fVar3 ^ DAT_182367740) <=
+          (float)local_50 - HelperFunctions_TypeInfo->static_fields->Table150BoundsX) {
+        local_50 = CONCAT44(local_50._4_4_,(positionToTest->fields).z);
+        if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        return (float)local_50 - HelperFunctions_TypeInfo->static_fields->Table150BoundsX <= fVar3;
+      }
+    }
+  }
+  return false;
+}
+
+
+// ==== HelperFunctions$$IsBallMoving @ 1807b6770   [residue 2]
+bool HelperFunctions__IsBallMoving(UnityEngine_Vector3_o *velocity,MethodInfo *method)
+
+{
+  float fVar1;
+
+  fVar1 = (float)FUN_181c174b0();
+  return DAT_182365c5c <= fVar1;
+}
+
+
+// ==== HelperFunctions$$ZeroOutY @ 1807b6790   [residue 0]
+UnityEngine_Vector3_o *
+HelperFunctions__ZeroOutY
+          (UnityEngine_Vector3_o *__return_storage_ptr__,UnityEngine_Vector3_o *vector,float customY
+          ,MethodInfo *method)
+
+{
+  float fVar1;
+
+  fVar1 = (vector->fields).z;
+  (__return_storage_ptr__->fields).x = (vector->fields).x;
+  (__return_storage_ptr__->fields).z = fVar1;
+  (__return_storage_ptr__->fields).y = customY;
+  return __return_storage_ptr__;
+}
+
+
+// ==== HelperFunctions$$CalculateBallType @ 1807b67c0   [residue 2]
+int32_t HelperFunctions__CalculateBallType(int32_t ______,MethodInfo *method)
+
+{
+  int iVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (______ == 0) {
+    return 3;
+  }
+  iVar1 = TurnController_TypeInfo->static_fields->gameType;
+  if (iVar1 == 0) {
+    if (______ != 8) {
+      return (8 < ______) + 1;
+    }
+switchD_1807b6875_caseD_8:
+    return 0xb;
+  }
+  if (iVar1 == 1) {
+    if (TurnController_TypeInfo->static_fields->gameMode == 2) {
+      return 0;
+    }
+    switch(______) {
+    case 1:
+      return 4;
+    case 2:
+      return 5;
+    case 3:
+      return 6;
+    case 4:
+      return 7;
+    case 5:
+      return 8;
+    case 6:
+      return 9;
+    case 7:
+      return 10;
+    case 8:
+      goto switchD_1807b6875_caseD_8;
+    case 9:
+      return 0xc;
+    }
+  }
+  if ((((UnityEngine_Debug_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Debug_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Debug__LogError(STR_Type_wasn_t_found_27208b0,0);
+  return 0;
+}
+
+
+// ==== HelperFunctions$$EditorLogMessage @ 1807b6990   [residue 0]
+void HelperFunctions__EditorLogMessage(System_String_o *message,MethodInfo *method)
+
+{
+  return;
+}
+
+
+// ==== HelperFunctions$$IsOverUI @ 1807b69a0   [residue 6]
+bool HelperFunctions__IsOverUI(MethodInfo *method)
+
+{
+  undefined4 *puVar1;
+  bool bVar2;
+  undefined1 uVar3;
+  char cVar4;
+  longlong lVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  uint uVar8;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined4 local_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+
+  uVar8 = 0;
+  if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  bVar2 = HelperFunctions__IsTouchPlatform((MethodInfo *)0x0);
+  if (bVar2) {
+    uVar3 = 0;
+    lVar5 = UnityEngine_Input__get_touches(0);
+    if (lVar5 == 0) goto LAB_1807b6b23;
+    for (; (int)uVar8 < (int)*(uint *)(lVar5 + 0x18); uVar8 = uVar8 + 1) {
+      puVar1 = (undefined4 *)((longlong)(int)uVar8 * 0x44 + 0x20 + lVar5);
+      local_58 = *puVar1;
+      uStack_54 = puVar1[1];
+      uStack_50 = puVar1[2];
+      uStack_4c = puVar1[3];
+      if ((((UnityEngine_EventSystems_EventSystem_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_EventSystems_EventSystem_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      lVar6 = UnityEngine_EventSystems_EventSystem__get_current(0);
+      if (lVar6 == 0) goto LAB_1807b6b23;
+      cVar4 = UnityEngine_EventSystems_EventSystem__IsPointerOverGameObject(lVar6,local_58,0);
+      if (cVar4 != '\0') {
+        uVar3 = 1;
+      }
+    }
+  }
+  else {
+    if ((((UnityEngine_EventSystems_EventSystem_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_EventSystems_EventSystem_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    lVar5 = UnityEngine_EventSystems_EventSystem__get_current(0);
+    if (lVar5 == 0) {
+LAB_1807b6b23:
+    }
+    uVar3 = UnityEngine_EventSystems_EventSystem__IsPointerOverGameObject(lVar5,0xffffffff);
+  }
+  return (bool)uVar3;
+}
+
+
+// ==== HelperFunctions$$get_GetRandomBool @ 1807b6b30   [residue 1]
+bool HelperFunctions__get_GetRandomBool(MethodInfo *method)
+
+{
+  int iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  iVar1 = (*DAT_1826cef00)(0,2);
+  return iVar1 == 0;
+}
+
+
+// ==== HelperFunctions$$IsTouchPlatform @ 1807b6b90   [residue 2]
+bool HelperFunctions__IsTouchPlatform(MethodInfo *method)
+
+{
+  int iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  iVar1 = (*DAT_1826ce550)();
+  if (iVar1 == 0xb) {
+    return true;
+  }
+  iVar1 = (*DAT_1826ce550)();
+  return iVar1 == 8;
+}
+
+
+// ==== HelperFunctions$$DrawDebugRay @ 1807b6c30   [residue 0]
+void HelperFunctions__DrawDebugRay
+               (UnityEngine_Vector3_o *startPos,UnityEngine_Vector3_o *direction,
+               UnityEngine_Color_o *color,float duration,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== HelperFunctions$$.cctor @ 1807b6ca0   [residue 0]
+void HelperFunctions___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  HelperFunctions_TypeInfo->static_fields->Table150BoundsX = 150.0;
+  return;
+}
+
+
+// ICALLS {"1826cef00": "UnityEngine.Random::RandomRangeInt(System.Int32,System.Int32)", "1826ce550": "UnityEngine.Application::get_platform()"}

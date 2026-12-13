@@ -1,0 +1,16 @@
+// ==== ButtonPause$$OnButtonClick @ 1808761e0   [residue 0]
+void ButtonPause__OnButtonClick(ButtonPause_o *__this,MethodInfo *method)
+
+{
+  DialogController_o *__this_00;
+  Dialog_o *dialog;
+
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  __this_00 = DialogController_TypeInfo->static_fields->instance;
+  dialog = DialogController__GetDialog(__this_00,3,(MethodInfo *)0x0);
+  DialogController__ShowDialog(__this_00,dialog,1,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

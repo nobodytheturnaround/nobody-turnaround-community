@@ -1,0 +1,29 @@
+// ==== LayerContainer$$get_PocketColliderGuides @ 1808f27c0   [residue 1]
+int32_t LayerContainer__get_PocketColliderGuides(MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_PocketColliderGuides_26fc440;
+  iVar1 = (*DAT_1826ccac0)(uVar3);
+  return iVar1;
+}
+
+
+// ==== LayerContainer$$get_OnlyPockets @ 1808f2870   [residue 0]
+int32_t LayerContainer__get_OnlyPockets(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  iVar1 = LayerContainer__get_PocketColliderGuides((MethodInfo *)0x0);
+  return 1 << ((byte)iVar1 & 0x1f);
+}
+
+
+// ICALLS {"1826ccac0": "UnityEngine.LayerMask::NameToLayer(System.String)"}

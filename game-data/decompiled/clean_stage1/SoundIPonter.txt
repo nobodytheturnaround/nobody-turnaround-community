@@ -1,0 +1,31 @@
+// ==== SoundIPonter$$OnPointerClick @ 180461ac0   [residue 0]
+void SoundIPonter__OnPointerClick
+               (SoundIPonter_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== SoundIPonter$$OnPointerEnter @ 180461b60   [residue 0]
+void SoundIPonter__OnPointerEnter
+               (SoundIPonter_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Across_2736930,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

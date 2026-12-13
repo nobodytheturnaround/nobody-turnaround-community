@@ -1,0 +1,32 @@
+// ==== FrameWork.GameRecordInfo$$.ctor @ 181cfe2c0   [residue 8]
+void FrameWork_GameRecordInfo___ctor(FrameWork_GameRecordInfo_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_float__o *pSVar1;
+  System_Collections_Generic_List_int__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).StroyId = 1;
+  pSVar1 = (System_Collections_Generic_List_float__o *)
+           FUN_18011e230(System_Collections_Generic_List<float>_TypeInfo);
+  FUN_180003550(pSVar1);
+  (__this->fields).everyMoney = pSVar1;
+  pSVar1 = (System_Collections_Generic_List_float__o *)
+           FUN_18011e230(System_Collections_Generic_List<float>_TypeInfo);
+  FUN_180003550(pSVar1);
+  (__this->fields).everyAddMoney = pSVar1;
+  pSVar2 = (System_Collections_Generic_List_int__o *)
+           FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+  FUN_18000a950(pSVar2);
+  (__this->fields).everySkillnum = pSVar2;
+  pSVar2 = (System_Collections_Generic_List_int__o *)
+           FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+  FUN_18000a950(pSVar2);
+  (__this->fields).everyHightestWorkDifficult = pSVar2;
+  return;
+}
+
+
+// ICALLS {}

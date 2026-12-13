@@ -1,0 +1,43 @@
+// ==== CarCheckCollision$$OnTriggerEnter @ 180529ed0   [residue 3]
+void CarCheckCollision__OnTriggerEnter
+               (CarCheckCollision_o *__this,UnityEngine_Collider_o *other,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  int iVar2;
+  int iVar3;
+  code *pcVar4;
+  longlong lVar5;
+  System_Object_array *pParam;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (other != (UnityEngine_Collider_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(other);
+    if (lVar5 != 0) {
+      iVar2 = (*DAT_1826cc968)(lVar5);
+      uVar6 = STR_Player_27067b8;
+      iVar3 = (*DAT_1826ccac0)(uVar6);
+      if (iVar2 != iVar3) {
+        return;
+      }
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        __this_00 = (pFVar1->fields).m_MessageManager;
+        pParam = (System_Object_array *)
+                 Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                           (Method_System_Array_Empty<object>__);
+        if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+          FrameWork_MessageManager__DelayDispatchMessage(__this_00,0x1395,pParam,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826cc968": "UnityEngine.GameObject::get_layer()", "1826ccac0": "UnityEngine.LayerMask::NameToLayer(System.String)"}

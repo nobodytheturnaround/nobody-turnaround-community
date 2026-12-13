@@ -1,0 +1,93 @@
+// ==== KITCleaningCloth$$Start @ 1809600d0   [residue 0]
+void KITCleaningCloth__Start(KITCleaningCloth_o *__this,MethodInfo *method)
+
+{
+  RZKitchen_RZKITGameManager_o *pRVar1;
+  KITMainCamera_o *pKVar2;
+  UnityEngine_Camera_o *pUVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isUpdate = true;
+  pRVar1 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+  pUVar3 = (UnityEngine_Camera_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (pKVar2,Method_UnityEngine_Component_GetComponent<Camera>__);
+  (__this->fields).m_camera = pUVar3;
+  return;
+}
+
+
+// ==== KITCleaningCloth$$Update @ 180960180   [residue 0]
+void KITCleaningCloth__Update(KITCleaningCloth_o *__this,MethodInfo *method)
+
+{
+  if ((__this->fields).isUpdate == false) {
+    return;
+  }
+  KITCleaningCloth__Loading(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== KITCleaningCloth$$Loading @ 180960190   [residue 6]
+void KITCleaningCloth__Loading(KITCleaningCloth_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  code *pcVar4;
+  longlong lVar5;
+  UnityEngine_Vector3_o *pUVar6;
+  undefined8 uVar7;
+  UnityEngine_Vector3_Fields local_58;
+  UnityEngine_Vector3_Fields local_48;
+  undefined1 local_38 [16];
+  undefined8 local_28;
+
+  lVar5 = (*DAT_1826cdc30)(__this);
+  if (lVar5 != 0) {
+    local_58.x = 0.0;
+    local_58.y = 0.0;
+    local_58.z = 0.0;
+    (*DAT_1826cade8)(lVar5,&local_58);
+    if ((((RZInsert_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((RZInsert_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    local_48.x = local_58.x;
+    local_48.y = local_58.y;
+    local_48.z = local_58.z;
+    pUVar6 = RZInsert__MouseFollow
+                       ((UnityEngine_Vector3_o *)local_38,(UnityEngine_Vector3_o *)&local_48,
+                        (MethodInfo *)0x0);
+    local_58.x = (pUVar6->fields).x;
+    local_58.y = (pUVar6->fields).y;
+    fVar3 = (pUVar6->fields).z;
+    fVar1 = (__this->fields).heigth;
+    local_48._0_8_ = local_58._0_8_;
+    local_48.z = fVar3;
+    if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    fVar2 = local_48.y;
+    if (local_48.y <= fVar1) {
+      fVar2 = fVar1;
+    }
+    local_58.y = fVar2;
+    lVar5 = (*DAT_1826cdc30)(__this);
+    if (lVar5 != 0) {
+      local_48.x = local_58.x;
+      local_48.y = local_58.y;
+      local_48.z = fVar3;
+      (*DAT_1826cb220)(lVar5,&local_48);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

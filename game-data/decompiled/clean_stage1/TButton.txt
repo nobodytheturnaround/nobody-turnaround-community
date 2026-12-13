@@ -1,0 +1,58 @@
+// ==== TButton$$set_IsOn @ 1807f5b50   [residue 0]
+void TButton__set_IsOn(TButton_o *__this,bool value,MethodInfo *method)
+
+{
+  longlong lVar1;
+  UnityEngine_Sprite_o *pUVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isOn = value;
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<Image>__);
+  if ((__this->fields).isOn == false) {
+    pUVar2 = (__this->fields).off;
+  }
+  else {
+    pUVar2 = (__this->fields).on;
+  }
+  UnityEngine_UI_Image__set_sprite(lVar1,pUVar2,0);
+  return;
+}
+
+
+// ==== TButton$$OnButtonClick @ 1807f5bf0   [residue 0]
+void TButton__OnButtonClick(TButton_o *__this,MethodInfo *method)
+
+{
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  TButton__set_IsOn(__this,(__this->fields).isOn == false,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== TButton$$UpdateButtons @ 1807f5c20   [residue 0]
+void TButton__UpdateButtons(TButton_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  UnityEngine_Sprite_o *pUVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<Image>__);
+  if ((__this->fields).isOn == false) {
+    pUVar2 = (__this->fields).off;
+  }
+  else {
+    pUVar2 = (__this->fields).on;
+  }
+  UnityEngine_UI_Image__set_sprite(lVar1,pUVar2,0);
+  return;
+}
+
+
+// ICALLS {}

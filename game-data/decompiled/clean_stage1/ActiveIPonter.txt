@@ -1,0 +1,57 @@
+// ==== ActiveIPonter$$OnPointerEnter @ 18054d900   [residue 2]
+void ActiveIPonter__OnPointerEnter
+               (ActiveIPonter_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).activego;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar1 = (__this->fields).activego;
+    (*DAT_1826ccce0)(pUVar1,1);
+  }
+  return;
+}
+
+
+// ==== ActiveIPonter$$OnPointerExit @ 18054da00   [residue 2]
+void ActiveIPonter__OnPointerExit
+               (ActiveIPonter_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).activego;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar1 = (__this->fields).activego;
+    (*DAT_1826ccce0)(pUVar1,0);
+  }
+  return;
+}
+
+
+// ICALLS {"1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

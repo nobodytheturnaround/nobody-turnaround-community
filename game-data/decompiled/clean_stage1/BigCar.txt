@@ -1,0 +1,306 @@
+// ==== BigCar$$Awake @ 1806e3f00   [residue 2]
+void BigCar__Awake(BigCar_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *pFVar2;
+  intptr_t *piVar3;
+  FrameWork_MessageCallback_o *pFVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    pFVar2 = (pFVar1->fields).m_MessageManager;
+    pFVar4 = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar3 = Method_BigCar_NoticeCarToMove__;
+    (pFVar4->fields).super.super.method_ptr = *Method_BigCar_NoticeCarToMove__;
+    (pFVar4->fields).super.super.method = (intptr_t)piVar3;
+    (pFVar4->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (pFVar2 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__AddHandler(pFVar2,0x139f,pFVar4,(MethodInfo *)0x0);
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_MessageManager;
+        pFVar4 = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+        piVar3 = Method_BigCar_NoticeCarStop__;
+        (pFVar4->fields).super.super.method_ptr = *Method_BigCar_NoticeCarStop__;
+        (pFVar4->fields).super.super.method = (intptr_t)piVar3;
+        (pFVar4->fields).super.super.m_target = (Il2CppObject *)__this;
+        if (pFVar2 != (FrameWork_MessageManager_o *)0x0) {
+          FrameWork_MessageManager__AddHandler(pFVar2,0x1395,pFVar4,(MethodInfo *)0x0);
+          (__this->fields).isMove = false;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== BigCar$$OnDestroy @ 1806e4030   [residue 3]
+void BigCar__OnDestroy(BigCar_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *pFVar2;
+  intptr_t *piVar3;
+  char cVar4;
+  FrameWork_MessageCallback_o *pFVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar4 = UnityEngine_Object__op_Equality(pFVar1,0,0);
+  if (cVar4 != '\0') {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    pFVar2 = (pFVar1->fields).m_MessageManager;
+    pFVar5 = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar3 = Method_BigCar_NoticeCarToMove__;
+    (pFVar5->fields).super.super.method_ptr = *Method_BigCar_NoticeCarToMove__;
+    (pFVar5->fields).super.super.method = (intptr_t)piVar3;
+    (pFVar5->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (pFVar2 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__RemoveHandler(pFVar2,0x139f,pFVar5,(MethodInfo *)0x0);
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_MessageManager;
+        pFVar5 = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+        piVar3 = Method_BigCar_NoticeCarStop__;
+        (pFVar5->fields).super.super.method_ptr = *Method_BigCar_NoticeCarStop__;
+        (pFVar5->fields).super.super.method = (intptr_t)piVar3;
+        (pFVar5->fields).super.super.m_target = (Il2CppObject *)__this;
+        if (pFVar2 != (FrameWork_MessageManager_o *)0x0) {
+          FrameWork_MessageManager__RemoveHandler(pFVar2,0x1395,pFVar5,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== BigCar$$NoticeCarStop @ 1806e41a0   [residue 2]
+void BigCar__NoticeCarStop(BigCar_o *__this,System_Object_array *pars,MethodInfo *method)
+
+{
+  DG_Tweening_Tween_o *pDVar1;
+  char cVar2;
+  longlong lVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar3 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<AudioSource>__);
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(lVar3,0,0);
+  if (cVar2 != '\0') {
+    (*DAT_1826d42f8)(lVar3);
+  }
+  if ((((__this->fields).isMove != false) &&
+      (pDVar1 = (__this->fields).tw, pDVar1 != (DG_Tweening_Tween_o *)0x0)) &&
+     ((pDVar1->fields)._active_k__BackingField != false)) {
+    DG_Tweening_TweenExtensions__Kill(pDVar1,0,0);
+    (__this->fields).isMove = false;
+  }
+  return;
+}
+
+
+// ==== BigCar$$NoticeCarToMove @ 1806e42d0   [residue 15]
+void BigCar__NoticeCarToMove(BigCar_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  int iVar1;
+  Il2CppObject *pIVar2;
+  undefined8 *puVar3;
+  undefined8 uVar4;
+  DG_Tweening_Tween_o *pDVar5;
+  longlong lVar6;
+  DG_Tweening_TweenCallback_o *pDVar7;
+  DG_Tweening_TweenCallback_o *pDVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar8 = (DG_Tweening_TweenCallback_o *)0x0;
+  pIVar2 = objs->m_Items[0];
+  iVar1 = (__this->fields).CarIndex;
+  if (*(int *)&pIVar2[1].klass != iVar1) {
+    return;
+  }
+  if ((__this->fields).isMove != false) {
+    return;
+  }
+  (__this->fields).isMove = true;
+  if (iVar1 - 1U < 2) {
+    uVar4 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(__this,0);
+    pDVar5 = (DG_Tweening_Tween_o *)
+             DG_Tweening_ShortcutExtensions__DOLocalMoveZ(uVar4,DAT_182366a1c,DAT_182366380,0,0);
+    if ((pDVar5 == (DG_Tweening_Tween_o *)0x0) ||
+       ((pDVar5->fields)._active_k__BackingField == false)) {
+      if (pDVar5 != (DG_Tweening_Tween_o *)0x0) goto LAB_1806e44c7;
+LAB_1806e44e6:
+      (__this->fields).tw = pDVar5;
+      if (pDVar5 == (DG_Tweening_Tween_o *)0x0) goto LAB_1806e456c;
+    }
+    else {
+      (pDVar5->fields).easeType = 1;
+      (pDVar5->fields).customEase = (DG_Tweening_EaseFunction_o *)0x0;
+LAB_1806e44c7:
+      if (((pDVar5->fields)._active_k__BackingField == false) ||
+         ((pDVar5->fields).creationLocked != false)) goto LAB_1806e44e6;
+      (pDVar5->fields).autoKill = true;
+      (__this->fields).tw = pDVar5;
+    }
+    pDVar7 = (pDVar5->fields).onComplete;
+    lVar6 = FUN_18011e230(DG_Tweening_TweenCallback_TypeInfo);
+    puVar3 = Method_BigCar_<NoticeCarToMove>b__6_0__;
+    *(undefined8 *)(lVar6 + 0x10) = *Method_BigCar_<NoticeCarToMove>b__6_0__;
+    *(undefined8 **)(lVar6 + 0x28) = puVar3;
+    *(BigCar_o **)(lVar6 + 0x20) = __this;
+    pDVar7 = (DG_Tweening_TweenCallback_o *)System_Delegate__Combine(pDVar7,lVar6,0);
+    if (pDVar7 != (DG_Tweening_TweenCallback_o *)0x0) {
+      if (pDVar7->klass == DG_Tweening_TweenCallback_TypeInfo) {
+        pDVar8 = pDVar7;
+      }
+    }
+    goto LAB_1806e453e;
+  }
+  uVar4 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(__this,0);
+  pDVar5 = (DG_Tweening_Tween_o *)
+           DG_Tweening_ShortcutExtensions__DOLocalMoveZ(uVar4,DAT_182366a98,DAT_182366380,0,0);
+  if ((pDVar5 == (DG_Tweening_Tween_o *)0x0) || ((pDVar5->fields)._active_k__BackingField == false))
+  {
+    if (pDVar5 != (DG_Tweening_Tween_o *)0x0) goto LAB_1806e43f1;
+LAB_1806e4410:
+    (__this->fields).tw = pDVar5;
+    if (pDVar5 == (DG_Tweening_Tween_o *)0x0) {
+LAB_1806e456c:
+    }
+  }
+  else {
+    (pDVar5->fields).easeType = 1;
+    (pDVar5->fields).customEase = (DG_Tweening_EaseFunction_o *)0x0;
+LAB_1806e43f1:
+    if (((pDVar5->fields)._active_k__BackingField == false) ||
+       ((pDVar5->fields).creationLocked != false)) goto LAB_1806e4410;
+    (pDVar5->fields).autoKill = true;
+    (__this->fields).tw = pDVar5;
+  }
+  pDVar7 = (pDVar5->fields).onComplete;
+  lVar6 = FUN_18011e230(DG_Tweening_TweenCallback_TypeInfo);
+  puVar3 = Method_BigCar_<NoticeCarToMove>b__6_1__;
+  *(undefined8 *)(lVar6 + 0x10) = *Method_BigCar_<NoticeCarToMove>b__6_1__;
+  *(undefined8 **)(lVar6 + 0x28) = puVar3;
+  *(BigCar_o **)(lVar6 + 0x20) = __this;
+  pDVar7 = (DG_Tweening_TweenCallback_o *)System_Delegate__Combine(pDVar7,lVar6,0);
+  if (pDVar7 != (DG_Tweening_TweenCallback_o *)0x0) {
+    if (pDVar7->klass == DG_Tweening_TweenCallback_TypeInfo) {
+      pDVar8 = pDVar7;
+    }
+  }
+LAB_1806e453e:
+  (pDVar5->fields).onComplete = pDVar8;
+  return;
+}
+
+
+// ==== BigCar$$<NoticeCarToMove>b__6_0 @ 1806e4590   [residue 10]
+void BigCar__<NoticeCarToMove>b__6_0(BigCar_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined4 local_20;
+  undefined8 local_18;
+  undefined4 local_10;
+
+  pcVar1 = DAT_1826cdc30;
+  (__this->fields).isMove = false;
+  if (pcVar1 == (code *)0x0) {
+    pcVar1 = (code *)FUN_180117fa0("UnityEngine.Component::get_transform()");
+    DAT_1826cdc30 = pcVar1;
+  }
+  lVar2 = (*pcVar1)(__this);
+  lVar3 = (*DAT_1826cdc30)(__this);
+  if (lVar3 != 0) {
+    local_28 = 0;
+    local_20 = 0;
+    (*DAT_1826cb250)(lVar3,&local_28);
+    lVar3 = (*DAT_1826cdc30)(__this);
+    if (lVar3 != 0) {
+      local_18 = 0;
+      local_10 = 0;
+      (*DAT_1826cb250)(lVar3,&local_18);
+      if (lVar2 != 0) {
+        local_20 = DAT_182366a9c;
+        local_28 = CONCAT44(local_18._4_4_,(int)local_28);
+        (*DAT_1826ca9c0)(lVar2,&local_28);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== BigCar$$<NoticeCarToMove>b__6_1 @ 1806e47c0   [residue 10]
+void BigCar__<NoticeCarToMove>b__6_1(BigCar_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined4 local_20;
+  undefined8 local_18;
+  undefined4 local_10;
+
+  pcVar1 = DAT_1826cdc30;
+  (__this->fields).isMove = false;
+  if (pcVar1 == (code *)0x0) {
+    pcVar1 = (code *)FUN_180117fa0("UnityEngine.Component::get_transform()");
+    DAT_1826cdc30 = pcVar1;
+  }
+  lVar2 = (*pcVar1)(__this);
+  lVar3 = (*DAT_1826cdc30)(__this);
+  if (lVar3 != 0) {
+    local_28 = 0;
+    local_20 = 0;
+    (*DAT_1826cb250)(lVar3,&local_28);
+    lVar3 = (*DAT_1826cdc30)(__this);
+    if (lVar3 != 0) {
+      local_18 = 0;
+      local_10 = 0;
+      (*DAT_1826cb250)(lVar3,&local_18);
+      if (lVar2 != 0) {
+        local_20 = DAT_182366a18;
+        local_28 = CONCAT44(local_18._4_4_,(int)local_28);
+        (*DAT_1826ca9c0)(lVar2,&local_28);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826d42f8": "UnityEngine.AudioSource::Pause()", "1826cdc30": "UnityEngine.Component::get_transform()"}

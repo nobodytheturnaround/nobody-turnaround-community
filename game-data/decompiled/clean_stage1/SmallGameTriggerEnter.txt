@@ -1,0 +1,43 @@
+// ==== SmallGameTriggerEnter$$OnTriggerEnter @ 18045d110   [residue 0]
+void SmallGameTriggerEnter__OnTriggerEnter
+               (SmallGameTriggerEnter_o *__this,UnityEngine_Collider_o *other,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).TriggerEnter;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)other,Method_System_Action<Collider>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGameTriggerEnter$$OnCollisionEnter @ 18045d1a0   [residue 0]
+void SmallGameTriggerEnter__OnCollisionEnter
+               (SmallGameTriggerEnter_o *__this,UnityEngine_Collision_o *collision,
+               MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).CollisionEnter;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)(collision->fields).m_Collider,
+               Method_System_Action<Collider>_Invoke__);
+  }
+  return;
+}
+
+
+// ICALLS {}

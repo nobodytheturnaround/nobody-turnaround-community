@@ -1,0 +1,284 @@
+// ==== LevelController$$GetCurrentLevel @ 1808f3ec0   [residue 2]
+int32_t LevelController__GetCurrentLevel(int32_t world,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  undefined8 uVar2;
+  code *pcVar3;
+  int32_t local_res8 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = world;
+  uVar2 = FUN_18011de60(int_TypeInfo,local_res8);
+  uVar2 = System_String__Concat(STR_current_level_world__26fc950,uVar2,0);
+  iVar1 = (*DAT_1826cf108)(uVar2,1);
+  return iVar1;
+}
+
+
+// ==== LevelController$$SetCurrentLevel @ 1808f3fa0   [residue 1]
+void LevelController__SetCurrentLevel(int32_t world,int32_t level,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+  int32_t local_res10 [6];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res10[0] = world;
+  uVar1 = FUN_18011de60(int_TypeInfo,local_res10);
+  System_String__Concat(STR_current_level_world__26fc950,uVar1,0);
+  return;
+}
+
+
+// ==== LevelController$$SetCurrentWorld @ 1808f4030   [residue 0]
+void LevelController__SetCurrentWorld(int32_t world,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== LevelController$$GetCurrentWorld @ 1808f40a0   [residue 1]
+int32_t LevelController__GetCurrentWorld(MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_current_world_26fd148;
+  iVar1 = (*DAT_1826cf108)(uVar3,1);
+  return iVar1;
+}
+
+
+// ==== LevelController$$GetUnlockWorld @ 1808f4150   [residue 1]
+int32_t LevelController__GetUnlockWorld(MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_unlocked_world_26fd020;
+  iVar1 = (*DAT_1826cf108)(uVar3,1);
+  return iVar1;
+}
+
+
+// ==== LevelController$$SetUnlockWorld @ 1808f4200   [residue 0]
+void LevelController__SetUnlockWorld(int32_t world,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== LevelController$$GetUnlockLevel @ 1808f4270   [residue 2]
+int32_t LevelController__GetUnlockLevel(int32_t world,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  undefined8 uVar2;
+  code *pcVar3;
+  int32_t local_res8 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = world;
+  uVar2 = FUN_18011de60(int_TypeInfo,local_res8);
+  uVar2 = System_String__Concat(STR_unlocked_level_world__26fc428,uVar2,0);
+  iVar1 = (*DAT_1826cf108)(uVar2,1);
+  return iVar1;
+}
+
+
+// ==== LevelController$$SetUnlockLevel @ 1808f4350   [residue 2]
+void LevelController__SetUnlockLevel(int32_t world,int32_t level,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+  int32_t local_res10 [6];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res10[0] = level;
+  LevelController__GetUnlockLevel(world,(MethodInfo *)0x0);
+  local_res10[0] = world;
+  uVar1 = FUN_18011de60(int_TypeInfo,local_res10);
+  System_String__Concat(STR_unlocked_level_world__26fc428,uVar1,0);
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  return;
+}
+
+
+// ==== LevelController$$GetNumStar @ 1808f4410   [residue 4]
+int32_t LevelController__GetNumStar(int32_t world,int32_t level,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  longlong *plVar2;
+  longlong lVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  code *pcVar6;
+  int32_t local_res20 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  plVar2 = (longlong *)FUN_18010dcc0(object___TypeInfo,4);
+  plVar2[4] = STR_num_star_world__26fd2d0;
+  local_res20[0] = world;
+  lVar3 = FUN_18011de60(int_TypeInfo,local_res20);
+  plVar2[5] = lVar3;
+  plVar2[6] = STR_level__26fcf60;
+  local_res20[0] = level;
+  lVar3 = FUN_18011de60(int_TypeInfo,local_res20);
+  plVar2[7] = lVar3;
+  uVar5 = System_String__Concat(plVar2,0);
+  iVar1 = (*DAT_1826cf108)(uVar5,0);
+  return iVar1;
+}
+
+
+// ==== LevelController$$SetNumStar @ 1808f4680   [residue 4]
+void LevelController__SetNumStar(int32_t world,int32_t level,int32_t value,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  longlong *plVar2;
+  longlong lVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  int32_t local_res8 [2];
+
+  iVar1 = LevelController__GetNumStar(world,level,(MethodInfo *)0x0);
+  plVar2 = (longlong *)FUN_18010dcc0(object___TypeInfo,4);
+  plVar2[4] = STR_num_star_world__26fd2d0;
+  local_res8[0] = world;
+  lVar3 = FUN_18011de60(int_TypeInfo,local_res8);
+  plVar2[5] = lVar3;
+  plVar2[6] = STR_level__26fcf60;
+  local_res8[0] = level;
+  lVar3 = FUN_18011de60(int_TypeInfo,local_res8);
+  plVar2[7] = lVar3;
+  uVar5 = System_String__Concat(plVar2,0);
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  if (value < iVar1) {
+    value = iVar1;
+  }
+  UnityEngine_PlayerPrefs__SetInt(uVar5,value,0);
+  return;
+}
+
+
+// ==== LevelController$$GetMovedLevel @ 1808f48f0   [residue 1]
+int32_t LevelController__GetMovedLevel(MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_moved_level_26fcef0;
+  iVar1 = (*DAT_1826cf108)(uVar3,1);
+  return iVar1;
+}
+
+
+// ==== LevelController$$SetMovedLevel @ 1808f49a0   [residue 0]
+void LevelController__SetMovedLevel(int32_t value,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  UnityEngine_PlayerPrefs__SetInt(STR_moved_level_26fcef0,value,0);
+  return;
+}
+
+
+// ==== LevelController$$GetNumStar @ 1808f4a20   [residue 2]
+int32_t LevelController__GetNumStar(int32_t level,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  undefined8 uVar2;
+  code *pcVar3;
+  int32_t local_res8 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = level;
+  uVar2 = FUN_18011de60(int_TypeInfo,local_res8);
+  uVar2 = System_String__Concat(STR_num_star_level__26fcec8,uVar2,0);
+  iVar1 = (*DAT_1826cf108)(uVar2,0);
+  return iVar1;
+}
+
+
+// ==== LevelController$$SetNumStar @ 1808f4b00   [residue 4]
+void LevelController__SetNumStar(int32_t level,int32_t value,MethodInfo *method)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  code *pcVar3;
+  int32_t local_res8 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = level;
+  uVar2 = FUN_18011de60(int_TypeInfo,local_res8);
+  uVar2 = System_String__Concat(STR_num_star_level__26fcec8,uVar2,0);
+  iVar1 = (*DAT_1826cf108)(uVar2,0);
+  local_res8[0] = level;
+  uVar2 = FUN_18011de60(int_TypeInfo,local_res8);
+  uVar2 = System_String__Concat(STR_num_star_level__26fcec8,uVar2,0);
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  if (value < iVar1) {
+    value = iVar1;
+  }
+  UnityEngine_PlayerPrefs__SetInt(uVar2,value,0);
+  return;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)"}

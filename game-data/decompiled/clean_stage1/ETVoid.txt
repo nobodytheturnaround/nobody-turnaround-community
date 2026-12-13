@@ -1,0 +1,9 @@
+// ==== ET.ETVoid$$get_IsCompleted @ 1800b0e00   [residue 0]
+bool ET_ETVoid__get_IsCompleted(void)
+
+{
+  return true;
+}
+
+
+// ICALLS {}

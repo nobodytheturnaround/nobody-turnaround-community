@@ -1,0 +1,57 @@
+// ==== FriendInfo$$get_config @ 180777e50   [residue 0]
+npcBriefConfig_o * FriendInfo__get_config(FriendInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  npcBriefConfig_o *pnVar2;
+
+  if ((__this->fields)._config == (npcBriefConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pnVar2 = FrameWork_DataManager__GetNpcInfo(__this_00,(__this->fields).npcid,(MethodInfo *)0x0);
+    (__this->fields)._config = pnVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ==== FriendInfo$$GetFriendShip @ 180777f00   [residue 0]
+int32_t FriendInfo__GetFriendShip(FriendInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PlayerDataSystem_o *__this_00;
+  NPCFriendShip_o *pNVar3;
+  int32_t iVar4;
+
+  iVar4 = 0;
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  pNVar3 = PlayerDataSystem__GetNPCShipInfo(__this_00,(__this->fields).npcid,(MethodInfo *)0x0);
+  if (pNVar3 != (NPCFriendShip_o *)0x0) {
+    iVar4 = (pNVar3->fields).friendship;
+  }
+  return iVar4;
+}
+
+
+// ==== FriendInfo$$SetFriendShip @ 180777fc0   [residue 0]
+int32_t FriendInfo__SetFriendShip(FriendInfo_o *__this,int32_t changeShip,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PlayerDataSystem_o *__this_00;
+  int32_t iVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar3 = PlayerDataSystem__SetNPCPersionShip
+                    (__this_00,(__this->fields).npcid,changeShip,(MethodInfo *)0x0);
+  return iVar3;
+}
+
+
+// ICALLS {}

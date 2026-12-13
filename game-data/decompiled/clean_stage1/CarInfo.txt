@@ -1,0 +1,19 @@
+// ==== CarInfo$$get_config @ 18052b950   [residue 0]
+ItemCarConfig_o * CarInfo__get_config(CarInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemCarConfig_o *pIVar2;
+
+  if ((__this->fields)._config == (ItemCarConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetCarConfig(__this_00,(__this->fields).CarId,(MethodInfo *)0x0)
+    ;
+    (__this->fields)._config = pIVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ICALLS {}

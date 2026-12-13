@@ -1,0 +1,13 @@
+// ==== SDOperatingUIAnimatorCom$$EndAnimator @ 18092de10   [residue 0]
+void SDOperatingUIAnimatorCom__EndAnimator(SDOperatingUIAnimatorCom_o *__this,MethodInfo *method)
+
+{
+  SquareDacneOperatingUI_o *__this_00;
+
+  __this_00 = (__this->fields).Operating;
+  SquareDacneOperatingUI__Operating2Animator1End(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

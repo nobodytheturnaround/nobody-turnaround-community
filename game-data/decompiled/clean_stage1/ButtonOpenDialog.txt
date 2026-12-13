@@ -1,0 +1,18 @@
+// ==== ButtonOpenDialog$$OnButtonClick @ 180876110   [residue 0]
+void ButtonOpenDialog__OnButtonClick(ButtonOpenDialog_o *__this,MethodInfo *method)
+
+{
+  int32_t option;
+  DialogController_o *__this_00;
+  Dialog_o *dialog;
+
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  __this_00 = DialogController_TypeInfo->static_fields->instance;
+  option = (__this->fields).dialogShow;
+  dialog = DialogController__GetDialog(__this_00,(__this->fields).dialogType,(MethodInfo *)0x0);
+  DialogController__ShowDialog(__this_00,dialog,option,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

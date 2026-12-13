@@ -1,0 +1,107 @@
+// ==== TakeOutAsset$$.ctor @ 1807f69a0   [residue 8]
+void TakeOutAsset___ctor(TakeOutAsset_o *__this,
+                        System_Collections_Generic_List_TakeOutFoodConfig__o *n,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  uint uVar2;
+  int iVar3;
+  longlong lVar4;
+  TakeOutData_array *pTVar5;
+  undefined8 *puVar6;
+  System_Collections_Generic_List_TakeOutData__o *pSVar7;
+  TakeOutData_o *pTVar8;
+  code *pcVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  uint uVar12;
+  longlong lVar13;
+  undefined8 local_58;
+  ulonglong local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  undefined8 local_30;
+
+  UnityEngine_ScriptableObject___ctor(__this,0);
+  pSVar7 = (System_Collections_Generic_List_TakeOutData__o *)
+           FUN_18011e230(System_Collections_Generic_List<TakeOutData>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar7,Method_System_Collections_Generic_List<TakeOutData>__ctor__);
+  (__this->fields).takeOutDatas = pSVar7;
+  uVar12 = 0;
+  if (n != (System_Collections_Generic_List_TakeOutFoodConfig__o *)0x0) {
+    lVar13 = 0x20;
+    while( true ) {
+      uVar2 = (n->fields)._size;
+      if ((int)uVar2 <= (int)uVar12) {
+        return;
+      }
+      pSVar7 = (__this->fields).takeOutDatas;
+      lVar4 = *(longlong *)((longlong)((n->fields)._items)->m_Items + lVar13 + -0x20);
+      pTVar8 = (TakeOutData_o *)FUN_18011e230(TakeOutData_TypeInfo);
+      if (lVar4 == 0) break;
+      lVar10 = (*DAT_1826cdc30)(lVar4);
+      if (lVar10 == 0) break;
+      local_58 = 0;
+      local_50 = local_50 & 0xffffffff00000000;
+      (*DAT_1826cade8)(lVar10,&local_58);
+      if (pTVar8 == (TakeOutData_o *)0x0) break;
+      (pTVar8->fields).pos.fields.x = (float)(undefined4)local_58;
+      (pTVar8->fields).pos.fields.y = (float)local_58._4_4_;
+      (pTVar8->fields).pos.fields.z = (float)local_50;
+      (pTVar8->fields).pCConf = *(NPCConf_o **)(lVar4 + 0x18);
+      if ((pSVar7 == (System_Collections_Generic_List_TakeOutData__o *)0x0) ||
+         (pTVar5 = (pSVar7->fields)._items, pTVar5 == (TakeOutData_array *)0x0)) break;
+      iVar3 = (pSVar7->fields)._size;
+      if (iVar3 == (int)pTVar5->max_length) {
+        puVar6 = *(undefined8 **)
+                  (*(longlong *)
+                    (*(longlong *)(Method_System_Collections_Generic_List<TakeOutData>_Add__ + 0x18)
+                    + 0xc0) + 0x60);
+        (*(code *)*puVar6)(pSVar7,iVar3 + 1,puVar6);
+      }
+      pTVar5 = (pSVar7->fields)._items;
+      uVar2 = (pSVar7->fields)._size;
+      (pSVar7->fields)._size = uVar2 + 1;
+      pTVar5->m_Items[(int)uVar2] = pTVar8;
+      piVar1 = &(pSVar7->fields)._version;
+      *piVar1 = *piVar1 + 1;
+      uVar12 = uVar12 + 1;
+      lVar13 = lVar13 + 8;
+    }
+  }
+}
+
+
+// ==== TakeOutAsset$$Load @ 1807f6c60   [residue 0]
+TakeOutAsset_o * TakeOutAsset__Load(MethodInfo *method)
+
+{
+  TakeOutAsset_o *pTVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pTVar1 = (TakeOutAsset_o *)
+           UnityEngine_Resources__Load<object>
+                     (STR_assetdata_mapconf_takeoutnodedata_27175e0,
+                      Method_UnityEngine_Resources_Load<TakeOutAsset>__);
+  return pTVar1;
+}
+
+
+// ==== TakeOutAsset$$.cctor @ 1807f6ce0   [residue 0]
+void TakeOutAsset___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  TakeOutAsset_TypeInfo->static_fields->Path = STR_Assets_Resources_assetdata_mapconf_t_2716c28;
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

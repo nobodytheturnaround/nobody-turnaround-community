@@ -1,0 +1,29 @@
+// ==== OrderInfo$$get_config @ 180632030   [residue 0]
+ItemStallConfig_o * OrderInfo__get_config(OrderInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemStallConfig_o *pIVar2;
+
+  if ((__this->fields)._config == (ItemStallConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetItemStallConfig
+                       (__this_00,(__this->fields).itemid,(MethodInfo *)0x0);
+    (__this->fields)._config = pIVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ==== OrderInfo$$.ctor @ 1806320e0   [residue 0]
+void OrderInfo___ctor(OrderInfo_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).orderid = 1;
+  (__this->fields).totalday = 3;
+  return;
+}
+
+
+// ICALLS {}

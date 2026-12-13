@@ -1,0 +1,173 @@
+// ==== NetBarNpcTable$$Start @ 18050e7a0   [residue 1]
+void NetBarNpcTable__Start(NetBarNpcTable_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_MeshRenderer_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).Display;
+  if (pUVar1 != (UnityEngine_MeshRenderer_o *)0x0) {
+    lVar3 = (*DAT_1826ce748)(pUVar1);
+    if (lVar3 != 0) {
+      (__this->fields).nowDis = *(UnityEngine_Material_o **)(lVar3 + 0x28);
+      return;
+    }
+  }
+}
+
+
+// ==== NetBarNpcTable$$ChangeStateToService @ 18050e830   [residue 1]
+void NetBarNpcTable__ChangeStateToService(NetBarNpcTable_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_change_2710a18;
+  pUVar1 = (__this->fields).m_anima;
+  (*DAT_1826d1a40)(pUVar1,uVar3,1);
+  return;
+}
+
+
+// ==== NetBarNpcTable$$ChangeStateToIdle @ 18050e900   [residue 4]
+void NetBarNpcTable__ChangeStateToIdle(NetBarNpcTable_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  UnityEngine_MeshRenderer_o *pUVar2;
+  UnityEngine_Material_o *pUVar3;
+  code *pcVar4;
+  longlong *plVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar7 = STR_change_2710a18;
+  pUVar1 = (__this->fields).m_anima;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826d1a40)(pUVar1,uVar7,0);
+    pUVar2 = (__this->fields).Display;
+    if (pUVar2 != (UnityEngine_MeshRenderer_o *)0x0) {
+      plVar5 = (longlong *)(*DAT_1826ce748)(pUVar2);
+      pUVar3 = (__this->fields).nowDis;
+      if (plVar5 != (longlong *)0x0) {
+        if (pUVar3 != (UnityEngine_Material_o *)0x0) {
+          lVar6 = FUN_18011e180(pUVar3,*(undefined8 *)(*plVar5 + 0x40));
+        }
+        plVar5[5] = (longlong)pUVar3;
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== NetBarNpcTable$$BlueScreenOfDeath @ 18050ea80   [residue 1]
+void NetBarNpcTable__BlueScreenOfDeath(NetBarNpcTable_o *__this,int32_t state,MethodInfo *method)
+
+{
+  UnityEngine_MeshRenderer_o *pUVar1;
+  UnityEngine_Material_o *pUVar2;
+  code *pcVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+
+  if (state != 2) {
+    return;
+  }
+  pUVar1 = (__this->fields).Display;
+  if (pUVar1 != (UnityEngine_MeshRenderer_o *)0x0) {
+    plVar4 = (longlong *)(*DAT_1826ce748)(pUVar1);
+    pUVar2 = (__this->fields).blueDis;
+    if (plVar4 != (longlong *)0x0) {
+      plVar4[5] = (longlong)pUVar2;
+      return;
+    }
+  }
+}
+
+
+// ==== NetBarNpcTable$$BSODSuccess @ 18050eb40   [residue 3]
+void NetBarNpcTable__BSODSuccess(NetBarNpcTable_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_MeshRenderer_o *pUVar1;
+  UnityEngine_Material_o *pUVar2;
+  code *pcVar3;
+  longlong *plVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+
+  pUVar1 = (__this->fields).Display;
+  if (pUVar1 != (UnityEngine_MeshRenderer_o *)0x0) {
+    plVar4 = (longlong *)(*DAT_1826ce748)(pUVar1);
+    pUVar2 = (__this->fields).nowDis;
+    if (plVar4 != (longlong *)0x0) {
+      if (pUVar2 != (UnityEngine_Material_o *)0x0) {
+        lVar5 = FUN_18011e180(pUVar2,*(undefined8 *)(*plVar4 + 0x40));
+      }
+      plVar4[5] = (longlong)pUVar2;
+      return;
+    }
+  }
+}
+
+
+// ==== NetBarNpcTable$$ResetNeed @ 18050ec00   [residue 2]
+void NetBarNpcTable__ResetNeed(NetBarNpcTable_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).uineed = (NetBarUIGuestNeeds_o *)0x0;
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<NetBarNeedTable>__);
+  *(undefined4 *)(lVar1 + 0x18) = 0;
+  *(undefined4 *)(lVar1 + 0x1c) = 0xffffffff;
+  return;
+}
+
+
+// ==== NetBarNpcTable$$AddNeed @ 18050eca0   [residue 2]
+void NetBarNpcTable__AddNeed
+               (NetBarNpcTable_o *__this,NetBarUIGuestNeeds_o *need,int32_t state,MethodInfo *method
+               )
+
+{
+  longlong lVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (need != (NetBarUIGuestNeeds_o *)0x0) {
+    (need->fields).npc = __this;
+    (__this->fields).uineed = need;
+    lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                      (__this,Method_UnityEngine_Component_GetComponent<NetBarNeedTable>__);
+    if (lVar1 != 0) {
+      *(int32_t *)(lVar1 + 0x1c) = state;
+      lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                        (__this,Method_UnityEngine_Component_GetComponent<NetBarNeedTable>__);
+      if (lVar1 != 0) {
+        *(undefined4 *)(lVar1 + 0x18) = 1;
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826ce748": "UnityEngine.Renderer::GetMaterialArray()"}

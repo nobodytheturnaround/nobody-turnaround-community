@@ -1,0 +1,70 @@
+// ==== IPointerHandler$$OnPointerDown @ 18064d3e0   [residue 0]
+void IPointerHandler__OnPointerDown
+               (IPointerHandler_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_TimerCallback_o *__this_01;
+
+  if ((__this->fields).DownAction == (System_Action_o *)0x0) {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+    __this_01 = (FrameWork_TimerCallback_o *)(__this->fields).DownAction;
+    if (__this_01 != (FrameWork_TimerCallback_o *)0x0) {
+      FrameWork_TimerCallback__Invoke(__this_01,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== IPointerHandler$$OnPointerEnter @ 18064d4a0   [residue 0]
+void IPointerHandler__OnPointerEnter
+               (IPointerHandler_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_TimerCallback_o *__this_01;
+
+  if ((__this->fields).EnterAction == (System_Action_o *)0x0) {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Across_2736930,(MethodInfo *)0x0);
+    __this_01 = (FrameWork_TimerCallback_o *)(__this->fields).EnterAction;
+    if (__this_01 != (FrameWork_TimerCallback_o *)0x0) {
+      FrameWork_TimerCallback__Invoke(__this_01,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== IPointerHandler$$OnPointerUp @ 18064d560   [residue 0]
+void IPointerHandler__OnPointerUp
+               (IPointerHandler_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_TimerCallback_o *__this_00;
+
+  __this_00 = (FrameWork_TimerCallback_o *)(__this->fields).UpAction;
+  if (__this_00 == (FrameWork_TimerCallback_o *)0x0) {
+    return;
+  }
+  FrameWork_TimerCallback__Invoke(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

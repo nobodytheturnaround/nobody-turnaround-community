@@ -1,0 +1,10 @@
+// ==== RandomPhoneFriend$$.ctor @ 1805c4ee0   [residue 0]
+void RandomPhoneFriend___ctor(RandomPhoneFriend_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).friendShip = 0x28;
+  return;
+}
+
+
+// ICALLS {}

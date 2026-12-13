@@ -1,0 +1,213 @@
+// ==== NPCBirthGroup$$Start @ 1804f62f0   [residue 2]
+void NPCBirthGroup__Start(NPCBirthGroup_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  float local_18;
+  float local_14;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  local_18 = (__this->fields).XScale;
+  local_14 = (__this->fields).YScale;
+  local_10 = (__this->fields).ZScale;
+  (*DAT_1826cae70)(lVar2,&local_18);
+  return;
+}
+
+
+// ==== NPCBirthGroup$$CheckNode @ 1804f63c0   [residue 9]
+void NPCBirthGroup__CheckNode(NPCBirthGroup_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  System_Collections_Generic_List_PathNode__o *pSVar2;
+  char cVar3;
+  int iVar4;
+  longlong lVar5;
+  code *pcVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  int iVar9;
+  undefined8 local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined8 local_18;
+
+  pSVar2 = (__this->fields).containnodelist;
+  if (pSVar2 != (System_Collections_Generic_List_PathNode__o *)0x0) {
+    iVar9 = (pSVar2->fields)._size;
+    if (0 < iVar9) {
+      System_Array__Clear((pSVar2->fields)._items,0,iVar9,0);
+      (pSVar2->fields)._size = 0;
+    }
+    piVar1 = &(pSVar2->fields)._version;
+    *piVar1 = *piVar1 + 1;
+    lVar5 = UnityEngine_Component__GetComponent<Renderer>
+                      (__this,Method_UnityEngine_Component_GetComponent<BoxCollider>__);
+    if (lVar5 != 0) {
+      local_48 = 0;
+      uStack_40 = 0;
+      local_38 = 0;
+      (*DAT_1826d2ff8)(lVar5,&local_48);
+      uVar8 = STR_NodeParent_2710a68;
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      local_18 = local_38;
+      lVar5 = (*DAT_1826cc5b8)(uVar8);
+      if (lVar5 != 0) {
+        lVar5 = (*DAT_1826cbf40)(lVar5);
+        iVar9 = 0;
+        if (lVar5 != 0) {
+          while( true ) {
+            iVar4 = (*DAT_1826ca918)(lVar5);
+            if (iVar4 <= iVar9) {
+              return;
+            }
+            lVar7 = (*DAT_1826cac48)(lVar5,iVar9);
+            if (lVar7 == 0) break;
+            lVar7 = (*DAT_1826cdc30)(lVar7);
+            if (lVar7 == 0) break;
+            local_58 = 0;
+            local_50 = 0;
+            (*DAT_1826cade8)(lVar7,&local_58);
+            local_48 = local_58;
+            uStack_40 = CONCAT44(uStack_40._4_4_,local_50);
+            cVar3 = (*DAT_1826ce558)(&local_28);
+            if (cVar3 != '\0') {
+              pSVar2 = (__this->fields).containnodelist;
+              lVar7 = UnityEngine_Transform__GetChild(lVar5,iVar9,0);
+              if (lVar7 == 0) break;
+              UnityEngine_Component__GetComponent<Renderer>
+                        (lVar7,Method_UnityEngine_Component_GetComponent<PathNode>__);
+              if (pSVar2 == (System_Collections_Generic_List_PathNode__o *)0x0) break;
+              System_Collections_Generic_List<lossItemInfo>__Add(pSVar2);
+            }
+            iVar9 = iVar9 + 1;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== NPCBirthGroup$$OnDrawGizmos @ 1804f6790   [residue 15]
+void NPCBirthGroup__OnDrawGizmos(NPCBirthGroup_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_68;
+  undefined4 local_60;
+  undefined8 local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    local_58 = 0;
+    local_50 = 0;
+    (*DAT_1826cb208)(lVar2,&local_58);
+    local_38 = CONCAT44(_UNK_182367624,_DAT_182367620);
+    uStack_30 = CONCAT44(_UNK_18236762c,_UNK_182367628);
+    (*DAT_1826cbf18)(&local_38);
+    lVar2 = (*DAT_1826cdc30)(__this);
+    if (lVar2 != 0) {
+      lVar2 = UnityEngine_Component__GetComponent<Renderer>
+                        (lVar2,Method_UnityEngine_Component_GetComponent<MeshFilter>__);
+      if (lVar2 != 0) {
+        uVar3 = (*DAT_1826ce808)(lVar2);
+        lVar2 = (*DAT_1826cdc30)(__this);
+        if (lVar2 != 0) {
+          local_58 = 0;
+          local_50 = 0;
+          (*DAT_1826cade8)(lVar2,&local_58);
+          lVar2 = (*DAT_1826cdc30)(__this);
+          if (lVar2 != 0) {
+            local_38 = 0;
+            uStack_30 = 0;
+            (*DAT_1826cb1e0)(lVar2,&local_38);
+            lVar2 = (*DAT_1826cdc30)(__this);
+            if (lVar2 != 0) {
+              local_68 = 0;
+              local_60 = 0;
+              (*DAT_1826cb208)(lVar2,&local_68);
+              local_48 = local_68;
+              local_40 = local_60;
+              local_28 = local_38;
+              uStack_20 = uStack_30;
+              local_38 = local_58;
+              uStack_30 = CONCAT44(uStack_30._4_4_,local_50);
+              (*DAT_1826cc3c0)(uVar3,0xffffffff,&local_38,&local_28,&local_48);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== NPCBirthGroup$$Update @ 1804f6c30   [residue 2]
+void NPCBirthGroup__Update(NPCBirthGroup_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  (*DAT_1826cae70)(lVar2);
+  NPCBirthGroup__CheckNode(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== NPCBirthGroup$$.ctor @ 1804f6d10   [residue 2]
+void NPCBirthGroup___ctor(NPCBirthGroup_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_PathNode__o *pSVar1;
+  System_Collections_Generic_List_NPCConf__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).XScale = 1.0;
+  (__this->fields).YScale = 1.0;
+  (__this->fields).ZScale = 1.0;
+  pSVar1 = (System_Collections_Generic_List_PathNode__o *)
+           FUN_18011e230(System_Collections_Generic_List<PathNode>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<PathNode>__ctor__);
+  (__this->fields).containnodelist = pSVar1;
+  pSVar2 = (System_Collections_Generic_List_NPCConf__o *)
+           FUN_18011e230(System_Collections_Generic_List<NPCConf>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar2,Method_System_Collections_Generic_List<NPCConf>__ctor__);
+  (__this->fields).birthinfolist = pSVar2;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cc5b8": "UnityEngine.GameObject::Find(System.String)", "1826cbf40": "UnityEngine.GameObject::get_transform()", "1826ca918": "UnityEngine.Transform::get_childCount()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826cbf18": "UnityEngine.Gizmos::set_color_Injected(UnityEngine.Color&)", "1826ce808": "UnityEngine.MeshFilter::get_sharedMesh()"}

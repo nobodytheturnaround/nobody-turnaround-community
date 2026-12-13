@@ -1,0 +1,43 @@
+// ==== ClawCraneDoll$$SetRigidbody @ 1806b65e0   [residue 7]
+void ClawCraneDoll__SetRigidbody(ClawCraneDoll_o *__this,bool isKinematic,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  longlong lVar3;
+  UnityEngine_Rigidbody_o *pUVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar4 = (__this->fields).rigid;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar4,0,0);
+  if (cVar1 != '\0') {
+    lVar3 = (*DAT_1826cdc30)(__this);
+    if (lVar3 == 0) goto LAB_1806b67a9;
+    lVar3 = (*DAT_1826cac48)(lVar3,0);
+    if (lVar3 == 0) goto LAB_1806b67a9;
+    pUVar4 = (UnityEngine_Rigidbody_o *)
+             UnityEngine_Component__GetComponent<Renderer>
+                       (lVar3,Method_UnityEngine_Component_GetComponent<Rigidbody>__);
+    (__this->fields).rigid = pUVar4;
+  }
+  pUVar4 = (__this->fields).rigid;
+  if (pUVar4 != (UnityEngine_Rigidbody_o *)0x0) {
+    (*DAT_1826d2f68)(pUVar4,isKinematic);
+    pUVar4 = (__this->fields).rigid;
+    if (pUVar4 != (UnityEngine_Rigidbody_o *)0x0) {
+      (*DAT_1826d3228)(pUVar4,!isKinematic);
+      return;
+    }
+  }
+LAB_1806b67a9:
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826d2f68": "UnityEngine.Rigidbody::set_isKinematic(System.Boolean)", "1826d3228": "UnityEngine.Rigidbody::set_useGravity(System.Boolean)"}

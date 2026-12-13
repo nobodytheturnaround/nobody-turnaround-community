@@ -1,0 +1,166 @@
+// ==== MemoryCheck.RandomUtils$$GenerateUIntKey @ 18085f9a0   [residue 0]
+uint32_t MemoryCheck_RandomUtils__GenerateUIntKey(MethodInfo *method)
+
+{
+  uint32_t uVar1;
+
+  uVar1 = MemoryCheck_RandomUtils__GenerateIntKey((MethodInfo *)0x0);
+  return uVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateRandomString @ 1808603c0   [residue 3]
+System_String_o * MemoryCheck_RandomUtils__GenerateRandomString(int32_t length,MethodInfo *method)
+
+{
+  System_Char_array *buffer;
+  System_String_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  buffer = (System_Char_array *)FUN_18010dcc0(char___TypeInfo);
+  if ((buffer == (System_Char_array *)0x0) || ((int)buffer->max_length < 7)) {
+    buffer = (System_Char_array *)FUN_18010dcc0(char___TypeInfo);
+  }
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  MemoryCheck_ThreadSafeRandom__NextChars(buffer,(MethodInfo *)0x0);
+  pSVar1 = (System_String_o *)System_String__CreateString(0,buffer,0);
+  return pSVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateByteKey @ 1808604f0   [residue 1]
+uint8_t MemoryCheck_RandomUtils__GenerateByteKey(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(100,0xff,(MethodInfo *)0x0);
+  return (uint8_t)iVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateSByteKey @ 180860580   [residue 1]
+int8_t MemoryCheck_RandomUtils__GenerateSByteKey(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(100,0x7f,(MethodInfo *)0x0);
+  return (int8_t)iVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateCharKey @ 180860610   [residue 1]
+uint16_t MemoryCheck_RandomUtils__GenerateCharKey(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(10000,60000,(MethodInfo *)0x0);
+  return (uint16_t)iVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateShortKey @ 1808606a0   [residue 1]
+int16_t MemoryCheck_RandomUtils__GenerateShortKey(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(10000,0x7fff,(MethodInfo *)0x0);
+  return (int16_t)iVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateUShortKey @ 180860730   [residue 1]
+uint16_t MemoryCheck_RandomUtils__GenerateUShortKey(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(10000,0xffff,(MethodInfo *)0x0);
+  return (uint16_t)iVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateIntKey @ 1808607c0   [residue 1]
+int32_t MemoryCheck_RandomUtils__GenerateIntKey(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(1000000000,0x7fffffff,(MethodInfo *)0x0);
+  return iVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateULongKey @ 180860850   [residue 1]
+uint64_t MemoryCheck_RandomUtils__GenerateULongKey(MethodInfo *method)
+
+{
+  uint64_t uVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  uVar1 = MemoryCheck_ThreadSafeRandom__NextLong
+                    (1000000000000000000,0x7fffffffffffffff,(MethodInfo *)0x0);
+  return uVar1;
+}
+
+
+// ==== MemoryCheck.RandomUtils$$GenerateCharArrayKey @ 1808608f0   [residue 2]
+void MemoryCheck_RandomUtils__GenerateCharArrayKey
+               (System_Char_array **arrayToFill,MethodInfo *method)
+
+{
+  System_Char_array *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((*arrayToFill == (System_Char_array *)0x0) || ((int)(*arrayToFill)->max_length < 7)) {
+    pSVar1 = (System_Char_array *)FUN_18010dcc0(char___TypeInfo);
+    *arrayToFill = pSVar1;
+  }
+  pSVar1 = *arrayToFill;
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  MemoryCheck_ThreadSafeRandom__NextChars(pSVar1,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

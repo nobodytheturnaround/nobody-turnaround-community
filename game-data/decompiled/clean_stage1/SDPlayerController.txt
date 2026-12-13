@@ -1,0 +1,67 @@
+// ==== SDPlayerController$$Init @ 18092de30   [residue 0]
+void SDPlayerController__Init
+               (SDPlayerController_o *__this,UnityEngine_GameObject_o *_prefab,
+               UnityEngine_Animator_o *_targetAnima,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).PlayerPrefab = _prefab;
+  pUVar1 = (UnityEngine_Animator_o *)
+           UnityEngine_GameObject__GetComponent<Renderer>
+                     (_prefab,Method_UnityEngine_GameObject_GetComponent<Animator>__);
+  (__this->fields).animator = pUVar1;
+  (__this->fields).targetAnima = _targetAnima;
+  return;
+}
+
+
+// ==== SDPlayerController$$ShowTime @ 18092dee0   [residue 1]
+void SDPlayerController__ShowTime(SDPlayerController_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined4 local_18;
+
+  pUVar1 = (__this->fields).targetAnima;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    local_38 = 0;
+    uStack_30 = 0;
+    local_28 = 0;
+    uStack_20 = 0;
+    local_18 = 0;
+    (*DAT_1826d1998)(pUVar1,0,0,&local_38);
+    pUVar1 = (__this->fields).animator;
+    if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+      UnityEngine_Animator__Play(pUVar1,STR_show_26dbb78,0,uStack_30._4_4_,0);
+      return;
+    }
+  }
+}
+
+
+// ==== SDPlayerController$$MissTime @ 18092dff0   [residue 1]
+void SDPlayerController__MissTime(SDPlayerController_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).animator;
+  UnityEngine_Animator__Play(pUVar1,STR_idle_26f5270,0,DAT_182366b58,0);
+  return;
+}
+
+
+// ICALLS {}

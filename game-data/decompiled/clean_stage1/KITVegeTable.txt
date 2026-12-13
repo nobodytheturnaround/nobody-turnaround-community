@@ -1,0 +1,272 @@
+// ==== KITVegeTable$$Awake @ 180972180   [residue 0]
+void KITVegeTable__Awake(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).super.isEnable = false;
+  return;
+}
+
+
+// ==== KITVegeTable$$GameStart @ 180972190   [residue 2]
+void KITVegeTable__GameStart(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  RZKitchen_RZKITGameManager_o *pRVar2;
+  longlong lVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pRVar2 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+  iVar1 = (pRVar2->fields).WorkState;
+  if ((iVar1 == (__this->fields).super.TakeState) || (iVar1 == (__this->fields).super.PlaceState)) {
+    lVar3 = FUN_18011e230(KITVegeTable_<Next>d__5_TypeInfo);
+    *(undefined4 *)(lVar3 + 0x10) = 0;
+    *(KITVegeTable_o **)(lVar3 + 0x20) = __this;
+    UnityEngine_MonoBehaviour__StartCoroutine(__this,lVar3,0);
+  }
+  return;
+}
+
+
+// ==== KITVegeTable$$Next @ 1809722b0   [residue 2]
+System_Collections_IEnumerator_o * KITVegeTable__Next(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  System_Collections_IEnumerator_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_IEnumerator_o *)FUN_18011e230(KITVegeTable_<Next>d__5_TypeInfo);
+  *(undefined4 *)&pSVar1[1].klass = 0;
+  pSVar1[2].klass = (System_Collections_IEnumerator_c *)__this;
+  return pSVar1;
+}
+
+
+// ==== KITVegeTable$$Init @ 180972340   [residue 0]
+void KITVegeTable__Init(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).super.isEnable = true;
+  KITVegeTable__VegetablesInit(__this,(__this->fields).isMeat != false,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== KITVegeTable$$VegetablesInit @ 180972360   [residue 13]
+void KITVegeTable__VegetablesInit(KITVegeTable_o *__this,bool _isMeat,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  int32_t foodID;
+  System_Collections_Generic_Dictionary_int__CookStageCfg__o *pSVar2;
+  System_Collections_Generic_List_CookFoodCfg__o *pSVar3;
+  RZKitchen_RZKITGameManager_o *pRVar4;
+  KITData_o *pKVar5;
+  longlong lVar6;
+  CookFoodCfg_o *pCVar7;
+  undefined8 uVar8;
+  uint uVar9;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar9 = 0;
+  pSVar3 = (System_Collections_Generic_List_CookFoodCfg__o *)
+           FUN_18011e230(System_Collections_Generic_List<CookFoodCfg>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor(pSVar3);
+  (__this->fields).foods = pSVar3;
+  pRVar4 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+  if (pRVar4 != (RZKitchen_RZKITGameManager_o *)0x0) {
+    iVar1 = (pRVar4->fields).LevelID;
+    while( true ) {
+      pKVar5 = RZKitchen_RZKITGameManager__get_Data(pRVar4,(MethodInfo *)0x0);
+      if ((((pKVar5 == (KITData_o *)0x0) ||
+           (pSVar2 = (pKVar5->fields).stageDatas,
+           pSVar2 == (System_Collections_Generic_Dictionary_int__CookStageCfg__o *)0x0)) ||
+          (lVar6 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                             (pSVar2,iVar1,
+                              Method_System_Collections_Generic_Dictionary<int,_CookStageCfg>_get_Item__
+                             ), lVar6 == 0)) || (*(longlong *)(lVar6 + 0x58) == 0))
+      goto LAB_1809725d8;
+      if (*(int *)(*(longlong *)(lVar6 + 0x58) + 0x18) <= (int)uVar9) break;
+      pRVar4 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+      if (((pRVar4 == (RZKitchen_RZKITGameManager_o *)0x0) ||
+          (pKVar5 = RZKitchen_RZKITGameManager__get_Data(pRVar4,(MethodInfo *)0x0),
+          pKVar5 == (KITData_o *)0x0)) ||
+         ((pSVar2 = (pKVar5->fields).stageDatas,
+          pSVar2 == (System_Collections_Generic_Dictionary_int__CookStageCfg__o *)0x0 ||
+          ((lVar6 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                              (pSVar2,iVar1,
+                               Method_System_Collections_Generic_Dictionary<int,_CookStageCfg>_get_Item__
+                              ), lVar6 == 0 || (lVar6 = *(longlong *)(lVar6 + 0x58), lVar6 == 0)))))
+         ) goto LAB_1809725d8;
+      foodID = *(int32_t *)(lVar6 + 0x20 + (longlong)(int)uVar9 * 4);
+      pRVar4 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+      if ((((pRVar4 == (RZKitchen_RZKITGameManager_o *)0x0) ||
+           (pKVar5 = RZKitchen_RZKITGameManager__get_Data(pRVar4,(MethodInfo *)0x0),
+           pKVar5 == (KITData_o *)0x0)) ||
+          ((pKVar5->fields).foodDatas ==
+           (System_Collections_Generic_Dictionary_int__CookFoodCfg__o *)0x0)) ||
+         (lVar6 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item(),
+         lVar6 == 0)) goto LAB_1809725d8;
+      if ((bool)*(char *)(lVar6 + 0x30) == _isMeat) {
+        pRVar4 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+        if ((pRVar4 == (RZKitchen_RZKITGameManager_o *)0x0) ||
+           (pKVar5 = RZKitchen_RZKITGameManager__get_Data(pRVar4,(MethodInfo *)0x0),
+           pKVar5 == (KITData_o *)0x0)) goto LAB_1809725d8;
+        pCVar7 = KITData__CreateFood(pKVar5,foodID,(MethodInfo *)0x0);
+        pSVar3 = (__this->fields).foods;
+        if (pSVar3 == (System_Collections_Generic_List_CookFoodCfg__o *)0x0) goto LAB_1809725d8;
+        System_Collections_Generic_List<lossItemInfo>__Add
+                  (pSVar3,pCVar7,Method_System_Collections_Generic_List<CookFoodCfg>_Add__);
+      }
+      uVar9 = uVar9 + 1;
+      pRVar4 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+      if (pRVar4 == (RZKitchen_RZKITGameManager_o *)0x0) goto LAB_1809725d8;
+    }
+    pSVar3 = (__this->fields).foods;
+    if (pSVar3 != (System_Collections_Generic_List_CookFoodCfg__o *)0x0) {
+      (__this->fields).super.isEnable = 0 < (pSVar3->fields)._size;
+      return;
+    }
+  }
+LAB_1809725d8:
+}
+
+
+// ==== KITVegeTable$$GetFood @ 1809725e0   [residue 1]
+CookFoodCfg_o * KITVegeTable__GetFood(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  System_Collections_Generic_List_CookFoodCfg__o *pSVar2;
+  uint uVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (__this->fields).foods;
+  if (pSVar2 != (System_Collections_Generic_List_CookFoodCfg__o *)0x0) {
+    iVar1 = (pSVar2->fields)._size;
+    if (iVar1 < 1) {
+      return (CookFoodCfg_o *)0x0;
+    }
+    uVar3 = (*DAT_1826cef00)(0,iVar1);
+    pSVar2 = (__this->fields).foods;
+    if (pSVar2 != (System_Collections_Generic_List_CookFoodCfg__o *)0x0) {
+      (__this->fields).food = ((pSVar2->fields)._items)->m_Items[(int)uVar3];
+      System_Collections_Generic_List<SerieData>__RemoveAt
+                (pSVar2,uVar3,Method_System_Collections_Generic_List<CookFoodCfg>_RemoveAt__);
+      pSVar2 = (__this->fields).foods;
+      if (pSVar2 != (System_Collections_Generic_List_CookFoodCfg__o *)0x0) {
+        if ((pSVar2->fields)._size < 1) {
+          (__this->fields).super.isEnable = false;
+        }
+        return (__this->fields).food;
+      }
+    }
+  }
+}
+
+
+// ==== KITVegeTable$$OnTake @ 180972710   [residue 0]
+bool KITVegeTable__OnTake(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  RZKitchen_RZKITGameManager_o *pRVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  iVar1 = (__this->fields).super.TakeState;
+  if (iVar1 != 0) {
+    pRVar2 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+    if ((pRVar2->fields).WorkState != iVar1) {
+      return false;
+    }
+  }
+  return (__this->fields).super.isEnable;
+}
+
+
+// ==== KITVegeTable$$OnPlace @ 1809727b0   [residue 0]
+bool KITVegeTable__OnPlace(KITVegeTable_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  RZKitchen_RZKITGameManager_o *pRVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  iVar1 = (__this->fields).super.PlaceState;
+  if (iVar1 == 0) {
+    return true;
+  }
+  pRVar2 = RZKitchen_RZKITGameManager_TypeInfo->static_fields->SP;
+  return (pRVar2->fields).WorkState == iVar1;
+}
+
+
+// ==== KITVegeTable.<Next>d__5$$MoveNext @ 180972850   [residue 4]
+bool KITVegeTable_<Next>d__5__MoveNext(KITVegeTable__Next_d__5_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  KITVegeTable_o *pKVar2;
+  FrameWork_GameManager_o *pFVar3;
+  Il2CppObject *pIVar4;
+  undefined4 uVar5;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  iVar1 = (__this->fields).__1__state;
+  pKVar2 = (__this->fields).__4__this;
+  if (iVar1 != 0) {
+    if (iVar1 == 1) {
+      (__this->fields).__1__state = -1;
+      if (pKVar2 == (KITVegeTable_o *)0x0) goto LAB_180972949;
+      (*(pKVar2->klass->vtable)._5_Init.methodPtr)(pKVar2,(pKVar2->klass->vtable)._5_Init.method);
+    }
+    return false;
+  }
+  (__this->fields).__1__state = -1;
+  pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar3 != (FrameWork_GameManager_o *)0x0) {
+    if ((pFVar3->fields).testVersion == 0) {
+      uVar5 = 0;
+    }
+    else {
+      uVar5 = DAT_182365f50;
+    }
+    pIVar4 = (Il2CppObject *)FUN_18011e230(UnityEngine_WaitForSeconds_TypeInfo);
+    *(undefined4 *)&pIVar4[1].klass = uVar5;
+    (__this->fields).__2__current = pIVar4;
+    (__this->fields).__1__state = 1;
+    return true;
+  }
+LAB_180972949:
+}
+
+
+// ==== KITVegeTable.<Next>d__5$$System.Collections.IEnumerator.Reset @ 180972950   [residue 0]
+void KITVegeTable_<Next>d__5__System_Collections_IEnumerator_Reset
+               (KITVegeTable__Next_d__5_o *__this,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+
+  uVar1 = thunk_FUN_18011e230(System_NotSupportedException_TypeInfo);
+  System_NotSupportedException___ctor(uVar1,0);
+}
+
+
+// ICALLS {}

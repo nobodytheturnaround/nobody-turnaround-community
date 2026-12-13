@@ -1,0 +1,51 @@
+// ==== SmallGameMouse$$ChangeMouseCursorImg @ 18048ee20   [residue 2]
+void SmallGameMouse__ChangeMouseCursorImg(SmallGameMouse_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Texture2D_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  UnityEngine_Vector2_o local_res8 [4];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((__this->fields).isChange == false) {
+    (__this->fields).isChange = true;
+    pUVar1 = (__this->fields).ClickedCursorImg;
+    if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    local_res8[0] = UnityEngine_Vector2__get_zero((MethodInfo *)0x0);
+    (*DAT_1826ce3f8)(pUVar1,local_res8,0);
+  }
+  return;
+}
+
+
+// ==== SmallGameMouse$$OnDestroy @ 18048ef10   [residue 2]
+void SmallGameMouse__OnDestroy(SmallGameMouse_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  UnityEngine_Vector2_o local_res8 [4];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((__this->fields).isChange != false) {
+    (__this->fields).isChange = false;
+    if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    local_res8[0] = UnityEngine_Vector2__get_zero((MethodInfo *)0x0);
+    (*DAT_1826ce3f8)(0,local_res8,0);
+  }
+  return;
+}
+
+
+// ICALLS {}

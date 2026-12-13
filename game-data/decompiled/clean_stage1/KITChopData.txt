@@ -1,0 +1,125 @@
+// ==== KITChopData$$.ctor @ 1809529c0   [residue 22]
+void KITChopData___ctor(KITChopData_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o **ppSVar1;
+  uint uVar2;
+  undefined8 *puVar3;
+  FrameWork_GameManager_o *pFVar4;
+  FrameWork_DataManager_o *pFVar5;
+  System_Collections_Generic_List_KitchenPoolCfg__o *pSVar6;
+  KitchenPoolCfg_array *pKVar7;
+  KitchenPoolCfg_o *pKVar8;
+  char cVar9;
+  System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *pSVar10;
+  System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o *pSVar11;
+  undefined8 uVar12;
+  uint uVar13;
+  undefined4 local_88 [4];
+  undefined4 *local_78;
+  System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o **local_70;
+  System_Collections_Generic_List_KitchenPoolCfg__o *local_58;
+  undefined4 uStack_50;
+  uint uStack_4c;
+  undefined8 local_48;
+  System_Collections_Generic_List_KitchenPoolCfg__o *local_40;
+  longlong lStack_38;
+  longlong local_30;
+
+  local_78 = local_88;
+  pSVar10 = (System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *)
+            FUN_18011e230(System_Collections_Generic_Dictionary<int,_KitchenFoodCfg>_TypeInfo);
+  if (pSVar10 != (System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *)0x0) {
+    puVar3 = (undefined8 *)
+             **(undefined8 **)
+               (*(longlong *)
+                 (Method_System_Collections_Generic_Dictionary<int,_KitchenFoodCfg>__ctor__ + 0x18)
+               + 0xc0);
+    (*(code *)*puVar3)(pSVar10,0,0,puVar3);
+    (__this->fields).kitFoodCfgs = pSVar10;
+    pSVar11 = (System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o *)
+              FUN_18011e230(System_Collections_Generic_Dictionary<int,_KitchenPoolCfg>_TypeInfo);
+    if (pSVar11 != (System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o *)0x0) {
+      puVar3 = (undefined8 *)
+               **(undefined8 **)
+                 (*(longlong *)
+                   (Method_System_Collections_Generic_Dictionary<int,_KitchenPoolCfg>__ctor__ + 0x18
+                   ) + 0xc0);
+      (*(code *)*puVar3)(pSVar11,0,0,puVar3);
+      ppSVar1 = &(__this->fields).kitPoolCfgs;
+      *ppSVar1 = pSVar11;
+      pFVar4 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      local_70 = ppSVar1;
+      if (((pFVar4 != (FrameWork_GameManager_o *)0x0) &&
+          (pFVar5 = (pFVar4->fields).m_DataManager, pFVar5 != (FrameWork_DataManager_o *)0x0)) &&
+         (pSVar6 = (System_Collections_Generic_List_KitchenPoolCfg__o *)
+                   (pFVar5->fields).kitchenFoodCfgs,
+         pSVar6 != (System_Collections_Generic_List_KitchenPoolCfg__o *)0x0)) {
+        uStack_50 = 0;
+        uStack_4c = (pSVar6->fields)._version;
+        local_48 = 0;
+        lStack_38 = (ulonglong)uStack_4c << 0x20;
+        local_30 = 0;
+        local_58 = pSVar6;
+        local_40 = pSVar6;
+        while (cVar9 = FUN_180c27ae0(&local_40,
+                                     Method_System_Collections_Generic_List_Enumerator<KitchenFoodCfg>_MoveNext__
+                                    ), cVar9 != '\0') {
+          pSVar10 = (__this->fields).kitFoodCfgs;
+          puVar3 = *(undefined8 **)
+                    (*(longlong *)
+                      (*(longlong *)
+                        (Method_System_Collections_Generic_Dictionary<int,_KitchenFoodCfg>_Add__ +
+                        0x18) + 0xc0) + 0x90);
+          (*(code *)*puVar3)(pSVar10,*(undefined4 *)(local_30 + 0x10),local_30,
+                             CONCAT71((int7)((ulonglong)
+                                             *(longlong *)
+                                              (
+                                              Method_System_Collections_Generic_Dictionary<int,_KitchenFoodCfg>_Add__
+                                              + 0x18) >> 8),2),puVar3);
+        }
+        local_88[0] = 0x66;
+        pFVar4 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if (((pFVar4 != (FrameWork_GameManager_o *)0x0) &&
+            (pFVar5 = (pFVar4->fields).m_DataManager, pFVar5 != (FrameWork_DataManager_o *)0x0)) &&
+           (pSVar6 = (pFVar5->fields).kitchenPoolCfgs,
+           pSVar6 != (System_Collections_Generic_List_KitchenPoolCfg__o *)0x0)) {
+          uStack_50 = 0;
+          uVar2 = (pSVar6->fields)._version;
+          lStack_38 = (ulonglong)uVar2 << 0x20;
+          uVar13 = 0;
+          local_58 = pSVar6;
+          uStack_4c = uVar2;
+          local_40 = pSVar6;
+          while( true ) {
+            if ((uVar2 != (pSVar6->fields)._version) || ((uint)(pSVar6->fields)._size <= uVar13)) {
+              if ((*(byte *)(*(longlong *)
+                              (
+                              Method_System_Collections_Generic_List_Enumerator<KitchenPoolCfg>_MoveNext__
+                              + 0x18) + 0x12e) & 1) == 0) {
+                FUN_180114120();
+              }
+              return;
+            }
+            pKVar7 = (pSVar6->fields)._items;
+            puVar3 = *(undefined8 **)
+                      (*(longlong *)
+                        (*(longlong *)
+                          (Method_System_Collections_Generic_Dictionary<int,_KitchenPoolCfg>_Add__ +
+                          0x18) + 0xc0) + 0x90);
+            (*(code *)*puVar3)(*ppSVar1,(pKVar8->fields).poolId,pKVar8,
+                               CONCAT71((int7)((ulonglong)
+                                               *(longlong *)
+                                                (
+                                                Method_System_Collections_Generic_Dictionary<int,_KitchenPoolCfg>_Add__
+                                                + 0x18) >> 8),2),puVar3);
+          }
+          uVar12 = FUN_180115770();
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {}

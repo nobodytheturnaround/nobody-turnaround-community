@@ -1,0 +1,390 @@
+﻿using SmallGame;
+using UnityEngine;
+
+public class CalculatorGameManager : SmallBaseManager
+{
+	[HideInInspector]
+	public static CalculatorGameManager SP;
+
+	internal bool _IsEnable;
+
+	internal float nowTime;
+
+	[HideInInspector]
+	public float gameTime;
+
+	internal float normalTime;
+
+	public int achieveNumber;
+
+	internal int count;
+
+	internal int addBonus;
+
+	internal int maxCount;
+
+	public CalculatorUIPanel UIPanel;
+
+	public CalculatorAudioControl audioCtrl;
+
+	public int Size;
+
+	internal int abilityValue;
+
+	internal float curtime;
+
+	internal long NowInt;
+
+	internal double NowDouble;
+
+	internal int BZDoubleCnt;
+
+	internal int BZIntCnt;
+
+	internal long BufferZoneInt;
+
+	internal double BufferZoneDouble;
+
+	internal CalculatorKey BufferZoneState;
+
+	public char dotChar;
+
+	internal bool isDot;
+
+	public bool IsEnable
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public float BaseWages
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public float NowTime
+	{
+		get
+		{
+			// AUTOGEN CalculatorGameManager.get_NowTime
+			return this.gameTime - this.nowTime;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	internal int Score
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	internal void Awake()
+	{
+		// AUTOGEN CalculatorGameManager.Awake
+		CalculatorGameManager.SP = this;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnDestroy()
+	{
+		// AUTOGEN CalculatorGameManager.OnDestroy
+		CalculatorGameManager.SP = null;
+		return;
+		// END-AUTOGEN
+	}
+
+	protected override void Start()
+	{
+	}
+
+	protected override void AddGameUI()
+	{
+	}
+
+	public override void GameOver(bool isWin)
+	{
+	}
+
+	protected override void SmallOverAction(bool isWin)
+	{
+	}
+
+	internal void AudioStop()
+	{
+		// AUTOGEN CalculatorGameManager.AudioStop
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ToPause();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void AudioContinue()
+	{
+		// AUTOGEN CalculatorGameManager.AudioContinue
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ToResume();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void SetEnable(bool enable)
+	{
+	}
+
+	internal void DelayStart()
+	{
+	}
+
+	internal void InitNumberBtn(Transform btnTrans)
+	{
+	}
+
+	internal void ClickGuideCloseButton()
+	{
+	}
+
+	internal void ClickHelpButton()
+	{
+	}
+
+	internal void ClickHelpGuideCloseButtn()
+	{
+	}
+
+	public void ClickQuitButton()
+	{
+	}
+
+	internal void GameStart()
+	{
+	}
+
+	public void QuitGame()
+	{
+	}
+
+	internal void InitHuoWuDan()
+	{
+	}
+
+	internal void GameStop()
+	{
+	}
+
+	internal void GameContinue()
+	{
+		// AUTOGEN CalculatorGameManager.GameContinue
+		this._IsEnable = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void Update()
+	{
+	}
+
+	internal void Loading()
+	{
+	}
+
+	internal void OnCtrl()
+	{
+	}
+
+	public void OnClickEnter(CalculatorKey key)
+	{
+	}
+
+	internal void JudgeBufferZone(bool isPlay = false)
+	{
+	}
+
+	internal void OnError()
+	{
+	}
+
+	internal void AddCount()
+	{
+	}
+
+	internal string[] SetPlaySoundToString(long n, double d, int icnt, int dcnt)
+	{
+		return null;
+	}
+
+	internal string GetBitSound(int cnt)
+	{
+		return null;
+	}
+
+	internal bool SetBufferZoneCount(long n, double d, out double bzdouble)
+	{ bzdouble = default; bzdouble = default; bzdouble = default;
+		return default;
+	}
+
+	internal string Remove0(string word)
+	{
+		return null;
+	}
+
+	internal bool DoubleIsEquls(double number)
+	{
+		return default;
+	}
+
+	internal bool DoubleIsEquls(double number1, double number2)
+	{
+		return default;
+	}
+
+	public string CopyTo(string str, int start, int end)
+	{
+		return null;
+	}
+
+	internal void OnNumber(int cnt)
+	{
+	}
+
+	internal void obf4_1()
+	{
+	}
+
+	internal void OnDot()
+	{
+		// AUTOGEN CalculatorGameManager.OnDot
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("CalculatorDian");
+		this.isDot = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void ResetAC()
+	{
+	}
+
+	internal void OnAdd()
+	{
+	}
+
+	internal void OnSub()
+	{
+	}
+
+	internal void OnMul()
+	{
+	}
+
+	internal void OnDiv()
+	{
+	}
+
+	internal void OnEqual()
+	{
+	}
+
+	internal bool IsError()
+	{
+		return default;
+	}
+
+	internal void ShowTopUISmallGameSettlementTip()
+	{
+	}
+
+	internal void End()
+	{
+	}
+
+	public CalculatorGameManager()
+	{
+	}
+
+	internal void _003CAddGameUI_003Eb__4_0()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_0()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_1()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_2()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_3()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_4()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_5()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_6()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_7()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_8()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_9()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_10()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_11()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_12()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_13()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_14()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_15()
+	{
+	}
+
+	internal void _003CInitNumberBtn_003Eb__31_16()
+	{
+	}
+}

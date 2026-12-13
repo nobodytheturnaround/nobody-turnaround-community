@@ -1,0 +1,127 @@
+// ==== OnLineOrderInfo$$get_ReturnDescrip @ 1802a6840   [residue 0]
+System_String_o * OnLineOrderInfo__get_ReturnDescrip(OnLineOrderInfo_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields)._returnDescrip;
+}
+
+
+// ==== OnLineOrderInfo$$set_GoodEvaluateDesc @ 1804c7d60   [residue 0]
+void OnLineOrderInfo__set_GoodEvaluateDesc
+               (OnLineOrderInfo_o *__this,System_String_o *value,MethodInfo *method)
+
+{
+  (__this->fields)._goodEvaluateDesc = value;
+  return;
+}
+
+
+// ==== OnLineOrderInfo$$set_RemainTime @ 1804dbed0   [residue 0]
+void OnLineOrderInfo__set_RemainTime(OnLineOrderInfo_o *__this,int32_t value,MethodInfo *method)
+
+{
+  (__this->fields)._remainTime = value;
+  return;
+}
+
+
+// ==== OnLineOrderInfo$$set_ReturnDescrip @ 1807e5de0   [residue 0]
+void OnLineOrderInfo__set_ReturnDescrip
+               (OnLineOrderInfo_o *__this,System_String_o *value,MethodInfo *method)
+
+{
+  (__this->fields)._returnDescrip = value;
+  return;
+}
+
+
+// ==== OnLineOrderInfo$$set_MidEvaluateDesc @ 1807e5df0   [residue 0]
+void OnLineOrderInfo__set_MidEvaluateDesc
+               (OnLineOrderInfo_o *__this,System_String_o *value,MethodInfo *method)
+
+{
+  (__this->fields)._midEvaluateDesc = value;
+  return;
+}
+
+
+// ==== OnLineOrderInfo$$get_itemGoodsConfig @ 180910980   [residue 0]
+ItemGoodsConfig_o *
+OnLineOrderInfo__get_itemGoodsConfig(OnLineOrderInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemGoodsConfig_o *pIVar2;
+
+  if ((__this->fields)._itemGoodsConfig == (ItemGoodsConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetItemConfig
+                       (__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+    (__this->fields)._itemGoodsConfig = pIVar2;
+  }
+  return (__this->fields)._itemGoodsConfig;
+}
+
+
+// ==== OnLineOrderInfo$$set_OrderStatus @ 180910a50   [residue 0]
+void OnLineOrderInfo__set_OrderStatus(OnLineOrderInfo_o *__this,int32_t value,MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if (value != (__this->fields)._orderStatus) {
+    (__this->fields)._orderStatus = value;
+    if (value != 1) {
+      if (value == 2) {
+        iVar1 = UnityEngine_Random__RandomRangeInt(1);
+        (__this->fields)._remainTime = iVar1;
+        return;
+      }
+      if (value != 3) {
+        if (value == 4) {
+          (__this->fields)._remainTime = 0;
+          return;
+        }
+        return;
+      }
+    }
+    (__this->fields)._remainTime = 2;
+  }
+  return;
+}
+
+
+// ==== OnLineOrderInfo$$get_AfterScore @ 180910ab0   [residue 0]
+int32_t OnLineOrderInfo__get_AfterScore(OnLineOrderInfo_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields)._afterscore;
+}
+
+
+// ==== OnLineOrderInfo$$set_AfterScore @ 180910ac0   [residue 0]
+void OnLineOrderInfo__set_AfterScore(OnLineOrderInfo_o *__this,int32_t value,MethodInfo *method)
+
+{
+  (__this->fields)._afterscore = value;
+  return;
+}
+
+
+// ==== OnLineOrderInfo$$.ctor @ 180910af0   [residue 0]
+void OnLineOrderInfo___ctor(OnLineOrderInfo_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).Durability = 100;
+  (__this->fields)._deliverGooder = STR______26f9f98;
+  (__this->fields)._aftersalespersonnel = string_TypeInfo->static_fields->Empty;
+  return;
+}
+
+
+// ICALLS {}

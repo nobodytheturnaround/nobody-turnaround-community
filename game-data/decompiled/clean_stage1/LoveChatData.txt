@@ -1,0 +1,37 @@
+// ==== LoveChatData$$.ctor @ 1808fcb00   [residue 6]
+void LoveChatData___ctor(LoveChatData_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  System_Collections_Generic_Dictionary_int__List_int___o *pSVar2;
+  System_Collections_Generic_Dictionary_int__bool__o *pSVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (System_Collections_Generic_Dictionary_int__List_int___o *)
+           FUN_18011e230(System_Collections_Generic_Dictionary<int,_List<int>>_TypeInfo);
+  if (pSVar2 != (System_Collections_Generic_Dictionary_int__List_int___o *)0x0) {
+    puVar1 = (undefined8 *)
+             **(undefined8 **)
+               (*(longlong *)
+                 (Method_System_Collections_Generic_Dictionary<int,_List<int>>__ctor__ + 0x18) +
+               0xc0);
+    (*(code *)*puVar1)(pSVar2,0,0,puVar1);
+    (__this->fields).fondnessData = pSVar2;
+    pSVar3 = (System_Collections_Generic_Dictionary_int__bool__o *)
+             FUN_18011e230(System_Collections_Generic_Dictionary<int,_bool>_TypeInfo);
+    if (pSVar3 != (System_Collections_Generic_Dictionary_int__bool__o *)0x0) {
+      puVar1 = (undefined8 *)
+               **(undefined8 **)
+                 (*(longlong *)
+                   (Method_System_Collections_Generic_Dictionary<int,_bool>__ctor__ + 0x18) + 0xc0);
+      (*(code *)*puVar1)(pSVar3,0,0,puVar1);
+      (__this->fields).fondnessBoolData = pSVar3;
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

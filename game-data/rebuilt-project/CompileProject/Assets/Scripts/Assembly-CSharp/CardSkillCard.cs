@@ -1,0 +1,251 @@
+﻿using System.Collections.Generic;
+using SmallGame;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public class CardSkillCard : MonoBehaviour
+{
+
+	public Animator CardAim;
+
+	public Animator UnderAim;
+
+	public bool Player;
+
+	[HideInInspector]
+	public int nowCompose;
+
+	[DisplayOnly]
+	public CSCard nowcard;
+
+	[DisplayOnly]
+	public bool useBuff;
+
+	internal int skillCD;
+
+	internal int obf7_1;
+
+	public bool isLeader;
+
+	public List<CSCardBuff> buffs;
+
+	public int rank;
+
+	public bool isAttack;
+
+	public Transform CardPanel;
+
+	[DisplayOnly]
+	public CardUI cardpanel;
+
+	internal SmallGamePointerEvent OnEvent;
+
+	internal float enterDelay;
+
+	internal CardSkillGameManager gameManager
+	{
+		get
+		{
+			// AUTOGEN CardSkillCard.get_gameManager
+			return CardSkillGameManager.SP;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	internal Image curImg
+	{
+		get
+		{
+			return null;
+		}
+	}
+
+	public int HP
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int allHP
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int Attack
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public int SkillPR
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	internal int getBuffHp
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	internal int getBuffAtt
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public void Init(bool isPlayer)
+	{
+	}
+
+	public void ResetCard()
+	{
+	}
+
+	public void UnderBuff(int _rank, int _skillid, int _hp, int _att, int pr)
+	{
+	}
+
+	public void ResetBuff(int skillid, int _hp, int _att, int pr)
+	{
+	}
+
+	public bool AllowAddBuff(int _rank, int _skillid)
+	{
+		return default;
+	}
+
+	public void DelBuff(int _rank, int _skillID)
+	{
+	}
+
+	internal void VenueBuffOn(int cardStar)
+	{
+	}
+
+	public void SetCard(CSCard card)
+	{
+	}
+
+	internal void ShowNowCard()
+	{
+	}
+
+	internal void SetCardUI(CardUI cardui)
+	{
+	}
+
+	public void ShowBoard(CSCard card)
+	{
+	}
+
+	public void SetSkillCD()
+	{
+		// AUTOGEN CardSkillCard.SetSkillCD
+		SmallGame.CSCard pSVar1 = default;
+		pSVar1 = this.nowcard;
+		this.skillCD = pSVar1.skillCD;
+		return;
+		// END-AUTOGEN
+	}
+
+	public bool AllowSkill()
+	{
+		// AUTOGEN CardSkillCard.AllowSkill
+		if (this.nowcard == null) {
+			return false;
+		}
+		return this.skillCD == 0;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	public bool AllowPlacement(CSCard card)
+	{
+		return default;
+	}
+
+	public bool AllowAttackTo()
+	{
+		return default;
+	}
+
+	public void ShowAttackAim()
+	{
+	}
+
+	internal void OnEnter(PointerEventData eventData)
+	{
+	}
+
+	internal void OnExit(PointerEventData eventData)
+	{
+	}
+
+	internal void OnClick(PointerEventData eventData)
+	{
+	}
+
+	public void UnderAttack(int attack)
+	{
+	}
+
+	public void ShowArea(int cnt)
+	{
+	}
+
+	public void ShowUnderAim()
+	{
+	}
+
+	public void HideAreaAim()
+	{
+	}
+
+	internal void DelCard()
+	{
+	}
+
+	public void CardReset()
+	{
+	}
+
+	public bool AllowAttack()
+	{
+		// AUTOGEN CardSkillCard.AllowAttack
+		int iVar1 = default;
+		if (this.nowcard != null) {
+			iVar1 = this.HP;
+			if (0 < iVar1) {
+				return true;
+			}
+		}
+		return false;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	public CardSkillCard()
+	{
+	}
+
+	internal void _003CSetCard_003Eb__38_0()
+	{
+	}
+}

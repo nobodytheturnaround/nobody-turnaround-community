@@ -1,0 +1,24 @@
+// ==== AbilityImproveModel$$.ctor @ 18053f320   [residue 3]
+void AbilityImproveModel___ctor(AbilityImproveModel_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  System_Collections_Generic_Dictionary_int__AbilityNode__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (System_Collections_Generic_Dictionary_int__AbilityNode__o *)
+           FUN_18011e230(System_Collections_Generic_Dictionary<int,_AbilityNode>_TypeInfo);
+  puVar1 = (undefined8 *)
+           **(undefined8 **)
+             (*(longlong *)
+               (Method_System_Collections_Generic_Dictionary<int,_AbilityNode>__ctor__ + 0x18) +
+             0xc0);
+  (*(code *)*puVar1)(pSVar2,0,0,puVar1);
+  (__this->fields).allabilityNodeDic = pSVar2;
+  return;
+}
+
+
+// ICALLS {}

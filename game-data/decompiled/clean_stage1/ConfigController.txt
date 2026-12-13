@@ -1,0 +1,28 @@
+// ==== ConfigController$$get_Config @ 1806c67b0   [residue 0]
+GameConfig_o * ConfigController__get_Config(MethodInfo *method)
+
+{
+  ConfigController_o *pCVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pCVar1 = ConfigController_TypeInfo->static_fields->instance;
+  return (pCVar1->fields).config;
+}
+
+
+// ==== ConfigController$$Awake @ 1806c6840   [residue 0]
+void ConfigController__Awake(ConfigController_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  ConfigController_TypeInfo->static_fields->instance = __this;
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,86 @@
+﻿using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using FrameWork;
+using UnityEngine.UI;
+
+public class InterludePanel : BasePanel
+{
+
+
+	public Button clickBtn;
+
+	public Text label;
+
+	internal DialogConf dialogConf;
+
+	internal bool isClick;
+
+	internal int curindex;
+
+	internal CCancellationToken ctx;
+
+	internal DialogModel curmodel;
+
+	internal List<DialogEventModel> DialogEventModels;
+
+	internal bool isMainLineTriggerChatOver;
+
+	internal bool isCloseMusic;
+
+	protected override void OnWillShowPanel()
+	{
+		// AUTOGEN InterludePanel.OnWillShowPanel
+		this.curindex = 0;
+		this.isClick = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal bool isAllowExit()
+	{
+		return default;
+	}
+
+	public override void OnInit()
+	{
+	}
+
+	public override void HidePanel()
+	{
+	}
+
+	public override void ShowPanel(params object[] objs)
+	{
+	}
+
+	internal void StartDialiog()
+	{
+	}
+
+	internal void ClickFunction()
+	{
+	}
+
+	internal void ProcessEvents()
+	{
+	}
+
+	internal void ParseDialogEvent(DialogEventModel model)
+	{
+	}
+
+	public InterludePanel()
+	{
+	}
+
+	internal void _003COnInit_003Eb__10_0()
+	{
+	}
+
+	[DebuggerHidden]
+	internal void _003C_003En__0(object[] objs)
+	{
+	}
+}

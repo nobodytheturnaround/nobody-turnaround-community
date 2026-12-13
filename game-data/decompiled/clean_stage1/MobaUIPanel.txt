@@ -1,0 +1,28 @@
+// ==== MobaUIPanel$$HidePanel @ 180759a60   [residue 0]
+void MobaUIPanel__HidePanel(MobaUIPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,0xd3,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== MobaUIPanel$$OnEsc @ 180759b10   [residue 0]
+void MobaUIPanel__OnEsc(MobaUIPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__ExitPanel(__this_00,0xd3,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

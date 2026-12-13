@@ -1,0 +1,10 @@
+// ==== FrameWork.OrderInfoSaveData$$.ctor @ 181d03f30   [residue 0]
+void FrameWork_OrderInfoSaveData___ctor(FrameWork_OrderInfoSaveData_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).orderid = 1;
+  return;
+}
+
+
+// ICALLS {}

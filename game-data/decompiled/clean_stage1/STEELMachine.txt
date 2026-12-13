@@ -1,0 +1,87 @@
+// ==== STEELMachine$$OnStopAnimator @ 1803d5a60   [residue 1]
+void STEELMachine__OnStopAnimator(STEELMachine_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).MachineAnimator;
+  (*DAT_1826cdea0)(pUVar1,0);
+  return;
+}
+
+
+// ==== STEELMachine$$Start @ 1809454b0   [residue 2]
+void STEELMachine__Start(STEELMachine_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  UnityEngine_ParticleSystem_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).MachineAnimator;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826cdea0)(pUVar1,0);
+    pUVar2 = (__this->fields).MachineEff;
+    if (pUVar2 != (UnityEngine_ParticleSystem_o *)0x0) {
+      (*DAT_1826d22e8)(pUVar2,1);
+      return;
+    }
+  }
+}
+
+
+// ==== STEELMachine$$OnPlayAnimator @ 180945570   [residue 2]
+void STEELMachine__OnPlayAnimator(STEELMachine_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).MachineAnimator;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826cdea0)(pUVar1,1);
+    pUVar1 = (__this->fields).MachineAnimator;
+    if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+      UnityEngine_Animator__Play(pUVar1,STR__270fd88,0,DAT_182366b58,0);
+      return;
+    }
+  }
+}
+
+
+// ==== STEELMachine$$OnPlayEffect @ 180945660   [residue 1]
+void STEELMachine__OnPlayEffect(STEELMachine_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_ParticleSystem_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).MachineEff;
+  (*DAT_1826d25c0)(pUVar1,1);
+  return;
+}
+
+
+// ==== STEELMachine$$OnStopEffect @ 1809456c0   [residue 1]
+void STEELMachine__OnStopEffect(STEELMachine_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_ParticleSystem_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).MachineEff;
+  (*DAT_1826d22e8)(pUVar1,1);
+  return;
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826d25c0": "UnityEngine.ParticleSystem::Play(System.Boolean)"}

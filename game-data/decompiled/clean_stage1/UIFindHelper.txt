@@ -1,0 +1,63 @@
+// ==== UIFindHelper$$FindDeepChild<Toggle> @ 18079cf90   [residue 3]
+UnityEngine_UI_Toggle_o *
+UIFindHelper__FindDeepChild<Toggle>
+          (UnityEngine_GameObject_o *_target,System_String_o *_childName,MethodInfo_79CF90 *method)
+
+{
+  MethodInfo *pMVar1;
+  char cVar2;
+  code *pcVar3;
+  longlong lVar4;
+  UnityEngine_UI_Toggle_o *pUVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (_target != (UnityEngine_GameObject_o *)0x0) {
+    lVar4 = (*DAT_1826cbf40)(_target);
+    if (lVar4 != 0) {
+      lVar4 = UnityEngine_Transform__Find(lVar4,_childName,0);
+      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      cVar2 = UnityEngine_Object__op_Inequality(lVar4,0,0);
+      if (cVar2 == '\0') {
+        return (UnityEngine_UI_Toggle_o *)0x0;
+      }
+      if (lVar4 != 0) {
+        lVar4 = (*DAT_1826cda70)(lVar4);
+        if (lVar4 != 0) {
+          pMVar1 = method->rgctx_data->_0_UnityEngine_GameObject_GetComponent_T_;
+          pUVar5 = (UnityEngine_UI_Toggle_o *)(*pMVar1->methodPointer)(lVar4,pMVar1);
+          return pUVar5;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== UIFindHelper$$FindDeepChild @ 1808d0130   [residue 1]
+UnityEngine_Transform_o *
+UIFindHelper__FindDeepChild
+          (UnityEngine_GameObject_o *_target,System_String_o *_childName,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  UnityEngine_Transform_o *pUVar3;
+  undefined8 uVar4;
+
+  if (_target != (UnityEngine_GameObject_o *)0x0) {
+    lVar2 = (*DAT_1826cbf40)(_target);
+    if (lVar2 != 0) {
+      pUVar3 = (UnityEngine_Transform_o *)UnityEngine_Transform__Find(lVar2,_childName,0);
+      return pUVar3;
+    }
+  }
+}
+
+
+// ICALLS {"1826cbf40": "UnityEngine.GameObject::get_transform()", "1826cda70": "UnityEngine.Component::get_gameObject()"}

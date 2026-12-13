@@ -1,0 +1,19 @@
+// ==== NPCDialogInfo$$.ctor @ 1804fa640   [residue 1]
+void NPCDialogInfo___ctor(NPCDialogInfo_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_BirthConInfo__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_BirthConInfo__o *)
+           FUN_18011e230(System_Collections_Generic_List<BirthConInfo>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<BirthConInfo>__ctor__);
+  (__this->fields).birthconditionlist = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

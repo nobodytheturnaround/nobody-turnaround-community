@@ -1,0 +1,433 @@
+// ==== MemoryCheck.ThreadSafeRandom$$Next @ 1808609b0   [residue 13]
+int32_t MemoryCheck_ThreadSafeRandom__Next
+                  (int32_t minInclusive,int32_t maxExclusive,MethodInfo *method)
+
+{
+  int iVar1;
+  System_Random_o *pSVar2;
+  System_Random_o *pSVar3;
+  char cVar4;
+  undefined4 uVar5;
+  int32_t iVar6;
+  LPVOID pvVar7;
+  longlong *plVar8;
+  undefined8 *puVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+  }
+  iVar1 = (MemoryCheck_ThreadSafeRandom_TypeInfo->_2).thread_static_fields_offset;
+  pvVar7 = TlsGetValue(*DAT_1826beb18);
+  if (pvVar7 == (LPVOID)0x0) {
+    GetLastError();
+  }
+  plVar8 = (longlong *)
+           **(longlong **)
+             (*(longlong *)(*(longlong *)((longlong)pvVar7 + 0x10) + 0x60) + (longlong)iVar1 * 8);
+  if (plVar8 == (longlong *)0x0) {
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar2 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    if (pSVar2 == (System_Random_o *)0x0) {
+      uVar11 = thunk_FUN_18011e230(System_ArgumentNullException_TypeInfo);
+      System_ArgumentNullException___ctor(uVar11,STR_obj_271eb88,0);
+    }
+    cVar4 = FUN_18011d4b0(pSVar2,0xffffffff);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar3 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    uVar5 = (*(pSVar3->klass->vtable)._5_Next.methodPtr)
+                      (pSVar3,(pSVar3->klass->vtable)._5_Next.method);
+    if (cVar4 != '\0') {
+      if (pSVar2 == (System_Random_o *)0x0) {
+        uVar11 = il2cpp_get_exception_argument_null(&DAT_181f5fdf4);
+      }
+      FUN_18011d730(pSVar2);
+    }
+    plVar8 = (longlong *)FUN_18011e230(System_Random_TypeInfo);
+    System_Random___ctor(plVar8,uVar5,0);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    puVar9 = (undefined8 *)FUN_18015bb90(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    *puVar9 = plVar8;
+    lVar10 = *plVar8;
+  }
+  else {
+    lVar10 = *plVar8;
+  }
+  iVar6 = (**(code **)(lVar10 + 400))
+                    (plVar8,minInclusive,maxExclusive,*(undefined8 *)(lVar10 + 0x198));
+  return iVar6;
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$NextLong @ 180860ce0   [residue 16]
+int64_t MemoryCheck_ThreadSafeRandom__NextLong
+                  (int64_t minInclusive,int64_t maxExclusive,MethodInfo *method)
+
+{
+  int iVar1;
+  System_Random_o *pSVar2;
+  System_Random_o *pSVar3;
+  char cVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  LPVOID pvVar7;
+  longlong *plVar8;
+  undefined8 *puVar9;
+  undefined8 uVar10;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+  }
+  iVar1 = (MemoryCheck_ThreadSafeRandom_TypeInfo->_2).thread_static_fields_offset;
+  pvVar7 = TlsGetValue(*DAT_1826beb18);
+  if (pvVar7 == (LPVOID)0x0) {
+    GetLastError();
+  }
+  plVar8 = (longlong *)
+           **(longlong **)
+             (*(longlong *)(*(longlong *)((longlong)pvVar7 + 0x10) + 0x60) + (longlong)iVar1 * 8);
+  if (plVar8 == (longlong *)0x0) {
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar2 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    if (pSVar2 == (System_Random_o *)0x0) {
+      uVar10 = thunk_FUN_18011e230(System_ArgumentNullException_TypeInfo);
+      System_ArgumentNullException___ctor(uVar10,STR_obj_271eb88,0);
+    }
+    cVar4 = FUN_18011d4b0(pSVar2,0xffffffff);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar3 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    uVar5 = (*(pSVar3->klass->vtable)._5_Next.methodPtr)
+                      (pSVar3,(pSVar3->klass->vtable)._5_Next.method);
+    if (cVar4 != '\0') {
+      if (pSVar2 == (System_Random_o *)0x0) {
+        uVar10 = il2cpp_get_exception_argument_null(&DAT_181f5fdf4);
+      }
+      FUN_18011d730(pSVar2);
+    }
+    plVar8 = (longlong *)FUN_18011e230(System_Random_TypeInfo);
+    System_Random___ctor(plVar8,uVar5,0);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    puVar9 = (undefined8 *)FUN_18015bb90(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    *puVar9 = plVar8;
+  }
+  else if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+          ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  uVar5 = (**(code **)(*plVar8 + 400))
+                    (plVar8,minInclusive >> 0x20,maxExclusive >> 0x20,
+                     *(undefined8 *)(*plVar8 + 0x198));
+  uVar6 = (**(code **)(*plVar8 + 400))
+                    (plVar8,minInclusive & 0xffffffff,maxExclusive & 0xffffffff,
+                     *(undefined8 *)(*plVar8 + 0x198));
+  return CONCAT44(uVar5,uVar6);
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$NextBytes @ 180861050   [residue 13]
+void MemoryCheck_ThreadSafeRandom__NextBytes(System_Byte_array *buffer,MethodInfo *method)
+
+{
+  int iVar1;
+  System_Random_o *pSVar2;
+  System_Random_o *pSVar3;
+  char cVar4;
+  undefined4 uVar5;
+  LPVOID pvVar6;
+  longlong *plVar7;
+  undefined8 *puVar8;
+  longlong lVar9;
+  undefined8 uVar10;
+  undefined8 in_R9;
+  undefined4 uVar11;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+  }
+  iVar1 = (MemoryCheck_ThreadSafeRandom_TypeInfo->_2).thread_static_fields_offset;
+  pvVar6 = TlsGetValue(*DAT_1826beb18);
+  if (pvVar6 == (LPVOID)0x0) {
+    GetLastError();
+  }
+  plVar7 = (longlong *)
+           **(longlong **)
+             (*(longlong *)(*(longlong *)((longlong)pvVar6 + 0x10) + 0x60) + (longlong)iVar1 * 8);
+  if (plVar7 == (longlong *)0x0) {
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar2 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    if (pSVar2 == (System_Random_o *)0x0) {
+      uVar10 = thunk_FUN_18011e230(System_ArgumentNullException_TypeInfo);
+      System_ArgumentNullException___ctor(uVar10,STR_obj_271eb88,0);
+    }
+    cVar4 = FUN_18011d4b0(pSVar2,0xffffffff);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar3 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    uVar5 = (*(pSVar3->klass->vtable)._5_Next.methodPtr)
+                      (pSVar3,(pSVar3->klass->vtable)._5_Next.method);
+    uVar11 = 0x38;
+    if (cVar4 != '\0') {
+      if (pSVar2 == (System_Random_o *)0x0) {
+        uVar10 = il2cpp_get_exception_argument_null(&DAT_181f5fdf4);
+      }
+      FUN_18011d730(pSVar2);
+    }
+    plVar7 = (longlong *)FUN_18011e230(System_Random_TypeInfo);
+    System_Random___ctor(plVar7,uVar5,0,in_R9,uVar11);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    puVar8 = (undefined8 *)FUN_18015bb90(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    *puVar8 = plVar7;
+    lVar9 = *plVar7;
+  }
+  else {
+    lVar9 = *plVar7;
+  }
+  (**(code **)(lVar9 + 0x1c0))(plVar7,buffer,*(undefined8 *)(lVar9 + 0x1c8));
+  return;
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$NextChars @ 180861360   [residue 15]
+void MemoryCheck_ThreadSafeRandom__NextChars(System_Char_array *buffer,MethodInfo *method)
+
+{
+  int iVar1;
+  System_Random_o *pSVar2;
+  System_Random_o *pSVar3;
+  char cVar4;
+  undefined4 uVar5;
+  uint uVar6;
+  LPVOID pvVar7;
+  longlong *plVar8;
+  undefined8 *puVar9;
+  undefined8 uVar10;
+  uint uVar11;
+  undefined8 in_R9;
+  undefined4 uVar12;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+
+  uVar11 = 0;
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+  }
+  iVar1 = (MemoryCheck_ThreadSafeRandom_TypeInfo->_2).thread_static_fields_offset;
+  pvVar7 = TlsGetValue(*DAT_1826beb18);
+  if (pvVar7 == (LPVOID)0x0) {
+    GetLastError();
+  }
+  plVar8 = (longlong *)
+           **(longlong **)
+             (*(longlong *)(*(longlong *)((longlong)pvVar7 + 0x10) + 0x60) + (longlong)iVar1 * 8);
+  if (plVar8 == (longlong *)0x0) {
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar2 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    if (pSVar2 == (System_Random_o *)0x0) {
+      uVar10 = thunk_FUN_18011e230(System_ArgumentNullException_TypeInfo);
+      System_ArgumentNullException___ctor(uVar10,STR_obj_271eb88,0);
+    }
+    cVar4 = FUN_18011d4b0(pSVar2,0xffffffff);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    }
+    pSVar3 = MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global;
+    uVar5 = (*(pSVar3->klass->vtable)._5_Next.methodPtr)
+                      (pSVar3,(pSVar3->klass->vtable)._5_Next.method);
+    uVar12 = 0x38;
+    if (cVar4 != '\0') {
+      if (pSVar2 == (System_Random_o *)0x0) {
+        uVar10 = il2cpp_get_exception_argument_null(&DAT_181f5fdf4);
+      }
+      FUN_18011d730(pSVar2);
+    }
+    plVar8 = (longlong *)FUN_18011e230(System_Random_TypeInfo);
+    System_Random___ctor(plVar8,uVar5,0,in_R9,uVar12);
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    puVar9 = (undefined8 *)FUN_18015bb90(MemoryCheck_ThreadSafeRandom_TypeInfo);
+    *puVar9 = plVar8;
+    if (buffer != (System_Char_array *)0x0) {
+      while( true ) {
+        if ((int)buffer->max_length <= (int)uVar11) {
+          return;
+        }
+        uVar6 = uVar6 & 0x800000ff;
+        if ((int)uVar6 < 0) {
+          uVar6 = (uVar6 - 1 | 0xffffff00) + 1;
+        }
+        buffer->m_Items[(int)uVar11] = (uint16_t)uVar6;
+        uVar11 = uVar11 + 1;
+      }
+    }
+  }
+  else {
+    if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    if (buffer != (System_Char_array *)0x0) {
+      while( true ) {
+        if ((int)buffer->max_length <= (int)uVar11) {
+          return;
+        }
+        uVar6 = (**(code **)(*plVar8 + 0x180))(plVar8,*(undefined8 *)(*plVar8 + 0x188));
+        if ((uint)buffer->max_length <= uVar11) break;
+        uVar6 = uVar6 & 0x800000ff;
+        if ((int)uVar6 < 0) {
+          uVar6 = (uVar6 - 1 | 0xffffff00) + 1;
+        }
+        buffer->m_Items[(int)uVar11] = (uint16_t)uVar6;
+        uVar11 = uVar11 + 1;
+      }
+      uVar10 = FUN_180115770();
+    }
+  }
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$Next @ 180861740   [residue 1]
+int32_t MemoryCheck_ThreadSafeRandom__Next(MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(1,0x7fffffff,(MethodInfo *)0x0);
+  return iVar1;
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$Next @ 1808617d0   [residue 1]
+int32_t MemoryCheck_ThreadSafeRandom__Next(int32_t maxExclusive,MethodInfo *method)
+
+{
+  int32_t iVar1;
+
+  if ((((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((MemoryCheck_ThreadSafeRandom_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  iVar1 = MemoryCheck_ThreadSafeRandom__Next(1,maxExclusive,(MethodInfo *)0x0);
+  return iVar1;
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$NextLong @ 180861870   [residue 1]
+int64_t MemoryCheck_ThreadSafeRandom__NextLong
+                  (System_Random_o *random,int64_t minInclusive,int64_t maxExclusive,
+                  MethodInfo *method)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+
+  uVar1 = (*(random->klass->vtable)._6_Next.methodPtr)
+                    (random,minInclusive >> 0x20,maxExclusive >> 0x20,
+                     (random->klass->vtable)._6_Next.method);
+  uVar2 = (*(random->klass->vtable)._6_Next.methodPtr)
+                    (random,minInclusive & 0xffffffff,maxExclusive & 0xffffffff,
+                     (random->klass->vtable)._6_Next.method);
+  return CONCAT44(uVar1,uVar2);
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$NextChars @ 1808618f0   [residue 0]
+void MemoryCheck_ThreadSafeRandom__NextChars
+               (System_Random_o *random,System_Char_array *buffer,MethodInfo *method)
+
+{
+  uint uVar1;
+  undefined8 uVar2;
+  longlong lVar3;
+  uint uVar4;
+
+  uVar4 = 0;
+  if (buffer != (System_Char_array *)0x0) {
+    while( true ) {
+      if ((int)buffer->max_length <= (int)uVar4) {
+        return;
+      }
+      uVar1 = uVar1 & 0x800000ff;
+      if ((int)uVar1 < 0) {
+        uVar1 = (uVar1 - 1 | 0xffffff00) + 1;
+      }
+      lVar3 = (longlong)(int)uVar4;
+      uVar4 = uVar4 + 1;
+      buffer->m_Items[lVar3] = (uint16_t)uVar1;
+    }
+  }
+}
+
+
+// ==== MemoryCheck.ThreadSafeRandom$$.cctor @ 180861980   [residue 4]
+void MemoryCheck_ThreadSafeRandom___cctor(MethodInfo *method)
+
+{
+  System_Random_o *pSVar1;
+  LARGE_INTEGER local_res10 [3];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Random_o *)FUN_18011e230(System_Random_TypeInfo);
+  if (DAT_1826bf410 == 0) {
+    QueryPerformanceFrequency((LARGE_INTEGER *)&DAT_1826bf410);
+  }
+  QueryPerformanceCounter(local_res10);
+  System_Random___ctor(pSVar1,(local_res10[0].QuadPart * 1000) / DAT_1826bf410,0);
+  MemoryCheck_ThreadSafeRandom_TypeInfo->static_fields->Global = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

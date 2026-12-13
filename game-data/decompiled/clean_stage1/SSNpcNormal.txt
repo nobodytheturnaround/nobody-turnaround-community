@@ -1,0 +1,662 @@
+// ==== SSNpcNormal.<NoticeRelease>d__14$$MoveNext @ 18001e1c0   [residue 1]
+void SSNpcNormal_<NoticeRelease>d__14__MoveNext
+               (SSNpcNormal__NoticeRelease_d__14_o *__this,MethodInfo *method)
+
+{
+  FUN_1809427b0(&(__this->fields).__t__builder.fields.m_coreState);
+  return;
+}
+
+
+// ==== SSNpcNormal.<NoticeStop>d__13$$MoveNext @ 18001e1d0   [residue 1]
+void SSNpcNormal_<NoticeStop>d__13__MoveNext
+               (SSNpcNormal__NoticeStop_d__13_o *__this,MethodInfo *method)
+
+{
+  FUN_1809433b0(&(__this->fields).__t__builder.fields.m_coreState);
+  return;
+}
+
+
+// ==== SSNpcNormal$$Init @ 180941760   [residue 10]
+void SSNpcNormal__Init(SSNpcNormal_o *__this,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  SecurityStaffGameManager_o *pSVar2;
+  System_Collections_Generic_List_GameObject__o *pSVar3;
+  System_Collections_Generic_List_SecurityPoolCfg__o *pSVar4;
+  FrameWork_GameManager_o *pFVar5;
+  FrameWork_DataManager_o *pFVar6;
+  FrameWork_CoroutineManager_o *__this_00;
+  intptr_t *piVar7;
+  uint uVar8;
+  code *pcVar9;
+  undefined8 uVar10;
+  UnityEngine_AI_NavMeshAgent_o *pUVar11;
+  UnityEngine_Animator_o *pUVar12;
+  System_Action_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+  if (pSVar2 != (SecurityStaffGameManager_o *)0x0) {
+    pSVar3 = (pSVar2->fields).npclist;
+    uVar10 = (*DAT_1826cda70)(__this);
+    if (pSVar3 != (System_Collections_Generic_List_GameObject__o *)0x0) {
+      System_Collections_Generic_List<lossItemInfo>__Add
+                (pSVar3,uVar10,Method_System_Collections_Generic_List<GameObject>_Add__);
+      (__this->fields).isIder = true;
+      (__this->fields).isFlyers = false;
+      pUVar11 = (UnityEngine_AI_NavMeshAgent_o *)
+                UnityEngine_Component__GetComponent<Renderer>
+                          (__this,Method_UnityEngine_Component_GetComponent<NavMeshAgent>__);
+      (__this->fields).ag = pUVar11;
+      pUVar12 = (UnityEngine_Animator_o *)
+                UnityEngine_Component__GetComponent<Renderer>
+                          (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+      (__this->fields).at = pUVar12;
+      pUVar11 = (__this->fields).ag;
+      if (pUVar11 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+        (*DAT_1826d3810)(pUVar11,0);
+        pUVar11 = (__this->fields).ag;
+        if (pUVar11 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+          (*DAT_1826d3780)(pUVar11,1);
+          pUVar12 = (__this->fields).at;
+          if ((((Tools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+             ((Tools_TypeInfo->_2).cctor_finished == 0)) {
+            FUN_180125050();
+          }
+          Tools__ForceCrossFade(pUVar12,STR_idle01_2711618,0.0,0,DAT_182365eb0,(MethodInfo *)0x0);
+          uVar10 = STR_walk_2736828;
+          pUVar12 = (__this->fields).at;
+          if (pUVar12 != (UnityEngine_Animator_o *)0x0) {
+            (*DAT_1826d1a40)(pUVar12,uVar10,1);
+            pSVar2 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+            if ((pSVar2 != (SecurityStaffGameManager_o *)0x0) &&
+               (pSVar4 = (pSVar2->fields).securityPoolCfgs,
+               pSVar4 != (System_Collections_Generic_List_SecurityPoolCfg__o *)0x0)) {
+              if ((pSVar4->fields)._size < 1) {
+                pFVar5 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                if ((pFVar5 == (FrameWork_GameManager_o *)0x0) ||
+                   (pFVar6 = (pFVar5->fields).m_DataManager,
+                   pFVar6 == (FrameWork_DataManager_o *)0x0)) goto LAB_180941b16;
+                (pSVar2->fields).securityPoolCfgs = (pFVar6->fields).securityPoolCfgs;
+              }
+              pSVar2 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+              if ((pSVar2 != (SecurityStaffGameManager_o *)0x0) &&
+                 (pSVar4 = (pSVar2->fields).securityPoolCfgs,
+                 pSVar4 != (System_Collections_Generic_List_SecurityPoolCfg__o *)0x0)) {
+                iVar1 = (pSVar4->fields)._size;
+                uVar8 = (*DAT_1826cef00)(0,iVar1);
+                (__this->fields).______ = uVar8;
+                pSVar2 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+                if ((pSVar2 != (SecurityStaffGameManager_o *)0x0) &&
+                   (pSVar4 = (pSVar2->fields).securityPoolCfgs,
+                   pSVar4 != (System_Collections_Generic_List_SecurityPoolCfg__o *)0x0)) {
+                  (__this->fields).poolCfg = ((pSVar4->fields)._items)->m_Items[(int)uVar8];
+                  pSVar2 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+                  if ((pSVar2 != (SecurityStaffGameManager_o *)0x0) &&
+                     (pSVar4 = (pSVar2->fields).securityPoolCfgs,
+                     pSVar4 != (System_Collections_Generic_List_SecurityPoolCfg__o *)0x0)) {
+                    System_Collections_Generic_List<SerieData>__RemoveAt
+                              (pSVar4,uVar8,
+                               Method_System_Collections_Generic_List<SecurityPoolCfg>_RemoveAt__);
+                    pFVar5 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                    if (pFVar5 != (FrameWork_GameManager_o *)0x0) {
+                      __this_00 = (pFVar5->fields).m_CoroutineManager;
+                      pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+                      piVar7 = Method_SSNpcNormal_<Init>b__7_0__;
+                      (pCallback->fields).super.super.method_ptr =
+                           *Method_SSNpcNormal_<Init>b__7_0__;
+                      (pCallback->fields).super.super.method = (intptr_t)piVar7;
+                      (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+                      if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+                        FrameWork_CoroutineManager__CallDelay
+                                  (__this_00,DAT_1823663e8,pCallback,(MethodInfo *)0x0);
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180941b16:
+}
+
+
+// ==== SSNpcNormal$$Update @ 180941b90   [residue 14]
+void SSNpcNormal__Update(SSNpcNormal_o *__this,MethodInfo *method)
+
+{
+  SecurityStaffGameManager_o *pSVar1;
+  System_Collections_Generic_List_GameObject__o *pSVar2;
+  undefined8 *puVar3;
+  int iVar4;
+  code *pcVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  float fVar8;
+  undefined8 local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  float local_40;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  lVar6 = (*DAT_1826cdc30)(__this);
+  if (lVar6 != 0) {
+    local_58 = 0;
+    local_50 = 0;
+    (*DAT_1826cade8)(lVar6,&local_58);
+    local_48._0_4_ = (__this->fields).targetpos.fields.x;
+    local_48._4_4_ = (__this->fields).targetpos.fields.y;
+    local_40 = (__this->fields).targetpos.fields.z;
+    if ((((UnityEngine_Vector3_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Vector3_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    local_38 = local_58;
+    local_30 = CONCAT44(local_30._4_4_,local_50);
+    fVar8 = (float)UnityEngine_Vector3__Distance(&local_38,&local_48,0);
+    if (DAT_18236609c < fVar8) {
+      return;
+    }
+    pSVar1 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+    if (pSVar1 != (SecurityStaffGameManager_o *)0x0) {
+      pSVar2 = (pSVar1->fields).npclist;
+      uVar7 = (*DAT_1826cda70)(__this);
+      lVar6 = Method_System_Collections_Generic_List<GameObject>_Remove__;
+      if (pSVar2 != (System_Collections_Generic_List_GameObject__o *)0x0) {
+        puVar3 = *(undefined8 **)
+                  (*(longlong *)
+                    (*(longlong *)
+                      (Method_System_Collections_Generic_List<GameObject>_Remove__ + 0x18) + 0xc0) +
+                  0x110);
+        iVar4 = (*(code *)*puVar3)(pSVar2,uVar7,puVar3);
+        if (-1 < iVar4) {
+          puVar3 = *(undefined8 **)(*(longlong *)(*(longlong *)(lVar6 + 0x18) + 0xc0) + 0x120);
+          (*(code *)*puVar3)(pSVar2,iVar4,puVar3);
+        }
+        uVar7 = (*DAT_1826cda70)(__this);
+        if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        UnityEngine_Object__Destroy(uVar7,0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== SSNpcNormal$$SetDestion @ 180941e50   [residue 1]
+void SSNpcNormal__SetDestion(SSNpcNormal_o *__this,UnityEngine_Vector3_o *pos,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_AI_NavMeshAgent_o *pUVar2;
+  float fVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 local_18;
+  float local_10;
+
+  pUVar2 = (__this->fields).ag;
+  (__this->fields).isIder = false;
+  local_10 = (pos->fields).z;
+  local_18._0_4_ = (pos->fields).x;
+  local_18._4_4_ = (pos->fields).y;
+  (*DAT_1826d3848)(pUVar2,&local_18);
+  fVar3 = (pos->fields).y;
+  fVar1 = (pos->fields).z;
+  (__this->fields).targetpos.fields.x = (pos->fields).x;
+  (__this->fields).targetpos.fields.y = fVar3;
+  (__this->fields).targetpos.fields.z = fVar1;
+  return;
+}
+
+
+// ==== SSNpcNormal$$SetIder @ 180941ef0   [residue 3]
+void SSNpcNormal__SetIder(SSNpcNormal_o *__this,SSMainPlayer_o *player,MethodInfo *method)
+
+{
+  UnityEngine_AI_NavMeshAgent_o *pUVar1;
+  UnityEngine_Animator_o *pUVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((__this->fields).isFlyers != false) {
+    return;
+  }
+  (__this->fields).isIder = true;
+  (__this->fields).isFlyers = true;
+  pUVar1 = (__this->fields).ag;
+  if (pUVar1 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+    (*DAT_1826d3670)(pUVar1,1);
+    pUVar2 = (__this->fields).at;
+    if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+      UnityEngine_Animator__SetBoolString(pUVar2,STR_walk_2736828,0,0);
+      lVar4 = FUN_18011e230(SSNpcNormal_<delayIdle>d__17_TypeInfo);
+      *(undefined4 *)(lVar4 + 0x10) = 0;
+      *(SSNpcNormal_o **)(lVar4 + 0x20) = __this;
+      *(SSMainPlayer_o **)(lVar4 + 0x28) = player;
+      UnityEngine_MonoBehaviour__StartCoroutine(__this,lVar4,0);
+      return;
+    }
+  }
+}
+
+
+// ==== SSNpcNormal$$NoticeStop @ 180942080   [residue 5]
+void SSNpcNormal__NoticeStop(SSNpcNormal_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  SSNpcNormal_o *local_20;
+  undefined8 local_18;
+
+  local_44 = 0;
+  local_18 = 0;
+  local_20 = __this;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_18094213b;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_18094213b:
+  uStack_60 = 0;
+  uStack_58 = 0;
+  uStack_50 = 0;
+  local_68._0_4_ = SUB84(plVar2,0);
+  local_68._4_4_ = (undefined4)((ulonglong)plVar2 >> 0x20);
+  local_40 = (undefined4)local_68;
+  uStack_3c = local_68._4_4_;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  local_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  local_48 = 0xffffffff;
+  local_68 = plVar2;
+  FUN_181c9f5e0(&local_68,&local_48,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<SSNpcNormal_<NoticeStop>d__13>__
+               );
+  return;
+}
+
+
+// ==== SSNpcNormal$$NoticeRelease @ 1809421a0   [residue 5]
+void SSNpcNormal__NoticeRelease(SSNpcNormal_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  SSNpcNormal_o *local_20;
+  undefined8 local_18;
+  undefined8 uStack_10;
+
+  local_44 = 0;
+  local_18 = 0;
+  uStack_10 = 0;
+  local_20 = __this;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_18094225f;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_18094225f:
+  uStack_60 = 0;
+  uStack_58 = 0;
+  uStack_50 = 0;
+  local_68._0_4_ = SUB84(plVar2,0);
+  local_68._4_4_ = (undefined4)((ulonglong)plVar2 >> 0x20);
+  local_40 = (undefined4)local_68;
+  uStack_3c = local_68._4_4_;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  local_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  local_48 = 0xffffffff;
+  local_68 = plVar2;
+  FUN_181c9f4f0(&local_68,&local_48,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<SSNpcNormal_<NoticeRelease>d__14>__
+               );
+  return;
+}
+
+
+// ==== SSNpcNormal$$NPCGoAway @ 1809422c0   [residue 7]
+void SSNpcNormal__NPCGoAway(SSNpcNormal_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_Animator_o *pUVar2;
+  SSMainPlayer_o *pSVar3;
+  SSPlayerController_o *pSVar4;
+  DG_Tweening_Tween_o *pDVar5;
+  UnityEngine_AI_NavMeshAgent_o *pUVar6;
+  code *pcVar7;
+  undefined8 uVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isIder = false;
+  uVar8 = STR_walk_2736828;
+  pUVar2 = (__this->fields).at;
+  if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826d1a40)(pUVar2,uVar8,1);
+    pSVar3 = (__this->fields).player;
+    if ((pSVar3 != (SSMainPlayer_o *)0x0) &&
+       (pSVar4 = (pSVar3->fields).controller, pSVar4 != (SSPlayerController_o *)0x0)) {
+      (pSVar4->fields).isUpdate = true;
+      pDVar5 = (pSVar4->fields).tween;
+      if ((pDVar5 != (DG_Tweening_Tween_o *)0x0) &&
+         ((pDVar5->fields)._active_k__BackingField != false)) {
+        DG_Tweening_TweenExtensions__Kill(pDVar5,0,0);
+      }
+      pUVar6 = (__this->fields).ag;
+      if (pUVar6 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+        (*DAT_1826d3670)(pUVar6,0);
+        pUVar6 = (__this->fields).ag;
+        if (pUVar6 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+          (*DAT_1826d39a0)(pUVar6);
+          pUVar6 = (__this->fields).ag;
+          if (pUVar6 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+            (*DAT_1826cdea0)(pUVar6,0);
+            pUVar6 = (__this->fields).ag;
+            if (pUVar6 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+              (*DAT_1826cdea0)(pUVar6,1);
+              uVar8._0_4_ = (__this->fields).inittargetpos.fields.x;
+              uVar8._4_4_ = (__this->fields).inittargetpos.fields.y;
+              fVar1 = (__this->fields).inittargetpos.fields.z;
+              (__this->fields).isIder = false;
+              pUVar6 = (__this->fields).ag;
+              if (pUVar6 != (UnityEngine_AI_NavMeshAgent_o *)0x0) {
+                local_20 = CONCAT44(local_20._4_4_,fVar1);
+                local_28 = uVar8;
+                (*DAT_1826d3848)(pUVar6,&local_28);
+                (__this->fields).targetpos.fields.x = (float)(undefined4)uVar8;
+                (__this->fields).targetpos.fields.y = (float)uVar8._4_4_;
+                (__this->fields).targetpos.fields.z = fVar1;
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== SSNpcNormal$$delayIdle @ 1809425a0   [residue 2]
+System_Collections_IEnumerator_o *
+SSNpcNormal__delayIdle(SSNpcNormal_o *__this,SSMainPlayer_o *_player,MethodInfo *method)
+
+{
+  System_Collections_IEnumerator_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_IEnumerator_o *)FUN_18011e230(SSNpcNormal_<delayIdle>d__17_TypeInfo);
+  *(undefined4 *)&pSVar1[1].klass = 0;
+  pSVar1[2].klass = (System_Collections_IEnumerator_c *)__this;
+  pSVar1[2].monitor = _player;
+  return pSVar1;
+}
+
+
+// ==== SSNpcNormal$$<Init>b__7_0 @ 180942640   [residue 3]
+void SSNpcNormal__<Init>b__7_0(SSNpcNormal_o *__this,MethodInfo *method)
+
+{
+  SecurityStaffGameManager_o *pSVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_UIManager_o *__this_00;
+  SecurityPoolCfg_o *pSVar3;
+  char cVar4;
+  SecurityStaffUIPanel_o *__this_01;
+  code *pcVar5;
+  UnityEngine_Transform_o *world;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar4 = UnityEngine_Object__op_Equality(pSVar1,0,0);
+  if (cVar4 != '\0') {
+    return;
+  }
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar2->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    __this_01 = (SecurityStaffUIPanel_o *)
+                FrameWork_UIManager__GetPanel<TransitionPanel>
+                          (__this_00,0x47,
+                           Method_FrameWork_UIManager_GetPanel<SecurityStaffUIPanel>__);
+    world = (UnityEngine_Transform_o *)(*DAT_1826cdc30)(__this);
+    pSVar3 = (__this->fields).poolCfg;
+    if ((pSVar3 != (SecurityPoolCfg_o *)0x0) && (__this_01 != (SecurityStaffUIPanel_o *)0x0)) {
+      SecurityStaffUIPanel__OpenNPCContent
+                (__this_01,world,(pSVar3->fields).TextShow,DAT_182366380,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== SSNpcNormal.<delayIdle>d__17$$MoveNext @ 180943e70   [residue 32]
+bool SSNpcNormal_<delayIdle>d__17__MoveNext
+               (SSNpcNormal__delayIdle_d__17_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  SSNpcNormal_o *pSVar2;
+  SecurityStaffGameManager_o *pSVar3;
+  SSMainPlayer_o *pSVar4;
+  FrameWork_GameManager_o *pFVar5;
+  FrameWork_UIManager_o *__this_00;
+  float fVar6;
+  bool bVar7;
+  undefined8 uVar8;
+  longlong lVar9;
+  code *pcVar10;
+  SecurityStaffUIPanel_o *__this_01;
+  UnityEngine_Vector3_Fields local_68;
+  undefined8 local_58;
+  undefined4 local_50;
+  UnityEngine_Vector3_Fields local_48;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+
+  iVar1 = (__this->fields).__1__state;
+  pSVar2 = (__this->fields).__4__this;
+  if (iVar1 == 0) {
+    (__this->fields).__1__state = -1;
+    if (pSVar2 == (SSNpcNormal_o *)0x0) goto LAB_1809443ed;
+    (pSVar2->fields).player = (__this->fields)._player;
+    (__this->fields).__2__current = (Il2CppObject *)0x0;
+    (__this->fields).__1__state = 1;
+    bVar7 = true;
+  }
+  else {
+    if (iVar1 == 1) {
+      (__this->fields).__1__state = -1;
+      pSVar3 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+      if (pSVar3 == (SecurityStaffGameManager_o *)0x0) goto LAB_1809443ed;
+      if ((pSVar3->fields).isGameOver == false) {
+        if ((pSVar2 == (SSNpcNormal_o *)0x0) ||
+           (pSVar4 = (pSVar2->fields).player, pSVar4 == (SSMainPlayer_o *)0x0)) {
+LAB_1809443ed:
+        }
+        uVar8 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar4,0);
+        lVar9 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar2,0);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_68.x = 0.0;
+        local_68.y = 0.0;
+        local_68.z = 0.0;
+        (*DAT_1826cade8)(lVar9,&local_68);
+        pSVar4 = (pSVar2->fields).player;
+        if (pSVar4 == (SSMainPlayer_o *)0x0) goto LAB_1809443ed;
+        lVar9 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar4,0);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_58 = 0;
+        local_50 = 0;
+        (*DAT_1826cade8)(lVar9,&local_58);
+        lVar9 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar2,0);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_48.x = 0.0;
+        local_48.y = 0.0;
+        local_48.z = 0.0;
+        (*DAT_1826cade8)(lVar9,&local_48);
+        local_38 = 0;
+        uStack_30 = 0;
+        fVar6 = local_68.x;
+        local_68.y = local_58._4_4_;
+        local_68.x = fVar6;
+        local_68.z = local_48.z;
+        lVar9 = DG_Tweening_ShortcutExtensions__DOLookAt
+                          (uVar8,&local_68,DAT_182365d78,0,&local_38,0);
+        if ((lVar9 != 0) && (*(char *)(lVar9 + 0xe8) != '\0')) {
+          *(undefined4 *)(lVar9 + 0xb4) = 1;
+          *(undefined8 *)(lVar9 + 0xb8) = 0;
+        }
+        uVar8 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar2,0);
+        pSVar4 = (pSVar2->fields).player;
+        if (pSVar4 == (SSMainPlayer_o *)0x0) goto LAB_1809443ed;
+        lVar9 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar4,0);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_48.x = 0.0;
+        local_48.y = 0.0;
+        local_48.z = 0.0;
+        (*DAT_1826cade8)(lVar9,&local_48);
+        lVar9 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar2,0);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_58 = 0;
+        local_50 = 0;
+        (*DAT_1826cade8)(lVar9,&local_58);
+        pSVar4 = (pSVar2->fields).player;
+        if (pSVar4 == (SSMainPlayer_o *)0x0) goto LAB_1809443ed;
+        lVar9 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(pSVar4,0);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_68.x = 0.0;
+        local_68.y = 0.0;
+        local_68.z = 0.0;
+        (*DAT_1826cade8)(lVar9,&local_68);
+        local_38 = 0;
+        uStack_30 = 0;
+        fVar6 = local_48.x;
+        local_48.y = local_58._4_4_;
+        local_48.x = fVar6;
+        local_48.z = local_68.z;
+        lVar9 = DG_Tweening_ShortcutExtensions__DOLookAt
+                          (uVar8,&local_48,DAT_182365d78,0,&local_38,0);
+        if ((lVar9 != 0) && (*(char *)(lVar9 + 0xe8) != '\0')) {
+          *(undefined4 *)(lVar9 + 0xb4) = 1;
+          *(undefined8 *)(lVar9 + 0xb8) = 0;
+        }
+        pSVar3 = SecurityStaffGameManager_TypeInfo->static_fields->Instance;
+        if (pSVar3 == (SecurityStaffGameManager_o *)0x0) goto LAB_1809443ed;
+        (pSVar3->fields).istryf = true;
+        (pSVar3->fields).tryftarttime = 0.0;
+        (pSVar3->fields).curSFNPC = pSVar2;
+        pFVar5 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if ((pFVar5 == (FrameWork_GameManager_o *)0x0) ||
+           (__this_00 = (pFVar5->fields).m_UIManager, __this_00 == (FrameWork_UIManager_o *)0x0))
+        goto LAB_1809443ed;
+        __this_01 = (SecurityStaffUIPanel_o *)
+                    FrameWork_UIManager__GetPanel<TransitionPanel>
+                              (__this_00,0x47,
+                               Method_FrameWork_UIManager_GetPanel<SecurityStaffUIPanel>__);
+        pSVar4 = (pSVar3->fields).mainplayer;
+        if (pSVar4 == (SSMainPlayer_o *)0x0) goto LAB_1809443ed;
+        lVar9 = (*DAT_1826cdc30)(pSVar4);
+        if (lVar9 == 0) goto LAB_1809443ed;
+        local_68.x = 0.0;
+        local_68.y = 0.0;
+        local_68.z = 0.0;
+        (*DAT_1826cade8)(lVar9,&local_68);
+        if (__this_01 == (SecurityStaffUIPanel_o *)0x0) goto LAB_1809443ed;
+        local_48.x = local_68.x;
+        local_48.y = local_68.y;
+        local_48.z = local_68.z;
+        SecurityStaffUIPanel__NoticeGuideTxt
+                  (__this_01,(UnityEngine_Vector3_o *)&local_48,(MethodInfo *)0x0);
+      }
+    }
+    bVar7 = false;
+  }
+  return bVar7;
+}
+
+
+// ==== SSNpcNormal.<delayIdle>d__17$$System.Collections.IEnumerator.Reset @ 1809444a0   [residue 0]
+void SSNpcNormal_<delayIdle>d__17__System_Collections_IEnumerator_Reset
+               (SSNpcNormal__delayIdle_d__17_o *__this,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+
+  uVar1 = thunk_FUN_18011e230(System_NotSupportedException_TypeInfo);
+  System_NotSupportedException___ctor(uVar1,0);
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826cdc30": "UnityEngine.Component::get_transform()", "1826d3670": "UnityEngine.AI.NavMeshAgent::set_isStopped(System.Boolean)", "1826d39a0": "UnityEngine.AI.NavMeshAgent::ResetPath()", "1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)"}

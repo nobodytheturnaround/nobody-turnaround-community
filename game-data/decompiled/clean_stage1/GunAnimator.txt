@@ -1,0 +1,63 @@
+// ==== GunAnimator$$CameraAnimatorEnd @ 1807b32e0   [residue 2]
+void GunAnimator__CameraAnimatorEnd(GunAnimator_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  RZGunGameManager_o *pRVar2;
+  GunControl_o *pGVar3;
+  RZGunMainCamera_o *pRVar4;
+  RZGunUIPanel_o *pRVar5;
+  code *pcVar6;
+  undefined8 uVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).animator;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    (*DAT_1826cdea0)(pUVar1,0);
+    pRVar2 = RZGunGameManager_TypeInfo->static_fields->SP;
+    if ((pRVar2 != (RZGunGameManager_o *)0x0) &&
+       (pGVar3 = (pRVar2->fields).GunCtrl, pGVar3 != (GunControl_o *)0x0)) {
+      (pGVar3->fields).isUpdate = true;
+      pRVar4 = (pRVar2->fields).rzgCamera;
+      if (pRVar4 != (RZGunMainCamera_o *)0x0) {
+        (pRVar4->fields).isUpdate = true;
+        pUVar1 = (pRVar4->fields).anima;
+        if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+          (*DAT_1826cdea0)(pUVar1,0);
+          pRVar5 = (pRVar2->fields).UIPanel;
+          if (pRVar5 != (RZGunUIPanel_o *)0x0) {
+            (pRVar5->fields).isFollow = true;
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== GunAnimator$$UIChangeScoreAnimatorEnd @ 1807b3450   [residue 2]
+void GunAnimator__UIChangeScoreAnimatorEnd(GunAnimator_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).animator;
+  uVar3 = (*DAT_1826cda70)(pUVar1);
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Object__Destroy(uVar3,0);
+  return;
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826cda70": "UnityEngine.Component::get_gameObject()"}

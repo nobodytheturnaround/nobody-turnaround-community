@@ -1,0 +1,24 @@
+// ==== ButtonMusicToggle$$Start @ 180875fb0   [residue 0]
+void ButtonMusicToggle__Start(ButtonMusicToggle_o *__this,MethodInfo *method)
+
+{
+  MyButton__Start((MyButton_o *)__this,(MethodInfo *)0x0);
+  TButton__set_IsOn((TButton_o *)__this,true,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ButtonMusicToggle$$OnButtonClick @ 180876050   [residue 0]
+void ButtonMusicToggle__OnButtonClick(ButtonMusicToggle_o *__this,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  TButton__set_IsOn((TButton_o *)__this,(__this->fields).super.isOn == false,(MethodInfo *)0x0);
+  Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

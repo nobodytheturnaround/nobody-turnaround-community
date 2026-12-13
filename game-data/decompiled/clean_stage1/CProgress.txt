@@ -1,0 +1,171 @@
+// ==== CProgress$$set_Current @ 180aea4f0   [residue 0]
+void CProgress__set_Current(CProgress_o *__this,float value,MethodInfo *method)
+
+{
+  (__this->fields).current = value;
+  CProgress__UpdateUI(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== CProgress$$Start @ 180aea500   [residue 2]
+void CProgress__Start(CProgress_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_RectTransform_o *pUVar1;
+  code *pcVar2;
+  System_Boolean_array *pSVar3;
+  undefined8 uVar4;
+  undefined8 local_res8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_RectTransform_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  (__this->fields).rectransform = pUVar1;
+  if (pUVar1 != (UnityEngine_RectTransform_o *)0x0) {
+    local_res8 = 0;
+    (*DAT_1826ceea8)(pUVar1,&local_res8);
+    (__this->fields).maxWidth = (float)local_res8;
+    if ((__this->fields).targetsPercent != (System_Single_array *)0x0) {
+      pSVar3 = (System_Boolean_array *)FUN_18010dcc0(bool___TypeInfo);
+      (__this->fields).reachTargets = pSVar3;
+      (__this->fields).current = 0.0;
+      CProgress__UpdateUI(__this,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== CProgress$$UpdateUI @ 180aea620   [residue 5]
+void CProgress__UpdateUI(CProgress_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_RectTransform_o *pUVar2;
+  System_Boolean_array *pSVar3;
+  undefined4 extraout_var;
+  code *pcVar4;
+  undefined8 uVar5;
+  System_Single_array *pSVar6;
+  uint target;
+  float fVar7;
+  undefined8 local_res8;
+
+  target = 0;
+  fVar1 = (__this->fields).maxProgress;
+  if (fVar1 == 0.0) {
+    return;
+  }
+  fVar7 = (__this->fields).current;
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  fVar7 = fVar7 / fVar1;
+  if (fVar7 < 0.0) {
+    fVar7 = 0.0;
+  }
+  else if (DAT_182365f50 < fVar7) {
+    fVar7 = DAT_182365f50;
+  }
+  pUVar2 = (__this->fields).rectransform;
+  fVar1 = (__this->fields).maxWidth;
+  if (pUVar2 != (UnityEngine_RectTransform_o *)0x0) {
+    UnityEngine_RectTransform__get_sizeDelta(pUVar2,0);
+    local_res8 = CONCAT44(extraout_var,fVar7 * fVar1);
+    (*DAT_1826cefc0)(pUVar2,&local_res8);
+    pSVar6 = (__this->fields).targetsPercent;
+    if (pSVar6 != (System_Single_array *)0x0) {
+      do {
+        if ((int)pSVar6->max_length <= (int)target) {
+          return;
+        }
+        pSVar3 = (__this->fields).reachTargets;
+        if (pSVar3->m_Items[(int)target] == false) {
+          if (pSVar6->m_Items[(int)target] <= fVar7) {
+            CProgress__OnReachTarget(__this,target,(MethodInfo *)0x0);
+            pSVar3 = (__this->fields).reachTargets;
+            pSVar3->m_Items[(int)target] = true;
+          }
+        }
+        target = target + 1;
+        pSVar6 = (__this->fields).targetsPercent;
+      } while (pSVar6 != (System_Single_array *)0x0);
+    }
+  }
+}
+
+
+// ==== CProgress$$OnReachTarget @ 180aea850   [residue 1]
+void CProgress__OnReachTarget(CProgress_o *__this,int32_t target,MethodInfo *method)
+
+{
+  uint uVar1;
+  UnityEngine_GameObject_array *pUVar2;
+  UnityEngine_GameObject_o *pUVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+
+  pUVar2 = (__this->fields).stars;
+  if (pUVar2 != (UnityEngine_GameObject_array *)0x0) {
+    uVar1 = (uint)pUVar2->max_length;
+    if ((int)uVar1 <= target) {
+      return;
+    }
+    pUVar3 = pUVar2->m_Items[target];
+    if (pUVar3 != (UnityEngine_GameObject_o *)0x0) {
+      (*DAT_1826ccce0)(pUVar3,1);
+      return;
+    }
+  }
+}
+
+
+// ==== CProgress$$GetReachedTarget @ 180aea8e0   [residue 1]
+int32_t CProgress__GetReachedTarget(CProgress_o *__this,MethodInfo *method)
+
+{
+  uint uVar1;
+  System_Boolean_array *pSVar2;
+  int iVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  uint uVar6;
+  int iVar7;
+
+  pSVar2 = (__this->fields).reachTargets;
+  uVar6 = 0;
+  uVar1 = (uint)pSVar2->max_length;
+  iVar3 = 0;
+  while( true ) {
+    iVar7 = iVar3;
+    if ((int)uVar1 <= (int)uVar6) {
+      return iVar7;
+    }
+    if (uVar1 <= uVar6) break;
+    lVar4 = (longlong)(int)uVar6;
+    uVar6 = uVar6 + 1;
+    iVar3 = iVar7 + 1;
+    if (pSVar2->m_Items[lVar4] == false) {
+      iVar3 = iVar7;
+    }
+  }
+  uVar5 = FUN_180115770();
+}
+
+
+// ==== CProgress$$.ctor @ 180aea950   [residue 0]
+void CProgress___ctor(CProgress_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).maxProgress = 1000.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

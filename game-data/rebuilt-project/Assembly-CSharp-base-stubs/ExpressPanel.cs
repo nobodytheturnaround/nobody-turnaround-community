@@ -1,0 +1,110 @@
+using System;
+using System.Collections.Generic;
+using FrameWork;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+public class ExpressPanel : BasePanel
+{
+	public class StateItemInfo
+	{
+		public GameObject go;
+
+		public Text numTxt;
+
+		public OrderInfo info;
+
+		public InputField field;
+
+		public Button leftBtn;
+
+		public Button rightBtn;
+
+		public Button maxBtn;
+
+		public int curNum;
+
+		public StateItemInfo()
+		{
+		}
+	}
+
+
+
+
+
+	public Transform contentParent;
+
+	public Text ChoiceTitle;
+
+	public Text ChoiceDetail;
+
+	public Button CloseBtn;
+
+	public Text LoadTxt;
+
+	public Image LoadImage;
+
+	public List<BagPanel.ItemBgInfo> itemBgInfos;
+
+	public GameObject itemObj;
+
+	public Transform stationScrollContent;
+
+	public Button leftBtn;
+
+	public Button takegoodBtn;
+
+	public GameObject WarningObj;
+
+	public Image estimateSlider;
+
+	private float estimateWeight;
+
+	private List<StateItemInfo> stateItemInfoList;
+
+	private void UpdateBagItem()
+	{
+	}
+
+	protected override void OnWillShowPanel()
+	{
+	}
+
+	public void UpdateStationData()
+	{
+	}
+
+	public override void OnInit()
+	{
+	}
+
+	private void EstimatedWeight()
+	{
+	}
+
+	public override void HidePanel()
+	{
+	}
+
+	private void SetToggleValue(BagPanel.ItemBgInfo info)
+	{
+	}
+
+	public override void ShowPanel(params object[] objs)
+	{
+	}
+
+	public void UpdateCameraFieldOfView(int endValue)
+	{
+	}
+
+	public ExpressPanel()
+	{
+	}
+
+	private void _003COnInit_003Eb__19_2()
+	{
+	}
+}

@@ -1,0 +1,92 @@
+// ==== MallClose$$HidePanel @ 180852660   [residue 0]
+void MallClose__HidePanel(MallClose_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,0x8e,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== MallClose$$ShowPanel @ 180852710   [residue 4]
+void MallClose__ShowPanel(MallClose_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_CoroutineManager_o *__this_00;
+  Il2CppObject *pIVar2;
+  intptr_t *piVar3;
+  System_Action_o *pCallback;
+
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_CoroutineManager;
+    if ((((MallClose_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((MallClose_<>c_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pCallback = MallClose_<>c_TypeInfo->static_fields->__9__2_0;
+    if (pCallback == (System_Action_o *)0x0) {
+      if ((((MallClose_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((MallClose_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      pIVar2 = (Il2CppObject *)MallClose_<>c_TypeInfo->static_fields->__9;
+      pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+      piVar3 = Method_MallClose_<>c_<ShowPanel>b__2_0__;
+      (pCallback->fields).super.super.method_ptr = *Method_MallClose_<>c_<ShowPanel>b__2_0__;
+      (pCallback->fields).super.super.method = (intptr_t)piVar3;
+      (pCallback->fields).super.super.m_target = pIVar2;
+      MallClose_<>c_TypeInfo->static_fields->__9__2_0 = pCallback;
+    }
+    if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+      FrameWork_CoroutineManager__CallDelay(__this_00,DAT_182366168,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== MallClose.<>c$$.cctor @ 180852870   [residue 1]
+void MallClose_<>c___cctor(MethodInfo *method)
+
+{
+  MallClose___c_o *pMVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pMVar1 = (MallClose___c_o *)FUN_18011e230(MallClose_<>c_TypeInfo);
+  MallClose_<>c_TypeInfo->static_fields->__9 = pMVar1;
+  return;
+}
+
+
+// ==== MallClose.<>c$$<ShowPanel>b__2_0 @ 1808528f0   [residue 0]
+void MallClose_<>c__<ShowPanel>b__2_0(MallClose___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  System_Object_array *objs;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_UIManager;
+    objs = (System_Object_array *)
+           Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                     (Method_System_Array_Empty<object>__);
+    if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+      FrameWork_UIManager__ShowPanel(__this_00,0x8d,false,objs,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

@@ -1,0 +1,247 @@
+﻿using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using FrameWork;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+public class RZGunUIPanel : BasePanel
+{
+
+
+	public Button NextBtn;
+
+	public Image TipImg;
+
+	public Text TipWord;
+
+	public Text CtDownText;
+
+	public Image CtDownImg;
+
+	public Text ScoreText;
+
+	public Transform TEXT;
+
+	public Transform CROSSHAIR;
+
+	public Transform BULLET;
+
+	public Transform SCORE;
+
+	public GameObject score;
+
+	public Text moodText;
+
+	public string level1Text;
+
+	public string level2Text;
+
+	public string level3Text;
+
+	public Color AddScore;
+
+	public Color SubScore;
+
+	public Color StartColor;
+
+	public Color EndColor;
+
+	public Color Bule;
+
+	public Color Red;
+
+	public Color Yellow;
+
+	public Color Orange;
+
+	public Color Green;
+
+	public Color Pink;
+
+	public Sprite BulletLight;
+
+	public Sprite BulletDark;
+
+	internal List<Image> bullets;
+
+	internal bool isFollow;
+
+	internal bool isUpdate;
+
+	internal Transform CROSSHAIRTrans;
+
+	internal Camera UICamera;
+
+	internal Transform canvas;
+
+	internal int overTime;
+
+	internal bool isChangeColor;
+
+	internal bool isShowAnimator;
+
+	public AudioClip SettlementAudio;
+
+	public Transform settlement;
+
+	public Button settlementBtn;
+
+	public Text settlementScore;
+
+	public Text settlementHitScore;
+
+	public Text settlementMiss;
+
+	public Text settlementMisplayScore;
+
+	public Text settlementTitle;
+
+	public override void OnInit()
+	{
+	}
+
+	protected override void OnWillShowPanel()
+	{
+	}
+
+	public override void ShowPanel(params object[] objs)
+	{
+	}
+
+	public override void HidePanel()
+	{
+		// AUTOGEN RZGunUIPanel.HidePanel
+		FrameWork.UIManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		this.HidePanel();
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.UnloadPanel((PanelName)0x26);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void Update()
+	{
+	}
+
+	internal void Loading()
+	{
+	}
+
+	internal void ChangeColour(Image img, Text text)
+	{
+	}
+
+	internal void ShowNumberAnimator(GameObject obj)
+	{
+	}
+
+	internal void HideNumberAnimator(GameObject obj)
+	{
+	}
+
+	public void SetFollowTransform(Transform trans)
+	{
+	}
+
+	internal void ResetContentSizeFitter()
+	{
+	}
+
+	public void SetTipSZWord(BalloonColor color)
+	{
+	}
+
+	public void SetTipWord(BalloonColor color)
+	{
+	}
+
+	public void ReleaseSmallGame()
+	{
+		// AUTOGEN RZGunUIPanel.ReleaseSmallGame
+		RZGunGameManager __this_00 = default;
+		__this_00 = RZGunGameManager.SP;
+		__this_00.ReleaseSmallGame();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void FollowToCrosshairTrans()
+	{
+	}
+
+	public void OnStop()
+	{
+	}
+
+	public void OnContinue()
+	{
+		// AUTOGEN RZGunUIPanel.OnContinue
+		this.isFollow = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void InitBullet()
+	{
+	}
+
+	public void HideBullet(int cnt)
+	{
+	}
+
+	public void ShowScore(int number)
+	{
+	}
+
+	public void ShowBtn(UnityAction action)
+	{
+	}
+
+	internal void obf9_1(bool isShow)
+	{
+	}
+
+	internal void HideBtn()
+	{
+		// AUTOGEN RZGunUIPanel.HideBtn
+		GameObject lVar3 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.NextBtn;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void ShowSettlementPanel(UnityAction action, int number, int qinxu)
+	{
+	}
+
+	internal void HideSettlementUI()
+	{
+		// AUTOGEN RZGunUIPanel.HideSettlementUI
+		GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.settlement;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public RZGunUIPanel()
+	{
+	}
+}

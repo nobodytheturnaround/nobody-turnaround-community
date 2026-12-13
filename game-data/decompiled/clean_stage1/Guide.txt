@@ -1,0 +1,101 @@
+// ==== Guide$$Show @ 1807b2bb0   [residue 2]
+void Guide__Show(Guide_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar2 = (__this->fields).content;
+  (*DAT_1826ccce0)(pUVar2,1);
+  fVar1 = (__this->fields).autoHideAfterTime;
+  if (fVar1 != DAT_182366964) {
+    UnityEngine_MonoBehaviour__InvokeDelayed(__this,STR_Done_27206d0,fVar1,0,0);
+  }
+  return;
+}
+
+
+// ==== Guide$$Done @ 1807b2cb0   [residue 3]
+void Guide__Done(Guide_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  longlong *plVar3;
+  undefined8 uVar4;
+  int32_t local_res8 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).content;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(pUVar1);
+    local_res8[0] = (__this->fields).type;
+    plVar3 = (longlong *)FUN_18011de60(Guide_Type_TypeInfo,local_res8);
+    if (plVar3 != (longlong *)0x0) {
+      uVar4 = (**(code **)(*plVar3 + 0x160))(plVar3,*(undefined8 *)(*plVar3 + 0x168));
+      System_String__Concat(STR_is_guide__2720a28,uVar4,STR__done_27200f0,0);
+      return;
+    }
+  }
+}
+
+
+// ==== Guide$$SetDone @ 1807b2dd0   [residue 2]
+void Guide__SetDone(int32_t type,bool isDone,MethodInfo *method)
+
+{
+  longlong *plVar1;
+  undefined8 uVar2;
+  int32_t local_res8 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = type;
+  plVar1 = (longlong *)FUN_18011de60(Guide_Type_TypeInfo,local_res8);
+  uVar2 = (**(code **)(*plVar1 + 0x160))(plVar1,*(undefined8 *)(*plVar1 + 0x168));
+  System_String__Concat(STR_is_guide__2720a28,uVar2,STR__done_27200f0,0);
+  return;
+}
+
+
+// ==== Guide$$IsDone @ 1807b2e80   [residue 2]
+bool Guide__IsDone(int32_t type,MethodInfo *method)
+
+{
+  bool bVar1;
+  longlong *plVar2;
+  undefined8 uVar3;
+  System_String_o *key;
+  int32_t local_res8 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = type;
+  plVar2 = (longlong *)FUN_18011de60(Guide_Type_TypeInfo,local_res8);
+  uVar3 = (**(code **)(*plVar2 + 0x160))(plVar2,*(undefined8 *)(*plVar2 + 0x168));
+  key = (System_String_o *)System_String__Concat(STR_is_guide__2720a28,uVar3,STR__done_27200f0,0);
+  bVar1 = CPlayerPrefs__GetBool(key,false,(MethodInfo *)0x0);
+  return bVar1;
+}
+
+
+// ==== Guide$$.ctor @ 1807b2f40   [residue 0]
+void Guide___ctor(Guide_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).autoHideAfterTime = -1.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

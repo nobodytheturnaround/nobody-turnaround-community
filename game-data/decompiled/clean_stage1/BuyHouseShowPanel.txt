@@ -1,0 +1,102 @@
+// ==== BuyHouseShowPanel$$OnInit @ 180ad1d00   [residue 3]
+void BuyHouseShowPanel__OnInit(BuyHouseShowPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  Il2CppObject *pIVar3;
+  intptr_t *piVar4;
+  UnityEngine_Events_UnityAction_o *pUVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  FrameWork_BasePanel__OnInit((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pUVar1 = (__this->fields).closeBtn;
+  if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+     (pUVar2 = (pUVar1->fields).m_OnClick,
+     pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+    pUVar1 = (__this->fields).closeBtn;
+    if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+      pUVar2 = (pUVar1->fields).m_OnClick;
+      if ((((BuyHouseShowPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((BuyHouseShowPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      pUVar5 = BuyHouseShowPanel_<>c_TypeInfo->static_fields->__9__1_0;
+      if (pUVar5 == (UnityEngine_Events_UnityAction_o *)0x0) {
+        if ((((BuyHouseShowPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((BuyHouseShowPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar3 = (Il2CppObject *)BuyHouseShowPanel_<>c_TypeInfo->static_fields->__9;
+        pUVar5 = (UnityEngine_Events_UnityAction_o *)
+                 FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        piVar4 = Method_BuyHouseShowPanel_<>c_<OnInit>b__1_0__;
+        (pUVar5->fields).super.super.method_ptr = *Method_BuyHouseShowPanel_<>c_<OnInit>b__1_0__;
+        (pUVar5->fields).super.super.method = (intptr_t)piVar4;
+        (pUVar5->fields).super.super.m_target = pIVar3;
+        BuyHouseShowPanel_<>c_TypeInfo->static_fields->__9__1_0 = pUVar5;
+      }
+      if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__AddListener(pUVar2,pUVar5,0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== BuyHouseShowPanel$$HidePanel @ 180ad1e60   [residue 0]
+void BuyHouseShowPanel__HidePanel(BuyHouseShowPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,199,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== BuyHouseShowPanel.<>c$$.cctor @ 180ad1f10   [residue 1]
+void BuyHouseShowPanel_<>c___cctor(MethodInfo *method)
+
+{
+  BuyHouseShowPanel___c_o *pBVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pBVar1 = (BuyHouseShowPanel___c_o *)FUN_18011e230(BuyHouseShowPanel_<>c_TypeInfo);
+  BuyHouseShowPanel_<>c_TypeInfo->static_fields->__9 = pBVar1;
+  return;
+}
+
+
+// ==== BuyHouseShowPanel.<>c$$<OnInit>b__1_0 @ 180ad1f90   [residue 0]
+void BuyHouseShowPanel_<>c__<OnInit>b__1_0(BuyHouseShowPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  FrameWork_UIManager_o *__this_01;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_AudioManager, __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+    FrameWork_AudioManager__PlaySound(__this_00,STR_UI_Click_27109f0,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+       (__this_01 = (pFVar1->fields).m_UIManager, __this_01 != (FrameWork_UIManager_o *)0x0)) {
+      FrameWork_UIManager__ExitPanel(__this_01,199,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

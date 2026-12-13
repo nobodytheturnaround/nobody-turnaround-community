@@ -1,0 +1,252 @@
+// ==== CCamera$$GetWidth @ 1803974c0   [residue 0]
+float CCamera__GetWidth(CCamera_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).width;
+}
+
+
+// ==== CCamera$$Awake @ 180ae8d90   [residue 2]
+void CCamera__Awake(CCamera_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Camera_o *pUVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+
+  pUVar1 = (UnityEngine_Camera_o *)UnityEngine_Component__GetComponent<Renderer>(__this);
+  (__this->fields).cam = pUVar1;
+  fVar6 = (__this->fields).minWidth;
+  fVar5 = (__this->fields).maxWidth;
+  (__this->fields).matchWidth = fVar6 == fVar5;
+  fVar7 = (__this->fields).minHeight;
+  if ((__this->fields).landscape == false) {
+    fVar2 = fVar6;
+    fVar3 = fVar5;
+    if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+      fVar2 = (__this->fields).minWidth;
+      fVar3 = (__this->fields).maxWidth;
+    }
+    if (fVar6 <= fVar5) {
+      fVar6 = fVar5;
+    }
+    (__this->fields).minAspect = fVar7 / fVar6;
+    if (fVar3 <= fVar2) {
+      fVar2 = fVar3;
+    }
+    fVar5 = (__this->fields).maxHeight;
+  }
+  else {
+    fVar3 = (__this->fields).maxHeight;
+    fVar2 = fVar7;
+    fVar4 = fVar3;
+    if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+      fVar5 = (__this->fields).maxWidth;
+      fVar2 = (__this->fields).minHeight;
+      fVar4 = (__this->fields).maxHeight;
+    }
+    if (fVar3 <= fVar7) {
+      fVar7 = fVar3;
+    }
+    (__this->fields).minAspect = fVar6 / fVar7;
+    if (fVar2 <= fVar4) {
+      fVar2 = fVar4;
+    }
+  }
+  (__this->fields).maxAspect = fVar5 / fVar2;
+  CCamera__UpdateCamera(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== CCamera$$Update @ 180ae8f10   [residue 2]
+void CCamera__Update(CCamera_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  int iVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  iVar1 = (__this->fields).screenWidth;
+  iVar2 = (*DAT_1826cb768)();
+  if (iVar1 == iVar2) {
+    iVar1 = (__this->fields).screenHeight;
+    iVar2 = (*DAT_1826ca920)();
+    if (iVar1 == iVar2) {
+      return;
+    }
+  }
+  CCamera__UpdateCamera(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== CCamera$$UpdateCamera @ 180ae8fc0   [residue 8]
+void CCamera__UpdateCamera(CCamera_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_Camera_o *pUVar2;
+  FrameWork_TimerCallback_o *__this_00;
+  int32_t iVar3;
+  int iVar4;
+  int iVar5;
+  code *pcVar6;
+  undefined8 uVar7;
+  float fVar8;
+
+  iVar3 = (*DAT_1826cb768)();
+  (__this->fields).screenWidth = iVar3;
+  iVar3 = (*DAT_1826ca920)();
+  (__this->fields).screenHeight = iVar3;
+  if ((__this->fields).landscape == false) {
+    iVar4 = (*DAT_1826ca920)();
+    iVar5 = (*DAT_1826cb768)();
+    (__this->fields).aspect = (float)iVar4 / (float)iVar5;
+    CCamera__SetUpForPortrait(__this,(MethodInfo *)0x0);
+  }
+  else {
+    iVar4 = (*DAT_1826cb768)();
+    iVar5 = (*DAT_1826ca920)();
+    (__this->fields).aspect = (float)iVar4 / (float)iVar5;
+    CCamera__SetUpForLandscape(__this,(MethodInfo *)0x0);
+  }
+  pUVar2 = (__this->fields).cam;
+  fVar8 = (float)(*DAT_1826ce198)(pUVar2);
+  fVar8 = fVar8 * DAT_18236675c;
+  fVar1 = (__this->fields).aspect;
+  (__this->fields).virtualHeight = fVar8;
+  if ((__this->fields).landscape == false) {
+    fVar8 = fVar8 / fVar1;
+  }
+  else {
+    fVar8 = fVar8 * fVar1;
+  }
+  (__this->fields).virtualWidth = fVar8;
+  __this_00 = (FrameWork_TimerCallback_o *)(__this->fields).onScreenSizeChanged;
+  if (__this_00 != (FrameWork_TimerCallback_o *)0x0) {
+    FrameWork_TimerCallback__Invoke(__this_00,(MethodInfo *)0x0);
+  }
+  return;
+}
+
+
+// ==== CCamera$$SetUpForPortrait @ 180ae9250   [residue 4]
+void CCamera__SetUpForPortrait(CCamera_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Camera_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+
+  fVar4 = (__this->fields).aspect;
+  fVar8 = (__this->fields).minAspect;
+  fVar7 = (__this->fields).maxAspect;
+  fVar5 = fVar4;
+  fVar6 = fVar7;
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+    fVar5 = (__this->fields).aspect;
+    fVar6 = (__this->fields).maxAspect;
+  }
+  if ((fVar8 <= fVar4) && (fVar8 = fVar4, fVar7 < fVar4)) {
+    fVar8 = fVar7;
+  }
+  if ((__this->fields).matchWidth == false) {
+    fVar7 = (__this->fields).minHeight / DAT_18236675c;
+    fVar4 = fVar7 / fVar8;
+  }
+  else {
+    fVar4 = (__this->fields).minWidth / DAT_18236675c;
+    fVar7 = fVar4 * fVar8;
+  }
+  (__this->fields).height = fVar7;
+  (__this->fields).width = fVar4;
+  pUVar1 = (__this->fields).cam;
+  if (fVar6 <= fVar5) {
+    fVar7 = fVar4 * fVar5;
+  }
+  (*DAT_1826ce220)(pUVar1,fVar7);
+  return;
+}
+
+
+// ==== CCamera$$SetUpForLandscape @ 180ae93d0   [residue 4]
+void CCamera__SetUpForLandscape(CCamera_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Camera_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+
+  fVar4 = (__this->fields).aspect;
+  fVar8 = (__this->fields).minAspect;
+  fVar7 = (__this->fields).maxAspect;
+  fVar5 = fVar4;
+  fVar6 = fVar8;
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+    fVar5 = (__this->fields).aspect;
+    fVar6 = (__this->fields).minAspect;
+  }
+  if ((fVar8 <= fVar4) && (fVar8 = fVar4, fVar7 < fVar4)) {
+    fVar8 = fVar7;
+  }
+  if ((__this->fields).matchWidth == false) {
+    fVar7 = (__this->fields).minHeight / DAT_18236675c;
+    fVar4 = fVar7 * fVar8;
+  }
+  else {
+    fVar4 = (__this->fields).minWidth / DAT_18236675c;
+    fVar7 = fVar4 / fVar8;
+  }
+  (__this->fields).height = fVar7;
+  (__this->fields).width = fVar4;
+  pUVar1 = (__this->fields).cam;
+  if (fVar5 < fVar6) {
+    fVar7 = fVar4 / fVar5;
+  }
+  (*DAT_1826ce220)(pUVar1,fVar7);
+  return;
+}
+
+
+// ==== CCamera$$GetHeight @ 180ae9550   [residue 0]
+float CCamera__GetHeight(CCamera_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).height;
+}
+
+
+// ICALLS {"1826cb768": "UnityEngine.Screen::get_width()", "1826ca920": "UnityEngine.Screen::get_height()", "1826ce198": "UnityEngine.Camera::get_orthographicSize()", "1826ce220": "UnityEngine.Camera::set_orthographicSize(System.Single)"}

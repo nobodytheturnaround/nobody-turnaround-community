@@ -1,0 +1,33 @@
+// ==== Entity$$System.IDisposable.Dispose @ 180ac5b50   [residue 3]
+void Entity__System_IDisposable_Dispose(Entity_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AddressableAssets_AddressablesImpl_o *pUVar1;
+  UnityEngine_ResourceManagement_AsyncOperations_AsyncOperationBase_TObject__o *pUVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+  UnityEngine_ResourceManagement_AsyncOperations_AsyncOperationBase_TObject__o *local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+
+  pUVar2 = (__this->fields).handler.fields.m_InternalOp;
+  uVar3 = *(undefined8 *)&(__this->fields).handler.fields.m_Version;
+  if ((((UnityEngine_AddressableAssets_Addressables_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_AddressableAssets_Addressables_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(UnityEngine_AddressableAssets_Addressables_TypeInfo);
+  }
+  lVar4 = Method_UnityEngine_AddressableAssets_Addressables_Release<Sprite>__;
+  if ((((UnityEngine_AddressableAssets_Addressables_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_AddressableAssets_Addressables_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(UnityEngine_AddressableAssets_Addressables_TypeInfo);
+  }
+  pUVar1 = UnityEngine_AddressableAssets_Addressables_TypeInfo->static_fields->m_Addressables;
+  local_38 = pUVar2;
+  uStack_30 = uVar3;
+  (**(code **)**(undefined8 **)(lVar4 + 0x30))
+            (pUVar1,&local_38,(undefined8 *)**(undefined8 **)(lVar4 + 0x30));
+  return;
+}
+
+
+// ICALLS {}

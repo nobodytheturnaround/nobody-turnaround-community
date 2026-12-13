@@ -1,0 +1,51 @@
+// ==== ToggleButton$$set_IsOn @ 180415f90   [residue 0]
+void ToggleButton__set_IsOn(ToggleButton_o *__this,bool value,MethodInfo *method)
+
+{
+  (__this->fields).isOn = value;
+  ToggleButton__UpdateButtons(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ToggleButton$$Toggle @ 180415fa0   [residue 0]
+void ToggleButton__Toggle(ToggleButton_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).isOn = (__this->fields).isOn == false;
+  ToggleButton__UpdateButtons(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ToggleButton$$UpdateButtons @ 180415fc0   [residue 4]
+void ToggleButton__UpdateButtons(ToggleButton_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  UnityEngine_UI_Button_o *pUVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+
+  pUVar2 = (__this->fields).on;
+  if (pUVar2 != (UnityEngine_UI_Button_o *)0x0) {
+    lVar4 = (*DAT_1826cda70)(pUVar2);
+    bVar1 = (__this->fields).isOn;
+    if (lVar4 != 0) {
+      (*DAT_1826ccce0)(lVar4,bVar1);
+      pUVar2 = (__this->fields).off;
+      if (pUVar2 != (UnityEngine_UI_Button_o *)0x0) {
+        lVar4 = (*DAT_1826cda70)(pUVar2);
+        bVar1 = (__this->fields).isOn;
+        if (lVar4 != 0) {
+          (*DAT_1826ccce0)(lVar4,bVar1 == false);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

@@ -1,0 +1,408 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+public class BearGameManager : SmallBaseManager
+{
+	public static BearGameManager SP;
+
+	internal int bonus;
+
+	internal int hot;
+
+	internal float countdownTime;
+
+	[HideInInspector]
+	public float gameTime;
+
+	internal float startTime;
+
+	internal bool enable;
+
+	public Camera CameraTrans;
+
+	public Transform NPCTrans;
+
+	public Animation bearAnima;
+
+	public BearTime[] judgetime;
+
+	public BearTime[] hottime;
+
+	[HideInInspector]
+	public int Difficulty;
+
+	public Vector2[] gaptime;
+
+	public float hotTime;
+
+	public float[] hotGapTime;
+
+	public int hotAchieve;
+
+	internal float fixedGapPop;
+
+	internal bool IsHot;
+
+	public BearNpcAnimator[] NpcsAnima;
+
+	public AudioSource audioBGM;
+
+	internal float Popularity;
+
+	internal List<BearDecisionBox> queueBearTimes;
+
+	internal float nowJudgeTime;
+
+	[HideInInspector]
+	public RZBearUIPanel UIPanel;
+
+	public float AddMoney;
+
+	public float[] Award;
+
+	public int achieveNumber;
+
+	public int npcGoal;
+
+	internal bool[] NpcsAnimaBool;
+
+	internal int npc_count;
+
+	internal float nowtime;
+
+	internal float ftime;
+
+	internal float createTime;
+
+	internal float m_obf7_1;
+
+	public int Combo;
+
+	internal bool isStop;
+
+	public float Score
+	{
+		get
+		{
+			// AUTOGEN BearGameManager.get_Score
+			return ((float)this.bonus) * this.AddMoney;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	public int HotNumber
+	{
+		get
+		{
+			// AUTOGEN BearGameManager.get_HotNumber
+			return this.hot;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	public float BaseWages
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public float NowTime
+	{
+		get
+		{
+			// AUTOGEN BearGameManager.get_NowTime
+			float fVar1 = default;
+			float fVar4 = default;
+			fVar1 = this.gameTime;
+			fVar4 = ((float)UnityEngine.Time.time);
+			return (fVar1 - fVar4) + this.startTime;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	public float CountDownTime
+	{
+		get
+		{
+			// AUTOGEN BearGameManager.get_CountDownTime
+			float fVar1 = default;
+			float fVar4 = default;
+			fVar1 = this.countdownTime;
+			fVar4 = ((float)UnityEngine.Time.time);
+			return fVar1 - fVar4;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	public bool IsEnable
+	{
+		get
+		{
+			// AUTOGEN BearGameManager.get_IsEnable
+			return this.enable;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	internal int GetNpcAnimatorIsShow
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	internal void Awake()
+	{
+		// AUTOGEN BearGameManager.Awake
+		BearGameManager.SP = this;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnDestroy()
+	{
+		// AUTOGEN BearGameManager.OnDestroy
+		BearGameManager.SP = null;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void SetHot()
+	{
+		// AUTOGEN BearGameManager.SetHot
+		RZBearUIPanel __this_00 = default;
+		int count = default;
+		__this_00 = this.UIPanel;
+		count = this.hot + 1;
+		this.hot = count;
+		__this_00.ShowTask(count, this.achieveNumber);
+		return;
+		// END-AUTOGEN
+	}
+
+	public void AddScore()
+	{
+		// AUTOGEN BearGameManager.AddScore
+		RZBearUIPanel __this_00 = default;
+		float addmoney = default;
+		int iVar1 = default;
+		__this_00 = this.UIPanel;
+		iVar1 = this.bonus + 1;
+		this.bonus = iVar1;
+		addmoney = this.AddMoney;
+		__this_00.ShowAddKPIAnima(((float)iVar1) * addmoney, addmoney);
+		return;
+		// END-AUTOGEN
+	}
+
+	public void SetCombo(int num)
+	{
+		// AUTOGEN BearGameManager.SetCombo
+		RZBearUIPanel __this_00 = default;
+		this.Combo = num;
+		__this_00 = this.UIPanel;
+		__this_00.ShowAddCombo(num);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void SetEnable(bool isTrue)
+	{
+		// AUTOGEN BearGameManager.SetEnable
+		this.enable = isTrue;
+		return;
+		// END-AUTOGEN
+	}
+
+	protected override void Start()
+	{
+		// AUTOGEN BearGameManager.Start
+		UnityEngine.AudioSource pUVar1 = default;
+		UnityEngine.Animation pUVar2 = default;
+		this.Start();
+		this.SettingNpc(Cv.B(false));
+		pUVar1 = this.audioBGM;
+		if (pUVar1 != null) {
+			pUVar1.enabled = false;
+			this.Difficulty = 0;
+			pUVar2 = this.bearAnima;
+			if (pUVar2 != null) {
+				pUVar2.enabled = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	protected override void AddGameUI()
+	{
+	}
+
+	public override void GameOver(bool isWin)
+	{
+	}
+
+	protected override void SmallOverAction(bool isWin)
+	{
+	}
+
+	internal void ShowSmallGSTipUI()
+	{
+	}
+
+	internal void End()
+	{
+	}
+
+	internal void DelayStart()
+	{
+	}
+
+	internal void ClickGuideCloseButton()
+	{
+	}
+
+	internal void ClickHelpButton()
+	{
+	}
+
+	internal void ClickHelpGuideCloseButtn()
+	{
+	}
+
+	internal void CreartNPC()
+	{
+	}
+
+	internal void GameStart()
+	{
+	}
+
+	internal void OnStop()
+	{
+	}
+
+	internal void OnContinue()
+	{
+	}
+
+	internal void SettingNpc(bool isShow)
+	{
+	}
+
+	public void ClickQuitButton()
+	{
+	}
+
+	internal void ClickQuitBtn()
+	{
+	}
+
+	internal void Update()
+	{
+		// AUTOGEN BearGameManager.Update
+		if (this.enable != false) {
+			this.Loading();
+		}
+		if (((this.IsHot == false) || (this.enable == false)) || (this.isStop != false)) {
+			return;
+		}
+		this.HotLoading();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void Loading()
+	{
+	}
+
+	internal void HotLoading()
+	{
+	}
+
+	internal void DecisionBoxLoading()
+	{
+	}
+
+	internal void ShowNPCSetting(int cnt)
+	{
+	}
+
+	internal void ShowNPC()
+	{
+	}
+
+	internal void obf7_2()
+	{
+	}
+
+	internal void HideNPCSetting(int cnt)
+	{
+	}
+
+	internal void ClickKeyCodeTrue()
+	{
+	}
+
+	internal void StopTime(float time)
+	{
+	}
+
+	public void ClearScreen()
+	{
+	}
+
+	internal void OnCtrl()
+	{
+	}
+
+	internal void JudgeCreate()
+	{
+	}
+
+	public void CreateKeyCode()
+	{
+	}
+
+	internal void AudioStop()
+	{
+		// AUTOGEN BearGameManager.AudioStop
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ToPause();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void AudioContinue()
+	{
+		// AUTOGEN BearGameManager.AudioContinue
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ToResume();
+		return;
+		// END-AUTOGEN
+	}
+
+	public BearGameManager()
+	{
+	}
+
+	internal void _003CAddGameUI_003Eb__26_0()
+	{
+	}
+
+	internal void _003CStopTime_003Eb__83_0()
+	{
+	}
+}

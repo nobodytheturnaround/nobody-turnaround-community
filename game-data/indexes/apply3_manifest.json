@@ -1,0 +1,2709 @@
+{
+"FrameWork\\ABInfo.cs": [
+"FrameWork.ABInfo.Dispose",
+"FrameWork.ABInfo.RefCount"
+],
+"AbilityImprovePanel.cs": [
+"AbilityImprovePanel.TriggerExit",
+"AbilityImprovePanel.HidePanel",
+"AbilityImprovePanel.ShowPanel"
+],
+"AbilityNode.cs": [
+"AbilityNode.isActiveMax",
+"AbilityNode.Config"
+],
+"AchievementContext.cs": [
+"AchievementContext.Init"
+],
+"AchievementPanel.cs": [
+"AchievementPanel.ShowPanel",
+"AchievementPanel.SetToggleValue"
+],
+"LOLMini\\Actor.cs": [
+"LOLMini.Actor.Reborn",
+"LOLMini.Actor.Dispose",
+"LOLMini.Actor.hpPercent",
+"LOLMini.Actor.Transform"
+],
+"AfterSaleItemInfo.cs": [
+"AfterSaleItemInfo.DeleteItem"
+],
+"AimLineController.cs": [
+"AimLineController.DeactivateLine"
+],
+"AirPaneAward.cs": [
+"AirPaneAward.Start"
+],
+"AirPlane.cs": [
+"AirPlane.Awake",
+"AirPlane.Start"
+],
+"AirPlaneBackgroundTransform.cs": [
+"AirPlaneBackgroundTransform.Start"
+],
+"AirPlaneBullet.cs": [
+"AirPlaneBullet.Speed"
+],
+"AirPlaneEnterPanel.cs": [
+"AirPlaneEnterPanel.HidePanel"
+],
+"AirPlaneGameManager.cs": [
+"AirPlaneGameManager.GetLevelScore",
+"AirPlaneGameManager.Exit"
+],
+"AirPlaneGameOver.cs": [
+"AirPlaneGameOver.Awake"
+],
+"AirPlanePool.cs": [
+"AirPlanePool.PushActive"
+],
+"AirPlaneSpawn.cs": [
+"AirPlaneSpawn.Start",
+"AirPlaneSpawn.GetOffX"
+],
+"FrameWork\\AssetBundleManager.cs": [
+"FrameWork.AssetBundleManager.MessageManager"
+],
+"FrameWork\\AssetsLoaderAsync.cs": [
+"FrameWork.AssetsLoaderAsync.Dispose"
+],
+"AttenClass.cs": [
+"AttenClass.ShowPanel"
+],
+"FrameWork\\AudioManager.cs": [
+"FrameWork.AudioManager.SetEnvirAudio",
+"FrameWork.AudioManager.StopSoundContent",
+"FrameWork.AudioManager.CtrlToEnvir",
+"FrameWork.AudioManager.CtrlToForceEnvir",
+"FrameWork.AudioManager.musicVolum",
+"FrameWork.AudioManager.MusicSource",
+"FrameWork.AudioManager.SoundSource"
+],
+"AudioSourceCtrl.cs": [
+"AudioSourceCtrl.ToPause",
+"AudioSourceCtrl.ToResume"
+],
+"AudoGameManager.cs": [
+"AudoGameManager.Awake",
+"AudoGameManager.OnDestroy"
+],
+"BIKUIFollow.cs": [
+"BIKUIFollow.Update"
+],
+"BRICKGameEndAnimator.cs": [
+"BRICKGameEndAnimator.Update"
+],
+"BRICKMainCamera.cs": [
+"BRICKMainCamera.LateUpdate"
+],
+"BRICKOKCom.cs": [
+"BRICKOKCom.Start"
+],
+"BRICKPlayer.cs": [
+"BRICKPlayer.SetPlayerTipsState",
+"BRICKPlayer.OnTimeOver",
+"BRICKPlayer.OnContinue"
+],
+"BRICKPlayerController.cs": [
+"BRICKPlayerController.OnStop",
+"BRICKPlayerController.OnContinue"
+],
+"BaccaratPanel.cs": [
+"BaccaratPanel.InitCardPanelInfo",
+"BaccaratPanel.accumulategetMoney"
+],
+"BallGoalsCtrl.cs": [
+"BallGoalsCtrl.Init"
+],
+"BaseController.cs": [
+"BaseController.Awake"
+],
+"BasketballAnimator.cs": [
+"BasketballAnimator.OnTipEnd",
+"BasketballAnimator.BlankAnimatorEnd",
+"BasketballAnimator.BlankAnimatorMid"
+],
+"BasketballGameManager.cs": [
+"BasketballGameManager.Awake",
+"BasketballGameManager.OnDestroy",
+"BasketballGameManager.SetEnable",
+"BasketballGameManager.Over",
+"BasketballGameManager.OnContinue",
+"BasketballGameManager.InitLine",
+"BasketballGameManager.Update",
+"BasketballGameManager.AddScore",
+"BasketballGameManager.ResetCamera",
+"BasketballGameManager.ShowBlankPanel",
+"BasketballGameManager.BlankEnd",
+"BasketballGameManager.NowTime",
+"BasketballGameManager.IsEnable"
+],
+"BathePanel.cs": [
+"BathePanel.HidePanel"
+],
+"LOLMini\\BattleMap.cs": [
+"LOLMini.BattleMap.Awake"
+],
+"BearDecisionBox.cs": [
+"BearDecisionBox.Update",
+"BearDecisionBox.Loading",
+"BearDecisionBox.OnStop",
+"BearDecisionBox.OnContinue",
+"BearDecisionBox.OnAnimatorEnd",
+"BearDecisionBox.getTime"
+],
+"BearGameManager.cs": [
+"BearGameManager.Awake",
+"BearGameManager.OnDestroy",
+"BearGameManager.SetHot",
+"BearGameManager.AddScore",
+"BearGameManager.SetCombo",
+"BearGameManager.SetEnable",
+"BearGameManager.Start",
+"BearGameManager.Update",
+"BearGameManager.AudioStop",
+"BearGameManager.AudioContinue",
+"BearGameManager.Score",
+"BearGameManager.HotNumber",
+"BearGameManager.NowTime",
+"BearGameManager.CountDownTime",
+"BearGameManager.IsEnable"
+],
+"BingXiangItem.cs": [
+"BingXiangItem.Init",
+"BingXiangItem.SetData",
+"BingXiangItem.OnSelected",
+"BingXiangItem.Food"
+],
+"BingXiangPanel.cs": [
+"BingXiangPanel.unitMoney"
+],
+"BingXiangPanelNew.cs": [
+"BingXiangPanelNew.HidePanel",
+"BingXiangPanelNew.OnEsc"
+],
+"Brick.cs": [
+"Brick.Start",
+"Brick.StopMoveFast",
+"Brick.StartMoveLeft",
+"Brick.StopMoveLeft",
+"Brick.StartMoveRight",
+"Brick.StopMoveRight",
+"Brick.HasOutCorner",
+"Brick.HasInCorner",
+"Brick.UpdateBrickPos"
+],
+"RZBrickGame\\BrickCom.cs": [
+"RZBrickGame.BrickCom.GetIsShow"
+],
+"BrickGameManager.cs": [
+"BrickGameManager.ClickQuitHideBall",
+"BrickGameManager.SetEnable",
+"BrickGameManager.Awake",
+"BrickGameManager.GetBrickPoolCfg",
+"BrickGameManager.AudioStop",
+"BrickGameManager.AudioContinue",
+"BrickGameManager.ClickQuitBtn",
+"BrickGameManager.OnContinue",
+"BrickGameManager.End",
+"BrickGameManager.Data",
+"BrickGameManager.NowTime"
+],
+"BuffSystem.cs": [
+"BuffSystem.isCureLiji",
+"BuffSystem.isCureInjured"
+],
+"ButtonAudioTrigger.cs": [
+"ButtonAudioTrigger.OnPointerEnter",
+"ButtonAudioTrigger.OnPointerClick"
+],
+"ButtonGotoScene.cs": [
+"ButtonGotoScene.OnButtonClick"
+],
+"ButtonMoreGames.cs": [
+"ButtonMoreGames.OnButtonClick"
+],
+"ButtonMusicToggle.cs": [
+"ButtonMusicToggle.Start",
+"ButtonMusicToggle.OnButtonClick"
+],
+"ButtonPlay.cs": [
+"ButtonPlay.OnButtonClick"
+],
+"ButtonSoundToggle.cs": [
+"ButtonSoundToggle.Start",
+"ButtonSoundToggle.OnButtonClick"
+],
+"ButtonTriggerActiveObj.cs": [
+"ButtonTriggerActiveObj.OnPointerExit",
+"ButtonTriggerActiveObj.OnPointerEnter"
+],
+"BuyCarPanel.cs": [
+"BuyCarPanel.HidePanel"
+],
+"BuyCarShowPanel.cs": [
+"BuyCarShowPanel.HidePanel",
+"BuyCarShowPanel.OnEsc"
+],
+"BuyFlowersPanel.cs": [
+"BuyFlowersPanel.HidePanel"
+],
+"BuyFoodPanel.cs": [
+"BuyFoodPanel.HidePanel"
+],
+"BuyGiftPanel.cs": [
+"BuyGiftPanel.OnWillShowPanel",
+"BuyGiftPanel.HidePanel"
+],
+"BuyHousePanel.cs": [
+"BuyHousePanel.HidePanel",
+"BuyHousePanel.OnEsc"
+],
+"BuyHouseShowPanel.cs": [
+"BuyHouseShowPanel.HidePanel"
+],
+"BuyJiaJuPanel.cs": [
+"BuyJiaJuPanel.HidePanel"
+],
+"CARClickState.cs": [
+"CARClickState.JudgeState"
+],
+"CARGameManager.cs": [
+"CARGameManager.Awake",
+"CARGameManager.OnDestroy",
+"CARGameManager.PlaySoundAudio",
+"CARGameManager.StopSoundAudio",
+"CARGameManager.AudioStop",
+"CARGameManager.AudioContinue",
+"CARGameManager.InitToolTrans",
+"CARGameManager.ClickClose",
+"CARGameManager.Update",
+"CARGameManager.EffStop",
+"CARGameManager.EffContinue",
+"CARGameManager.ShowWater",
+"CARGameManager.ShowStciker",
+"CARGameManager.ShowSprayPaint",
+"CARGameManager.NowTime",
+"CARGameManager.SumSpray",
+"CARGameManager.SumWash"
+],
+"CARMainCamera.cs": [
+"CARMainCamera.WashInit",
+"CARMainCamera.StickerInit",
+"CARMainCamera.SprayPaintInit",
+"CARMainCamera.Loading",
+"CARMainCamera.Vertical",
+"CARMainCamera.SetPondage"
+],
+"UnityEngine\\UI\\CButton.cs": [
+"UnityEngine.UI.CButton.onEnter",
+"UnityEngine.UI.CButton.onExit"
+],
+"CCamera.cs": [
+"CCamera.GetWidth",
+"CCamera.Update",
+"CCamera.GetHeight"
+],
+"CPlayerPrefs.cs": [
+"CPlayerPrefs.DeleteKey",
+"CPlayerPrefs.DeleteAll"
+],
+"CProgress.cs": [
+"CProgress.Current"
+],
+"SmallGame\\CSCard.cs": [
+"SmallGame.CSCard.Equals"
+],
+"CTextNumber.cs": [
+"CTextNumber.Number"
+],
+"CUtils.cs": [
+"CUtils.GetActionDeltaTime",
+"CUtils.SetLoggedInFb",
+"CUtils.IsLoggedInFb",
+"CUtils.SetBuyItem",
+"CUtils.SetRemoveAds",
+"CUtils.IsAdsRemoved",
+"CUtils.IsBuyItem",
+"CUtils.SetRateGame",
+"CUtils.IsGameRated",
+"CUtils.IsLikedFbPage",
+"CUtils.SetInitGame",
+"CUtils.IsGameInitialzied",
+"CUtils.SetAndroidVersion",
+"CUtils.SetIOSVersion",
+"CUtils.SetWindowsPhoneVersion",
+"CUtils.SetVersionCode",
+"CUtils.SetLeaderboardScore",
+"CUtils.SetAutoSigninGPS"
+],
+"CalculatorAudioControl.cs": [
+"CalculatorAudioControl.PlayAudio"
+],
+"CalculatorGameManager.cs": [
+"CalculatorGameManager.Awake",
+"CalculatorGameManager.OnDestroy",
+"CalculatorGameManager.AudioStop",
+"CalculatorGameManager.AudioContinue",
+"CalculatorGameManager.GameContinue",
+"CalculatorGameManager.OnDot",
+"CalculatorGameManager.NowTime"
+],
+"CalculatorUIPanel.cs": [
+"CalculatorUIPanel.ShowPanel",
+"CalculatorUIPanel.ResetMinus",
+"CalculatorUIPanel.ResetDot",
+"CalculatorUIPanel.ResetPermil",
+"CalculatorUIPanel.Init",
+"CalculatorUIPanel.ResetDengYu",
+"CalculatorUIPanel.ShowDengYu",
+"CalculatorUIPanel.ResetJiaJianChengChu"
+],
+"LOLMini\\Camp.cs": [
+"LOLMini.Camp.SetEnemy",
+"LOLMini.Camp.EnemyWater"
+],
+"CancelCityArtAnim.cs": [
+"CancelCityArtAnim.Cancel"
+],
+"CarCleanerCom.cs": [
+"CarCleanerCom.Init",
+"CarCleanerCom.Update"
+],
+"CarInfo.cs": [
+"CarInfo.config"
+],
+"CarRepair.cs": [
+"CarRepair.Awake",
+"CarRepair.OnDestroy"
+],
+"CarRepairCar.cs": [
+"CarRepairCar.State"
+],
+"CarRepairCarCtrl.cs": [
+"CarRepairCarCtrl.StopDistance"
+],
+"CarRepairEmploye.cs": [
+"CarRepairEmploye.Show"
+],
+"CarRepairStation.cs": [
+"CarRepairStation.Reset",
+"CarRepairStation.IsWorking"
+],
+"CarRepairUIPanel.cs": [
+"CarRepairUIPanel.Awake"
+],
+"CarRepairWaitCarDetail.cs": [
+"CarRepairWaitCarDetail.Awake"
+],
+"CarRepirSystem.cs": [
+"CarRepirSystem.StopGuestInTimer",
+"CarRepirSystem.StopAllTimer"
+],
+"CarSpraypaintCom.cs": [
+"CarSpraypaintCom.Init",
+"CarSpraypaintCom.Update",
+"CarSpraypaintCom.AddSticker"
+],
+"CarSystem.cs": [
+"CarSystem.UpdateDay"
+],
+"CardSkillCard.cs": [
+"CardSkillCard.SetSkillCD",
+"CardSkillCard.AllowSkill",
+"CardSkillCard.AllowAttack",
+"CardSkillCard.gameManager"
+],
+"CardSkillCom.cs": [
+"CardSkillCom.SetPos",
+"CardSkillCom.gameManager"
+],
+"CardSkillControl.cs": [
+"CardSkillControl.NormalAttack",
+"CardSkillControl.HitLeader"
+],
+"CardSkillGameManager.cs": [
+"CardSkillGameManager.Awake",
+"CardSkillGameManager.OnDestroy",
+"CardSkillGameManager.HidePanel",
+"CardSkillGameManager.BtnLightAndEnableFalse",
+"CardSkillGameManager.ResetUpOrAttackBtn",
+"CardSkillGameManager.SetEnable",
+"CardSkillGameManager.DelCard",
+"CardSkillGameManager.HideAttackRangeTip",
+"CardSkillGameManager.StopUnderAreaAim",
+"CardSkillGameManager.DelayRound",
+"CardSkillGameManager.NextPoint",
+"CardSkillGameManager.PlayerRoundStart",
+"CardSkillGameManager.XuanZeWanBi",
+"CardSkillGameManager.Loading",
+"CardSkillGameManager.DelNowEnterCardPanel",
+"CardSkillGameManager.HideCardDetail",
+"CardSkillGameManager.PlayerAttackEnd",
+"CardSkillGameManager.CardDatum",
+"CardSkillGameManager.IsEnable",
+"CardSkillGameManager.NowRound",
+"CardSkillGameManager.NowTime"
+],
+"CardSkillOperation.cs": [
+"CardSkillOperation.ResetInit"
+],
+"CardSkillPlayer.cs": [
+"CardSkillPlayer.AddHandCards",
+"CardSkillPlayer.UnderHit"
+],
+"Mahjong\\Character.cs": [
+"Mahjong.Character.DaCardAction",
+"Mahjong.Character.IsSelf",
+"Mahjong.Character.ResultCard",
+"Mahjong.Character.ResultType",
+"Mahjong.Character.ResultOdd",
+"Mahjong.Character.ResultWin",
+"Mahjong.Character.ResultGen",
+"Mahjong.Character.ResultFalgs",
+"Mahjong.Character.Lack",
+"Mahjong.Character.HaveLackCard",
+"Mahjong.Character.IsZimo"
+],
+"CharacterPanel.cs": [
+"CharacterPanel.SetToggleValue"
+],
+"ChatPanel.cs": [
+"ChatPanel.OnInit"
+],
+"ChefChopCom.cs": [
+"ChefChopCom.OnClickChop",
+"ChefChopCom.ResetChop"
+],
+"ChefGameManager.cs": [
+"ChefGameManager.Awake",
+"ChefGameManager.OnDestroy",
+"ChefGameManager.Update",
+"ChefGameManager.TossSpoonComplete",
+"ChefGameManager.AudioStop",
+"ChefGameManager.AudioContinue",
+"ChefGameManager.NowTime"
+],
+"ChessConfig.cs": [
+"ChessConfig.GetAll"
+],
+"ChessData.cs": [
+"ChessData.SetOldLevel",
+"ChessData.SetAllVictory",
+"ChessData.GetLevel"
+],
+"ChessToMove.cs": [
+"ChessToMove.Update",
+"ChessToMove.ResetParameter"
+],
+"ChopAnimator.cs": [
+"ChopAnimator.NextAnimatorEnd"
+],
+"ChuYuPanel.cs": [
+"ChuYuPanel.HidePanel"
+],
+"CityTrafficMap.cs": [
+"CityTrafficMap.OnWillShowPanel"
+],
+"ClawArm.cs": [
+"ClawArm.TriggerExtine"
+],
+"ClawCraneGameManager.cs": [
+"ClawCraneGameManager.Awake",
+"ClawCraneGameManager.OnDestroy",
+"ClawCraneGameManager.SetEnable",
+"ClawCraneGameManager.SaveClawCount",
+"ClawCraneGameManager.GameStart",
+"ClawCraneGameManager.MoveToZero",
+"ClawCraneGameManager.EnableFalse",
+"ClawCraneGameManager.showClawAim",
+"ClawCraneGameManager.IsEnable",
+"ClawCraneGameManager.NowTime"
+],
+"ClawCraneGameUIPanel.cs": [
+"ClawCraneGameUIPanel.ShowPanel",
+"ClawCraneGameUIPanel.HidePanel",
+"ClawCraneGameUIPanel.Update"
+],
+"ClawCraneJointControl.cs": [
+"ClawCraneJointControl.PauseBottom"
+],
+"ClawCraneSmallEnter.cs": [
+"ClawCraneSmallEnter.Over"
+],
+"ClawTest.cs": [
+"ClawTest.ControllerEnd"
+],
+"SmallGame\\ClawTrans.cs": [
+"SmallGame.ClawTrans.ChangePos"
+],
+"ClimbOverTheIronGatePanel.cs": [
+"ClimbOverTheIronGatePanel.HidePanel"
+],
+"ClockText.cs": [
+"ClockText.UpdateTimeClockText"
+],
+"ClothesStallSell.cs": [
+"ClothesStallSell.sellTotalPrice"
+],
+"ConfigController.cs": [
+"ConfigController.Awake",
+"ConfigController.Config"
+],
+"CookDragItem.cs": [
+"CookDragItem.Init",
+"CookDragItem.OnUse",
+"CookDragItem.SetData"
+],
+"CookItemSlot.cs": [
+"CookItemSlot.Init",
+"CookItemSlot.SetData"
+],
+"CookPanel.cs": [
+"CookPanel.HidePanel",
+"CookPanel.IsChief"
+],
+"CookVegetables.cs": [
+"CookVegetables.Awake",
+"CookVegetables.Refresh"
+],
+"CreateBallCtrl.cs": [
+"CreateBallCtrl.Init",
+"CreateBallCtrl.ResetBasket",
+"CreateBallCtrl.Update"
+],
+"CreateDefaultLut.cs": [
+"CreateDefaultLut.Start"
+],
+"CreateRole.cs": [
+"CreateRole.HidePanel",
+"CreateRole.Update"
+],
+"CrimeToiletPanel.cs": [
+"CrimeToiletPanel.HidePanel"
+],
+"CrimeWhoringPanel.cs": [
+"CrimeWhoringPanel.OnWillShowPanel"
+],
+"CurrencyController.cs": [
+"CurrencyController.SetBalance"
+],
+"DANCECntroller.cs": [
+"DANCECntroller.OnCtrl"
+],
+"DANCEGameManager.cs": [
+"DANCEGameManager.Awake",
+"DANCEGameManager.ComboPerfect",
+"DANCEGameManager.ComboEarly",
+"DANCEGameManager.ComboLate",
+"DANCEGameManager.SetEnable",
+"DANCEGameManager.ShowFirstCountdown",
+"DANCEGameManager.ShowKeyLight",
+"DANCEGameManager.HideKeyLight",
+"DANCEGameManager.ShowKeyCodeUIPanel",
+"DANCEGameManager.GetEmo"
+],
+"DNEatPanel.cs": [
+"DNEatPanel.HidePanel"
+],
+"DailyNoticeInfo.cs": [
+"DailyNoticeInfo.Clear"
+],
+"DamaSpecialRandomPanel.cs": [
+"DamaSpecialRandomPanel.HidePanel"
+],
+"DanceData.cs": [
+"DanceData.IsFirst",
+"DanceData.AverageScore",
+"DanceData.PositionLevel",
+"DanceData.GetHighLevel"
+],
+"DartsAnimator.cs": [
+"DartsAnimator.OnPlay"
+],
+"DartsCircle.cs": [
+"DartsCircle.SetMove"
+],
+"DartsGameManager.cs": [
+"DartsGameManager.Awake",
+"DartsGameManager.OnDestroy",
+"DartsGameManager.SetEnable",
+"DartsGameManager.StartCountdown",
+"DartsGameManager.PlayHitAudio",
+"DartsGameManager.Update",
+"DartsGameManager.OnCtrl",
+"DartsGameManager.Count",
+"DartsGameManager.IsEnable",
+"DartsGameManager.UICamera",
+"DartsGameManager.isScreen"
+],
+"DartsGameUIPanel.cs": [
+"DartsGameUIPanel.ReRoundUI",
+"DartsGameUIPanel.UICamera"
+],
+"LOLMini\\DataStatics.cs": [
+"LOLMini.DataStatics.Init"
+],
+"DaysIncreaseTipsPanel.cs": [
+"DaysIncreaseTipsPanel.OnWillShowPanel",
+"DaysIncreaseTipsPanel.HidePanel"
+],
+"DelayAciton.cs": [
+"DelayAciton.SetEvent",
+"DelayAciton.Loading",
+"DelayAciton.ResetParameter",
+"DelayAciton.OnStop",
+"DelayAciton.OnContinue"
+],
+"DestroyAfterTime.cs": [
+"DestroyAfterTime.Start"
+],
+"DetectorsInst.cs": [
+"DetectorsInst.OnCheatingDetected"
+],
+"Dialog.cs": [
+"Dialog.Hide",
+"Dialog.IsShowing"
+],
+"DialogController.cs": [
+"DialogController.Awake"
+],
+"DialogPanel.cs": [
+"DialogPanel.OnDispose"
+],
+"DialogPanel_B.cs": [
+"DialogPanel_B.HidePanel"
+],
+"DiceComUI.cs": [
+"DiceComUI.HideTipsPanel",
+"DiceComUI.Update"
+],
+"DoormanController.cs": [
+"DoormanController.MoveState",
+"DoormanController.AllStop",
+"DoormanController.AllContinue",
+"DoormanController.OnContinue",
+"DoormanController.Update"
+],
+"DoormanGameManager.cs": [
+"DoormanGameManager.SetEnable",
+"DoormanGameManager.Awake",
+"DoormanGameManager.OnDestroy",
+"DoormanGameManager.AudioStop",
+"DoormanGameManager.AudioContinue",
+"DoormanGameManager.GameContinue",
+"DoormanGameManager.Update",
+"DoormanGameManager.HideCountdown",
+"DoormanGameManager.HideSleepNotice",
+"DoormanGameManager.IsEnable",
+"DoormanGameManager.Data",
+"DoormanGameManager.CountDownTime",
+"DoormanGameManager.MissScore",
+"DoormanGameManager.NowTime"
+],
+"ElectricWeldingGameManager.cs": [
+"ElectricWeldingGameManager.Start",
+"ElectricWeldingGameManager.SetEnable",
+"ElectricWeldingGameManager.Awake",
+"ElectricWeldingGameManager.OnDestroy",
+"ElectricWeldingGameManager.AddScore",
+"ElectricWeldingGameManager.SubScore",
+"ElectricWeldingGameManager.AudioOver",
+"ElectricWeldingGameManager.Update",
+"ElectricWeldingGameManager.Loading",
+"ElectricWeldingGameManager.AudioStop",
+"ElectricWeldingGameManager.AudioContinue",
+"ElectricWeldingGameManager.Score",
+"ElectricWeldingGameManager.NowTime",
+"ElectricWeldingGameManager.IsEnable"
+],
+"EmotionSystem.cs": [
+"EmotionSystem.InitEmotionSysstem",
+"EmotionSystem.GetCurEmotion"
+],
+"EndGamePanel.cs": [
+"EndGamePanel.SetEnoughTimeState"
+],
+"EnterHomePanel.cs": [
+"EnterHomePanel.HidePanel"
+],
+"EvaluateModelNode.cs": [
+"EvaluateModelNode.GetParamStr",
+"EvaluateModelNode.SetNodeData",
+"EvaluateModelNode.CurnodeState"
+],
+"FrameWork\\EvaluationNode.cs": [
+"FrameWork.EvaluationNode.Rid",
+"FrameWork.EvaluationNode.config"
+],
+"SmallGame\\EventAnimator.cs": [
+"SmallGame.EventAnimator.Init",
+"SmallGame.EventAnimator.AddAnimator",
+"SmallGame.EventAnimator.PlayEnd"
+],
+"Examination.cs": [
+"Examination.HidePanel"
+],
+"Extension.cs": [
+"Extension.SetAnimatorSpeed"
+],
+"FMColor.cs": [
+"FMColor.Action_TemplateMinimum",
+"FMColor.Action_TemplateToon",
+"FMColor.Action_TemplateContrast",
+"FMColor.Action_TemplateScanline",
+"FMColor.Action_TemplatePixelate",
+"FMColor.Action_TemplateFresnelScanline",
+"FMColor.Action_TemplateFresnelColor",
+"FMColor.Action_TemplateFresnelGrid",
+"FMColor.Action_TemplateOutline",
+"FMColor.Action_ToggleFXAA"
+],
+"FMColorFast.cs": [
+"FMColorFast.Action_TemplateMinimum",
+"FMColorFast.Action_TemplateToon",
+"FMColorFast.Action_TemplateContrast",
+"FMColorFast.Action_TemplateScanline",
+"FMColorFast.Action_TemplatePixelate"
+],
+"FMGameManager.cs": [
+"FMGameManager.Awake",
+"FMGameManager.FixedUpdate"
+],
+"FMNumberCom.cs": [
+"FMNumberCom.Show"
+],
+"FMUIButtonCom.cs": [
+"FMUIButtonCom.AddPutFruitBtn",
+"FMUIButtonCom.EndAnimator"
+],
+"FenShouDHPanel.cs": [
+"FenShouDHPanel.HidePanel"
+],
+"FerruleGame.cs": [
+"FerruleGame.Awake"
+],
+"FerruleGameUI.cs": [
+"FerruleGameUI.HidePanel",
+"FerruleGameUI.num"
+],
+"FirstSceneController.cs": [
+"FirstSceneController.Awake"
+],
+"Forwardbody.cs": [
+"Forwardbody.Awake",
+"Forwardbody.Update"
+],
+"FrameRateCap.cs": [
+"FrameRateCap.Start"
+],
+"FreeBallController.cs": [
+"FreeBallController.FixedUpdate"
+],
+"FriendInfo.cs": [
+"FriendInfo.GetFriendShip",
+"FriendInfo.SetFriendShip",
+"FriendInfo.config"
+],
+"FriendLiuSuPanel.cs": [
+"FriendLiuSuPanel.HidePanel"
+],
+"FriendPanel.cs": [
+"FriendPanel.HidePanel"
+],
+"FruitMachineUIPanel.cs": [
+"FruitMachineUIPanel.ShowScore"
+],
+"GMPanel.cs": [
+"GMPanel.ToUnlockChallenge",
+"GMPanel.AddIntelligence",
+"GMPanel.AddTalent",
+"GMPanel.AddPhysic",
+"GMPanel.AddMentality",
+"GMPanel.AddAgility",
+"GMPanel.AddFood",
+"GMPanel.ReduceFood",
+"GMPanel.AddHygiene",
+"GMPanel.ReduceHygine",
+"GMPanel.AddClean",
+"GMPanel.ReduceClean"
+],
+"GameAchievementInfo.cs": [
+"GameAchievementInfo.isAllowReceiveReward",
+"GameAchievementInfo.Config"
+],
+"GameFailPanel.cs": [
+"GameFailPanel.HidePanel"
+],
+"GameLast.cs": [
+"GameLast.HidePanel"
+],
+"GameMainPanel.cs": [
+"GameMainPanel.CheckSomeWarning",
+"GameMainPanel.CheckTalentShowMark",
+"GameMainPanel.ChangeEmotinShow",
+"GameMainPanel.InitStamina",
+"GameMainPanel.InitHealthy",
+"GameMainPanel.ShowPlayerTaskTop",
+"GameMainPanel.UpdateVolunteerValue",
+"GameMainPanel.NoticeVolunteerOutTime",
+"GameMainPanel.NoticeVolunteerisShow",
+"GameMainPanel.NoticeAddTaskShow",
+"GameMainPanel.NoticeUpdateTaskProgress",
+"GameMainPanel.NoticeRemoveTask",
+"GameMainPanel.NoticeTaskComplete",
+"GameMainPanel.SetTempConf",
+"GameMainPanel.UpdateDayData",
+"GameMainPanel.SetisVoluteer"
+],
+"GameMode.cs": [
+"GameMode.OnSelectMode",
+"GameMode.IsClassicMode"
+],
+"GameOptionPanel.cs": [
+"GameOptionPanel.ChangeVsyncState",
+"GameOptionPanel.ChangeVoiceState",
+"GameOptionPanel.QualityIndex",
+"GameOptionPanel.IsOpenVoice"
+],
+"GameOver.cs": [
+"GameOver.OnWillShowPanel",
+"GameOver.HidePanel"
+],
+"GameOverDebuffTipsPanel.cs": [
+"GameOverDebuffTipsPanel.HidePanel",
+"GameOverDebuffTipsPanel.OnWillShowPanel"
+],
+"GameOverExpressionPanel.cs": [
+"GameOverExpressionPanel.OnWillShowPanel",
+"GameOverExpressionPanel.HidePanel"
+],
+"GameOverWorkOverTime.cs": [
+"GameOverWorkOverTime.HidePanel"
+],
+"LOLMini\\GamePlay.cs": [
+"LOLMini.GamePlay.Awake",
+"LOLMini.GamePlay.ShowWin",
+"LOLMini.GamePlay.AddActor",
+"LOLMini.GamePlay.GameTime"
+],
+"FrameWork\\GameTimeManager.cs": [
+"FrameWork.GameTimeManager.Release",
+"FrameWork.GameTimeManager.GetSecondsByHour",
+"FrameWork.GameTimeManager.IsEnterNightEvents"
+],
+"GameVoiceConfig.cs": [
+"GameVoiceConfig.onSpeaker"
+],
+"GameVoiceSpeaker.cs": [
+"GameVoiceSpeaker.SetGameManager",
+"GameVoiceSpeaker.Stop"
+],
+"GarbageGitPanel.cs": [
+"GarbageGitPanel.totalPrice",
+"GarbageGitPanel.taojiahuanjiaIndex"
+],
+"GarbageItem.cs": [
+"GarbageItem.OnEnable",
+"GarbageItem.NoticeCloseItemInput"
+],
+"GarbagePanel.cs": [
+"GarbagePanel.GetValueByMinMax",
+"GarbagePanel.UpdaetSellPrice",
+"GarbagePanel.BusinessBarInfo.price",
+"GarbagePanel.SellPrice"
+],
+"GasStationPanel.cs": [
+"GasStationPanel.OnInit",
+"GasStationPanel.HidePanel"
+],
+"GeneralUIFillAmount.cs": [
+"GeneralUIFillAmount.Init",
+"GeneralUIFillAmount.OnContinue"
+],
+"GeneralUIFollow.cs": [
+"GeneralUIFollow.Update"
+],
+"GeneralUIGuide.cs": [
+"GeneralUIGuide.Jugde"
+],
+"GenericBallBehaviour.cs": [
+"GenericBallBehaviour.PassDependencies"
+],
+"GoBangUIPanel.cs": [
+"GoBangUIPanel.OnEsc"
+],
+"GoodsPage.cs": [
+"GoodsPage.OnWillShowPanel",
+"GoodsPage.PriceSortType",
+"GoodsPage.priceChangeSortType"
+],
+"GotoScene.cs": [
+"GotoScene.LoadScene"
+],
+"GuideController.cs": [
+"GuideController.Awake"
+],
+"GunAnimator.cs": [
+"GunAnimator.CameraAnimatorEnd",
+"GunAnimator.UIChangeScoreAnimatorEnd"
+],
+"GunControl.cs": [
+"GunControl.OnHit"
+],
+"HelperFunctions.cs": [
+"HelperFunctions.EditorLogMessage"
+],
+"HomeCamera.cs": [
+"HomeCamera.LateUpdate"
+],
+"HomeController.cs": [
+"HomeController.Awake",
+"HomeController.OnPlayClick"
+],
+"HomeLockerPanel.cs": [
+"HomeLockerPanel.HidePanel",
+"HomeLockerPanel.OnWillShowPanel",
+"HomeLockerPanel.RefreshLoadItem",
+"HomeLockerPanel.itemCount"
+],
+"HomeSystem.cs": [
+"HomeSystem.CheckHomeIsDeadTime",
+"HomeSystem.isHaveRentHouse",
+"HomeSystem.GetLoanHouseInfo"
+],
+"FrameWork\\HotUpdateManager.cs": [
+"FrameWork.HotUpdateManager.MessageManager"
+],
+"HotelSleepPanel.cs": [
+"HotelSleepPanel.HidePanel"
+],
+"HouseDetailPanel.cs": [
+"HouseDetailPanel.HidePanel"
+],
+"IOHelper.cs": [
+"IOHelper.IsFileExists",
+"IOHelper.IsDirectoryExists",
+"IOHelper.CreateDirectory"
+],
+"InterludePanel.cs": [
+"InterludePanel.OnWillShowPanel"
+],
+"ItemDiscardingPanel.cs": [
+"ItemDiscardingPanel.HidePanel",
+"ItemDiscardingPanel.isDrag"
+],
+"SimpleJSON\\JSON.cs": [
+"SimpleJSON.JSON.Parse"
+],
+"SimpleJSON\\JSONArray.cs": [
+"SimpleJSON.JSONArray.Add",
+"SimpleJSON.JSONArray.Count"
+],
+"SimpleJSON\\JSONData.cs": [
+"SimpleJSON.JSONData.Value"
+],
+"SimpleJSON\\JSONLazyCreator.cs": [
+"SimpleJSON.JSONLazyCreator.Equals",
+"SimpleJSON.JSONLazyCreator.AsArray",
+"SimpleJSON.JSONLazyCreator.AsObject"
+],
+"SimpleJSON\\JSONNode.cs": [
+"SimpleJSON.JSONNode.Equals",
+"SimpleJSON.JSONNode.Value"
+],
+"JiaDianReplacePanel.cs": [
+"JiaDianReplacePanel.HidePanel"
+],
+"JiaJuBag.cs": [
+"JiaJuBag.OnWillShowPanel"
+],
+"JiaJuInfo.cs": [
+"JiaJuInfo.config"
+],
+"JiaJuTypeBag.cs": [
+"JiaJuTypeBag.OnWillShowPanel"
+],
+"JobWorker.cs": [
+"JobWorker.Awake"
+],
+"JoystickInput.cs": [
+"JoystickInput.Awake",
+"JoystickInput.OnDestroy"
+],
+"KITAnimator.cs": [
+"KITAnimator.Start"
+],
+"KITChopGameManager.cs": [
+"KITChopGameManager.Awake",
+"KITChopGameManager.OnDestroy",
+"KITChopGameManager.AudioStop",
+"KITChopGameManager.AudioContinue",
+"KITChopGameManager.InitVegetable",
+"KITChopGameManager.NowTime",
+"KITChopGameManager.Data"
+],
+"KITChopGo.cs": [
+"KITChopGo.Init",
+"KITChopGo.OnKnife"
+],
+"KITChopPlayer.cs": [
+"KITChopPlayer.Loading",
+"KITChopPlayer.PlayPutDownToCabinetAnimaEnd",
+"KITChopPlayer.OnUnActive",
+"KITChopPlayer.PlayPickUpAnimaEnd",
+"KITChopPlayer.AllStop",
+"KITChopPlayer.AllContinue",
+"KITChopPlayer.OnStop",
+"KITChopPlayer.OnContinue",
+"KITChopPlayer.KnifeOver",
+"KITChopPlayer.IsGetVeges"
+],
+"KITChopWork.cs": [
+"KITChopWork.StartWork",
+"KITChopWork.OnOccupied",
+"KITChopWork.UnOccupied",
+"KITChopWork.JudgePutdown"
+],
+"KITChurnCtrl.cs": [
+"KITChurnCtrl.Init",
+"KITChurnCtrl.Val"
+],
+"KITCleaningCloth.cs": [
+"KITCleaningCloth.Update"
+],
+"KITDish.cs": [
+"KITDish.AnimatorVin"
+],
+"KITDishCtrl.cs": [
+"KITDishCtrl.Awake",
+"KITDishCtrl.IsHide",
+"KITDishCtrl.Init",
+"KITDishCtrl.OnScratchCard",
+"KITDishCtrl.GameVin"
+],
+"KITEraserCtrl.cs": [
+"KITEraserCtrl.Init",
+"KITEraserCtrl.Update",
+"KITEraserCtrl.Loading"
+],
+"KITKnifeCtrl.cs": [
+"KITKnifeCtrl.Awake",
+"KITKnifeCtrl.GameStop",
+"KITKnifeCtrl.GameContinue",
+"KITKnifeCtrl.Update",
+"KITKnifeCtrl.Loading",
+"KITKnifeCtrl.OnContinue"
+],
+"KITKnifeRay.cs": [
+"KITKnifeRay.Init",
+"KITKnifeRay.OnStop",
+"KITKnifeRay.GameContinue",
+"KITKnifeRay.OnContinue"
+],
+"KITMainCamera.cs": [
+"KITMainCamera.Update",
+"KITMainCamera.OnStop"
+],
+"KITNpcControl.cs": [
+"KITNpcControl.ResetNPC"
+],
+"KITSauteCtrl.cs": [
+"KITSauteCtrl.Awake",
+"KITSauteCtrl.Init",
+"KITSauteCtrl.Update",
+"KITSauteCtrl.Loading",
+"KITSauteCtrl.ResetIsLoading",
+"KITSauteCtrl.Val"
+],
+"KITSlicerCtrl.cs": [
+"KITSlicerCtrl.AddGos",
+"KITSlicerCtrl.SetFoodId",
+"KITSlicerCtrl.DelFoodId"
+],
+"KITSpiceSpoon.cs": [
+"KITSpiceSpoon.Start",
+"KITSpiceSpoon.AnimatorPlayStart",
+"KITSpiceSpoon.AnimatorPlayEnd",
+"KITSpiceSpoon.Update"
+],
+"KITSpices.cs": [
+"KITSpices.AnimatorPlayEnd"
+],
+"KITSpicesCtrl.cs": [
+"KITSpicesCtrl.Update",
+"KITSpicesCtrl.Loading",
+"KITSpicesCtrl.GameVin",
+"KITSpicesCtrl.UseSpiceEnd",
+"KITSpicesCtrl.OnReset"
+],
+"KITUICountdown.cs": [
+"KITUICountdown.OnStop",
+"KITUICountdown.Start",
+"KITUICountdown.Update"
+],
+"KITUIProgressBar.cs": [
+"KITUIProgressBar.Init",
+"KITUIProgressBar.HintOverAnimator"
+],
+"KITVegeTable.cs": [
+"KITVegeTable.Awake",
+"KITVegeTable.Init"
+],
+"LOLMini\\LJson.cs": [
+"LOLMini.LJson.SerializeContext.AddName"
+],
+"LOLMini\\LJsonArray.cs": [
+"LOLMini.LJsonArray.RemoveAt",
+"LOLMini.LJsonArray.InsertValue",
+"LOLMini.LJsonArray.Value",
+"LOLMini.LJsonArray.Count"
+],
+"LOLMini\\LJsonObject.cs": [
+"LOLMini.LJsonObject.GetLong",
+"LOLMini.LJsonObject.GetULong",
+"LOLMini.LJsonObject.GetFloat",
+"LOLMini.LJsonObject.GetDouble",
+"LOLMini.LJsonObject.GetObject",
+"LOLMini.LJsonObject.GetArray",
+"LOLMini.LJsonObject.RemoveAt",
+"LOLMini.LJsonObject.Count"
+],
+"LOLMini\\LJsonValue.cs": [
+"LOLMini.LJsonValue.ToShort",
+"LOLMini.LJsonValue.ToUShort"
+],
+"LaJiSpecialRandomPanel.cs": [
+"LaJiSpecialRandomPanel.HidePanel"
+],
+"LaundryPanel.cs": [
+"LaundryPanel.HidePanel",
+"LaundryPanel.Update",
+"LaundryPanel.OnCloseBtn"
+],
+"LayerContainer.cs": [
+"LayerContainer.OnlyPockets"
+],
+"LeaveHomePanel.cs": [
+"LeaveHomePanel.HidePanel"
+],
+"LevelButton.cs": [
+"LevelButton.OnClick"
+],
+"LevelController.cs": [
+"LevelController.SetCurrentWorld",
+"LevelController.SetUnlockWorld",
+"LevelController.SetMovedLevel"
+],
+"LianAiDHPanel.cs": [
+"LianAiDHPanel.HidePanel"
+],
+"LineCheckisActive.cs": [
+"LineCheckisActive.Start"
+],
+"ListView.cs": [
+"ListView.SetType",
+"ListView.SetSnapScroll",
+"ListView.SetItemSize",
+"ListView.Build",
+"ListView.GetActiveItemsCount"
+],
+"LoanPanel.cs": [
+"LoanPanel.HidePanel",
+"LoanPanel.hide"
+],
+"LogoPanel.cs": [
+"LogoPanel.OnWillShowPanel",
+"LogoPanel.HidePanel"
+],
+"Loom.cs": [
+"Loom.OnDisable",
+"Loom.Current"
+],
+"ScrollView\\LoopScrollView.cs": [
+"ScrollView.LoopScrollView.GetPaddingValue",
+"ScrollView.LoopScrollView.ScrollRectListener",
+"ScrollView.LoopScrollView.OnDestroy",
+"ScrollView.LoopScrollView.OnBeginDrag",
+"ScrollView.LoopScrollView.OnEndDrag"
+],
+"LoveChatGameManager.cs": [
+"LoveChatGameManager.Awake",
+"LoveChatGameManager.OnDestroy",
+"LoveChatGameManager.OnWillShowPanel",
+"LoveChatGameManager.HidePanel",
+"LoveChatGameManager.Update",
+"LoveChatGameManager.SmallOverAction",
+"LoveChatGameManager.Round"
+],
+"LvYouGuiLaiPanel.cs": [
+"LvYouGuiLaiPanel.HidePanel"
+],
+"LyricCheck.cs": [
+"LyricCheck.Start"
+],
+"MTBCubeForce.cs": [
+"MTBCubeForce.Update",
+"MTBCubeForce.Loading"
+],
+"MTBCubeVo.cs": [
+"MTBCubeVo.SetStop"
+],
+"MTBData.cs": [
+"MTBData.overtime"
+],
+"MTBGameOver.cs": [
+"MTBGameOver.Update"
+],
+"MahjongHuTip.cs": [
+"MahjongHuTip.Show"
+],
+"MahjongSystem.cs": [
+"MahjongSystem.UpdateDay"
+],
+"MainBottomDetail.cs": [
+"MainBottomDetail.CheckCondition"
+],
+"MainController.cs": [
+"MainController.Awake",
+"MainController.Start",
+"MainController.FixedUpdate",
+"MainController.OnRightPressDown",
+"MainController.OnRightPressUp",
+"MainController.OnLeftPressDown",
+"MainController.OnLeftPressUp",
+"MainController.OnDownPressUp",
+"MainController.OnRotatePress",
+"MainController.OnMoveFlashPress",
+"MainController.OnResumeClick",
+"MainController.IsPlaying",
+"MainController.GetLevelGoal",
+"MainController.CurDiff"
+],
+"MainMovingShowDetail.cs": [
+"MainMovingShowDetail.Release"
+],
+"MainPlayerInfoPanel.cs": [
+"MainPlayerInfoPanel.isDrag"
+],
+"MainTaskShowDetail.cs": [
+"MainTaskShowDetail.NoticeAddTaskWithOutReward"
+],
+"MainlineSelectPlane.cs": [
+"MainlineSelectPlane.HidePanel"
+],
+"MallClose.cs": [
+"MallClose.HidePanel"
+],
+"astar\\Map.cs": [
+"astar.Map.Start"
+],
+"LOLMini\\MapData.cs": [
+"LOLMini.MapData.CheckLoction"
+],
+"MassageAPanel.cs": [
+"MassageAPanel.HidePanel"
+],
+"MassageBPanel.cs": [
+"MassageBPanel.HidePanel"
+],
+"Math3D.cs": [
+"Math3D.LinearFunction2DBasic",
+"Math3D.LinearFunction2DFull"
+],
+"MemoryCheck\\MemoryInt.cs": [
+"MemoryCheck.MemoryInt.Decrypt"
+],
+"MenuPanel.cs": [
+"MenuPanel.HidePanel"
+],
+"MobaUIPanel.cs": [
+"MobaUIPanel.HidePanel",
+"MobaUIPanel.OnEsc"
+],
+"MonoUtils.cs": [
+"MonoUtils.Awake"
+],
+"MovetheBoxEnterPanel.cs": [
+"MovetheBoxEnterPanel.OnWillShowPanel",
+"MovetheBoxEnterPanel.HidePanel"
+],
+"MovingFurniturePanel.cs": [
+"MovingFurniturePanel.PauseTime"
+],
+"MuiscPlayPanel.cs": [
+"MuiscPlayPanel.HidePanel"
+],
+"Music.cs": [
+"Music.Awake",
+"Music.Stop"
+],
+"MyButton.cs": [
+"MyButton.OnButtonClick"
+],
+"NBCameraFollow.cs": [
+"NBCameraFollow.LateUpdate"
+],
+"NPCConfigData.cs": [
+"NPCConfigData.GetGroupNPC"
+],
+"NPCContentSay.cs": [
+"NPCContentSay.Start"
+],
+"NPCGossip.cs": [
+"NPCGossip.Awake"
+],
+"NPCGroupBirthGameNode.cs": [
+"NPCGroupBirthGameNode.Start"
+],
+"NPCObjectActive.cs": [
+"NPCObjectActive.CheckisActive"
+],
+"NetBarGameManager.cs": [
+"NetBarGameManager.Awake",
+"NetBarGameManager.OnDestroy",
+"NetBarGameManager.SetEnable",
+"NetBarGameManager.Init",
+"NetBarGameManager.AddScore",
+"NetBarGameManager.SubScore",
+"NetBarGameManager.AudioStop",
+"NetBarGameManager.AudioContinue",
+"NetBarGameManager.PlayGetTaskAnimator",
+"NetBarGameManager.IsEnable",
+"NetBarGameManager.NowTime",
+"NetBarGameManager.BaseWages",
+"NetBarGameManager.Score"
+],
+"NetBarGameUIPanel.cs": [
+"NetBarGameUIPanel.ShowPanel",
+"NetBarGameUIPanel.SetNeedTextTime",
+"NetBarGameUIPanel.Update",
+"NetBarGameUIPanel.StopCountdownAnimator",
+"NetBarGameUIPanel.Player"
+],
+"NetBarMainPlayer.cs": [
+"NetBarMainPlayer.OnContinue",
+"NetBarMainPlayer.NewNeed",
+"NetBarMainPlayer.WorkEnd",
+"NetBarMainPlayer.GetRepair",
+"NetBarMainPlayer.NoodlesEnd"
+],
+"NetBarNeedTable.cs": [
+"NetBarNeedTable.GetFlow"
+],
+"NetBarPlayerAnimator.cs": [
+"NetBarPlayerAnimator.AnimatorAudioPlay",
+"NetBarPlayerAnimator.AnimatorAudioStop"
+],
+"NetBarPlayerController.cs": [
+"NetBarPlayerController.MoveState",
+"NetBarPlayerController.OnContinue",
+"NetBarPlayerController.Update"
+],
+"NetBarUIGuestNeeds.cs": [
+"NetBarUIGuestNeeds.Active",
+"NetBarUIGuestNeeds.ContinueTime",
+"NetBarUIGuestNeeds.DestroyThis",
+"NetBarUIGuestNeeds.NowTime"
+],
+"NetTimeComponent.cs": [
+"NetTimeComponent.Awake"
+],
+"NightMonitoringPanel.cs": [
+"NightMonitoringPanel.HidePanel"
+],
+"NightNoticePanel.cs": [
+"NightNoticePanel.OnWillShowPanel"
+],
+"NightSettlement.cs": [
+"NightSettlement.OnWillShowPanel"
+],
+"NpcPictureSay.cs": [
+"NpcPictureSay.Start"
+],
+"OffestBg.cs": [
+"OffestBg.Update"
+],
+"OnLineNoticePanel.cs": [
+"OnLineNoticePanel.HidePanel"
+],
+"OnLineOrderInfo.cs": [
+"OnLineOrderInfo.itemGoodsConfig",
+"OnLineOrderInfo.ReturnDescrip",
+"OnLineOrderInfo.MidEvaluateDesc",
+"OnLineOrderInfo.GoodEvaluateDesc",
+"OnLineOrderInfo.RemainTime",
+"OnLineOrderInfo.AfterScore"
+],
+"OnLineSetPricePanel.cs": [
+"OnLineSetPricePanel.HidePanel"
+],
+"OnLineShopItem.cs": [
+"OnLineShopItem.GetWareItemInfo",
+"OnLineShopItem.UpdateData",
+"OnLineShopItem.itemGoodsConfig",
+"OnLineShopItem.IsOnShelf",
+"OnLineShopItem.DisscountDays",
+"OnLineShopItem.RetailPrice",
+"OnLineShopItem.XiaoLiangWave",
+"OnLineShopItem.OriginalPrice",
+"OnLineShopItem.StockCount"
+],
+"OnLineShopModel.cs": [
+"OnLineShopModel.GetAllDaBaoList",
+"OnLineShopModel.GetZhuBoList",
+"OnLineShopModel.OnlineMoney",
+"OnLineShopModel.Fans",
+"OnLineShopModel.AllOrderCount",
+"OnLineShopModel.AllReturnGoodsScore",
+"OnLineShopModel.LastDailyVisitors",
+"OnLineShopModel.LastDailyPaymentAmount",
+"OnLineShopModel.LastDailyOrderCount",
+"OnLineShopModel.AdRemainTime",
+"OnLineShopModel.OrderIdCumulativeValue",
+"OnLineShopModel.ShopExp",
+"OnLineShopModel.AllCompleteOrderCount",
+"OnLineShopModel.AllCompleteOrderMoney",
+"OnLineShopModel.ServerLevel",
+"OnLineShopModel.Advisitors",
+"OnLineShopModel.AdPriceDaily"
+],
+"OnLineShopSystem.cs": [
+"OnLineShopSystem.InitData",
+"OnLineShopSystem.DeleteWaitPayOrderInfo",
+"OnLineShopSystem.CheckShopType",
+"OnLineShopSystem.CloseOnLineShop",
+"OnLineShopSystem.GetOnLineCreditLevel",
+"OnLineShopSystem.Release",
+"OnLineShopSystem.isOpen"
+],
+"OnLinegetMoney.cs": [
+"OnLinegetMoney.ShowPanel",
+"OnLinegetMoney.HidePanel",
+"OnLinegetMoney.panelstate"
+],
+"OnceShow.cs": [
+"OnceShow.OnEnable"
+],
+"OnlineShopPanel.cs": [
+"OnlineShopPanel.OnWillShowPanel",
+"OnlineShopPanel.HidePanel",
+"OnlineShopPanel.OpenHomePage"
+],
+"OpenShop.cs": [
+"OpenShop.ShowPanel"
+],
+"OpeningAnimPanel.cs": [
+"OpeningAnimPanel.HidePanel"
+],
+"OperateInpersonPage.cs": [
+"OperateInpersonPage.GetStemp"
+],
+"OptionPanel.cs": [
+"OptionPanel.ChangeVsyncState",
+"OptionPanel.ChangeVoiceState",
+"OptionPanel.QualityIndex",
+"OptionPanel.IsOpenVsync",
+"OptionPanel.IsOpenVoice"
+],
+"OrderInfo.cs": [
+"OrderInfo.config"
+],
+"OverviewInterfacePanel.cs": [
+"OverviewInterfacePanel.HidePanel"
+],
+"FrameWork\\PathHelper.cs": [
+"FrameWork.PathHelper.AppResPath4Web"
+],
+"PathedProjectile.cs": [
+"PathedProjectile.Initalize"
+],
+"PathedProjectileSpawner.cs": [
+"PathedProjectileSpawner.Start"
+],
+"PauseDialog.cs": [
+"PauseDialog.GotoMenu",
+"PauseDialog.ContinueClick",
+"PauseDialog.SaveSetting",
+"PauseDialog.OnToggleChanged"
+],
+"PhoneChatAnim.cs": [
+"PhoneChatAnim.HidePanel"
+],
+"PhoneChatPanel.cs": [
+"PhoneChatPanel.CheckDialogTriggerCondition"
+],
+"PhoneCommunicationPanel.cs": [
+"PhoneCommunicationPanel.CurChatEnum",
+"PhoneCommunicationPanel.CurConmmunication"
+],
+"PhoneFriendCheckTriggerPanel.cs": [
+"PhoneFriendCheckTriggerPanel.HidePanel"
+],
+"PhoneFriendsPanel.cs": [
+"PhoneFriendsPanel.ShowPanel"
+],
+"PhoneNoticePanel.cs": [
+"PhoneNoticePanel.HidePanel"
+],
+"Photo.cs": [
+"Photo.SetSize",
+"Photo.SetRealSize"
+],
+"PickNode.cs": [
+"PickNode.isClick"
+],
+"PickupPanel.cs": [
+"PickupPanel.OnWillShowPanel"
+],
+"PlayTVSettingPanel.cs": [
+"PlayTVSettingPanel.HidePanel"
+],
+"PlayerAttributePanel.cs": [
+"PlayerAttributePanel.ShowPanel"
+],
+"PlayerCharacterController.cs": [
+"PlayerCharacterController.GetInstance",
+"PlayerCharacterController.Awake"
+],
+"PlayerConf.cs": [
+"PlayerConf.ChangeMorality",
+"PlayerConf.stamina",
+"PlayerConf.Healthy",
+"PlayerConf.Food",
+"PlayerConf.Clean",
+"PlayerConf.Morality",
+"PlayerConf.HeadID",
+"PlayerConf.PhoneLevel",
+"PlayerConf.ClothesLevel",
+"PlayerConf.RenthouseLevel"
+],
+"PlayerDataModel.cs": [
+"PlayerDataModel.clothesID",
+"PlayerDataModel.ToolID",
+"PlayerDataModel.PhoneID"
+],
+"PlayerDataSystem.cs": [
+"PlayerDataSystem.UpdateTempRecord",
+"PlayerDataSystem.GetExpressSlider",
+"PlayerDataSystem.GetNPCPersionShip",
+"PlayerDataSystem.CheckPhoneFriendCount",
+"PlayerDataSystem.isCheckCurFriend",
+"PlayerDataSystem.GetCurClothesClean",
+"PlayerDataSystem.IsNightWork"
+],
+"PlayerInputHandler.cs": [
+"PlayerInputHandler.CanProcessInput"
+],
+"FrameWork\\PlayerManager.cs": [
+"FrameWork.PlayerManager.isPlayerState",
+"FrameWork.PlayerManager.ReadPlayerData",
+"FrameWork.PlayerManager.PauseGame",
+"FrameWork.PlayerManager.curMapType",
+"FrameWork.PlayerManager.intelligenceLevel",
+"FrameWork.PlayerManager.physiqueLevel",
+"FrameWork.PlayerManager.mentalityLevel",
+"FrameWork.PlayerManager.agilityLevel",
+"FrameWork.PlayerManager.VolunteerMoralityValue",
+"FrameWork.PlayerManager.isVolunteer",
+"FrameWork.PlayerManager.isMovingFurniture",
+"FrameWork.PlayerManager.isTakeOutState",
+"FrameWork.PlayerManager.CurState",
+"FrameWork.PlayerManager.isCheckElevator"
+],
+"PlayerMoveController.cs": [
+"PlayerMoveController.DoneAgent",
+"PlayerMoveController.isCanMove",
+"PlayerMoveController.isMove"
+],
+"PlayerSayPanel.cs": [
+"PlayerSayPanel.Update"
+],
+"PlayerTargetShowDetail.cs": [
+"PlayerTargetShowDetail.Start"
+],
+"PlayerTopUI.cs": [
+"PlayerTopUI.HidePanel"
+],
+"Pool8BallGameUIPanel.cs": [
+"Pool8BallGameUIPanel.HidePanel",
+"Pool8BallGameUIPanel.ShowTip",
+"Pool8BallGameUIPanel.Update",
+"Pool8BallGameUIPanel.UIOver"
+],
+"PoolGameManager.cs": [
+"PoolGameManager.OnDestroy",
+"PoolGameManager.ShowHelp",
+"PoolGameManager.OnPointerEnter",
+"PoolGameManager.Update",
+"PoolGameManager.ReserDelayAciton",
+"PoolGameManager.SetEnable",
+"PoolGameManager.SetScore",
+"PoolGameManager.HitTable",
+"PoolGameManager.ResetTarget",
+"PoolGameManager.goal",
+"PoolGameManager.Detection8Ball",
+"PoolGameManager.OnStop",
+"PoolGameManager.NowTime",
+"PoolGameManager.Score",
+"PoolGameManager.IsConfirmTargetID",
+"PoolGameManager.IsEnable",
+"PoolGameManager.TargetID"
+],
+"Pooler.cs": [
+"Pooler.Push"
+],
+"PourWaterPanel.cs": [
+"PourWaterPanel.HidePanel"
+],
+"ProductionItem.cs": [
+"ProductionItem.OnDisable"
+],
+"ProductionStaff.cs": [
+"ProductionStaff.HidePanel",
+"ProductionStaff.ShowPanel"
+],
+"Projectile.cs": [
+"Projectile.Move"
+],
+"PromoteController.cs": [
+"PromoteController.Awake",
+"PromoteController.OnApplicationPause",
+"PromoteController.IsRewarded",
+"PromoteController.KeyPref"
+],
+"PurchaseGoodItem.cs": [
+"PurchaseGoodItem.itemGoodsConfig",
+"PurchaseGoodItem.TradePrice",
+"PurchaseGoodItem.LasttradePrice",
+"PurchaseGoodItem.XiaoLiang",
+"PurchaseGoodItem.Profit",
+"PurchaseGoodItem.BaoZhangValue",
+"PurchaseGoodItem.BaoDieValue"
+],
+"PurchasePanel.cs": [
+"PurchasePanel.TotalTradePrice"
+],
+"PurchaseRestaurantPanel.cs": [
+"PurchaseRestaurantPanel.PurchaseUIItem.TotalPrice",
+"PurchaseRestaurantPanel.TotalTradePrice"
+],
+"QuitGame.cs": [
+"QuitGame.Awake"
+],
+"RTTopicCom.cs": [
+"RTTopicCom.GetMulOptionName"
+],
+"RZAudioMgr.cs": [
+"RZAudioMgr.PlaySound",
+"RZAudioMgr.StopSound"
+],
+"RZBIKUIDemand.cs": [
+"RZBIKUIDemand.Update"
+],
+"RZBasketballUIPanel.cs": [
+"RZBasketballUIPanel.ShowPanel",
+"RZBasketballUIPanel.HidePanel",
+"RZBasketballUIPanel.Update",
+"RZBasketballUIPanel.PlayTipEndAction",
+"RZBasketballUIPanel.BlankEndAction",
+"RZBasketballUIPanel.ReleaseSmallGame",
+"RZBasketballUIPanel.HideBlankPanel"
+],
+"RZBearUIPanel.cs": [
+"RZBearUIPanel.Update",
+"RZBearUIPanel.OnContinue"
+],
+"RZBrickUIPanel.cs": [
+"RZBrickUIPanel.HideCloseButton",
+"RZBrickUIPanel.ShowPanel",
+"RZBrickUIPanel.HideAllPanel",
+"RZBrickUIPanel.ShowPlayerUIFollowInit",
+"RZBrickUIPanel.Update",
+"RZBrickUIPanel.OnContinue",
+"RZBrickUIPanel.ReleaseSmallGame"
+],
+"RZCameraFollow.cs": [
+"RZCameraFollow.LateUpdate"
+],
+"RZCarCom.cs": [
+"RZCarCom.StartCarWash",
+"RZCarCom.StopCarWash"
+],
+"RZCarCtrl.cs": [
+"RZCarCtrl.ShowWash",
+"RZCarCtrl.ShowSticker",
+"RZCarCtrl.ShowSpray",
+"RZCarCtrl.ShowTipsFollow",
+"RZCarCtrl.SumStickerMat",
+"RZCarCtrl.SumSprayMat",
+"RZCarCtrl.SumMat"
+],
+"RZCarWashUIPanel.cs": [
+"RZCarWashUIPanel.ShowPanel",
+"RZCarWashUIPanel.Update",
+"RZCarWashUIPanel.HideUIMouse",
+"RZCarWashUIPanel.ChangeNowStartPos",
+"RZCarWashUIPanel.ShowLRBtn",
+"RZCarWashUIPanel.HideLRBtn",
+"RZCarWashUIPanel.OnMouseDownLeft",
+"RZCarWashUIPanel.OnMouseDownRight"
+],
+"RZChefUIPanel.cs": [
+"RZChefUIPanel.ShowPanel",
+"RZChefUIPanel.HideScoreImg",
+"RZChefUIPanel.Update"
+],
+"RZChessPanel.cs": [
+"RZChessPanel.IsNull"
+],
+"RZDoorman.cs": [
+"RZDoorman.AllStop",
+"RZDoorman.AllContinue",
+"RZDoorman.OnContinue"
+],
+"RZDoormanUIPanel.cs": [
+"RZDoormanUIPanel.ShowPanel",
+"RZDoormanUIPanel.SetTimeValue",
+"RZDoormanUIPanel.SetCountdown",
+"RZDoormanUIPanel.EndUI",
+"RZDoormanUIPanel.SetCountDownAnimaCom",
+"RZDoormanUIPanel.CancelBtn",
+"RZDoormanUIPanel.HideTipFollow"
+],
+"RZElectricWeldingUIPanel.cs": [
+"RZElectricWeldingUIPanel.ResetUI",
+"RZElectricWeldingUIPanel.ShowMouseCentre",
+"RZElectricWeldingUIPanel.Update"
+],
+"RZGameManager.cs": [
+"RZGameManager.PopCanMoveUI",
+"RZGameManager.PushCanMoveUI"
+],
+"RZGunGameManager.cs": [
+"RZGunGameManager.Awake",
+"RZGunGameManager.Start",
+"RZGunGameManager.OnContinue",
+"RZGunGameManager.GetCnt",
+"RZGunGameManager.NowTime"
+],
+"RZGunMainCamera.cs": [
+"RZGunMainCamera.Update",
+"RZGunMainCamera.SetFollowTransform",
+"RZGunMainCamera.OnContinue"
+],
+"RZGunUIPanel.cs": [
+"RZGunUIPanel.HidePanel",
+"RZGunUIPanel.ReleaseSmallGame",
+"RZGunUIPanel.OnContinue",
+"RZGunUIPanel.HideBtn",
+"RZGunUIPanel.HideSettlementUI"
+],
+"RZInsert.cs": [
+"RZInsert.GetMax",
+"RZInsert.EmotionVal",
+"RZInsert.GetNumber"
+],
+"RZKITChopUIPanel.cs": [
+"RZKITChopUIPanel.ShowTips",
+"RZKITChopUIPanel.Start",
+"RZKITChopUIPanel.Update",
+"RZKITChopUIPanel.SetCountDownAnimaCom",
+"RZKITChopUIPanel.OnContinue",
+"RZKITChopUIPanel.HideCloseBtn",
+"RZKITChopUIPanel.ShowCloseBtn",
+"RZKITChopUIPanel.HideTips",
+"RZKITChopUIPanel.ShowFollowChop"
+],
+"RZKitchen\\RZKITGameManager.cs": [
+"RZKitchen.RZKITGameManager.GameStop",
+"RZKitchen.RZKITGameManager.Awake",
+"RZKitchen.RZKITGameManager.GameLoseSetPoints",
+"RZKitchen.RZKITGameManager.TestNextButton",
+"RZKitchen.RZKITGameManager.GameVin",
+"RZKitchen.RZKITGameManager.GameStart",
+"RZKitchen.RZKITGameManager.IsEnable"
+],
+"RZKITPlayer.cs": [
+"RZKITPlayer.OnContinue",
+"RZKITPlayer.StartWork",
+"RZKITPlayer.Update",
+"RZKITPlayer.Loading"
+],
+"RZKITPlayerCtrl.cs": [
+"RZKITPlayerCtrl.Update",
+"RZKITPlayerCtrl.OnContinue"
+],
+"RZKitchenPanel.cs": [
+"RZKitchenPanel.OnAwake",
+"RZKitchenPanel.OnStop",
+"RZKitchenPanel.ShowWorkUI",
+"RZKitchenPanel.HideHintBar",
+"RZKitchenPanel.MessagesChangeDishNumber",
+"RZKitchenPanel.ShowSettlement",
+"RZKitchenPanel.HideFollowCom",
+"RZKitchenPanel.TestSettlementButton"
+],
+"RZMTBBoxManager.cs": [
+"RZMTBBoxManager.PutDownCubeToBox",
+"RZMTBBoxManager.ResetDisplayContainer"
+],
+"RZMTBBoxVo.cs": [
+"RZMTBBoxVo.OnTriggerExit"
+],
+"RZMTBConveyorCtrl.cs": [
+"RZMTBConveyorCtrl.SetStop"
+],
+"RZMTBCreateBox.cs": [
+"RZMTBCreateBox.Start"
+],
+"RZMTBDailyWorkData.cs": [
+"RZMTBDailyWorkData.Init",
+"RZMTBDailyWorkData.OverTimeInit",
+"RZMTBDailyWorkData.maxNum"
+],
+"RZMTBGameMgr.cs": [
+"RZMTBGameMgr.Points",
+"RZMTBGameMgr.AddScore",
+"RZMTBGameMgr.ResetScore",
+"RZMTBGameMgr.IsOvertime",
+"RZMTBGameMgr.Awake",
+"RZMTBGameMgr.OnDestroy",
+"RZMTBGameMgr.PlayAudio",
+"RZMTBGameMgr.EarnPoints",
+"RZMTBGameMgr.NowTime",
+"RZMTBGameMgr.GetKPI",
+"RZMTBGameMgr.UIManager",
+"RZMTBGameMgr.Data"
+],
+"RZMTBMain.cs": [
+"RZMTBMain.StopGame",
+"RZMTBMain.OverTimeGame"
+],
+"RZMTBMainCamera.cs": [
+"RZMTBMainCamera.LateUpdate"
+],
+"RZMTBPlayer.cs": [
+"RZMTBPlayer.SetGameManager",
+"RZMTBPlayer.Start",
+"RZMTBPlayer.StopGameEnd",
+"RZMTBPlayer.RotateFourBox",
+"RZMTBPlayer.RotateTwoBox"
+],
+"RZMTBPlayerController.cs": [
+"RZMTBPlayerController.OnContinue",
+"RZMTBPlayerController.IsOver",
+"RZMTBPlayerController.UnOver"
+],
+"RZMTBPutRay.cs": [
+"RZMTBPutRay.OnInit"
+],
+"RZMTBUIDailyWork.cs": [
+"RZMTBUIDailyWork.ResetGround"
+],
+"RZNPCConfig.cs": [
+"RZNPCConfig.DestroyThisNPC",
+"RZNPCConfig.ChangeSpeed"
+],
+"RZNPCContentSay.cs": [
+"RZNPCContentSay.Start"
+],
+"RZOperationTips.cs": [
+"RZOperationTips.Init",
+"RZOperationTips.ShowPickTip",
+"RZOperationTips.HidePickTip",
+"RZOperationTips.HidePutTip",
+"RZOperationTips.ShowRotateTip",
+"RZOperationTips.HideRotateTip"
+],
+"RZParticleSystemDestroyer.cs": [
+"RZParticleSystemDestroyer.Stop"
+],
+"RZRepairUIPanel.cs": [
+"RZRepairUIPanel.SetCountDownAnimaCom",
+"RZRepairUIPanel.ShowPanel",
+"RZRepairUIPanel.ResetUI",
+"RZRepairUIPanel.Update",
+"RZRepairUIPanel.ProgressDelayDisappear",
+"RZRepairUIPanel.ComFrameButtonOption",
+"RZRepairUIPanel.OnMouseDownLeft",
+"RZRepairUIPanel.OnMouseDownRight"
+],
+"RZSteelBarCtrl.cs": [
+"RZSteelBarCtrl.Update"
+],
+"RZSteelManager.cs": [
+"RZSteelManager.Awake",
+"RZSteelManager.OnDestroy",
+"RZSteelManager.SetEnable",
+"RZSteelManager.Update",
+"RZSteelManager.EndCut",
+"RZSteelManager.OnContinue",
+"RZSteelManager.Score",
+"RZSteelManager.AddMoney",
+"RZSteelManager.SubMoney",
+"RZSteelManager.MissScore",
+"RZSteelManager.NowTime"
+],
+"RZSteelUIPanel.cs": [
+"RZSteelUIPanel.ShowPanel",
+"RZSteelUIPanel.Update",
+"RZSteelUIPanel.SetCountDownAnimaCom"
+],
+"RZUIAnimator.cs": [
+"RZUIAnimator.AnimatorAudioCountdown"
+],
+"RZUIFollow.cs": [
+"RZUIFollow.Update"
+],
+"RZUIManager.cs": [
+"RZUIManager.ShowZD",
+"RZUIManager.HideZD",
+"RZUIManager.ShowImgToStart"
+],
+"RZUINPCTips.cs": [
+"RZUINPCTips.Init"
+],
+"RZWeldCom.cs": [
+"RZWeldCom.SetScore",
+"RZWeldCom.OnClick",
+"RZWeldCom.isNotShow",
+"RZWeldCom.isStop"
+],
+"RainSkyController.cs": [
+"RainSkyController.isRain",
+"RainSkyController.OnDisable",
+"RainSkyController.Release",
+"RainSkyController.OnDestroy",
+"RainSkyController.isShowRain"
+],
+"FrameWork\\RankLabelManager.cs": [
+"FrameWork.RankLabelManager.CurEvaluationNode"
+],
+"FrameWork\\RankLabelModel.cs": [
+"FrameWork.RankLabelModel.needPhoneLevel",
+"FrameWork.RankLabelModel.needComputer",
+"FrameWork.RankLabelModel.needClothesLvel",
+"FrameWork.RankLabelModel.needMoneyNum",
+"FrameWork.RankLabelModel.stamina",
+"FrameWork.RankLabelModel.emotion",
+"FrameWork.RankLabelModel.clean",
+"FrameWork.RankLabelModel.hygine",
+"FrameWork.RankLabelModel.food",
+"FrameWork.RankLabelModel.MaxworkDifficultLevel",
+"FrameWork.RankLabelModel.MajorWorkDifficultLevel"
+],
+"RecruitEmployeInfo.cs": [
+"RecruitEmployeInfo.AddMood",
+"RecruitEmployeInfo.SetMoodValue",
+"RecruitEmployeInfo.AddMoodNew"
+],
+"RecruitEmployees.cs": [
+"RecruitEmployees.HidePanel",
+"RecruitEmployees.OnInit",
+"RecruitEmployees.OnClose"
+],
+"RecruitEmployeesSystem.cs": [
+"RecruitEmployeesSystem.AddEmploye"
+],
+"RecruitmentTestUIPanel.cs": [
+"RecruitmentTestUIPanel.OnAwake",
+"RecruitmentTestUIPanel.Start",
+"RecruitmentTestUIPanel.OnClickExitBtn"
+],
+"RentinghousePanel.cs": [
+"RentinghousePanel.OnWillShowPanel",
+"RentinghousePanel.HidePanel"
+],
+"ReorganizePanel.cs": [
+"ReorganizePanel.HidePanel"
+],
+"RepairCamera.cs": [
+"RepairCamera.Update",
+"RepairCamera.Loading"
+],
+"RepairCarCtrl.cs": [
+"RepairCarCtrl.AnimatorEnd"
+],
+"RepairGameManager.cs": [
+"RepairGameManager.Awake",
+"RepairGameManager.OnDestroy",
+"RepairGameManager.AudioStop",
+"RepairGameManager.AudioContinue",
+"RepairGameManager.SetEnable",
+"RepairGameManager.ContinueTimeUI",
+"RepairGameManager.MouseGetProp",
+"RepairGameManager.SetCFButton",
+"RepairGameManager.CreateCatAnimatorEnd",
+"RepairGameManager.IsEnable",
+"RepairGameManager.NowTime"
+],
+"RepairPropCom.cs": [
+"RepairPropCom.FixedUpdate",
+"RepairPropCom.Over"
+],
+"FrameWork\\ResManager.cs": [
+"FrameWork.ResManager.UnloadUnuseAssets",
+"FrameWork.ResManager.AssetBundleManager"
+],
+"ResTools.cs": [
+"ResTools.ReleaseInstantiate"
+],
+"RestaurantCooker.cs": [
+"RestaurantCooker.CanBeginSameTime"
+],
+"RestaurantCooking.cs": [
+"RestaurantCooking.Awake",
+"RestaurantCooking.Start"
+],
+"RestaurantDayInfo.cs": [
+"RestaurantDayInfo.Reset",
+"RestaurantDayInfo.Profit"
+],
+"RestaurantEmploye.cs": [
+"RestaurantEmploye.Awake",
+"RestaurantEmploye.OnEnable"
+],
+"RestaurantEvaluation.cs": [
+"RestaurantEvaluation.Awake"
+],
+"RestaurantGameManager.cs": [
+"RestaurantGameManager.Awake",
+"RestaurantGameManager.SetCameraFollowEnable",
+"RestaurantGameManager.AddVegeTable",
+"RestaurantGameManager.Exit",
+"RestaurantGameManager.OnDestroy",
+"RestaurantGameManager.Ui"
+],
+"RestaurantGuestPlayer.cs": [
+"RestaurantGuestPlayer.IsMoveEnd"
+],
+"RestaurantMenu.cs": [
+"RestaurantMenu.OnEnable",
+"RestaurantMenu.Next"
+],
+"RestaurantOpenGuide.cs": [
+"RestaurantOpenGuide.Awake",
+"RestaurantOpenGuide.IsShowArrow"
+],
+"RestaurantOrderList.cs": [
+"RestaurantOrderList.Hide"
+],
+"RestaurantPlayer.cs": [
+"RestaurantPlayer.IsOrderOver",
+"RestaurantPlayer.IsMoveEnd"
+],
+"RestaurantResult.cs": [
+"RestaurantResult.Hide",
+"RestaurantResult.Awake"
+],
+"RestaurantSceneLoading.cs": [
+"RestaurantSceneLoading.HidePanel"
+],
+"RestaurantSystem.cs": [
+"RestaurantSystem.InitTime",
+"RestaurantSystem.UpdateIceBoxBuildNum",
+"RestaurantSystem.RemoveWarehouseVegeTable",
+"RestaurantSystem.StopGuestInTimer",
+"RestaurantSystem.StopUpdateTimer",
+"RestaurantSystem.StopAllTimer",
+"RestaurantSystem.Money"
+],
+"RestaurantTableItem.cs": [
+"RestaurantTableItem.AddMenu",
+"RestaurantTableItem.State"
+],
+"RestaurantUIPanel.cs": [
+"RestaurantUIPanel.HidePanel",
+"RestaurantUIPanel.OnClickBg",
+"RestaurantUIPanel.CheckEnoughVeg",
+"RestaurantUIPanel.CheckBadMood",
+"RestaurantUIPanel.BeGinOpenGuide",
+"RestaurantUIPanel.EndOpenGuide",
+"RestaurantUIPanel.OnClickMenu",
+"RestaurantUIPanel.OnClickWareHouse",
+"RestaurantUIPanel.OnClickResult",
+"RestaurantUIPanel.HideGuide",
+"RestaurantUIPanel.HideBuildBtn",
+"RestaurantUIPanel.OnClickBuy",
+"RestaurantUIPanel.OnClickSell",
+"RestaurantUIPanel.OnClickBuildTable",
+"RestaurantUIPanel.UpdateBottomBtnActive"
+],
+"RestaurantWareHouse.cs": [
+"RestaurantWareHouse.Hide",
+"RestaurantWareHouse.Next"
+],
+"RiverRubbish.cs": [
+"RiverRubbish.Awake",
+"RiverRubbish.OnDestroy"
+],
+"RoleSetting.cs": [
+"RoleSetting.HidePanel"
+],
+"Rules.cs": [
+"Rules.IsSameSide",
+"Rules.IsBlack",
+"Rules.IsRed"
+],
+"SDOperatingUIAnimatorCom.cs": [
+"SDOperatingUIAnimatorCom.EndAnimator"
+],
+"SDUIScoringCom.cs": [
+"SDUIScoringCom.EndAnimator"
+],
+"SFCameraFollow.cs": [
+"SFCameraFollow.LateUpdate"
+],
+"SFGameManager.cs": [
+"SFGameManager.Awake",
+"SFGameManager.OnDestroy",
+"SFGameManager.Start",
+"SFGameManager.StartGameo",
+"SFGameManager.SendOutNum"
+],
+"SFGameUIPanel.cs": [
+"SFGameUIPanel.NoticeGuideClose"
+],
+"SFPlayerController.cs": [
+"SFPlayerController.Update"
+],
+"SPCameraFollow.cs": [
+"SPCameraFollow.LateUpdate"
+],
+"SPGameManager.cs": [
+"SPGameManager.Awake",
+"SPGameManager.OnDestroy",
+"SPGameManager.StartGameo",
+"SPGameManager.promotionSucessNum"
+],
+"SPPlayerController.cs": [
+"SPPlayerController.Update"
+],
+"SSPlayerController.cs": [
+"SSPlayerController.Update"
+],
+"STEELAnimator.cs": [
+"STEELAnimator.OnCutSteelBar",
+"STEELAnimator.OnCutEnd",
+"STEELAnimator.MachineMoveAnimatorEnd"
+],
+"STEELMachine.cs": [
+"STEELMachine.OnStopAnimator",
+"STEELMachine.Start",
+"STEELMachine.OnPlayEffect",
+"STEELMachine.OnStopEffect"
+],
+"STEELSlicerCtrl.cs": [
+"STEELSlicerCtrl.AddCubesCom",
+"STEELSlicerCtrl.OnStop",
+"STEELSlicerCtrl.OnContinue"
+],
+"FrameWork\\SaveManager.cs": [
+"FrameWork.SaveManager.LoadPlayerData",
+"FrameWork.SaveManager.ReadGameBase"
+],
+"FrameWork\\SceneManager.cs": [
+"FrameWork.SceneManager.OnInitialize",
+"FrameWork.SceneManager.ProcessStall"
+],
+"ScreenFader.cs": [
+"ScreenFader.Awake"
+],
+"SearchEngine.cs": [
+"SearchEngine.AspirationSearch"
+],
+"SecurityStaffGameManager.cs": [
+"SecurityStaffGameManager.Awake",
+"SecurityStaffGameManager.OnDestroy",
+"SecurityStaffGameManager.StartGameo",
+"SecurityStaffGameManager.CorrectNum",
+"SecurityStaffGameManager.NoGuideNPCNum"
+],
+"SecurityStaffUIPanel.cs": [
+"SecurityStaffUIPanel.NoticeGuideClose"
+],
+"SelectLevelController.cs": [
+"SelectLevelController.Start"
+],
+"SetStallShow.cs": [
+"SetStallShow.Awake"
+],
+"SetupStallPanel.cs": [
+"SetupStallPanel.OnAwake"
+],
+"ShakeDiceControl.cs": [
+"ShakeDiceControl.Open"
+],
+"ShakeDiceGameManager.cs": [
+"ShakeDiceGameManager.SetEnable",
+"ShakeDiceGameManager.Awake",
+"ShakeDiceGameManager.OnDestroy",
+"ShakeDiceGameManager.End",
+"ShakeDiceGameManager.NewRound",
+"ShakeDiceGameManager.PersonSeats.ResetHP",
+"ShakeDiceGameManager.PersonSeats.CameraAim",
+"ShakeDiceGameManager.PersonSeats.ChangeHP",
+"ShakeDiceGameManager.IsEnable"
+],
+"ShakeDiceGameUIPanel.cs": [
+"ShakeDiceGameUIPanel.HideTip",
+"ShakeDiceGameUIPanel.HideOpenTrans",
+"ShakeDiceGameUIPanel.HidePanel",
+"ShakeDiceGameUIPanel.OnClickConfirmBtn",
+"ShakeDiceGameUIPanel.HideChoicePointPanel",
+"ShakeDiceGameUIPanel.Update",
+"ShakeDiceGameUIPanel.OnStop",
+"ShakeDiceGameUIPanel.OnContinue",
+"ShakeDiceGameUIPanel.HideCallTheNumber",
+"ShakeDiceGameUIPanel.OneSettlementContinue",
+"ShakeDiceGameUIPanel.IsHideShow"
+],
+"Shooter.cs": [
+"Shooter.Start"
+],
+"ShoppongPanel.cs": [
+"ShoppongPanel.InitShopList"
+],
+"ShotInputController.cs": [
+"ShotInputController.PassDependencies",
+"ShotInputController.ToggleRotationSpeed",
+"ShotInputController.SetShotIsInProgress",
+"ShotInputController.Update"
+],
+"ShotProgressController.cs": [
+"ShotProgressController.ResetShotFlags",
+"ShotProgressController.CheckForShotCompletion"
+],
+"ShotResultController.cs": [
+"ShotResultController.ResetLowSpeedShotVariables",
+"ShotResultController.PassDependencies",
+"ShotResultController.SetPlayerTexts"
+],
+"ShowFps.cs": [
+"ShowFps.Start"
+],
+"astar\\ShowPath.cs": [
+"astar.ShowPath.StartFind",
+"astar.ShowPath.ResetMap"
+],
+"SiChuanMahjongCatch.cs": [
+"SiChuanMahjongCatch.HidePanel"
+],
+"SiChuanMahjongPanel.cs": [
+"SiChuanMahjongPanel.QuitGame",
+"SiChuanMahjongPanel.ShowQue",
+"SiChuanMahjongPanel.Current"
+],
+"SingAudioRecording.cs": [
+"SingAudioRecording.onData",
+"SingAudioRecording.OnReplay",
+"SingAudioRecording.OnEnd",
+"SingAudioRecording.ResetRec",
+"SingAudioRecording.PlayRecord",
+"SingAudioRecording.StopRecord",
+"SingAudioRecording.Frep"
+],
+"SingCamera.cs": [
+"SingCamera.Start",
+"SingCamera.ContinueMove",
+"SingCamera.StopMove"
+],
+"SingGameManager.cs": [
+"SingGameManager.Awake",
+"SingGameManager.OnDestroy",
+"SingGameManager.ResetEsc",
+"SingGameManager.NowTime"
+],
+"SingGameUIPanel.cs": [
+"SingGameUIPanel.HidePanel",
+"SingGameUIPanel.ResetLrc",
+"SingGameUIPanel.RefreshLeftRightBtn",
+"SingGameUIPanel.OnPlayAgein",
+"SingGameUIPanel.OnClickOriginal",
+"SingGameUIPanel.ResetClickOriginal",
+"SingGameUIPanel.BreakOff",
+"SingGameUIPanel.PlayCountdown",
+"SingGameUIPanel.GetStartCountdownSecond"
+],
+"SingLrc.cs": [
+"SingLrc.OnInit",
+"SingLrc.OnResetPlay",
+"SingLrc.OnResetStop"
+],
+"SingPicCom.cs": [
+"SingPicCom.OnClick"
+],
+"SmallAreaStallNode.cs": [
+"SmallAreaStallNode.CheckDialogTriggerCondition"
+],
+"LOLMini\\SmallDota2DGamePanel.cs": [
+"LOLMini.SmallDota2DGamePanel.StartSelect",
+"LOLMini.SmallDota2DGamePanel.OnInit"
+],
+"SmallFoodInfo.cs": [
+"SmallFoodInfo.config"
+],
+"SmallGameMouseFollow.cs": [
+"SmallGameMouseFollow.Update"
+],
+"Small_Splash.cs": [
+"Small_Splash.Start"
+],
+"SnapScrollRect.cs": [
+"SnapScrollRect.OnBeginDrag",
+"SnapScrollRect.NextPage",
+"SnapScrollRect.PreviousPage"
+],
+"SongLrc.cs": [
+"SongLrc.QueueRemove",
+"SongLrc.Update",
+"SongLrc.gameManager"
+],
+"Sound.cs": [
+"Sound.Awake"
+],
+"SoundButtonTrigger.cs": [
+"SoundButtonTrigger.OnPointerEnter"
+],
+"SoundController.cs": [
+"SoundController.PlayBallPlacedOnTable"
+],
+"SoundIPonter.cs": [
+"SoundIPonter.OnPointerClick",
+"SoundIPonter.OnPointerEnter"
+],
+"SpecialRandomPanel.cs": [
+"SpecialRandomPanel.HidePanel"
+],
+"SquareDacneOperatingUI.cs": [
+"SquareDacneOperatingUI.Update",
+"SquareDacneOperatingUI.AnimatorMid"
+],
+"SquareDanceUIPanel.cs": [
+"SquareDanceUIPanel.Start",
+"SquareDanceUIPanel.StartTipTrans",
+"SquareDanceUIPanel.Init",
+"SquareDanceUIPanel.HideComboUIPanel",
+"SquareDanceUIPanel.OnStop",
+"SquareDanceUIPanel.OnContinue"
+],
+"StallNode.cs": [
+"StallNode.Disable",
+"StallNode.CheckDialogTriggerCondition"
+],
+"StallStinkyTofuAudioSoure.cs": [
+"StallStinkyTofuAudioSoure.Awake",
+"StallStinkyTofuAudioSoure.OnDestroy",
+"StallStinkyTofuAudioSoure.SetMute"
+],
+"StallSystem.cs": [
+"StallSystem.IsRainDay"
+],
+"LOLMini\\StateAttackEnemy.cs": [
+"LOLMini.StateAttackEnemy.DoBeforeEnter"
+],
+"LOLMini\\StateHeroInit.cs": [
+"LOLMini.StateHeroInit.Reason"
+],
+"LOLMini\\StateKillActorNoStop.cs": [
+"LOLMini.StateKillActorNoStop.Reason"
+],
+"LOLMini\\StateMoveForward.cs": [
+"LOLMini.StateMoveForward.ResetPath",
+"LOLMini.StateMoveForward.DoAfterLeave",
+"LOLMini.StateMoveForward.DoBeforeEnter"
+],
+"LOLMini\\StateMoveWithSoldier.cs": [
+"LOLMini.StateMoveWithSoldier.DoAfterLeave"
+],
+"LOLMini\\StateReturnBack.cs": [
+"LOLMini.StateReturnBack.DoAfterLeave"
+],
+"LOLMini\\StateStandBy.cs": [
+"LOLMini.StateStandBy.DoBeforeEnter"
+],
+"SteamManager.cs": [
+"SteamManager.InitOnPlayMode",
+"SteamManager.OnDestroy"
+],
+"SteamTool.cs": [
+"SteamTool.Awake",
+"SteamTool.OnDestroy"
+],
+"StoreEvaluate.cs": [
+"StoreEvaluate.Init"
+],
+"StoryPanel.cs": [
+"StoryPanel.OnWillShowPanel"
+],
+"StudybuildingPanel.cs": [
+"StudybuildingPanel.CurTimeSelect"
+],
+"SurfTheInternet.cs": [
+"SurfTheInternet.HidePanel",
+"SurfTheInternet.OnWillShowPanel",
+"SurfTheInternet.BtnDisabled",
+"SurfTheInternet.GameOver",
+"SurfTheInternet.GetRemainingTime"
+],
+"SurfTheInternetNoticePanel.cs": [
+"SurfTheInternetNoticePanel.HidePanel"
+],
+"TButton.cs": [
+"TButton.OnButtonClick"
+],
+"TVPanel.cs": [
+"TVPanel.HidePanel"
+],
+"Mahjong\\Table.cs": [
+"Mahjong.Table.SelfIndex",
+"Mahjong.Table.FullOdd",
+"Mahjong.Table.Banker",
+"Mahjong.Table.LastDaCard",
+"Mahjong.Table.CardCount"
+],
+"TakeOutGamePanel.cs": [
+"TakeOutGamePanel.coundTime",
+"TakeOutGamePanel.PauseTime"
+],
+"TakeOutPanel.cs": [
+"TakeOutPanel.HidePanel"
+],
+"TanBanPanel.cs": [
+"TanBanPanel.HidePanel"
+],
+"TaoJaHuanJa.cs": [
+"TaoJaHuanJa.HidePanel",
+"TaoJaHuanJa.PlayerIndex"
+],
+"TetrisMainUIPanel.cs": [
+"TetrisMainUIPanel.HidePanel"
+],
+"TextSizePlus.cs": [
+"TextSizePlus.Loading"
+],
+"Timed.cs": [
+"Timed.Awake",
+"Timed.OnEnable",
+"Timed.Init"
+],
+"TimerText.cs": [
+"TimerText.SetTime"
+],
+"Toast.cs": [
+"Toast.Awake",
+"Toast.CompleteHiding",
+"Toast.ShowOldestToast"
+],
+"ToggleButton.cs": [
+"ToggleButton.Toggle",
+"ToggleButton.UpdateButtons",
+"ToggleButton.IsOn"
+],
+"ToolActionTips.cs": [
+"ToolActionTips.OnWillShowPanel"
+],
+"TopDescPanel.cs": [
+"TopDescPanel.HidePanel"
+],
+"TouchTheDogePanel.cs": [
+"TouchTheDogePanel.HidePanel"
+],
+"TouchToDestroy.cs": [
+"TouchToDestroy.Start",
+"TouchToDestroy.Update"
+],
+"TrainingSchool.cs": [
+"TrainingSchool.ChangeCourse"
+],
+"TransitionPanel.cs": [
+"TransitionPanel.OnWillShowPanel"
+],
+"TransitionShotPanel.cs": [
+"TransitionShotPanel.HidePanel",
+"TransitionShotPanel.OnWillShowPanel"
+],
+"TravelCom.cs": [
+"TravelCom.OnClick"
+],
+"TravelPanel.cs": [
+"TravelPanel.HidePanel",
+"TravelPanel.ResetClick",
+"TravelPanel.Over",
+"TravelPanel.isMute"
+],
+"TriggerDialogWeek.cs": [
+"TriggerDialogWeek.ExitStallTrigger",
+"TriggerDialogWeek.CheckDialogTriggerCondition"
+],
+"TriggerNode.cs": [
+"TriggerNode.CheckDialogTriggerCondition"
+],
+"TriggerPhoneChatPanel.cs": [
+"TriggerPhoneChatPanel.HidePanel",
+"TriggerPhoneChatPanel.CheckDialogTriggerCondition"
+],
+"TriggerPlayerAnimPanel.cs": [
+"TriggerPlayerAnimPanel.OnWillShowPanel"
+],
+"TypeTextComponent.cs": [
+"TypeTextComponent.Awake",
+"TypeTextComponent.IsSkippable"
+],
+"TypingEffect.cs": [
+"TypingEffect.Cancel"
+],
+"UICalenderCtrl.cs": [
+"UICalenderCtrl.GetValuation"
+],
+"UICamera.cs": [
+"UICamera.Awake"
+],
+"UIFindHelper.cs": [
+"UIFindHelper.FindDeepChild"
+],
+"UIFollowCom.cs": [
+"UIFollowCom.Update",
+"UIFollowCom.ShowUI"
+],
+"UIMatchOptions.cs": [
+"UIMatchOptions.ShowLoadingMessage"
+],
+"UIShotController.cs": [
+"UIShotController.DisableTurnArrow",
+"UIShotController.SetShootFunction",
+"UIShotController.SetToggleViewFunction"
+],
+"UISpinController.cs": [
+"UISpinController.ResetSpin"
+],
+"FrameWork\\UnityWebRequestAsync.cs": [
+"FrameWork.UnityWebRequestAsync.Dispose",
+"FrameWork.UnityWebRequestAsync.ByteDownloaded"
+],
+"UpDownNumber.cs": [
+"UpDownNumber.OnNumberChanged"
+],
+"UpGradePanel.cs": [
+"UpGradePanel.OnWillShowPanel",
+"UpGradePanel.HidePanel"
+],
+"Superpow\\Utils.cs": [
+"Superpow.Utils.SetDifficulty",
+"Superpow.Utils.SetHighScore",
+"Superpow.Utils.SetHighLine",
+"Superpow.Utils.SetGameMode",
+"Superpow.Utils.GetTotalLevels"
+],
+"VariableDelayAction.cs": [
+"VariableDelayAction.delayAcState.Change"
+],
+"LOLMini\\VectorHeap.cs": [
+"LOLMini.VectorHeap.Clear",
+"LOLMini.VectorHeap.IndexNode.Set"
+],
+"ViewController.cs": [
+"ViewController.PassDependencies",
+"ViewController.Start",
+"ViewController.GetActiveCamera",
+"ViewController.ShowingTopDown"
+],
+"VolunteerEnter.cs": [
+"VolunteerEnter.HidePanel"
+],
+"VolunteerShowDetail.cs": [
+"VolunteerShowDetail.OnDisable"
+],
+"WareItemInfo.cs": [
+"WareItemInfo.config"
+],
+"WareThrowPanel.cs": [
+"WareThrowPanel.HidePanel"
+],
+"WarehouseModel.cs": [
+"WarehouseModel.shelfLevel",
+"WarehouseModel.VentilatecuringLevel",
+"WarehouseModel.InsectcuringLevel",
+"WarehouseModel.ThermostatcuringLevel"
+],
+"WarehousePanel.cs": [
+"WarehousePanel.HidePanel"
+],
+"WarehouseSystem.cs": [
+"WarehouseSystem.Release",
+"WarehouseSystem.isLock"
+],
+"WashClothesPanel.cs": [
+"WashClothesPanel.HidePanel",
+"WashClothesPanel.IsToBag"
+],
+"LOLMini\\WildCamp.cs": [
+"LOLMini.WildCamp.Clear",
+"LOLMini.WildCamp.Update"
+],
+"WorkAddFriendPanel.cs": [
+"WorkAddFriendPanel.HidePanel"
+],
+"WorkConditionPanel.cs": [
+"WorkConditionPanel.OnDispose"
+],
+"WorkOverTimeClock.cs": [
+"WorkOverTimeClock.HidePanel"
+],
+"WorkResultPanel.cs": [
+"WorkResultPanel.OnInit",
+"WorkResultPanel.OnWillShowPanel"
+],
+"WorkScreenPanel.cs": [
+"WorkScreenPanel.OnWillShowPanel"
+],
+"YaoyaoPanel.cs": [
+"YaoyaoPanel.OnWillShowPanel",
+"YaoyaoPanel.HidePanel"
+],
+"bikeSharingPanel.cs": [
+"bikeSharingPanel.OnWillShowPanel",
+"bikeSharingPanel.ShowPanel"
+],
+"gargagepanel.cs": [
+"gargagepanel.HidePanel"
+],
+"iTween.cs": [
+"iTween.FloatUpdate",
+"iTween.CameraFadeDestroy",
+"iTween.Awake",
+"iTween.OnEnable",
+"iTween.ResumeDelay",
+"iTween.linear",
+"iTween.easeInQuad",
+"iTween.easeInCubic",
+"iTween.easeInQuart",
+"iTween.easeInQuint"
+],
+"FrameWork\\knapsackManager.cs": [
+"FrameWork.knapsackManager.GarbageInfo.weight",
+"FrameWork.knapsackManager.CurMaxLoadBeading"
+],
+"nsTool.cs": [
+"nsTool.initNSDLL"
+],
+"renewalPanel.cs": [
+"renewalPanel.totalrentMoney"
+],
+"setStallTime.cs": [
+"setStallTime.HidePanel"
+],
+"smallRainCheck.cs": [
+"smallRainCheck.Awake"
+],
+"storySelectTrigger.cs": [
+"storySelectTrigger.isLock"
+],
+"test1.cs": [
+"test1.Start"
+],
+"tryeatsgpanel.cs": [
+"tryeatsgpanel.HidePanel"
+]
+}

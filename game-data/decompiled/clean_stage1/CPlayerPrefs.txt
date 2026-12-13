@@ -1,0 +1,219 @@
+// ==== CPlayerPrefs$$DoubleToString @ 180ae9dc0   [residue 0]
+System_String_o * CPlayerPrefs__DoubleToString(double target,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  System_String_o *pSVar3;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  uVar1 = STR_R_2727aa8;
+  uVar2 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+  pSVar3 = (System_String_o *)System_Number__FormatDouble(SUB84(target,0),uVar1,uVar2,0);
+  return pSVar3;
+}
+
+
+// ==== CPlayerPrefs$$StringToDouble @ 180ae9e50   [residue 1]
+double CPlayerPrefs__StringToDouble(System_String_o *target,MethodInfo *method)
+
+{
+  double dVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((target == (System_String_o *)0x0) || ((target->fields).m_stringLength == 0)) {
+    return 0.0;
+  }
+  if ((((double_TypeInfo->_2).bitflags2 & 2) != 0) && ((double_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  dVar1 = (double)System_Double__Parse(target,0);
+  return dVar1;
+}
+
+
+// ==== CPlayerPrefs$$GetInt @ 180ae9f00   [residue 1]
+int32_t CPlayerPrefs__GetInt(System_String_o *key,int32_t defaultValue,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  iVar1 = (*DAT_1826cf108)(key,defaultValue);
+  return iVar1;
+}
+
+
+// ==== CPlayerPrefs$$GetInt @ 180ae9f60   [residue 1]
+int32_t CPlayerPrefs__GetInt(System_String_o *key,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  iVar1 = (*DAT_1826cf108)(key,0);
+  return iVar1;
+}
+
+
+// ==== CPlayerPrefs$$GetFloat @ 180ae9fc0   [residue 1]
+float CPlayerPrefs__GetFloat(System_String_o *key,float defaultValue,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  float fVar3;
+
+  fVar3 = (float)(*DAT_1826ceda0)(key,defaultValue);
+  return fVar3;
+}
+
+
+// ==== CPlayerPrefs$$GetFloat @ 180aea020   [residue 1]
+float CPlayerPrefs__GetFloat(System_String_o *key,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  float fVar3;
+
+  fVar3 = (float)(*DAT_1826ceda0)(key,0);
+  return fVar3;
+}
+
+
+// ==== CPlayerPrefs$$GetString @ 180aea080   [residue 1]
+System_String_o *
+CPlayerPrefs__GetString(System_String_o *key,System_String_o *defaultValue,MethodInfo *method)
+
+{
+  code *pcVar1;
+  System_String_o *pSVar2;
+  undefined8 uVar3;
+
+  pSVar2 = (System_String_o *)(*DAT_1826ce838)(key,defaultValue);
+  return pSVar2;
+}
+
+
+// ==== CPlayerPrefs$$GetString @ 180aea0e0   [residue 1]
+System_String_o * CPlayerPrefs__GetString(System_String_o *key,MethodInfo *method)
+
+{
+  code *pcVar1;
+  System_String_o *pSVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR__270fd88;
+  pSVar2 = (System_String_o *)(*DAT_1826ce838)(key,uVar3);
+  return pSVar2;
+}
+
+
+// ==== CPlayerPrefs$$GetDouble @ 180aea1a0   [residue 3]
+double CPlayerPrefs__GetDouble(System_String_o *key,double defaultValue,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  code *pcVar3;
+  longlong lVar4;
+  double dVar5;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  uVar2 = STR_R_2727aa8;
+  uVar1 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+  uVar2 = System_Number__FormatDouble(SUB84(defaultValue,0),uVar2,uVar1,0);
+  lVar4 = (*DAT_1826ce838)(key,uVar2);
+  if ((lVar4 == 0) || (*(int *)(lVar4 + 0x10) == 0)) {
+    dVar5 = 0.0;
+  }
+  else {
+    if ((((double_TypeInfo->_2).bitflags2 & 2) != 0) && ((double_TypeInfo->_2).cctor_finished == 0))
+    {
+      FUN_180125050();
+    }
+    dVar5 = (double)System_Double__Parse(lVar4,0);
+  }
+  return dVar5;
+}
+
+
+// ==== CPlayerPrefs$$GetDouble @ 180aea330   [residue 0]
+double CPlayerPrefs__GetDouble(System_String_o *key,MethodInfo *method)
+
+{
+  double dVar1;
+
+  dVar1 = CPlayerPrefs__GetDouble(key,0.0,(MethodInfo *)0x0);
+  return dVar1;
+}
+
+
+// ==== CPlayerPrefs$$GetBool @ 180aea340   [residue 2]
+bool CPlayerPrefs__GetBool(System_String_o *key,bool defaultValue,MethodInfo *method)
+
+{
+  char cVar1;
+  int iVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  cVar1 = (*DAT_1826ce978)(key);
+  if (cVar1 == '\0') {
+    return defaultValue;
+  }
+  iVar2 = (*DAT_1826cf108)(key,0);
+  return iVar2 == 1;
+}
+
+
+// ==== CPlayerPrefs$$HasKey @ 180aea400   [residue 1]
+bool CPlayerPrefs__HasKey(System_String_o *key,MethodInfo *method)
+
+{
+  undefined1 uVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  uVar1 = (*DAT_1826ce978)(key);
+  return (bool)uVar1;
+}
+
+
+// ==== CPlayerPrefs$$DeleteKey @ 180aea450   [residue 1]
+void CPlayerPrefs__DeleteKey(System_String_o *key,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+
+  (*DAT_1826ce8b8)(key);
+  return;
+}
+
+
+// ==== CPlayerPrefs$$DeleteAll @ 180aea4a0   [residue 1]
+void CPlayerPrefs__DeleteAll(MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+
+  (*DAT_1826ceb70)();
+  return;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)", "1826ceda0": "UnityEngine.PlayerPrefs::GetFloat(System.String,System.Single)", "1826ce978": "UnityEngine.PlayerPrefs::HasKey(System.String)", "1826ce8b8": "UnityEngine.PlayerPrefs::DeleteKey(System.String)", "1826ceb70": "UnityEngine.PlayerPrefs::DeleteAll()"}

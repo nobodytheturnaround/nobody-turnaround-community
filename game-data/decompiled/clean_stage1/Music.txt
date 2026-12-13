@@ -1,0 +1,150 @@
+// ==== Music$$Awake @ 1804f2320   [residue 0]
+void Music__Awake(Music_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  Music_TypeInfo->static_fields->instance = __this;
+  return;
+}
+
+
+// ==== Music$$Play @ 1804f23a0   [residue 4]
+void Music__Play(Music_o *__this,int32_t type,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (type != 0) {
+    if ((__this->fields).currentType == type) {
+      pUVar1 = (__this->fields).audioSource;
+      cVar2 = (*DAT_1826d40a0)(pUVar1);
+      if (cVar2 != '\0') {
+        return;
+      }
+    }
+    lVar4 = FUN_18011e230(Music_<PlayNewMusic>d__10_TypeInfo);
+    *(undefined4 *)(lVar4 + 0x10) = 0;
+    *(Music_o **)(lVar4 + 0x20) = __this;
+    *(int32_t *)(lVar4 + 0x28) = type;
+    UnityEngine_MonoBehaviour__StartCoroutine(__this,lVar4,0);
+  }
+  return;
+}
+
+
+// ==== Music$$Stop @ 1804f24b0   [residue 1]
+void Music__Stop(Music_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).audioSource;
+  (*DAT_1826d4280)(pUVar1,1);
+  return;
+}
+
+
+// ==== Music$$PlayNewMusic @ 1804f2510   [residue 3]
+System_Collections_IEnumerator_o *
+Music__PlayNewMusic(Music_o *__this,int32_t type,MethodInfo *method)
+
+{
+  System_Collections_IEnumerator_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_IEnumerator_o *)FUN_18011e230(Music_<PlayNewMusic>d__10_TypeInfo);
+  *(undefined4 *)&pSVar1[1].klass = 0;
+  pSVar1[2].klass = (System_Collections_IEnumerator_c *)__this;
+  *(int32_t *)&pSVar1[2].monitor = type;
+  return pSVar1;
+}
+
+
+// ==== Music.<PlayNewMusic>d__10$$MoveNext @ 1804f25b0   [residue 9]
+bool Music_<PlayNewMusic>d__10__MoveNext(Music__PlayNewMusic_d__10_o *__this,MethodInfo *method)
+
+{
+  uint uVar1;
+  Music_o *pMVar2;
+  UnityEngine_AudioSource_o *pUVar3;
+  UnityEngine_AudioClip_array *pUVar4;
+  code *pcVar5;
+  Il2CppObject *pIVar6;
+  undefined8 uVar7;
+  float fVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pMVar2 = (__this->fields).__4__this;
+  if (1 < (uint)(__this->fields).__1__state) {
+    return false;
+  }
+  (__this->fields).__1__state = -1;
+  if ((pMVar2 != (Music_o *)0x0) &&
+     (pUVar3 = (pMVar2->fields).audioSource, pUVar3 != (UnityEngine_AudioSource_o *)0x0)) {
+    fVar8 = (float)(*DAT_1826d4328)(pUVar3);
+    pUVar3 = (pMVar2->fields).audioSource;
+    if (fVar8 < DAT_182365d18) {
+      if (pUVar3 != (UnityEngine_AudioSource_o *)0x0) {
+        (*DAT_1826d4280)(pUVar3,1);
+        (pMVar2->fields).currentType = (__this->fields).type;
+        pUVar3 = (pMVar2->fields).audioSource;
+        pUVar4 = (pMVar2->fields).musicClips;
+        if (pUVar4 != (UnityEngine_AudioClip_array *)0x0) {
+          uVar1 = (__this->fields).type;
+          if (pUVar3 != (UnityEngine_AudioSource_o *)0x0) {
+            UnityEngine_AudioSource__set_clip(pUVar3,pUVar4->m_Items[(int)uVar1],0);
+            pUVar3 = (pMVar2->fields).audioSource;
+            if (pUVar3 != (UnityEngine_AudioSource_o *)0x0) {
+              UnityEngine_AudioSource__Play(pUVar3,0);
+              pUVar3 = (pMVar2->fields).audioSource;
+              if (pUVar3 != (UnityEngine_AudioSource_o *)0x0) {
+                (*DAT_1826d4050)(pUVar3,DAT_182365f50);
+                return false;
+              }
+            }
+          }
+        }
+      }
+    }
+    else if (pUVar3 != (UnityEngine_AudioSource_o *)0x0) {
+      fVar8 = (float)(*DAT_1826d4328)(pUVar3);
+      UnityEngine_AudioSource__set_volume(pUVar3,fVar8 - DAT_182365d78,0);
+      pIVar6 = (Il2CppObject *)FUN_18011e230(UnityEngine_WaitForSeconds_TypeInfo);
+      *(undefined4 *)&pIVar6[1].klass = 0x3dcccccd;
+      (__this->fields).__2__current = pIVar6;
+      (__this->fields).__1__state = 1;
+      return true;
+    }
+  }
+}
+
+
+// ==== Music.<PlayNewMusic>d__10$$System.Collections.IEnumerator.Reset @ 1804f2840   [residue 0]
+void Music_<PlayNewMusic>d__10__System_Collections_IEnumerator_Reset
+               (Music__PlayNewMusic_d__10_o *__this,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+
+  uVar1 = thunk_FUN_18011e230(System_NotSupportedException_TypeInfo);
+  System_NotSupportedException___ctor(uVar1,0);
+}
+
+
+// ICALLS {"1826d40a0": "UnityEngine.AudioSource::get_isPlaying()", "1826d4280": "UnityEngine.AudioSource::Stop(System.Boolean)", "1826d4328": "UnityEngine.AudioSource::get_volume()"}

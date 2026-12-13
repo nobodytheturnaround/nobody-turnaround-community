@@ -1,0 +1,60 @@
+// ==== Rb2DFollowTarget$$Start @ 1805c4ef0   [residue 0]
+void Rb2DFollowTarget__Start(Rb2DFollowTarget_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Rigidbody2D_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Rigidbody2D_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Rigidbody2D>__);
+  (__this->fields).rb = pUVar1;
+  return;
+}
+
+
+// ==== Rb2DFollowTarget$$FixedUpdate @ 1805c4f70   [residue 4]
+void Rb2DFollowTarget__FixedUpdate(Rb2DFollowTarget_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  UnityEngine_Rigidbody2D_o *pUVar2;
+  char cVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 local_res8;
+  undefined8 local_28;
+  ulonglong local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).target;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Inequality(pUVar1,0,0);
+  if (cVar3 == '\0') {
+    return;
+  }
+  pUVar2 = (__this->fields).rb;
+  pUVar1 = (__this->fields).target;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    local_28 = 0;
+    local_20 = local_20 & 0xffffffff00000000;
+    (*DAT_1826cade8)(pUVar1,&local_28);
+    if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    local_res8 = local_28;
+    if (pUVar2 != (UnityEngine_Rigidbody2D_o *)0x0) {
+      (*DAT_1826d2ab8)(pUVar2,&local_res8);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

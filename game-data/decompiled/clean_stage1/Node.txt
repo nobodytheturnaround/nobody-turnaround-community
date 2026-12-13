@@ -1,0 +1,9 @@
+// ==== astar.Node$$.ctor @ 180270000   [residue 0]
+void astar_Node___ctor(astar_Node_o *__this,MethodInfo *method)
+
+{
+  return;
+}
+
+
+// ICALLS {}

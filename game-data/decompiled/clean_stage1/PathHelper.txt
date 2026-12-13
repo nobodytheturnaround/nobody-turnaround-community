@@ -1,0 +1,45 @@
+// ==== FrameWork.PathHelper$$get_AppResPath4Web @ 1816f4ac0   [residue 1]
+System_String_o * FrameWork_PathHelper__get_AppResPath4Web(MethodInfo *method)
+
+{
+  code *pcVar1;
+  System_String_o *pSVar2;
+  undefined8 uVar3;
+
+  pSVar2 = (System_String_o *)(*DAT_1826cd9d8)();
+  return pSVar2;
+}
+
+
+// ==== FrameWork.PathHelper$$get_AppHotfixResPath @ 181d03f40   [residue 5]
+System_String_o * FrameWork_PathHelper__get_AppHotfixResPath(MethodInfo *method)
+
+{
+  int iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  System_String_o *pSVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = (*DAT_1826cdaa8)();
+  pSVar4 = (System_String_o *)(*DAT_1826cd9d8)();
+  iVar1 = (*DAT_1826ce550)();
+  if ((iVar1 != 8) && (iVar1 != 0xb)) {
+    if (2 < iVar1 - 0x12U) {
+      return pSVar4;
+    }
+    iVar1 = (*DAT_1826cae40)();
+    if (iVar1 != 1) {
+      return pSVar4;
+    }
+  }
+  uVar5 = (*DAT_1826ce288)();
+  pSVar4 = (System_String_o *)System_String__Concat(uVar5,STR___2712dd8,uVar3,STR___2712dd8,0);
+  return pSVar4;
+}
+
+
+// ICALLS {"1826cd9d8": "UnityEngine.Application::get_streamingAssetsPath()", "1826cdaa8": "UnityEngine.Application::get_productName()", "1826ce550": "UnityEngine.Application::get_platform()", "1826cae40": "UnityEngine.SystemInfo::GetDeviceType()", "1826ce288": "UnityEngine.Application::get_persistentDataPath()"}

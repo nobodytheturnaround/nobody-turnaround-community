@@ -1,0 +1,204 @@
+// ==== GameMode$$Start @ 1808ba6a0   [residue 1]
+void GameMode__Start(GameMode_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  UnityEngine_UI_Image_o *pUVar2;
+  UnityEngine_Sprite_array *pUVar3;
+  int32_t iVar4;
+  code *pcVar5;
+  undefined8 uVar6;
+
+  uVar6 = STR_difficulty_index_2722b18;
+  iVar4 = (*DAT_1826cf108)(uVar6,1);
+  (__this->fields).____ = iVar4;
+  iVar4 = Superpow_Utils__GetGameMode((MethodInfo *)0x0);
+  GameMode__UpdateModes(__this,iVar4,(MethodInfo *)0x0);
+  pUVar2 = (__this->fields).difficultyImage;
+  pUVar3 = (__this->fields).difficulties;
+  if (pUVar3 != (UnityEngine_Sprite_array *)0x0) {
+    iVar1 = (__this->fields).____;
+    if (pUVar2 != (UnityEngine_UI_Image_o *)0x0) {
+      UnityEngine_UI_Image__set_sprite(pUVar2,pUVar3->m_Items[(longlong)iVar1 + -1],0);
+      return;
+    }
+  }
+}
+
+
+// ==== GameMode$$OnSelectMode @ 1808ba7c0   [residue 0]
+void GameMode__OnSelectMode(GameMode_o *__this,int32_t index,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+  GameMode__UpdateModes(__this,index,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== GameMode$$UpdateModes @ 1808ba870   [residue 5]
+void GameMode__UpdateModes(GameMode_o *__this,int32_t index,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  UnityEngine_CanvasGroup_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined4 uVar5;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  (__this->fields).selectedIndex = index;
+  pUVar1 = (__this->fields).classicSelected;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(pUVar1,index == 0);
+    pUVar1 = (__this->fields).challengeSelected;
+    if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+      (*DAT_1826ccce0)(pUVar1,index == 1);
+      pUVar2 = (__this->fields).difficulty;
+      if (index == 0) {
+        uVar5 = DAT_182365f50;
+      }
+      else {
+        uVar5 = DAT_182365e44;
+      }
+      if (pUVar2 != (UnityEngine_CanvasGroup_o *)0x0) {
+        (*DAT_1826d3d58)(pUVar2,uVar5);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== GameMode$$OnNextClick @ 1808baa20   [residue 0]
+void GameMode__OnNextClick(GameMode_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  UnityEngine_Sprite_array *pUVar3;
+  Sound_o *__this_00;
+  UnityEngine_UI_Image_o *pUVar4;
+  undefined8 uVar5;
+
+  if ((__this->fields).selectedIndex != 0) {
+    return;
+  }
+  pUVar3 = (__this->fields).difficulties;
+  if (pUVar3 != (UnityEngine_Sprite_array *)0x0) {
+    if ((int)pUVar3->max_length <= (__this->fields).____) {
+      return;
+    }
+    __this_00 = Sound_TypeInfo->static_fields->instance;
+    if (__this_00 != (Sound_o *)0x0) {
+      Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+      piVar1 = &(__this->fields).____;
+      *piVar1 = *piVar1 + 1;
+      Superpow_Utils__SetDifficulty((__this->fields).____,(MethodInfo *)0x0);
+      pUVar4 = (__this->fields).difficultyImage;
+      pUVar3 = (__this->fields).difficulties;
+      if (pUVar3 != (UnityEngine_Sprite_array *)0x0) {
+        iVar2 = (__this->fields).____;
+        if (pUVar4 != (UnityEngine_UI_Image_o *)0x0) {
+          UnityEngine_UI_Image__set_sprite(pUVar4,pUVar3->m_Items[(longlong)iVar2 + -1],0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== GameMode$$UpdateDifficultySprite @ 1808bab20   [residue 0]
+void GameMode__UpdateDifficultySprite(GameMode_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Sprite_array *pUVar1;
+  UnityEngine_UI_Image_o *pUVar2;
+  undefined8 uVar3;
+  longlong lVar4;
+
+  pUVar1 = (__this->fields).difficulties;
+  pUVar2 = (__this->fields).difficultyImage;
+  if (pUVar1 != (UnityEngine_Sprite_array *)0x0) {
+    lVar4 = (longlong)(__this->fields).____;
+    method = (MethodInfo *)(lVar4 + -1);
+    if (pUVar2 != (UnityEngine_UI_Image_o *)0x0) {
+      UnityEngine_UI_Image__set_sprite(pUVar2,pUVar1->m_Items[lVar4 + -1],0);
+      return;
+    }
+  }
+}
+
+
+// ==== GameMode$$OnPrevClick @ 1808bab70   [residue 0]
+void GameMode__OnPrevClick(GameMode_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  int iVar2;
+  Sound_o *__this_00;
+  UnityEngine_UI_Image_o *pUVar3;
+  UnityEngine_Sprite_array *pUVar4;
+  undefined8 uVar5;
+
+  if (((__this->fields).selectedIndex != 0) || ((__this->fields).____ < 2)) {
+    return;
+  }
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  if (__this_00 != (Sound_o *)0x0) {
+    Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+    piVar1 = &(__this->fields).____;
+    *piVar1 = *piVar1 + -1;
+    Superpow_Utils__SetDifficulty((__this->fields).____,(MethodInfo *)0x0);
+    pUVar3 = (__this->fields).difficultyImage;
+    pUVar4 = (__this->fields).difficulties;
+    if (pUVar4 != (UnityEngine_Sprite_array *)0x0) {
+      iVar2 = (__this->fields).____;
+      if (pUVar3 != (UnityEngine_UI_Image_o *)0x0) {
+        UnityEngine_UI_Image__set_sprite(pUVar3,pUVar4->m_Items[(longlong)iVar2 + -1],0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== GameMode$$IsClassicMode @ 1808bac60   [residue 1]
+bool GameMode__IsClassicMode(MethodInfo *method)
+
+{
+  int32_t iVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  iVar1 = Superpow_Utils__GetGameMode((MethodInfo *)0x0);
+  if ((((GameMode_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((GameMode_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  return iVar1 == GameMode_TypeInfo->static_fields->CLASSIC_MODE;
+}
+
+
+// ==== GameMode$$.cctor @ 1808bad00   [residue 0]
+void GameMode___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  GameMode_TypeInfo->static_fields->CLASSIC_MODE = 0;
+  GameMode_TypeInfo->static_fields->CHALLENGE_MODE = 1;
+  return;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826d3d58": "UnityEngine.CanvasGroup::set_alpha(System.Single)"}

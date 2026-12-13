@@ -1,0 +1,25 @@
+// ==== FrameWork.WareHouseData$$.ctor @ 1807740a0   [residue 2]
+void FrameWork_WareHouseData___ctor(FrameWork_WareHouseData_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_ItemInfoSaveData__o *pSVar1;
+  System_Collections_Generic_List_LoosItemInfo__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_ItemInfoSaveData__o *)
+           FUN_18011e230(System_Collections_Generic_List<ItemInfoSaveData>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<ItemInfoSaveData>__ctor__);
+  (__this->fields).itemInfoList = pSVar1;
+  pSVar2 = (System_Collections_Generic_List_LoosItemInfo__o *)
+           FUN_18011e230(System_Collections_Generic_List<LoosItemInfo>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar2,Method_System_Collections_Generic_List<LoosItemInfo>__ctor__);
+  (__this->fields).lossItemInfoList = pSVar2;
+  return;
+}
+
+
+// ICALLS {}

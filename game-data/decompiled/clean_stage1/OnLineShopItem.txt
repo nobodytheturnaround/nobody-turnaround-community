@@ -1,0 +1,157 @@
+// ==== OnLineShopItem$$get_itemGoodsConfig @ 180915260   [residue 0]
+ItemGoodsConfig_o * OnLineShopItem__get_itemGoodsConfig(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemGoodsConfig_o *pIVar2;
+
+  if ((__this->fields)._itemGoodsConfig == (ItemGoodsConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetItemConfig
+                       (__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+    (__this->fields)._itemGoodsConfig = pIVar2;
+  }
+  return (__this->fields)._itemGoodsConfig;
+}
+
+
+// ==== OnLineShopItem$$set_IsOnShelf @ 180915310   [residue 0]
+void OnLineShopItem__set_IsOnShelf(OnLineShopItem_o *__this,bool value,MethodInfo *method)
+
+{
+  (__this->fields)._isOnShelf = value;
+  return;
+}
+
+
+// ==== OnLineShopItem$$set_DisscountDays @ 180915320   [residue 0]
+void OnLineShopItem__set_DisscountDays(OnLineShopItem_o *__this,int32_t value,MethodInfo *method)
+
+{
+  (__this->fields)._disscountDays = value;
+  if (value == 0) {
+    (__this->fields)._discountRate = 100;
+  }
+  return;
+}
+
+
+// ==== OnLineShopItem$$get_DemandWeight @ 180915330   [residue 4]
+int32_t OnLineShopItem__get_DemandWeight(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  int iVar2;
+  ItemGoodsConfig_o *pIVar3;
+  float fVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pIVar3 = OnLineShopItem__get_itemGoodsConfig(__this,(MethodInfo *)0x0);
+  iVar1 = (pIVar3->fields).weight;
+  iVar2 = (__this->fields)._discountRate;
+  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  fVar4 = (float)FUN_180254220(DAT_18236609c - (float)iVar2 * DAT_182365c88);
+  return (int)(fVar4 * (float)iVar1);
+}
+
+
+// ==== OnLineShopItem$$get_RetailPrice @ 180915410   [residue 0]
+int32_t OnLineShopItem__get_RetailPrice(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PurchaseSystem_o *__this_00;
+  int32_t iVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar3 = PurchaseSystem__GetRetailPrice(__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+  return iVar3;
+}
+
+
+// ==== OnLineShopItem$$get_XiaoLiangWave @ 1809154c0   [residue 0]
+int32_t OnLineShopItem__get_XiaoLiangWave(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PurchaseSystem_o *__this_00;
+  int32_t iVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar3 = PurchaseSystem__GetXiaoLiang(__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+  return iVar3;
+}
+
+
+// ==== OnLineShopItem$$get_OriginalPrice @ 180915570   [residue 0]
+int32_t OnLineShopItem__get_OriginalPrice(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  PurchaseSystem_o *__this_00;
+  int32_t iVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar3 = PurchaseSystem__GetRetailPrice(__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+  return iVar3;
+}
+
+
+// ==== OnLineShopItem$$get_StockCount @ 180915620   [residue 0]
+int32_t OnLineShopItem__get_StockCount(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  WarehouseSystem_o *__this_00;
+  int32_t iVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar3 = WarehouseSystem__GetItemCount(__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+  return iVar3;
+}
+
+
+// ==== OnLineShopItem$$GetWareItemInfo @ 1809156d0   [residue 0]
+WareItemInfo_o * OnLineShopItem__GetWareItemInfo(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  WarehouseSystem_o *__this_00;
+  WareItemInfo_o *pWVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  pWVar3 = WarehouseSystem__GetWareitemInfo(__this_00,(__this->fields).configid,(MethodInfo *)0x0);
+  return pWVar3;
+}
+
+
+// ==== OnLineShopItem$$UpdateData @ 180915780   [residue 0]
+void OnLineShopItem__UpdateData(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).SellCountEveryDay = 0;
+  return;
+}
+
+
+// ==== OnLineShopItem$$.ctor @ 180915790   [residue 0]
+void OnLineShopItem___ctor(OnLineShopItem_o *__this,MethodInfo *method)
+
+{
+  (__this->fields)._discountRate = 100;
+  return;
+}
+
+
+// ICALLS {}

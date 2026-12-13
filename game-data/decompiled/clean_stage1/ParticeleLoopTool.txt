@@ -1,0 +1,43 @@
+// ==== ParticeleLoopTool$$Update @ 180636640   [residue 3]
+void ParticeleLoopTool__Update(ParticeleLoopTool_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  float fVar5;
+
+  fVar1 = (__this->fields).ttime;
+  if ((__this->fields).active == false) {
+    fVar5 = (float)(*DAT_1826cb4a8)();
+    fVar5 = fVar5 + fVar1;
+    (__this->fields).ttime = fVar5;
+    if ((__this->fields).pretime <= fVar5) {
+      pUVar2 = (__this->fields).target;
+      (__this->fields).ttime = 0.0;
+      (__this->fields).active = true;
+      if (pUVar2 == (UnityEngine_GameObject_o *)0x0) goto LAB_180636711;
+      UnityEngine_GameObject__SetActive(pUVar2,1,0);
+    }
+  }
+  else {
+    fVar5 = (float)(*DAT_1826cb4a8)();
+    fVar5 = fVar5 + fVar1;
+    (__this->fields).ttime = fVar5;
+    if ((__this->fields).lasttime <= fVar5) {
+      pUVar2 = (__this->fields).target;
+      (__this->fields).ttime = 0.0;
+      (__this->fields).active = false;
+      if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+        UnityEngine_GameObject__SetActive(pUVar2,0,0);
+        return;
+      }
+LAB_180636711:
+    }
+  }
+  return;
+}
+
+
+// ICALLS {"1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

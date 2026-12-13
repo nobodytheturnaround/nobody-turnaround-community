@@ -1,0 +1,76 @@
+// ==== RZMoveTheBoxPanel$$OnWillShowPanel @ 180a22d10   [residue 5]
+void RZMoveTheBoxPanel__OnWillShowPanel(RZMoveTheBoxPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_RectTransform_o *pUVar1;
+  RZUIGuide_o *pRVar2;
+  UnityEngine_UI_Button_o *pUVar3;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar4;
+  undefined8 *puVar5;
+  code *pcVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).smallGameGuideContent;
+  if ((((UnityEngine_UI_LayoutRebuilder_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_UI_LayoutRebuilder_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_UI_LayoutRebuilder__ForceRebuildLayoutImmediate(pUVar1,0);
+  pRVar2 = (__this->fields).uiGuide;
+  if (pRVar2 != (RZUIGuide_o *)0x0) {
+    lVar7 = (*DAT_1826cda70)(pRVar2);
+    if (lVar7 != 0) {
+      (*DAT_1826ccce0)(lVar7,1);
+      pRVar2 = (__this->fields).uiGuide;
+      if (pRVar2 != (RZUIGuide_o *)0x0) {
+        pUVar3 = (pRVar2->fields).CloseBtn;
+        if ((pUVar3 != (UnityEngine_UI_Button_o *)0x0) &&
+           (pUVar4 = (pUVar3->fields).m_OnClick,
+           pUVar4 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+          UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar4,0);
+          pUVar3 = (pRVar2->fields).CloseBtn;
+          if (pUVar3 != (UnityEngine_UI_Button_o *)0x0) {
+            pUVar4 = (pUVar3->fields).m_OnClick;
+            lVar7 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+            puVar5 = Method_RZUIGuide_ClickCloseBtn__;
+            *(undefined8 *)(lVar7 + 0x10) = *Method_RZUIGuide_ClickCloseBtn__;
+            *(undefined8 **)(lVar7 + 0x28) = puVar5;
+            *(RZUIGuide_o **)(lVar7 + 0x20) = pRVar2;
+            if (pUVar4 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+              UnityEngine_Events_UnityEvent__AddListener(pUVar4,lVar7,0);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== RZMoveTheBoxPanel$$get_GetUIManager @ 180a22f30   [residue 1]
+RZMTBUIDailyWork_o *
+RZMoveTheBoxPanel__get_GetUIManager(RZMoveTheBoxPanel_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  RZMTBUIDailyWork_o *pRVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cda70)(__this);
+  pRVar3 = (RZMTBUIDailyWork_o *)
+           UnityEngine_GameObject__GetComponent<Renderer>
+                     (lVar2,Method_UnityEngine_GameObject_GetComponent<RZMTBUIDailyWork>__);
+  return pRVar3;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

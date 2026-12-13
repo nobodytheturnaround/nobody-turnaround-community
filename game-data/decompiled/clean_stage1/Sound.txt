@@ -1,0 +1,60 @@
+// ==== Sound$$Awake @ 180461440   [residue 0]
+void Sound__Awake(Sound_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  Sound_TypeInfo->static_fields->instance = __this;
+  return;
+}
+
+
+// ==== Sound$$PlayButton @ 1804614c0   [residue 0]
+void Sound__PlayButton(Sound_o *__this,int32_t type,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  UnityEngine_AudioClip_array *pUVar2;
+  undefined8 uVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_AudioManager;
+    pUVar2 = (__this->fields).buttonClips;
+    if (pUVar2 != (UnityEngine_AudioClip_array *)0x0) {
+      if (__this_00 != (FrameWork_AudioManager_o *)0x0) {
+        FrameWork_AudioManager__PlaySound(__this_00,pUVar2->m_Items[type],(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== Sound$$Play @ 180461590   [residue 0]
+void Sound__Play(Sound_o *__this,int32_t type,float volume,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  UnityEngine_AudioClip_array *pUVar2;
+  undefined8 uVar3;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_AudioManager;
+    pUVar2 = (__this->fields).otherClips;
+    if (pUVar2 != (UnityEngine_AudioClip_array *)0x0) {
+      if (__this_00 != (FrameWork_AudioManager_o *)0x0) {
+        FrameWork_AudioManager__PlaySound(__this_00,pUVar2->m_Items[type],(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {}

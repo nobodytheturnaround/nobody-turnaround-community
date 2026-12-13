@@ -1,0 +1,464 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MainController : BaseController
+{
+	public enum GAMESTATE
+	{
+		PLAYING = 0,
+		PAUSED = 1,
+		ENDGAME = 2
+	}
+
+
+
+
+
+	public TetrisMainUIPanel tetrisMainUIPanel;
+
+	public Brick brickPrefab;
+
+	public Transform brickRegion;
+
+	internal List<Brick> bricks;
+
+	internal Brick currentBrick;
+
+	internal Brick staticBrick;
+
+	public Text scoreText;
+
+	public Text levelText;
+
+	public Text timerTxt;
+
+	public Text goalReward;
+
+	public Brick nextBrick;
+
+	public Brick next2Brick;
+
+	public Brick shadowBrick;
+
+	public Brick holdBrick;
+
+	public RectTransform progressBar;
+
+	public GameObject pausePanel;
+
+	public GameObject pauseBotPanel;
+
+	public GameObject playBotPanel;
+
+	public GameObject endGameBotPanel;
+
+	public GameObject touchHereTxt;
+
+	public GameObject goalRegion;
+
+	public GameObject timerRegion;
+
+	public GameObject rulePanel;
+
+	public EndGamePanel endGamePanel;
+
+	public GameObject pauseBtn;
+
+	public GameObject playBtn;
+
+	[HideInInspector]
+	public GAMESTATE gameState;
+
+	public static MainController instance;
+
+	public static readonly int NUM_COL;
+
+	public static readonly int LIFT_ROW;
+
+	public static readonly int CONTINUE_COST;
+
+	internal int totalScore;
+
+	internal int clearedLine;
+
+	internal int currDiff;
+
+	internal int currLevel;
+
+	internal int currWorld;
+
+	internal int goal;
+
+	internal int levelGoal;
+
+	internal int topRow;
+
+	internal int numFalling;
+
+	internal int continueCount;
+
+	internal float totalTime;
+
+	internal float passTime;
+
+	internal float remainTime;
+
+	internal int gameMode;
+
+	internal bool m_obf8_1;
+
+	internal bool warningTime;
+
+	internal bool timeUp;
+
+	[HideInInspector]
+	public bool holdable;
+
+	internal readonly int MaxLevel;
+
+	public int CurDiff
+	{
+		get
+		{
+			// AUTOGEN MainController.get_CurDiff
+			return this.currDiff;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	protected override void Awake()
+	{
+		// AUTOGEN MainController.Awake
+		MainController.instance = this;
+		iTween.dimensionMode = 0;
+		return;
+		// END-AUTOGEN
+	}
+
+	protected override void Start()
+	{
+		// AUTOGEN MainController.Start
+		this.StartGame();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void ResetGame()
+	{
+	}
+
+	internal void StartGame()
+	{
+	}
+
+	public void FixedUpdate()
+	{
+		// AUTOGEN MainController.FixedUpdate
+		float fVar1 = default;
+		float fVar5 = default;
+		int iVar2 = default;
+		if (this.gameState == 0) {
+			fVar1 = this.passTime;
+			fVar5 = ((float)UnityEngine.Time.deltaTime);
+			this.passTime = fVar5 + fVar1;
+			iVar2 = this.gameMode;
+			if (iVar2 == GameMode.CHALLENGE_MODE) {
+				this.UpdateTime();
+			}
+		}
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void UpdateTime()
+	{
+	}
+
+	internal IEnumerator obf8_2()
+	{
+		return null;
+	}
+
+	public void SpawnStaticBrick(string[] rows)
+	{
+	}
+
+	public void SpawnABrick(int type, bool allowHold = true)
+	{
+	}
+
+	public void Test(int obf4_3)
+	{
+	}
+
+	public float CalculateSpeed(int obf4_4)
+	{
+		return default;
+	}
+
+	public void UpdateShadow()
+	{
+	}
+
+	public void Update()
+	{
+	}
+
+	public void OnRightPressDown()
+	{
+		// AUTOGEN MainController.OnRightPressDown
+		Brick pBVar1 = default;
+		pBVar1 = this.currentBrick;
+		pBVar1.rightPress = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnRightPressUp()
+	{
+		// AUTOGEN MainController.OnRightPressUp
+		Brick pBVar1 = default;
+		pBVar1 = this.currentBrick;
+		pBVar1.rightPress = false;
+		pBVar1.rightFirst = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnLeftPressDown()
+	{
+		// AUTOGEN MainController.OnLeftPressDown
+		Brick pBVar1 = default;
+		pBVar1 = this.currentBrick;
+		pBVar1.leftPress = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnLeftPressUp()
+	{
+		// AUTOGEN MainController.OnLeftPressUp
+		Brick pBVar1 = default;
+		pBVar1 = this.currentBrick;
+		pBVar1.leftPress = false;
+		pBVar1.leftFirst = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnDownPressDown()
+	{
+	}
+
+	public void OnDownPressUp()
+	{
+		// AUTOGEN MainController.OnDownPressUp
+		Brick pBVar1 = default;
+		pBVar1 = this.currentBrick;
+		pBVar1.speed = pBVar1.normalSpeed;
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnRotatePress()
+	{
+		// AUTOGEN MainController.OnRotatePress
+		Brick __this_00 = default;
+		__this_00 = this.currentBrick;
+		__this_00.Rotate();
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnMoveFlashPress()
+	{
+		// AUTOGEN MainController.OnMoveFlashPress
+		Brick __this_00 = default;
+		__this_00 = this.currentBrick;
+		__this_00.MoveFlash();
+		return;
+		// END-AUTOGEN
+	}
+
+	public void OnPauseClick()
+	{
+	}
+
+	public void OnResumeClick()
+	{
+		// AUTOGEN MainController.OnResumeClick
+		Sound __this_00 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		this.gameState = 0;
+		__this_00 = Sound.instance;
+		if (__this_00 != null) {
+			__this_00.PlayButton(0);
+			this.UpdatePanels();
+			pUVar1 = this.rulePanel;
+			if (pUVar1 != null) {
+				pUVar1.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void OnEscClick()
+	{
+	}
+
+	public void onEscCancle()
+	{
+	}
+
+	public void OnRuleClick()
+	{
+	}
+
+	public void OnMenuClick()
+	{
+	}
+
+	public void OnNextClick()
+	{
+	}
+
+	public void OnHoldClick()
+	{
+	}
+
+	public void OnLeaderboardClick()
+	{
+	}
+
+	public void OnFacebookClick()
+	{
+	}
+
+	public void OnReplayClick()
+	{
+	}
+
+	public void UpdatePanels()
+	{
+	}
+
+	public bool CanMove(Brick brick, Vector2 delta)
+	{
+		return default;
+	}
+
+	public List<int> GetClearRows()
+	{
+		return null;
+	}
+
+	public IEnumerator ClearRows(List<int> rows)
+	{
+		return null;
+	}
+
+	internal void CheckLiftUp()
+	{
+	}
+
+	internal IEnumerator LiftUp(int row)
+	{
+		return null;
+	}
+
+	public void AddScoreClassic(int newScore)
+	{
+	}
+
+	public void AddScoreChallenge(int newScore)
+	{
+	}
+
+	public void RemoveBrick(Brick brick)
+	{
+	}
+
+	public bool CanRotate(Brick brick)
+	{
+		return default;
+	}
+
+	public bool FindPart(Vector2 pos, Brick exceptBrick)
+	{
+		return default;
+	}
+
+	public void OnBrickStopped()
+	{
+	}
+
+	public void OnBrickStoppedFall()
+	{
+	}
+
+	public int CheckAndFallBricks()
+	{
+		return default;
+	}
+
+	internal bool CheckAndClear()
+	{
+		return default;
+	}
+
+	internal void SpawnNextBrick(float time)
+	{
+	}
+
+	internal void ShowEndGame(bool isClassic, bool complete = false)
+	{
+	}
+
+	internal void RandomNextBrick()
+	{
+	}
+
+	public bool IsPlaying()
+	{
+		// AUTOGEN MainController.IsPlaying
+		return this.gameState == 0;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	public bool IsPaused()
+	{
+		return default;
+	}
+
+	public bool IsEnd()
+	{
+		return default;
+	}
+
+	internal int GetLevelGoal(int lv)
+	{
+		// AUTOGEN MainController.GetLevelGoal
+		return this.currDiff * 5 + 8;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	public MainController()
+	{
+	}
+
+	internal void _003COnTimeUp_003Eb__57_1()
+	{
+	}
+
+	internal void _003CSpawnNextBrick_003Eb__98_0()
+	{
+	}
+}

@@ -1,0 +1,28 @@
+// ==== idle$$.ctor @ 18053e420   [residue 0]
+void idle___ctor(idle_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_ScriptableObject___ctor(__this,0);
+  return;
+}
+
+
+// ==== idle$$OnStateEnter @ 18177c8c0   [residue 1]
+void idle__OnStateEnter(idle_o *__this,UnityEngine_Animator_o *animator,
+                       UnityEngine_AnimatorStateInfo_o *stateInfo,int32_t layerIndex,
+                       MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar2 = STR_Shoot_26f5080;
+  (*DAT_1826d1a40)(animator,uVar2,0);
+  return;
+}
+
+
+// ICALLS {}

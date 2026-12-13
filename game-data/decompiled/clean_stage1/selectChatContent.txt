@@ -1,0 +1,194 @@
+// ==== selectChatContent$$Awake @ 181781b20   [residue 1]
+void selectChatContent__Awake(selectChatContent_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  UnityEngine_Vector2_Fields local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_res18[0].x = 0.0;
+  local_res18[0].y = 0.0;
+  (*DAT_1826cec70)(lVar1,local_res18);
+  (__this->fields).initPos.fields = local_res18[0];
+  return;
+}
+
+
+// ==== selectChatContent$$Start @ 181781c10   [residue 6]
+void selectChatContent__Start(selectChatContent_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  IPointerHandler_o *pIVar2;
+  longlong lVar3;
+  System_Action_o *pSVar4;
+  System_Action_o *pSVar5;
+  System_Action_o *pSVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar6 = (System_Action_o *)0x0;
+  pIVar2 = (IPointerHandler_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<IPointerHandler>__);
+  (__this->fields).Handler = pIVar2;
+  if (pIVar2 != (IPointerHandler_o *)0x0) {
+    (pIVar2->fields).EnterAction = (System_Action_o *)0x0;
+    pIVar2 = (__this->fields).Handler;
+    if (pIVar2 != (IPointerHandler_o *)0x0) {
+      pSVar5 = (pIVar2->fields).EnterAction;
+      lVar3 = FUN_18011e230(System_Action_TypeInfo);
+      puVar1 = Method_selectChatContent_<Start>b__5_0__;
+      *(undefined8 *)(lVar3 + 0x10) = *Method_selectChatContent_<Start>b__5_0__;
+      *(undefined8 **)(lVar3 + 0x28) = puVar1;
+      *(selectChatContent_o **)(lVar3 + 0x20) = __this;
+      pSVar4 = (System_Action_o *)System_Delegate__Combine(pSVar5,lVar3,0);
+      pSVar5 = (System_Action_o *)0x0;
+      if (pSVar4 != (System_Action_o *)0x0) {
+        if (pSVar4->klass == System_Action_TypeInfo) {
+          pSVar5 = pSVar4;
+        }
+      }
+      (pIVar2->fields).EnterAction = pSVar5;
+      pIVar2 = (__this->fields).Handler;
+      if (pIVar2 != (IPointerHandler_o *)0x0) {
+        (pIVar2->fields).ExitAction = (System_Action_o *)0x0;
+        pIVar2 = (__this->fields).Handler;
+        if (pIVar2 != (IPointerHandler_o *)0x0) {
+          pSVar5 = (pIVar2->fields).ExitAction;
+          lVar3 = FUN_18011e230(System_Action_TypeInfo);
+          puVar1 = Method_selectChatContent_<Start>b__5_1__;
+          *(undefined8 *)(lVar3 + 0x10) = *Method_selectChatContent_<Start>b__5_1__;
+          *(undefined8 **)(lVar3 + 0x28) = puVar1;
+          *(selectChatContent_o **)(lVar3 + 0x20) = __this;
+          pSVar4 = (System_Action_o *)System_Delegate__Combine(pSVar5,lVar3,0);
+          pSVar5 = (System_Action_o *)0x0;
+          if (pSVar4 != (System_Action_o *)0x0) {
+            if (pSVar4->klass == System_Action_TypeInfo) {
+              pSVar5 = pSVar4;
+            }
+          }
+          (pIVar2->fields).ExitAction = pSVar5;
+          pIVar2 = (__this->fields).Handler;
+          if (pIVar2 != (IPointerHandler_o *)0x0) {
+            (pIVar2->fields).ClickAction = (System_Action_o *)0x0;
+            pIVar2 = (__this->fields).Handler;
+            if (pIVar2 != (IPointerHandler_o *)0x0) {
+              pSVar5 = (pIVar2->fields).ClickAction;
+              lVar3 = FUN_18011e230(System_Action_TypeInfo);
+              puVar1 = Method_selectChatContent_<Start>b__5_2__;
+              *(undefined8 *)(lVar3 + 0x10) = *Method_selectChatContent_<Start>b__5_2__;
+              *(undefined8 **)(lVar3 + 0x28) = puVar1;
+              *(selectChatContent_o **)(lVar3 + 0x20) = __this;
+              pSVar5 = (System_Action_o *)System_Delegate__Combine(pSVar5,lVar3,0);
+              if (pSVar5 != (System_Action_o *)0x0) {
+                if (pSVar5->klass == System_Action_TypeInfo) {
+                  pSVar6 = pSVar5;
+                }
+              }
+              (pIVar2->fields).ClickAction = pSVar6;
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== selectChatContent$$OnEnable @ 181781e10   [residue 1]
+void selectChatContent__OnEnable(selectChatContent_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  UnityEngine_Vector2_Fields local_res8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_res8 = (__this->fields).initPos.fields;
+  (*DAT_1826ced28)(lVar1,&local_res8);
+  return;
+}
+
+
+// ==== selectChatContent$$<Start>b__5_0 @ 181781f10   [residue 2]
+void selectChatContent__<Start>b__5_0(selectChatContent_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  float local_res8;
+  float fStackX_c;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  _local_res8 = CONCAT44((__this->fields).initPos.fields.y + _DAT_1823665d0,
+                         (__this->fields).initPos.fields.x);
+  (*DAT_1826ced28)(lVar1,&local_res8);
+  return;
+}
+
+
+// ==== selectChatContent$$<Start>b__5_1 @ 181782010   [residue 1]
+void selectChatContent__<Start>b__5_1(selectChatContent_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  UnityEngine_Vector2_Fields local_res8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_res8 = (__this->fields).initPos.fields;
+  (*DAT_1826ced28)(lVar1,&local_res8);
+  return;
+}
+
+
+// ==== selectChatContent$$<Start>b__5_2 @ 181782110   [residue 1]
+void selectChatContent__<Start>b__5_2(selectChatContent_o *__this,MethodInfo *method)
+
+{
+  PhoneCommunicationPanel_o *__this_00;
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  UnityEngine_Vector2_Fields local_res8;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_res8 = (__this->fields).initPos.fields;
+  if (lVar1 != 0) {
+    (*DAT_1826ced28)(lVar1,&local_res8);
+    __this_00 = (__this->fields).CommunicationPanel;
+    if (__this_00 != (PhoneCommunicationPanel_o *)0x0) {
+      (__this_00->fields)._curChatEnum = (__this->fields).curChatEnum;
+      PhoneCommunicationPanel__set_CurConmmunication(__this_00,2,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

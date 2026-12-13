@@ -1,0 +1,35 @@
+// ==== STEELCubeCom$$GetTrigger @ 180945350   [residue 2]
+bool STEELCubeCom__GetTrigger(STEELCubeCom_o *__this,UnityEngine_Vector3_o *pos,MethodInfo *method)
+
+{
+  undefined1 uVar1;
+  longlong lVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_48;
+  float local_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 uStack_18;
+  undefined8 local_10;
+
+  lVar2 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<BoxCollider>__);
+  local_38 = 0;
+  uStack_30 = 0;
+  local_28 = 0;
+  (*DAT_1826d2ff8)(lVar2,&local_38);
+  local_20 = local_38;
+  uStack_18 = uStack_30;
+  local_10 = local_28;
+  local_48._0_4_ = (pos->fields).x;
+  local_48._4_4_ = (pos->fields).y;
+  local_40 = (pos->fields).z;
+  uVar1 = (*DAT_1826ce558)(&local_20,&local_48);
+  return (bool)uVar1;
+}
+
+
+// ICALLS {"1826d2ff8": "UnityEngine.Collider::get_bounds_Injected(UnityEngine.Bounds&)"}

@@ -1,0 +1,78 @@
+// ==== KITAnimator$$Start @ 180951f30   [residue 1]
+void KITAnimator__Start(KITAnimator_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  UnityEngine_Animator_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  pUVar2 = (__this->fields).anim;
+  bVar1 = (__this->fields).isAwake;
+  (*DAT_1826cdea0)(pUVar2,bVar1);
+  return;
+}
+
+
+// ==== KITAnimator$$KnifeAnimatorEnd @ 180951fa0   [residue 2]
+void KITAnimator__KnifeAnimatorEnd(KITAnimator_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cabe8)(lVar2);
+    if (lVar2 != 0) {
+      UnityEngine_Component__GetComponent<Renderer>
+                (lVar2,Method_UnityEngine_Component_GetComponent<KITKnifeCtrl>__);
+      return;
+    }
+  }
+}
+
+
+// ==== KITAnimator$$KnifeAnimatorMid @ 1809520b0   [residue 2]
+void KITAnimator__KnifeAnimatorMid(KITAnimator_o *__this,MethodInfo *method)
+
+{
+  KITChopGameManager_o *pKVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_AudioManager_o *__this_00;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+
+  pKVar1 = KITChopGameManager_TypeInfo->static_fields->SP;
+  if (pKVar1 != (KITChopGameManager_o *)0x0) {
+    if ((pKVar1->fields).enable == false) {
+      return;
+    }
+    lVar4 = (*DAT_1826cdc30)(__this);
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cabe8)(lVar4);
+      if (lVar4 != 0) {
+        lVar4 = UnityEngine_Component__GetComponent<Renderer>(lVar4);
+        if ((lVar4 != 0) && (*(KITSlicerCtrl_o **)(lVar4 + 0x48) != (KITSlicerCtrl_o *)0x0)) {
+          KITSlicerCtrl__OnSlicer(*(KITSlicerCtrl_o **)(lVar4 + 0x48),(MethodInfo *)0x0);
+          pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+             (__this_00 = (pFVar2->fields).m_AudioManager,
+             __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+            FrameWork_AudioManager__PlaySound
+                      (__this_00,STR_Kitchen_QieCai_26f27c8,(MethodInfo *)0x0);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826cdc30": "UnityEngine.Component::get_transform()", "1826cabe8": "UnityEngine.Transform::GetParent()"}

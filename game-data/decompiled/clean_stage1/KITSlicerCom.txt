@@ -1,0 +1,49 @@
+// ==== KITSlicerCom$$Init @ 18096a3e0   [residue 10]
+void KITSlicerCom__Init(KITSlicerCom_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  UnityEngine_Rigidbody_o *pUVar3;
+  undefined8 uVar4;
+  undefined8 local_38;
+  undefined4 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cda70)(__this);
+  if (lVar2 != 0) {
+    lVar2 = UnityEngine_GameObject__AddComponent<object>
+                      (lVar2,Method_UnityEngine_GameObject_AddComponent<MeshCollider>__);
+    if (lVar2 != 0) {
+      (*DAT_1826d30e0)(lVar2,1);
+      lVar2 = (*DAT_1826cda70)(__this);
+      if (lVar2 != 0) {
+        pUVar3 = (UnityEngine_Rigidbody_o *)
+                 UnityEngine_GameObject__AddComponent<object>
+                           (lVar2,Method_UnityEngine_GameObject_AddComponent<Rigidbody>__);
+        (__this->fields).rigid = pUVar3;
+        if (pUVar3 != (UnityEngine_Rigidbody_o *)0x0) {
+          (*DAT_1826d3068)(pUVar3,DAT_182365d18);
+          lVar2 = (*DAT_1826cdc30)(__this);
+          if (lVar2 != 0) {
+            local_38 = 0;
+            local_30 = 0;
+            (*DAT_1826cade8)(lVar2,&local_38);
+            lVar2 = (*DAT_1826cdc30)(__this);
+            if (lVar2 != 0) {
+              local_28 = local_38;
+              local_20 = CONCAT44(local_20._4_4_,local_30);
+              (*DAT_1826ca9c0)(lVar2,&local_28);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826d30e0": "UnityEngine.MeshCollider::set_convex(System.Boolean)", "1826d3068": "UnityEngine.Rigidbody::set_mass(System.Single)", "1826cdc30": "UnityEngine.Component::get_transform()"}

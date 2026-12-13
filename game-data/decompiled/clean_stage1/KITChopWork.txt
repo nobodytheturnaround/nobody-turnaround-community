@@ -1,0 +1,56 @@
+// ==== KITChopWork$$StartWork @ 18095fcd0   [residue 0]
+void KITChopWork__StartWork(KITChopWork_o *__this,MethodInfo *method)
+
+{
+  KITChopGameManager_o *pKVar1;
+  KITChopGo_o *pKVar2;
+  KITKnifeCtrl_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pKVar1 = KITChopGameManager_TypeInfo->static_fields->SP;
+  if (pKVar1 != (KITChopGameManager_o *)0x0) {
+    pKVar2 = (pKVar1->fields).chopGo;
+    __this_00 = (__this->fields).knifeCtrl;
+    if (pKVar2 != (KITChopGo_o *)0x0) {
+      (pKVar2->fields).isKnife = false;
+      (pKVar2->fields).knifeCnt = 0;
+      (pKVar2->fields).isCtrl = false;
+      (pKVar2->fields).knife = __this_00;
+      if (__this_00 != (KITKnifeCtrl_o *)0x0) {
+        KITKnifeCtrl__Init(__this_00,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== KITChopWork$$OnOccupied @ 18095fd90   [residue 0]
+void KITChopWork__OnOccupied(KITChopWork_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).isOccupied = true;
+  return;
+}
+
+
+// ==== KITChopWork$$UnOccupied @ 18095fda0   [residue 0]
+void KITChopWork__UnOccupied(KITChopWork_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).isOccupied = false;
+  return;
+}
+
+
+// ==== KITChopWork$$JudgePutdown @ 18095fdb0   [residue 0]
+bool KITChopWork__JudgePutdown(KITChopWork_o *__this,KitchenFoodCfg_o *foods,MethodInfo *method)
+
+{
+  return (foods->fields).foodType == (__this->fields).foodstate;
+}
+
+
+// ICALLS {}

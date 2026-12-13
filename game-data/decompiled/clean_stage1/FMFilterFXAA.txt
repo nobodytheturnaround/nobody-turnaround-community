@@ -1,0 +1,10 @@
+// ==== FMFilterFXAA$$.ctor @ 1808d6c70   [residue 0]
+void FMFilterFXAA___ctor(FMFilterFXAA_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).SubpixelBlending = 1.0;
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,57 @@
+// ==== GoToCity$$Update @ 1805f2200   [residue 13]
+void GoToCity__Update(GoToCity_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  float fVar5;
+  undefined8 local_18;
+  undefined4 local_10;
+
+  pUVar1 = (__this->fields).bus;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    lVar3 = (*DAT_1826cbf40)(pUVar1);
+    if (lVar3 != 0) {
+      local_18 = 0;
+      local_10 = 0;
+      (*DAT_1826cb250)(lVar3,&local_18);
+      pUVar1 = (__this->fields).bus;
+      if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+        lVar3 = (*DAT_1826cbf40)(pUVar1);
+        fVar5 = (float)(*DAT_1826cb4a8)();
+        if (lVar3 != 0) {
+          local_18 = CONCAT44(0x4101999a,fVar5 * DAT_1823663e8 + (float)local_18);
+          local_10 = 0xc2928625;
+          (*DAT_1826ca9c0)(lVar3,&local_18);
+          pUVar1 = (__this->fields).bus;
+          if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+            lVar3 = (*DAT_1826cbf40)(pUVar1);
+            if (lVar3 != 0) {
+              local_18 = 0;
+              local_10 = 0;
+              (*DAT_1826cb250)(lVar3,&local_18);
+              if ((float)local_18 < _DAT_1823667c4) {
+                return;
+              }
+              pUVar1 = (__this->fields).bus;
+              if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+                lVar3 = (*DAT_1826cbf40)(pUVar1);
+                if (lVar3 != 0) {
+                  local_18 = CONCAT44(0x4101999a,DAT_182366770);
+                  local_10 = 0xc2928625;
+                  (*DAT_1826ca9c0)(lVar3,&local_18);
+                  return;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cbf40": "UnityEngine.GameObject::get_transform()", "1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

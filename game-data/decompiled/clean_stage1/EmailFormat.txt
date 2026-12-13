@@ -1,0 +1,24 @@
+// ==== EmailFormat$$.ctor @ 180aa4730   [residue 2]
+void EmailFormat___ctor(EmailFormat_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_string__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_string__o *)
+           FUN_18011e230(System_Collections_Generic_List<string>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<string>__ctor__);
+  (__this->fields)._Attachments_k__BackingField = pSVar1;
+  pSVar1 = (System_Collections_Generic_List_string__o *)
+           FUN_18011e230(System_Collections_Generic_List<string>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<string>__ctor__);
+  (__this->fields)._To_k__BackingField = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

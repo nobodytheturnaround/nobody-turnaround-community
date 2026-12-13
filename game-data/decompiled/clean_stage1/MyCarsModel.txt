@@ -1,0 +1,19 @@
+// ==== MyCarsModel$$.ctor @ 1804f2a30   [residue 1]
+void MyCarsModel___ctor(MyCarsModel_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_CarInfo__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_CarInfo__o *)
+           FUN_18011e230(System_Collections_Generic_List<CarInfo>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<CarInfo>__ctor__);
+  (__this->fields).myholdCarList = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

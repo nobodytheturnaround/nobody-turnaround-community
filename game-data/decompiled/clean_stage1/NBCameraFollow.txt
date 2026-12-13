@@ -1,0 +1,203 @@
+// ==== NBCameraFollow$$Start @ 1804f2ad0   [residue 4]
+void NBCameraFollow__Start(NBCameraFollow_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_38;
+  float local_30;
+  undefined8 local_28;
+  ulonglong local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).target;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    local_38 = 0;
+    local_30 = 0.0;
+    (*DAT_1826cade8)(pUVar1,&local_38);
+    lVar3 = (*DAT_1826cdc30)(__this);
+    if (lVar3 != 0) {
+      local_28 = 0;
+      local_20 = local_20 & 0xffffffff00000000;
+      (*DAT_1826cade8)(lVar3,&local_28);
+      if ((((UnityEngine_Vector3_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Vector3_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      (__this->fields).dist.fields.x = (float)local_38 - (float)local_28;
+      (__this->fields).dist.fields.y = local_38._4_4_ - local_28._4_4_;
+      (__this->fields).dist.fields.z = local_30 - (float)local_20;
+      return;
+    }
+  }
+}
+
+
+// ==== NBCameraFollow$$LateUpdate @ 1804f2ca0   [residue 0]
+void NBCameraFollow__LateUpdate(NBCameraFollow_o *__this,MethodInfo *method)
+
+{
+  NBCameraFollow__MoveToPlayer(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== NBCameraFollow$$MoveToPlayer @ 1804f2cb0   [residue 28]
+void NBCameraFollow__MoveToPlayer(NBCameraFollow_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_Transform_o *pUVar2;
+  float fVar3;
+  char cVar4;
+  code *pcVar5;
+  longlong lVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  undefined8 local_98;
+  float local_90;
+  undefined8 local_88;
+  float local_80;
+  undefined8 local_78;
+  ulonglong local_70;
+  undefined8 local_68;
+
+  pUVar2 = (__this->fields).target;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar4 = UnityEngine_Object__op_Implicit(pUVar2,0);
+  if (cVar4 == '\0') {
+    return;
+  }
+  pUVar2 = (__this->fields).target;
+  if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+    local_98 = 0;
+    local_90 = 0.0;
+    (*DAT_1826cade8)(pUVar2,&local_98);
+    fVar10 = (__this->fields).dist.fields.x;
+    lVar6 = (*DAT_1826cdc30)(__this);
+    if (lVar6 != 0) {
+      local_88 = 0;
+      local_80 = 0.0;
+      (*DAT_1826cade8)(lVar6,&local_88);
+      pUVar2 = (__this->fields).target;
+      if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+        local_78 = 0;
+        local_70 = local_70 & 0xffffffff00000000;
+        (*DAT_1826cade8)(pUVar2,&local_78);
+        fVar10 = (float)local_98 - fVar10;
+        fVar3 = local_88._4_4_;
+        fVar11 = (float)local_70 - (__this->fields).dist.fields.z;
+        pUVar2 = (__this->fields).Left;
+        if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+          local_88 = 0;
+          local_80 = 0.0;
+          (*DAT_1826cade8)(pUVar2,&local_88);
+          if (fVar10 < (float)local_88) {
+            pUVar2 = (__this->fields).Left;
+            if (pUVar2 == (UnityEngine_Transform_o *)0x0) goto LAB_1804f334d;
+            local_78 = 0;
+            local_70 = local_70 & 0xffffffff00000000;
+            (*DAT_1826cade8)(pUVar2,&local_78);
+            fVar10 = (float)local_78;
+          }
+          pUVar2 = (__this->fields).Right;
+          if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+            local_98 = 0;
+            local_90 = 0.0;
+            (*DAT_1826cade8)(pUVar2,&local_98);
+            if ((float)local_98 < fVar10) {
+              pUVar2 = (__this->fields).Right;
+              if (pUVar2 == (UnityEngine_Transform_o *)0x0) goto LAB_1804f334d;
+              local_78 = 0;
+              local_70 = local_70 & 0xffffffff00000000;
+              (*DAT_1826cade8)(pUVar2,&local_78);
+              fVar10 = (float)local_78;
+            }
+            pUVar2 = (__this->fields).Back;
+            if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+              local_88 = 0;
+              local_80 = 0.0;
+              (*DAT_1826cade8)(pUVar2,&local_88);
+              if (fVar11 < local_80) {
+                pUVar2 = (__this->fields).Back;
+                if (pUVar2 == (UnityEngine_Transform_o *)0x0) goto LAB_1804f334d;
+                local_78 = 0;
+                local_70 = local_70 & 0xffffffff00000000;
+                (*DAT_1826cade8)(pUVar2,&local_78);
+                fVar11 = (float)local_70;
+              }
+              pUVar2 = (__this->fields).Forward;
+              if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+                local_98 = 0;
+                local_90 = 0.0;
+                (*DAT_1826cade8)(pUVar2,&local_98);
+                if (local_90 < fVar11) {
+                  pUVar2 = (__this->fields).Forward;
+                  if (pUVar2 == (UnityEngine_Transform_o *)0x0) goto LAB_1804f334d;
+                  local_78 = 0;
+                  local_70 = local_70 & 0xffffffff00000000;
+                  (*DAT_1826cade8)(pUVar2,&local_78);
+                  fVar11 = (float)local_70;
+                }
+                lVar6 = (*DAT_1826cdc30)(__this);
+                lVar7 = (*DAT_1826cdc30)(__this);
+                if (lVar7 != 0) {
+                  local_98 = 0;
+                  local_90 = 0.0;
+                  (*DAT_1826cade8)(lVar7,&local_98);
+                  fVar1 = (__this->fields).heightDamping;
+                  fVar9 = (float)(*DAT_1826cb4a8)();
+                  if ((((UnityEngine_Vector3_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                     ((UnityEngine_Vector3_TypeInfo->_2).cctor_finished == 0)) {
+                    FUN_180125050();
+                  }
+                  fVar9 = fVar9 * fVar1;
+                  if ((((UnityEngine_Mathf_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                     ((UnityEngine_Mathf_TypeInfo->_2).cctor_finished == 0)) {
+                    FUN_180125050();
+                  }
+                  if (fVar9 < 0.0) {
+                    fVar9 = 0.0;
+                  }
+                  else if (DAT_182365f50 < fVar9) {
+                    fVar9 = DAT_182365f50;
+                  }
+                  if (lVar6 != 0) {
+                    local_78 = CONCAT44((fVar3 - local_98._4_4_) * fVar9 + local_98._4_4_,
+                                        (fVar10 - (float)local_98) * fVar9 + (float)local_98);
+                    local_70 = CONCAT44(local_70._4_4_,(fVar11 - local_90) * fVar9 + local_90);
+                    (*DAT_1826cb220)(lVar6,&local_78);
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_1804f334d:
+}
+
+
+// ==== NBCameraFollow$$.ctor @ 1804f34d0   [residue 0]
+void NBCameraFollow___ctor(NBCameraFollow_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).soomthTime = 0.1;
+  (__this->fields).heightDamping = 2.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

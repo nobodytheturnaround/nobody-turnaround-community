@@ -1,0 +1,64 @@
+// ==== Log$$Error @ 1808f8f20   [residue 1]
+void Log__Error(Il2CppObject *message,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((UnityEngine_Debug_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Debug_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Debug__LogError(message,0);
+  return;
+}
+
+
+// ==== Log$$Info @ 1808f8fb0   [residue 2]
+void Log__Info(Il2CppObject *message,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((Log_TypeInfo->_2).bitflags2 & 2) != 0) && ((Log_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(Log_TypeInfo);
+  }
+  if (Log_TypeInfo->static_fields->isShow == false) {
+    return;
+  }
+  if ((((UnityEngine_Debug_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Debug_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Debug__Log(message,0);
+  return;
+}
+
+
+// ==== Log$$Warning @ 1808f9080   [residue 2]
+void Log__Warning(Il2CppObject *message,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((Log_TypeInfo->_2).bitflags2 & 2) != 0) && ((Log_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(Log_TypeInfo);
+  }
+  if (Log_TypeInfo->static_fields->isShow == false) {
+    return;
+  }
+  if ((((UnityEngine_Debug_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Debug_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Debug__LogWarning(message,0);
+  return;
+}
+
+
+// ICALLS {}

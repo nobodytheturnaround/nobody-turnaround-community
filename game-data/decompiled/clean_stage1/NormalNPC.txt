@@ -1,0 +1,25 @@
+// ==== NormalNPC$$.ctor @ 18090b860   [residue 3]
+void NormalNPC___ctor(NormalNPC_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  System_Collections_Generic_Dictionary_StallType__int__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (System_Collections_Generic_Dictionary_StallType__int__o *)
+           FUN_18011e230(System_Collections_Generic_Dictionary<StallType,_int>_TypeInfo);
+  puVar1 = (undefined8 *)
+           **(undefined8 **)
+             (*(longlong *)
+               (Method_System_Collections_Generic_Dictionary<StallType,_int>__ctor__ + 0x18) + 0xc0)
+  ;
+  (*(code *)*puVar1)(pSVar2,0,0,puVar1);
+  (__this->fields).stallAttract = pSVar2;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,326 @@
+// ==== NPCBirthAsset.<AsyncLoad>d__16$$MoveNext @ 180014070   [residue 1]
+void NPCBirthAsset_<AsyncLoad>d__16__MoveNext
+               (NPCBirthAsset__AsyncLoad_d__16_o *__this,MethodInfo *method)
+
+{
+  FUN_1804f3bb0(__this + 1);
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoad>d__16$$SetStateMachine @ 180014080   [residue 0]
+void NPCBirthAsset_<AsyncLoad>d__16__SetStateMachine
+               (NPCBirthAsset__AsyncLoad_d__16_o *__this,
+               System_Runtime_CompilerServices_IAsyncStateMachine_o *stateMachine,MethodInfo *method
+               )
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoadNPC2>d__14$$MoveNext @ 1800140f0   [residue 1]
+void NPCBirthAsset_<AsyncLoadNPC2>d__14__MoveNext
+               (NPCBirthAsset__AsyncLoadNPC2_d__14_o *__this,MethodInfo *method)
+
+{
+  FUN_1804f3d40(__this + 1);
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoadNPC2>d__14$$SetStateMachine @ 180014100   [residue 0]
+void NPCBirthAsset_<AsyncLoadNPC2>d__14__SetStateMachine
+               (NPCBirthAsset__AsyncLoadNPC2_d__14_o *__this,
+               System_Runtime_CompilerServices_IAsyncStateMachine_o *stateMachine,MethodInfo *method
+               )
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoadNormal>d__17$$MoveNext @ 180014170   [residue 1]
+void NPCBirthAsset_<AsyncLoadNormal>d__17__MoveNext
+               (NPCBirthAsset__AsyncLoadNormal_d__17_o *__this,MethodInfo *method)
+
+{
+  FUN_1804f3ed0(__this + 1);
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoadNormal>d__17$$SetStateMachine @ 180014180   [residue 0]
+void NPCBirthAsset_<AsyncLoadNormal>d__17__SetStateMachine
+               (NPCBirthAsset__AsyncLoadNormal_d__17_o *__this,
+               System_Runtime_CompilerServices_IAsyncStateMachine_o *stateMachine,MethodInfo *method
+               )
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoadRich>d__15$$MoveNext @ 1800141f0   [residue 1]
+void NPCBirthAsset_<AsyncLoadRich>d__15__MoveNext
+               (NPCBirthAsset__AsyncLoadRich_d__15_o *__this,MethodInfo *method)
+
+{
+  FUN_1804f4060(__this + 1);
+  return;
+}
+
+
+// ==== NPCBirthAsset.<AsyncLoadRich>d__15$$SetStateMachine @ 180014200   [residue 0]
+void NPCBirthAsset_<AsyncLoadRich>d__15__SetStateMachine
+               (NPCBirthAsset__AsyncLoadRich_d__15_o *__this,
+               System_Runtime_CompilerServices_IAsyncStateMachine_o *stateMachine,MethodInfo *method
+               )
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== NPCBirthAsset$$.ctor @ 1804f34f0   [residue 7]
+void NPCBirthAsset___ctor
+               (NPCBirthAsset_o *__this,System_Collections_Generic_List_NPCBirthNode__o *n,
+               System_Collections_Generic_Dictionary_int__List_PathNode___o *d,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  uint uVar2;
+  int iVar3;
+  NPCBirthNode_o *__this_00;
+  NPCBirthData_array *pNVar4;
+  System_Collections_Generic_List_NPCBirthData__o *pSVar5;
+  NPCBirthData_o *pNVar6;
+  undefined8 uVar7;
+  uint uVar8;
+  longlong lVar9;
+
+  uVar8 = 0;
+  UnityEngine_ScriptableObject___ctor(__this,0);
+  pSVar5 = (System_Collections_Generic_List_NPCBirthData__o *)
+           FUN_18011e230(System_Collections_Generic_List<NPCBirthData>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor(pSVar5);
+  (__this->fields).npcbirths = pSVar5;
+  if (n == (System_Collections_Generic_List_NPCBirthNode__o *)0x0) {
+LAB_1804f3681:
+  }
+  lVar9 = 0x20;
+  do {
+    uVar2 = (n->fields)._size;
+    if ((int)uVar2 <= (int)uVar8) {
+      return;
+    }
+    if (uVar2 <= uVar8) {
+LAB_1804f3697:
+      System_ThrowHelper__ThrowArgumentOutOfRangeException(0);
+    }
+    __this_00 = *(NPCBirthNode_o **)((longlong)((n->fields)._items)->m_Items + lVar9 + -0x20);
+    if (__this_00 == (NPCBirthNode_o *)0x0) goto LAB_1804f3681;
+    NPCBirthNode__CheckNode(__this_00,(MethodInfo *)0x0);
+    pSVar5 = (__this->fields).npcbirths;
+    if ((uint)(n->fields)._size <= uVar8) goto LAB_1804f3697;
+    pNVar6 = NPCBirthData__FromNPCBirthData
+                       (*(NPCBirthNode_o **)
+                         ((longlong)((n->fields)._items)->m_Items + lVar9 + -0x20),d,
+                        (MethodInfo *)0x0);
+    if ((pSVar5 == (System_Collections_Generic_List_NPCBirthData__o *)0x0) ||
+       (pNVar4 = (pSVar5->fields)._items, pNVar4 == (NPCBirthData_array *)0x0)) goto LAB_1804f3681;
+    iVar3 = (pSVar5->fields)._size;
+    if (iVar3 == (int)pNVar4->max_length) {
+      (*(code *)**(undefined8 **)
+                  (*(longlong *)
+                    (*(longlong *)
+                      (Method_System_Collections_Generic_List<NPCBirthData>_Add__ + 0x18) + 0xc0) +
+                  0x60))(pSVar5,iVar3 + 1);
+    }
+    pNVar4 = (pSVar5->fields)._items;
+    uVar2 = (pSVar5->fields)._size;
+    (pSVar5->fields)._size = uVar2 + 1;
+    pNVar4->m_Items[(int)uVar2] = pNVar6;
+    piVar1 = &(pSVar5->fields)._version;
+    *piVar1 = *piVar1 + 1;
+    uVar8 = uVar8 + 1;
+    lVar9 = lVar9 + 8;
+  } while( true );
+}
+
+
+// ==== NPCBirthAsset$$LoadNPC2 @ 1804f36a0   [residue 0]
+NPCBirthAsset_o * NPCBirthAsset__LoadNPC2(MethodInfo *method)
+
+{
+  NPCBirthAsset_o *pNVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pNVar1 = (NPCBirthAsset_o *)
+           UnityEngine_Resources__Load<object>
+                     (STR_assetdata_mapconf_newnpc2birthdata_2710b08,
+                      Method_UnityEngine_Resources_Load<NPCBirthAsset>__);
+  return pNVar1;
+}
+
+
+// ==== NPCBirthAsset$$LoadRich @ 1804f3720   [residue 0]
+NPCBirthAsset_o * NPCBirthAsset__LoadRich(MethodInfo *method)
+
+{
+  NPCBirthAsset_o *pNVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pNVar1 = (NPCBirthAsset_o *)
+           UnityEngine_Resources__Load<object>
+                     (STR_assetdata_mapconf_newrichnpcbirthdat_2711438,
+                      Method_UnityEngine_Resources_Load<NPCBirthAsset>__);
+  return pNVar1;
+}
+
+
+// ==== NPCBirthAsset$$Load @ 1804f37a0   [residue 0]
+NPCBirthAsset_o * NPCBirthAsset__Load(MethodInfo *method)
+
+{
+  NPCBirthAsset_o *pNVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pNVar1 = (NPCBirthAsset_o *)
+           UnityEngine_Resources__Load<object>
+                     (STR_assetdata_mapconf_newnpcbirthdata_2710af8,
+                      Method_UnityEngine_Resources_Load<NPCBirthAsset>__);
+  return pNVar1;
+}
+
+
+// ==== NPCBirthAsset$$LoadNormal @ 1804f3820   [residue 0]
+NPCBirthAsset_o * NPCBirthAsset__LoadNormal(MethodInfo *method)
+
+{
+  NPCBirthAsset_o *pNVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pNVar1 = (NPCBirthAsset_o *)
+           UnityEngine_Resources__Load<object>
+                     (STR_assetdata_mapconf_newnormalnpcbirthd_2710a98,
+                      Method_UnityEngine_Resources_Load<NPCBirthAsset>__);
+  return pNVar1;
+}
+
+
+// ==== NPCBirthAsset$$AsyncLoadNPC2 @ 1804f38a0   [residue 2]
+ET_ETTask_NPCBirthAsset__o * NPCBirthAsset__AsyncLoadNPC2(MethodInfo *method)
+
+{
+  ulonglong local_28;
+  ET_ETTask_NPCBirthAsset__o *local_20;
+  undefined8 local_18;
+
+  local_28 = local_28 & 0xffffffff;
+  local_20 = (ET_ETTask_NPCBirthAsset__o *)
+             ET_ETAsyncTaskMethodBuilder<Wait_NightSettment>__Create
+                       (Method_ET_ETAsyncTaskMethodBuilder<NPCBirthAsset>_Create__);
+  local_28 = CONCAT44(local_28._4_4_,0xffffffff);
+  FUN_1804f3d40(&local_28);
+  return local_20;
+}
+
+
+// ==== NPCBirthAsset$$AsyncLoadRich @ 1804f3930   [residue 2]
+ET_ETTask_NPCBirthAsset__o * NPCBirthAsset__AsyncLoadRich(MethodInfo *method)
+
+{
+  ulonglong local_28;
+  ET_ETTask_NPCBirthAsset__o *local_20;
+  undefined8 local_18;
+
+  local_28 = local_28 & 0xffffffff;
+  local_20 = (ET_ETTask_NPCBirthAsset__o *)
+             ET_ETAsyncTaskMethodBuilder<Wait_NightSettment>__Create
+                       (Method_ET_ETAsyncTaskMethodBuilder<NPCBirthAsset>_Create__);
+  local_28 = CONCAT44(local_28._4_4_,0xffffffff);
+  FUN_1804f4060(&local_28);
+  return local_20;
+}
+
+
+// ==== NPCBirthAsset$$AsyncLoad @ 1804f39c0   [residue 2]
+ET_ETTask_NPCBirthAsset__o * NPCBirthAsset__AsyncLoad(MethodInfo *method)
+
+{
+  ulonglong local_28;
+  ET_ETTask_NPCBirthAsset__o *local_20;
+  undefined8 local_18;
+
+  local_28 = local_28 & 0xffffffff;
+  local_20 = (ET_ETTask_NPCBirthAsset__o *)
+             ET_ETAsyncTaskMethodBuilder<Wait_NightSettment>__Create
+                       (Method_ET_ETAsyncTaskMethodBuilder<NPCBirthAsset>_Create__);
+  local_28 = CONCAT44(local_28._4_4_,0xffffffff);
+  FUN_1804f3bb0(&local_28);
+  return local_20;
+}
+
+
+// ==== NPCBirthAsset$$AsyncLoadNormal @ 1804f3a50   [residue 2]
+ET_ETTask_NPCBirthAsset__o * NPCBirthAsset__AsyncLoadNormal(MethodInfo *method)
+
+{
+  ulonglong local_28;
+  ET_ETTask_NPCBirthAsset__o *local_20;
+  undefined8 local_18;
+
+  local_28 = local_28 & 0xffffffff;
+  local_20 = (ET_ETTask_NPCBirthAsset__o *)
+             ET_ETAsyncTaskMethodBuilder<Wait_NightSettment>__Create
+                       (Method_ET_ETAsyncTaskMethodBuilder<NPCBirthAsset>_Create__);
+  local_28 = CONCAT44(local_28._4_4_,0xffffffff);
+  FUN_1804f3ed0(&local_28);
+  return local_20;
+}
+
+
+// ==== NPCBirthAsset$$.cctor @ 1804f3ae0   [residue 0]
+void NPCBirthAsset___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  NPCBirthAsset_TypeInfo->static_fields->Path = STR_Assets_Resources_assetdata_mapconf_n_2711670;
+  NPCBirthAsset_TypeInfo->static_fields->Path2 = STR_Assets_Resources_assetdata_mapconf_n_2710a58;
+  NPCBirthAsset_TypeInfo->static_fields->normalpath =
+       STR_Assets_Resources_assetdata_mapconf_n_27104b8;
+  NPCBirthAsset_TypeInfo->static_fields->richpath = STR_Assets_Resources_assetdata_mapconf_n_2710b00
+  ;
+  return;
+}
+
+
+// ICALLS {}

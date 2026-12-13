@@ -1,0 +1,104 @@
+// ==== TextLanguage$$Awake @ 180411620   [residue 0]
+void TextLanguage__Awake(TextLanguage_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  System_String_o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_UI_Text_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Text>__);
+  (__this->fields).text = pUVar1;
+  pSVar2 = (System_String_o *)
+           (*(pUVar1->klass->vtable)._74_get_text.methodPtr)
+                     (pUVar1,(pUVar1->klass->vtable)._74_get_text.method);
+  (__this->fields).originalStr = pSVar2;
+  return;
+}
+
+
+// ==== TextLanguage$$OnEnable @ 1804116c0   [residue 7]
+void TextLanguage__OnEnable(TextLanguage_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  UnityEngine_UI_Text_o *pUVar2;
+  char cVar3;
+  longlong lVar4;
+  LanguageTools_o *__this_00;
+  System_String_o *pSVar5;
+  FrameWork_GameManager_o *pFVar6;
+
+  pFVar6 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Equality(pFVar6,0);
+  if (cVar3 == '\0') {
+    pFVar6 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).isTranslate != false) {
+      if (pFVar6 == (FrameWork_GameManager_o *)0x0) goto LAB_180411870;
+      if ((pFVar6->fields).CurLanguage == 1) {
+        pUVar2 = (__this->fields).text;
+        if ((pUVar2 == (UnityEngine_UI_Text_o *)0x0) ||
+           (lVar4 = (*(pUVar2->klass->vtable)._74_get_text.methodPtr)
+                              (pUVar2,(pUVar2->klass->vtable)._74_get_text.method), lVar4 == 0))
+        goto LAB_180411870;
+        cVar3 = System_String__Equals(lVar4,(__this->fields).originalStr);
+        if (cVar3 != '\0') {
+          return;
+        }
+      }
+      if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+      if (__this_00 == (LanguageTools_o *)0x0) goto LAB_180411870;
+      pSVar5 = LanguageTools__GetUIText(__this_00,(__this->fields).originalStr,(MethodInfo *)0x0);
+      if (pSVar5 == (System_String_o *)0x0) {
+        return;
+      }
+      if ((pSVar5->fields).m_stringLength == 0) {
+        return;
+      }
+      pUVar2 = (__this->fields).text;
+      if (pUVar2 == (UnityEngine_UI_Text_o *)0x0) goto LAB_180411870;
+      (*(pUVar2->klass->vtable)._75_set_text.methodPtr)
+                (pUVar2,pSVar5,(pUVar2->klass->vtable)._75_set_text.method);
+      pFVar6 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    }
+    if (pFVar6 == (FrameWork_GameManager_o *)0x0) {
+LAB_180411870:
+    }
+    if (((pFVar6->fields).CurLanguage == 2) && (iVar1 = (__this->fields).EnglistFontSize, 0 < iVar1)
+       ) {
+      pUVar2 = (__this->fields).text;
+      if (pUVar2 == (UnityEngine_UI_Text_o *)0x0) goto LAB_180411870;
+      UnityEngine_UI_Text__set_fontSize(pUVar2,iVar1,0);
+    }
+  }
+  return;
+}
+
+
+// ==== TextLanguage$$.ctor @ 180411880   [residue 0]
+void TextLanguage___ctor(TextLanguage_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isTranslate = true;
+  (__this->fields).originalStr = STR__270fd88;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {}

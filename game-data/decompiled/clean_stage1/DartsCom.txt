@@ -1,0 +1,123 @@
+// ==== DartsCom$$get_m_collider @ 1803c2e20   [residue 0]
+UnityEngine_Collider_o * DartsCom__get_m_collider(DartsCom_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Collider_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Collider_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Collider>__);
+  return pUVar1;
+}
+
+
+// ==== DartsCom$$Update @ 1803c2ec0   [residue 5]
+void DartsCom__Update(DartsCom_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+  int iVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  float fVar5;
+  float fVar6;
+
+  if ((__this->fields).isShow != false) {
+    fVar6 = (__this->fields).nowtime;
+    fVar5 = (float)(*DAT_1826cb4a8)();
+    fVar5 = fVar5 + fVar6;
+    (__this->fields).nowtime = fVar5;
+    if ((__this->fields).isLoading != false) {
+      fVar6 = (__this->fields).tempotime * DAT_182365e44;
+      iVar1 = (__this->fields).minMet;
+      iVar2 = (__this->fields).maxMet - iVar1;
+      if (fVar5 <= fVar6) {
+        fVar6 = (float)iVar2 * (fVar5 / fVar6) + (float)iVar1;
+      }
+      else {
+        fVar6 = (DAT_182365f50 - (fVar5 - fVar6) / fVar6) * (float)iVar2 + (float)iVar1;
+      }
+      DartsCom__setMatMetallic(__this,fVar6 / DAT_18236676c,(MethodInfo *)0x0);
+    }
+    fVar6 = (__this->fields).nowtime;
+    fVar5 = (__this->fields).tempotime;
+    if (fVar5 <= fVar6) {
+      (__this->fields).isLoading = false;
+    }
+    if (fVar5 + DAT_182365d78 <= fVar6) {
+      (__this->fields).isLoading = true;
+      (__this->fields).nowtime = 0.0;
+    }
+  }
+  return;
+}
+
+
+// ==== DartsCom$$setMatMetallic @ 1803c2fe0   [residue 1]
+void DartsCom__setMatMetallic(DartsCom_o *__this,float length,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined4 *puVar3;
+  undefined8 uVar4;
+  float local_38 [12];
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<MeshRenderer>__);
+  if (lVar1 != 0) {
+    lVar1 = (*DAT_1826ced68)(lVar1);
+    if (lVar1 != 0) {
+      puVar3 = (undefined4 *)
+               UnityEngine_Material__GetColor(local_38,lVar1,STR__EmissionColor_26dc3a8,0);
+      local_38[1] = length;
+      local_38[0] = length;
+      local_38[3] = (float)*puVar3;
+      local_38[2] = length;
+      UnityEngine_Material__SetColor(lVar1,STR__EmissionColor_26dc3a8,local_38,0);
+      return;
+    }
+  }
+}
+
+
+// ==== DartsCom$$ChangeMat @ 1803c3120   [residue 1]
+void DartsCom__ChangeMat(DartsCom_o *__this,UnityEngine_Material_o *mat,bool _isShow,
+                        MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).isShow = _isShow;
+  (__this->fields).isLoading = _isShow;
+  if (_isShow) {
+    (__this->fields).nowtime = 0.0;
+  }
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<MeshRenderer>__);
+  (*DAT_1826ce9b0)(lVar1,mat);
+  return;
+}
+
+
+// ==== DartsCom$$.ctor @ 1803c3220   [residue 0]
+void DartsCom___ctor(DartsCom_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).minMet = 0x5e;
+  (__this->fields).maxMet = 0xbf;
+  (__this->fields).tempotime = 1.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cb4a8": "UnityEngine.Time::get_deltaTime()", "1826ced68": "UnityEngine.Renderer::GetMaterial()", "1826ce9b0": "UnityEngine.Renderer::SetMaterial(UnityEngine.Material)"}

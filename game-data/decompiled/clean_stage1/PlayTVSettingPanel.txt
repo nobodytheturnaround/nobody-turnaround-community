@@ -1,0 +1,30 @@
+// ==== PlayTVSettingPanel$$HidePanel @ 1803724d0   [residue 0]
+void PlayTVSettingPanel__HidePanel(PlayTVSettingPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,0xe5,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== PlayTVSettingPanel$$ShowPanel @ 180372580   [residue 0]
+void PlayTVSettingPanel__ShowPanel
+               (PlayTVSettingPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  System_Object_array *objs_00;
+
+  objs_00 = (System_Object_array *)
+            Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                      (Method_System_Array_Empty<object>__);
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

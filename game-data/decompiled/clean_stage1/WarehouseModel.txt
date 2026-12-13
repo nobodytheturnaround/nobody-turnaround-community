@@ -1,0 +1,300 @@
+// ==== WarehouseModel$$get_InsectcuringLevel @ 1803760f0   [residue 0]
+uint8_t WarehouseModel__get_InsectcuringLevel(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields)._InsectcuringLevel;
+}
+
+
+// ==== WarehouseModel$$set_InsectcuringLevel @ 180376100   [residue 0]
+void WarehouseModel__set_InsectcuringLevel
+               (WarehouseModel_o *__this,uint8_t value,MethodInfo *method)
+
+{
+  (__this->fields)._InsectcuringLevel = value;
+  return;
+}
+
+
+// ==== WarehouseModel$$set_shelfLevel @ 180e61df0   [residue 0]
+void WarehouseModel__set_shelfLevel(WarehouseModel_o *__this,uint8_t value,MethodInfo *method)
+
+{
+  (__this->fields)._shelfLevel = value;
+  return;
+}
+
+
+// ==== WarehouseModel$$get_ThermostatcuringLevel @ 181306c20   [residue 0]
+uint8_t WarehouseModel__get_ThermostatcuringLevel(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields)._ThermostatcuringLevel;
+}
+
+
+// ==== WarehouseModel$$set_ThermostatcuringLevel @ 1813fe760   [residue 0]
+void WarehouseModel__set_ThermostatcuringLevel
+               (WarehouseModel_o *__this,uint8_t value,MethodInfo *method)
+
+{
+  (__this->fields)._ThermostatcuringLevel = value;
+  return;
+}
+
+
+// ==== WarehouseModel$$get_VentilatecuringLevel @ 181881510   [residue 0]
+uint8_t WarehouseModel__get_VentilatecuringLevel(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields)._VentilatecuringLevel;
+}
+
+
+// ==== WarehouseModel$$set_VentilatecuringLevel @ 181cbc910   [residue 0]
+void WarehouseModel__set_VentilatecuringLevel
+               (WarehouseModel_o *__this,uint8_t value,MethodInfo *method)
+
+{
+  (__this->fields)._VentilatecuringLevel = value;
+  return;
+}
+
+
+// ==== WarehouseModel$$get_everyDayRentMoney @ 181cbc920   [residue 0]
+int32_t WarehouseModel__get_everyDayRentMoney(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar3;
+  int32_t iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar4 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                    (pSVar3,STR_WareHouseDailyRent_272e430,
+                     Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+  return iVar4;
+}
+
+
+// ==== WarehouseModel$$get_maintenanceCost @ 181cbc9d0   [residue 0]
+int32_t WarehouseModel__get_maintenanceCost(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  uint uVar1;
+  uint uVar2;
+  uint uVar3;
+
+  uVar1 = (uint)(__this->fields)._InsectcuringLevel;
+  uVar3 = (uint)(__this->fields)._VentilatecuringLevel;
+  uVar2 = (uint)(__this->fields)._ThermostatcuringLevel;
+  return (uVar3 * uVar3 + uVar1 * uVar1 + uVar2 * uVar2) * 10;
+}
+
+
+// ==== WarehouseModel$$get_ItemCount @ 181cbca00   [residue 2]
+int32_t WarehouseModel__get_ItemCount(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  System_Collections_Generic_List_WareItemInfo__o *pSVar2;
+  char cVar3;
+  undefined8 local_50;
+  longlong lStack_48;
+  undefined8 local_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  uint uStack_2c;
+  longlong local_28;
+
+  piVar1 = &(__this->fields)._itemCount;
+  *piVar1 = 0;
+  pSVar2 = (__this->fields).NewItemInfoList;
+  if (0 < (pSVar2->fields)._size) {
+    uStack_2c = (pSVar2->fields)._version;
+    lStack_48 = (ulonglong)uStack_2c << 0x20;
+    local_40 = 0;
+    local_50._0_4_ = SUB84(pSVar2,0);
+    local_50._4_4_ = (undefined4)((ulonglong)pSVar2 >> 0x20);
+    local_38 = (undefined4)local_50;
+    uStack_34 = local_50._4_4_;
+    uStack_30 = 0;
+    local_28 = 0;
+    local_50 = pSVar2;
+    while (cVar3 = FUN_180c27ae0(&local_38,
+                                 Method_System_Collections_Generic_List_Enumerator<WareItemInfo>_MoveNext__
+                                ), cVar3 != '\0') {
+      *piVar1 = *piVar1 + *(int *)(local_28 + 0x10);
+    }
+  }
+  return *piVar1;
+}
+
+
+// ==== WarehouseModel$$get_wareTotalCount @ 181cbcb30   [residue 0]
+int32_t WarehouseModel__get_wareTotalCount(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  byte bVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_DataManager_o *pFVar3;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar4;
+  int iVar5;
+  int iVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+      (pFVar3 = (pFVar2->fields).m_DataManager, pFVar3 != (FrameWork_DataManager_o *)0x0)) &&
+     (pSVar4 = (pFVar3->fields).OnlineShopConfigDic,
+     pSVar4 != (System_Collections_Generic_Dictionary_string__int__o *)0x0)) {
+    iVar5 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                      (pSVar4,STR_WareHouseCapacity_2725b98,
+                       Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+    bVar1 = (__this->fields)._shelfLevel;
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+        (pFVar3 = (pFVar2->fields).m_DataManager, pFVar3 != (FrameWork_DataManager_o *)0x0)) &&
+       (pSVar4 = (pFVar3->fields).OnlineShopConfigDic,
+       pSVar4 != (System_Collections_Generic_Dictionary_string__int__o *)0x0)) {
+      iVar6 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                        (pSVar4,STR_WareHouseShelvesLv_2729b10,
+                         Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+      return iVar6 * (uint)bVar1 + iVar5;
+    }
+  }
+}
+
+
+// ==== WarehouseModel$$get_ShlfLevelMoney @ 181cbcc40   [residue 0]
+int32_t WarehouseModel__get_ShlfLevelMoney(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar3;
+  int iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar4 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                    (pSVar3,STR_WareHouseShelvesCostLv_2728438,
+                     Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+  return iVar4 * (uint)(__this->fields)._shelfLevel;
+}
+
+
+// ==== WarehouseModel$$get_CuringLevelMoney @ 181cbcd00   [residue 0]
+int32_t WarehouseModel__get_CuringLevelMoney(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar3;
+  int iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar4 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                    (pSVar3,STR_WareHouseEquipCostLv_26da938,
+                     Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+  return iVar4 * (uint)(__this->fields)._VentilatecuringLevel;
+}
+
+
+// ==== WarehouseModel$$get_VentilatecuringMoney @ 181cbcdc0   [residue 0]
+int32_t WarehouseModel__get_VentilatecuringMoney(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar3;
+  int iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar4 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                    (pSVar3,STR_WareHouseEquipCostLv_26da938,
+                     Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+  return iVar4 * (uint)(__this->fields)._VentilatecuringLevel;
+}
+
+
+// ==== WarehouseModel$$get_InsectcuringMoney @ 181cbce80   [residue 0]
+int32_t WarehouseModel__get_InsectcuringMoney(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar3;
+  int iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar4 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                    (pSVar3,STR_WareHouseEquipCostLv_26da938,
+                     Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+  return iVar4 * (uint)(__this->fields)._InsectcuringLevel;
+}
+
+
+// ==== WarehouseModel$$get_ThermostatcuringMoney @ 181cbcf40   [residue 0]
+int32_t WarehouseModel__get_ThermostatcuringMoney(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_Dictionary_string__int__o *pSVar3;
+  int iVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  iVar4 = System_Collections_Generic_Dictionary<object,_int>__get_Item
+                    (pSVar3,STR_WareHouseEquipCostLv_26da938,
+                     Method_System_Collections_Generic_Dictionary<string,_int>_get_Item__);
+  return iVar4 * (uint)(__this->fields)._ThermostatcuringLevel;
+}
+
+
+// ==== WarehouseModel$$.ctor @ 181cbd000   [residue 2]
+void WarehouseModel___ctor(WarehouseModel_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_WareItemInfo__o *pSVar1;
+  System_Collections_Generic_List_LoosItemInfo__o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_WareItemInfo__o *)
+           FUN_18011e230(System_Collections_Generic_List<WareItemInfo>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<WareItemInfo>__ctor__);
+  (__this->fields).NewItemInfoList = pSVar1;
+  pSVar2 = (System_Collections_Generic_List_LoosItemInfo__o *)
+           FUN_18011e230(System_Collections_Generic_List<LoosItemInfo>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar2,Method_System_Collections_Generic_List<LoosItemInfo>__ctor__);
+  (__this->fields).lossItemInfoList = pSVar2;
+  return;
+}
+
+
+// ICALLS {}

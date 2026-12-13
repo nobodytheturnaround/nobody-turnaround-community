@@ -1,0 +1,59 @@
+// ==== TestScale$$Start @ 18040f620   [residue 17]
+void TestScale__Start(TestScale_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  local_28._0_4_ = (__this->fields).ScaleMin.fields.x;
+  local_28._4_4_ = (__this->fields).ScaleMin.fields.y;
+  local_20 = CONCAT44(local_20._4_4_,(__this->fields).ScaleMin.fields.z);
+  (*DAT_1826cae70)(lVar2,&local_28);
+  uVar3 = (*DAT_1826cdc30)(__this);
+  local_28._0_4_ = (__this->fields).ScaleMax.fields.x;
+  local_28._4_4_ = (__this->fields).ScaleMax.fields.y;
+  local_20 = CONCAT44(local_20._4_4_,(__this->fields).ScaleMax.fields.z);
+  lVar2 = DG_Tweening_ShortcutExtensions__DOScale(uVar3,&local_28,(__this->fields).inteltime,0);
+  if (lVar2 != 0) {
+    if (*(char *)(lVar2 + 0xe8) == '\0') {
+      if (lVar2 == 0) {
+        return;
+      }
+    }
+    else {
+      *(undefined4 *)(lVar2 + 0xb4) = 1;
+      *(undefined8 *)(lVar2 + 0xb8) = 0;
+    }
+    if (*(char *)(lVar2 + 0xe8) != '\0') {
+      if (*(char *)(lVar2 + 0x100) == '\0') {
+        *(undefined1 *)(lVar2 + 0x9c) = 1;
+      }
+      if ((*(char *)(lVar2 + 0xe8) != '\0') && (*(char *)(lVar2 + 0x100) == '\0')) {
+        *(undefined4 *)(lVar2 + 0xa4) = 0xffffffff;
+        *(undefined4 *)(lVar2 + 0xa8) = 1;
+        if (*(int *)(lVar2 + 0x10) == 0) {
+          *(undefined4 *)(lVar2 + 0x108) = 0x7f800000;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== TestScale$$.ctor @ 18040f830   [residue 0]
+void TestScale___ctor(TestScale_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).inteltime = 2.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

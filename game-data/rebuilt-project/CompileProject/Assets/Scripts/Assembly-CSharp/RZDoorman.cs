@@ -1,0 +1,110 @@
+﻿using UnityEngine;
+
+public class RZDoorman : MonoBehaviour
+{
+	public Collider ActiveAreaCollider;
+
+	public Collider[] SleepColliders;
+
+	internal DoormanController doormanCtrl;
+
+	internal bool isActive;
+
+	internal bool isSleep;
+
+	internal bool WorkLoading;
+
+	internal bool isPlayWork;
+
+	internal bool isUpdate;
+
+	public void InitDoorman()
+	{
+	}
+
+	internal void Update()
+	{
+	}
+
+	internal void Loading()
+	{
+	}
+
+	internal void AnimaStateWorkToNormal()
+	{
+	}
+
+	internal void InspectionSleep()
+	{
+	}
+
+	internal void InspectionActiveArea()
+	{
+	}
+
+	public bool PlayWelcomeAnimator(float angle)
+	{
+		return default;
+	}
+
+	internal float GetQuenceTime(float angle1, float angle2)
+	{
+		return default;
+	}
+
+	public void AllStop()
+	{
+		// AUTOGEN RZDoorman.AllStop
+		DoormanController pDVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pDVar1 = this.doormanCtrl;
+		if (pDVar1 != null) {
+			pUVar2 = pDVar1.animator;
+			pDVar1.isUpdate = false;
+			if (pUVar2 != null) {
+				pUVar2.enabled = false;
+				this.isUpdate = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void AllContinue()
+	{
+		// AUTOGEN RZDoorman.AllContinue
+		DoormanController pDVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pDVar1 = this.doormanCtrl;
+		if (pDVar1 != null) {
+			pUVar2 = pDVar1.animator;
+			pDVar1.isUpdate = true;
+			if (pUVar2 != null) {
+				pUVar2.enabled = true;
+				this.isUpdate = true;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void OnContinue()
+	{
+		// AUTOGEN RZDoorman.OnContinue
+		DoormanController __this_00 = default;
+		__this_00 = this.doormanCtrl;
+		__this_00.isUpdate = true;
+		__this_00.SetPlayState((RZDoormanState)0);
+		this.isUpdate = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	public RZDoorman()
+	{
+	}
+
+	internal void _003CPlayWelcomeAnimator_003Eb__14_0()
+	{
+	}
+}

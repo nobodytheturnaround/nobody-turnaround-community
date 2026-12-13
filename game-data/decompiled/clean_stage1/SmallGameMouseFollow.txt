@@ -1,0 +1,89 @@
+// ==== SmallGameMouseFollow$$OnMouseFollow @ 18048f000   [residue 13]
+void SmallGameMouseFollow__OnMouseFollow(SmallGameMouseFollow_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Camera_o *pUVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_CameraManager_o *pFVar3;
+  char cVar4;
+  code *pcVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined8 local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined8 local_38;
+  undefined4 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).UICamera;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar4 = UnityEngine_Object__op_Equality(pUVar1,0,0);
+  if (cVar4 != '\0') {
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+       (pFVar3 = (pFVar2->fields).m_CameraManager, pFVar3 == (FrameWork_CameraManager_o *)0x0))
+    goto LAB_18048f305;
+    (__this->fields).UICamera = (pFVar3->fields).UICamera;
+  }
+  local_48 = 0;
+  local_40 = 0;
+  (*DAT_1826d4ac8)(&local_48);
+  if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  pUVar1 = (__this->fields).UICamera;
+  lVar6 = (*DAT_1826cdc30)(__this);
+  if (lVar6 != 0) {
+    local_58 = 0;
+    local_50 = 0;
+    (*DAT_1826cade8)(lVar6,&local_58);
+    if (pUVar1 != (UnityEngine_Camera_o *)0x0) {
+      local_28 = local_58;
+      local_20 = CONCAT44(local_20._4_4_,local_50);
+      local_38 = 0;
+      local_30 = 0;
+      (*DAT_1826cdd90)(pUVar1,&local_28,2,&local_38);
+      pUVar1 = (__this->fields).UICamera;
+      if (pUVar1 != (UnityEngine_Camera_o *)0x0) {
+        local_28 = local_48;
+        local_20 = CONCAT44(local_20._4_4_,local_30);
+        local_58 = 0;
+        local_50 = 0;
+        (*DAT_1826ce1c0)(pUVar1,&local_28,2,&local_58);
+        lVar6 = UnityEngine_Component__GetComponent<Renderer>
+                          (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+        if (lVar6 != 0) {
+          local_28 = CONCAT44(local_58._4_4_ + (__this->fields).curPos.fields.y,
+                              (float)local_58 + (__this->fields).curPos.fields.x);
+          local_20 = CONCAT44(local_20._4_4_,local_50);
+          (*DAT_1826cb220)(lVar6,&local_28);
+          return;
+        }
+      }
+    }
+  }
+LAB_18048f305:
+}
+
+
+// ==== SmallGameMouseFollow$$Update @ 18048f380   [residue 0]
+void SmallGameMouseFollow__Update(SmallGameMouseFollow_o *__this,MethodInfo *method)
+
+{
+  if ((__this->fields).isUpdate == false) {
+    return;
+  }
+  SmallGameMouseFollow__OnMouseFollow(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

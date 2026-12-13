@@ -1,0 +1,77 @@
+// ==== CTextNumber$$get_Number @ 180aeaaf0   [residue 0]
+int32_t CTextNumber__get_Number(CTextNumber_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).number;
+}
+
+
+// ==== CTextNumber$$set_Number @ 180aeab00   [residue 1]
+void CTextNumber__set_Number(CTextNumber_o *__this,int32_t value,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  longlong *plVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).number = value;
+  plVar2 = (longlong *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Text>__);
+  iVar1 = (__this->fields).number;
+  uVar3 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+  uVar3 = System_Number__FormatInt32(iVar1,0,uVar3,0);
+  (**(code **)(*plVar2 + 0x5e0))(plVar2,uVar3,*(undefined8 *)(*plVar2 + 0x5e8));
+  return;
+}
+
+
+// ==== CTextNumber$$Awake @ 180aeabc0   [residue 1]
+void CTextNumber__Awake(CTextNumber_o *__this,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  longlong *plVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).number = (__this->fields).defaultValue;
+  plVar2 = (longlong *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Text>__);
+  iVar1 = (__this->fields).number;
+  uVar3 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+  uVar3 = System_Number__FormatInt32(iVar1,0,uVar3,0);
+  (**(code **)(*plVar2 + 0x5e0))(plVar2,uVar3,*(undefined8 *)(*plVar2 + 0x5e8));
+  return;
+}
+
+
+// ==== CTextNumber$$UpdateUI @ 180aeac90   [residue 1]
+void CTextNumber__UpdateUI(CTextNumber_o *__this,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  longlong *plVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  plVar2 = (longlong *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Text>__);
+  iVar1 = (__this->fields).number;
+  uVar3 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+  uVar3 = System_Number__FormatInt32(iVar1,0,uVar3,0);
+  (**(code **)(*plVar2 + 0x5e0))(plVar2,uVar3,*(undefined8 *)(*plVar2 + 0x5e8));
+  return;
+}
+
+
+// ICALLS {}

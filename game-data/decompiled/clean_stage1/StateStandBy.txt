@@ -1,0 +1,25 @@
+// ==== LOLMini.StateStandBy$$DoBeforeEnter @ 180ece140   [residue 0]
+void LOLMini_StateStandBy__DoBeforeEnter(LOLMini_StateStandBy_o *__this,MethodInfo *method)
+
+{
+  LOLMini_FSMSystem_o *pLVar1;
+  LOLMini_Actor_o *pLVar2;
+
+  pLVar1 = (__this->fields).super.fSMSystem;
+  (pLVar2->fields).target = (pLVar2->fields).lastAttackHero;
+  return;
+}
+
+
+// ==== LOLMini.StateStandBy$$.ctor @ 180ecf700   [residue 0]
+void LOLMini_StateStandBy___ctor
+               (LOLMini_StateStandBy_o *__this,LOLMini_FSMSystem_o *fSMSystem,MethodInfo *method)
+
+{
+  LOLMini_FSMState___ctor((LOLMini_FSMState_o *)__this,fSMSystem,(MethodInfo *)0x0);
+  (__this->fields).super.stateID = 4;
+  return;
+}
+
+
+// ICALLS {}

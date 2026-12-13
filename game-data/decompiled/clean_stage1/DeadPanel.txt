@@ -1,0 +1,137 @@
+// ==== DeadPanel$$ShowPanel @ 1803ce020   [residue 4]
+void DeadPanel__ShowPanel(DeadPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  FrameWork_CoroutineManager_o *__this_01;
+  Il2CppObject *pIVar2;
+  intptr_t *piVar3;
+  GameMainPanel_o *__this_02;
+  System_Action_o *pCallback;
+
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    __this_02 = (GameMainPanel_o *)
+                FrameWork_UIManager__GetPanel<TransitionPanel>
+                          (__this_00,7,Method_FrameWork_UIManager_GetPanel<GameMainPanel>__);
+    if (__this_02 != (GameMainPanel_o *)0x0) {
+      GameMainPanel__Release(__this_02,(MethodInfo *)0x0);
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        __this_01 = (pFVar1->fields).m_CoroutineManager;
+        if ((((DeadPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((DeadPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pCallback = DeadPanel_<>c_TypeInfo->static_fields->__9__3_0;
+        if (pCallback == (System_Action_o *)0x0) {
+          if ((((DeadPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+             ((DeadPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+            FUN_180125050();
+          }
+          pIVar2 = (Il2CppObject *)DeadPanel_<>c_TypeInfo->static_fields->__9;
+          pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+          piVar3 = Method_DeadPanel_<>c_<ShowPanel>b__3_0__;
+          (pCallback->fields).super.super.method_ptr = *Method_DeadPanel_<>c_<ShowPanel>b__3_0__;
+          (pCallback->fields).super.super.method = (intptr_t)piVar3;
+          (pCallback->fields).super.super.m_target = pIVar2;
+          DeadPanel_<>c_TypeInfo->static_fields->__9__3_0 = pCallback;
+        }
+        if (__this_01 != (FrameWork_CoroutineManager_o *)0x0) {
+          FrameWork_CoroutineManager__CallDelay(__this_01,DAT_182365fa0,pCallback,(MethodInfo *)0x0)
+          ;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DeadPanel.<>c$$.cctor @ 1803ce1c0   [residue 1]
+void DeadPanel_<>c___cctor(MethodInfo *method)
+
+{
+  DeadPanel___c_o *pDVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar1 = (DeadPanel___c_o *)FUN_18011e230(DeadPanel_<>c_TypeInfo);
+  DeadPanel_<>c_TypeInfo->static_fields->__9 = pDVar1;
+  return;
+}
+
+
+// ==== DeadPanel.<>c$$<ShowPanel>b__3_0 @ 1803ce240   [residue 4]
+void DeadPanel_<>c__<ShowPanel>b__3_0(DeadPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_CoroutineManager_o *__this_00;
+  Il2CppObject *pIVar2;
+  intptr_t *piVar3;
+  System_Action_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    FrameWork_GameManager__Release(pFVar1,(MethodInfo *)0x0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      __this_00 = (pFVar1->fields).m_CoroutineManager;
+      if ((((DeadPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((DeadPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      pCallback = DeadPanel_<>c_TypeInfo->static_fields->__9__3_1;
+      if (pCallback == (System_Action_o *)0x0) {
+        if ((((DeadPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((DeadPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar2 = (Il2CppObject *)DeadPanel_<>c_TypeInfo->static_fields->__9;
+        pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_DeadPanel_<>c_<ShowPanel>b__3_1__;
+        (pCallback->fields).super.super.method_ptr = *Method_DeadPanel_<>c_<ShowPanel>b__3_1__;
+        (pCallback->fields).super.super.method = (intptr_t)piVar3;
+        (pCallback->fields).super.super.m_target = pIVar2;
+        DeadPanel_<>c_TypeInfo->static_fields->__9__3_1 = pCallback;
+      }
+      if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+        FrameWork_CoroutineManager__CallDelay(__this_00,DAT_182365f50,pCallback,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== DeadPanel.<>c$$<ShowPanel>b__3_1 @ 1803ce3a0   [residue 0]
+void DeadPanel_<>c__<ShowPanel>b__3_1(DeadPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  System_Object_array *objs;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_UIManager;
+    objs = (System_Object_array *)
+           Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                     (Method_System_Array_Empty<object>__);
+    if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+      FrameWork_UIManager__ShowPanel(__this_00,0xb,false,objs,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

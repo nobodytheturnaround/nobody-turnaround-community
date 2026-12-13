@@ -1,0 +1,23 @@
+// ==== DestroyAfterTime$$Start @ 1803d0340   [residue 3]
+void DestroyAfterTime__Start(DestroyAfterTime_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  uVar3 = (*DAT_1826cda70)(__this);
+  fVar1 = (__this->fields).time;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  (*DAT_1826ce658)(uVar3,fVar1);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ce658": "UnityEngine.Object::Destroy(UnityEngine.Object,System.Single)"}

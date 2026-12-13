@@ -1,0 +1,25 @@
+// ==== OkDialog$$OnOkClick @ 18090eb20   [residue 0]
+void OkDialog__OnOkClick(OkDialog_o *__this,MethodInfo *method)
+
+{
+  Sound_o *pSVar1;
+  FrameWork_TimerCallback_o *__this_00;
+
+  pSVar1 = Sound_TypeInfo->static_fields->instance;
+  if (pSVar1 != (Sound_o *)0x0) {
+    Sound__PlayButton(pSVar1,0,(MethodInfo *)0x0);
+    __this_00 = (FrameWork_TimerCallback_o *)(__this->fields).onOkClick;
+    if (__this_00 != (FrameWork_TimerCallback_o *)0x0) {
+      FrameWork_TimerCallback__Invoke(__this_00,(MethodInfo *)0x0);
+    }
+    pSVar1 = Sound_TypeInfo->static_fields->instance;
+    if (pSVar1 != (Sound_o *)0x0) {
+      Sound__PlayButton(pSVar1,0,(MethodInfo *)0x0);
+      (*(__this->klass->vtable)._7_Close.methodPtr)(__this,(__this->klass->vtable)._7_Close.method);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

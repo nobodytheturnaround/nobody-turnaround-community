@@ -1,0 +1,85 @@
+// ==== BearNpcAnimator$$ToLookEnd @ 1806e2290   [residue 1]
+void BearNpcAnimator__ToLookEnd(BearNpcAnimator_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Animator_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+  (__this->fields).anima = pUVar1;
+  uVar3 = STR_stop_26d9998;
+  (*DAT_1826d1a40)(pUVar1,uVar3,1);
+  return;
+}
+
+
+// ==== BearNpcAnimator$$EndToLook @ 1806e2370   [residue 1]
+void BearNpcAnimator__EndToLook(BearNpcAnimator_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Animator_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+  (__this->fields).anima = pUVar1;
+  uVar3 = STR_stop_26d9998;
+  (*DAT_1826d1a40)(pUVar1,uVar3,0);
+  return;
+}
+
+
+// ==== BearNpcAnimator$$MoveToBear @ 1806e2450   [residue 1]
+void BearNpcAnimator__MoveToBear(BearNpcAnimator_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Animator_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+  (__this->fields).anima = pUVar1;
+  uVar3 = STR_move_2704d70;
+  (*DAT_1826d1a40)(pUVar1,uVar3,1);
+  return;
+}
+
+
+// ==== BearNpcAnimator$$MoveToBack @ 1806e2530   [residue 1]
+void BearNpcAnimator__MoveToBack(BearNpcAnimator_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Animator_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+  (__this->fields).anima = pUVar1;
+  uVar3 = STR_move_2704d70;
+  (*DAT_1826d1a40)(pUVar1,uVar3,0);
+  return;
+}
+
+
+// ICALLS {}

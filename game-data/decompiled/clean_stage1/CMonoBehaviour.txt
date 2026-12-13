@@ -1,0 +1,31 @@
+// ==== CMonoBehaviour$$DestroyIfExist @ 180ae9ca0   [residue 3]
+void CMonoBehaviour__DestroyIfExist
+               (CMonoBehaviour_o *__this,UnityEngine_Transform_o *objTransform,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Inequality(objTransform,0,0);
+  if (cVar1 == '\0') {
+    return;
+  }
+  uVar3 = (*DAT_1826cda70)(objTransform);
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Object__Destroy(uVar3,0);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()"}

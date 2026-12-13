@@ -1,0 +1,93 @@
+// ==== OnlineShopEvaluateDes$$Init @ 180923bd0   [residue 16]
+void OnlineShopEvaluateDes__Init(OnlineShopEvaluateDes_o *__this,MethodInfo *method)
+
+{
+  System_String_o *pSVar1;
+  System_String_array *pSVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (System_String_array *)FUN_18010dcc0(string___TypeInfo,3);
+  pSVar1 = (__this->fields).returnDescrip1;
+  if (pSVar2 != (System_String_array *)0x0) {
+    if (pSVar1 != (System_String_o *)0x0) {
+      lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+    }
+    pSVar2->m_Items[0] = pSVar1;
+    pSVar1 = (__this->fields).returnDescrip2;
+    if (pSVar1 != (System_String_o *)0x0) {
+      lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+    }
+    pSVar2->m_Items[1] = pSVar1;
+    pSVar1 = (__this->fields).returnDescrip3;
+    if (pSVar1 != (System_String_o *)0x0) {
+      lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+    }
+    pSVar2->m_Items[2] = pSVar1;
+    (__this->fields).returnDescrip = pSVar2;
+    pSVar2 = (System_String_array *)FUN_18010dcc0(string___TypeInfo,3);
+    pSVar1 = (__this->fields).badDescrip1;
+    if (pSVar2 != (System_String_array *)0x0) {
+      if (pSVar1 != (System_String_o *)0x0) {
+        lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+      }
+      pSVar2->m_Items[0] = pSVar1;
+      pSVar1 = (__this->fields).badDescrip2;
+      if (pSVar1 != (System_String_o *)0x0) {
+        lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+      }
+      pSVar2->m_Items[1] = pSVar1;
+      pSVar1 = (__this->fields).badDescrip3;
+      if (pSVar1 != (System_String_o *)0x0) {
+        lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+      }
+      pSVar2->m_Items[2] = pSVar1;
+      (__this->fields).badDescrip = pSVar2;
+      pSVar2 = (System_String_array *)FUN_18010dcc0(string___TypeInfo,3);
+      pSVar1 = (__this->fields).midDescrip1;
+      if (pSVar2 != (System_String_array *)0x0) {
+        if (pSVar1 != (System_String_o *)0x0) {
+          lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+        }
+        pSVar2->m_Items[0] = pSVar1;
+        pSVar1 = (__this->fields).midDescrip2;
+        if (pSVar1 != (System_String_o *)0x0) {
+          lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+        }
+        pSVar2->m_Items[1] = pSVar1;
+        pSVar1 = (__this->fields).midDescrip3;
+        if (pSVar1 != (System_String_o *)0x0) {
+          lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+        }
+        pSVar2->m_Items[2] = pSVar1;
+        (__this->fields).midDescrip = pSVar2;
+        pSVar2 = (System_String_array *)FUN_18010dcc0(string___TypeInfo,3);
+        pSVar1 = (__this->fields).goodDescrip1;
+        if (pSVar2 != (System_String_array *)0x0) {
+          if (pSVar1 != (System_String_o *)0x0) {
+            lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+          }
+          pSVar2->m_Items[0] = pSVar1;
+          pSVar1 = (__this->fields).goodDescrip2;
+          if (pSVar1 != (System_String_o *)0x0) {
+            lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+          }
+          pSVar2->m_Items[1] = pSVar1;
+          pSVar1 = (__this->fields).goodDescrip3;
+          if (pSVar1 != (System_String_o *)0x0) {
+            lVar3 = FUN_18011e180(pSVar1,(((pSVar2->obj).klass)->_1).element_class);
+          }
+          pSVar2->m_Items[2] = pSVar1;
+          (__this->fields).goodDescrip = pSVar2;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {}

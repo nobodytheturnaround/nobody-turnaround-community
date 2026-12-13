@@ -1,0 +1,84 @@
+// ==== Pooler$$Awake @ 1806ac230   [residue 3]
+void Pooler__Awake(Pooler_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  System_Collections_Generic_Stack_GameObject__o *pSVar2;
+  UnityEngine_GameObject_array *pUVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar2 = (System_Collections_Generic_Stack_GameObject__o *)
+           FUN_18011e230(System_Collections_Generic_Stack<GameObject>_TypeInfo);
+  puVar1 = (undefined8 *)
+           **(undefined8 **)
+             (*(longlong *)(Method_System_Collections_Generic_Stack<GameObject>__ctor__ + 0x18) +
+             0xc0);
+  pUVar3 = (UnityEngine_GameObject_array *)(*(code *)*puVar1)(puVar1);
+  (pSVar2->fields)._array = pUVar3;
+  (__this->fields).pooledObjects = pSVar2;
+  return;
+}
+
+
+// ==== Pooler$$GetPooledObject @ 1806ac2e0   [residue 2]
+UnityEngine_GameObject_o * Pooler__GetPooledObject(Pooler_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_Stack_GameObject__o *pSVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).pooledObjects;
+  if (pSVar1 != (System_Collections_Generic_Stack_GameObject__o *)0x0) {
+    if ((pSVar1->fields)._size < 1) {
+      pUVar2 = (__this->fields).objectPrefab;
+      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      pUVar2 = (UnityEngine_GameObject_o *)
+               UnityEngine_Object__Instantiate<object>
+                         (pUVar2,Method_UnityEngine_Object_Instantiate<GameObject>__);
+      return pUVar2;
+    }
+    pUVar2 = (UnityEngine_GameObject_o *)
+             System_Collections_Generic_Stack<object>__Pop
+                       (pSVar1,Method_System_Collections_Generic_Stack<GameObject>_Pop__);
+    if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+      (*DAT_1826ccce0)(pUVar2,1);
+      return pUVar2;
+    }
+  }
+}
+
+
+// ==== Pooler$$Push @ 1806ac3f0   [residue 1]
+void Pooler__Push(Pooler_o *__this,UnityEngine_GameObject_o *obj,MethodInfo *method)
+
+{
+  System_Collections_Generic_Stack_GameObject__o *pSVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (obj != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(obj,0);
+    pSVar1 = (__this->fields).pooledObjects;
+    if (pSVar1 != (System_Collections_Generic_Stack_GameObject__o *)0x0) {
+      System_Collections_Generic_Stack<Node>__Push
+                (pSVar1,obj,Method_System_Collections_Generic_Stack<GameObject>_Push__);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

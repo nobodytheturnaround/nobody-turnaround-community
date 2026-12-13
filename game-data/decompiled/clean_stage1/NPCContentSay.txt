@@ -1,0 +1,239 @@
+// ==== NPCContentSay$$Start @ 1804f9b10   [residue 0]
+void NPCContentSay__Start(NPCContentSay_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_CameraManager_o *pFVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (pFVar2 = (pFVar1->fields).m_CameraManager, pFVar2 != (FrameWork_CameraManager_o *)0x0)) {
+    (__this->fields).uicamera = (pFVar2->fields).UICamera;
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+       (pFVar2 = (pFVar1->fields).m_CameraManager, pFVar2 != (FrameWork_CameraManager_o *)0x0)) {
+      (__this->fields).Canvas = (pFVar2->fields).Canvas;
+      return;
+    }
+  }
+}
+
+
+// ==== NPCContentSay$$Show @ 1804f9be0   [residue 12]
+void NPCContentSay__Show(NPCContentSay_o *__this,System_String_o *_str,
+                        UnityEngine_Vector3_o *_worldPos,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_CameraManager_o *pFVar3;
+  code *pcVar4;
+  longlong lVar5;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  System_String_o *pSVar6;
+  longlong *plVar7;
+  longlong lVar8;
+  undefined8 uVar9;
+  undefined8 local_38;
+  float local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar5 = (*DAT_1826cda70)(__this);
+  if (lVar5 != 0) {
+    (*DAT_1826ccce0)(lVar5,1);
+    (__this->fields).isshow = true;
+    (__this->fields).tiemtemp = 0.0;
+    local_38._0_4_ = (_worldPos->fields).x;
+    local_38._4_4_ = (_worldPos->fields).y;
+    local_30 = (_worldPos->fields).z;
+    local_20 = CONCAT44(local_20._4_4_,local_30);
+    (__this->fields).worldPos.fields.x = (float)local_38;
+    (__this->fields).worldPos.fields.y = (float)local_38._4_4_;
+    (__this->fields).worldPos.fields.z = local_30;
+    pUVar1 = (__this->fields).content;
+    local_28 = local_38;
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      if (_str != (System_String_o *)0x0) {
+        lVar5 = FUN_18011e180(_str,(((pars->obj).klass)->_1).element_class);
+      }
+      pars->m_Items[0] = (Il2CppObject *)_str;
+      if (__this_00 != (LanguageTools_o *)0x0) {
+        pSVar6 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0);
+        if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+          (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+                    (pUVar1,pSVar6,(pUVar1->klass->vtable)._75_set_text.method);
+          pUVar1 = (__this->fields).content;
+          if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+            plVar7 = (longlong *)
+                     UnityEngine_Component__GetComponent<Renderer>
+                               (pUVar1,
+                                Method_UnityEngine_Component_GetComponent<ContentSizeFitter>__);
+            if (plVar7 != (longlong *)0x0) {
+              (**(code **)(*plVar7 + 0x260))(plVar7,*(undefined8 *)(*plVar7 + 0x268));
+              lVar5 = UnityEngine_Component__GetComponent<Renderer>
+                                (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+              pUVar1 = (__this->fields).content;
+              if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+                lVar8 = UnityEngine_Component__GetComponent<Renderer>
+                                  (pUVar1,Method_UnityEngine_Component_GetComponent<RectTransform>__
+                                  );
+                if (lVar8 != 0) {
+                  local_38 = 0;
+                  (*DAT_1826ceea8)(lVar8,&local_38);
+                  local_28 = CONCAT44(DAT_1823666e4,(float)local_38 + DAT_182366730);
+                  if (lVar5 != 0) {
+                    (*DAT_1826cefc0)(lVar5);
+                    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                    if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+                       (pFVar3 = (pFVar2->fields).m_CameraManager,
+                       pFVar3 != (FrameWork_CameraManager_o *)0x0)) {
+                      (__this->fields).uicamera = (pFVar3->fields).UICamera;
+                      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+                      if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+                         (pFVar3 = (pFVar2->fields).m_CameraManager,
+                         pFVar3 != (FrameWork_CameraManager_o *)0x0)) {
+                        (__this->fields).Canvas = (pFVar3->fields).Canvas;
+                        NPCContentSay__Update(__this,(MethodInfo *)0x0);
+                        return;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== NPCContentSay$$Update @ 1804f9fc0   [residue 14]
+void NPCContentSay__Update(NPCContentSay_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  UnityEngine_Camera_o *pUVar2;
+  UnityEngine_Transform_o *pUVar3;
+  FrameWork_GameManager_o *pFVar4;
+  FrameWork_PoolManager_o *__this_00;
+  code *pcVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  longlong lVar8;
+  UnityEngine_GameObject_o *go;
+  float fVar9;
+  undefined8 local_58;
+  ulonglong local_50;
+  undefined8 local_48;
+
+  if ((__this->fields).isshow == false) {
+    return;
+  }
+  uVar6 = (*DAT_1826cdb48)();
+  uVar7._0_4_ = (__this->fields).worldPos.fields.x;
+  uVar7._4_4_ = (__this->fields).worldPos.fields.y;
+  fVar1 = (__this->fields).worldPos.fields.z;
+  if ((((UnityEngine_RectTransformUtility_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_RectTransformUtility_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  local_50 = CONCAT44(local_50._4_4_,fVar1);
+  local_58 = uVar7;
+  uVar7 = UnityEngine_RectTransformUtility__WorldToScreenPoint(uVar6,&local_58,0);
+  pUVar2 = (__this->fields).uicamera;
+  if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  if (pUVar2 != (UnityEngine_Camera_o *)0x0) {
+    local_50 = local_50 & 0xffffffff00000000;
+    local_58 = uVar7;
+    (*DAT_1826ce1c0)(pUVar2,&local_58,2);
+    pUVar3 = (__this->fields).Canvas;
+    if (pUVar3 != (UnityEngine_Transform_o *)0x0) {
+      local_58 = 0;
+      local_50 = local_50 & 0xffffffff00000000;
+      (*DAT_1826ca928)(pUVar3,&local_58);
+      lVar8 = (*DAT_1826cdc30)(__this);
+      if (lVar8 != 0) {
+        local_58 = 0;
+        local_50 = local_50 & 0xffffffff00000000;
+        (*DAT_1826ca9c0)(lVar8,&local_58);
+        fVar1 = (__this->fields).tiemtemp;
+        fVar9 = (float)(*DAT_1826cb4a8)();
+        fVar9 = fVar9 + fVar1;
+        (__this->fields).tiemtemp = fVar9;
+        if (DAT_182366168 <= fVar9) {
+          (__this->fields).tiemtemp = 0.0;
+          if ((__this->fields).isshow != false) {
+            (__this->fields).isshow = false;
+            lVar8 = (*DAT_1826cda70)(__this);
+            if (lVar8 != 0) {
+              (*DAT_1826ccce0)(lVar8,0);
+              pFVar4 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+              if (pFVar4 != (FrameWork_GameManager_o *)0x0) {
+                __this_00 = (pFVar4->fields).m_PoolManager;
+                go = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+                if (__this_00 != (FrameWork_PoolManager_o *)0x0) {
+                  FrameWork_PoolManager__Push(__this_00,go,0,(MethodInfo *)0x0);
+                  return;
+                }
+              }
+            }
+            goto LAB_1804fa3ed;
+          }
+        }
+        return;
+      }
+    }
+  }
+LAB_1804fa3ed:
+}
+
+
+// ==== NPCContentSay$$Hide @ 1804fa4b0   [residue 3]
+void NPCContentSay__Hide(NPCContentSay_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PoolManager_o *__this_00;
+  code *pcVar2;
+  longlong lVar3;
+  UnityEngine_GameObject_o *go;
+  undefined8 uVar4;
+
+  if ((__this->fields).isshow == false) {
+    return;
+  }
+  (__this->fields).isshow = false;
+  lVar3 = (*DAT_1826cda70)(__this);
+  if (lVar3 != 0) {
+    (*DAT_1826ccce0)(lVar3,0);
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+      __this_00 = (pFVar1->fields).m_PoolManager;
+      go = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+      if (__this_00 != (FrameWork_PoolManager_o *)0x0) {
+        FrameWork_PoolManager__Push(__this_00,go,0,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826cdb48": "UnityEngine.Camera::get_main()", "1826cdc30": "UnityEngine.Component::get_transform()", "1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

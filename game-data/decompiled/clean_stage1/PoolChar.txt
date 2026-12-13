@@ -1,0 +1,28 @@
+// ==== PoolChar$$.ctor @ 1806a70e0   [residue 5]
+void PoolChar___ctor(PoolChar_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_int__o *pSVar1;
+  System_Collections_Generic_List_List_int___o *pSVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_int__o *)
+           FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+  FUN_18000a950(pSVar1);
+  (__this->fields).fondnessWordsID = pSVar1;
+  pSVar2 = (System_Collections_Generic_List_List_int___o *)
+           FUN_18011e230(System_Collections_Generic_List<List<int>>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar2,Method_System_Collections_Generic_List<List<int>>__ctor__);
+  (__this->fields).fondnessWords = pSVar2;
+  pSVar1 = (System_Collections_Generic_List_int__o *)
+           FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+  FUN_18000a950(pSVar1);
+  (__this->fields).hateWords = pSVar1;
+  return;
+}
+
+
+// ICALLS {}

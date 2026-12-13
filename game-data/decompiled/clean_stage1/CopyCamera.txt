@@ -1,0 +1,43 @@
+// ==== CopyCamera$$Start @ 1806cd3a0   [residue 0]
+void CopyCamera__Start(CopyCamera_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Camera_o *pUVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_Camera_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<Camera>__);
+  (__this->fields).cam = pUVar1;
+  return;
+}
+
+
+// ==== CopyCamera$$Update @ 1806cd420   [residue 1]
+void CopyCamera__Update(CopyCamera_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Camera_o *pUVar1;
+  UnityEngine_Camera_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined4 uVar5;
+
+  if ((__this->fields).copySize == false) {
+    return;
+  }
+  pUVar1 = (__this->fields).target;
+  pUVar2 = (__this->fields).cam;
+  if (pUVar1 != (UnityEngine_Camera_o *)0x0) {
+    uVar5 = (*DAT_1826ce198)(pUVar1);
+    if (pUVar2 != (UnityEngine_Camera_o *)0x0) {
+      UnityEngine_Camera__set_orthographicSize(pUVar2,uVar5,0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826ce198": "UnityEngine.Camera::get_orthographicSize()"}

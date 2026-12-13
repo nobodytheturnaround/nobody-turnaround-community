@@ -1,0 +1,29 @@
+// ==== UICalenderDay$$DisplayGetValAnimator @ 180990cd0   [residue 0]
+void UICalenderDay__DisplayGetValAnimator
+               (UICalenderDay_o *__this,System_String_o *word,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+
+  (__this->fields).valWord = word;
+  pUVar1 = (__this->fields).scoreText;
+  (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+            (pUVar1,word,(pUVar1->klass->vtable)._75_set_text.method);
+  return;
+}
+
+
+// ==== UICalenderDay$$SetScoreText @ 180990d00   [residue 0]
+void UICalenderDay__SetScoreText(UICalenderDay_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+
+  pUVar1 = (__this->fields).scoreText;
+  (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+            (pUVar1,(__this->fields).valWord,(pUVar1->klass->vtable)._75_set_text.method);
+  return;
+}
+
+
+// ICALLS {}

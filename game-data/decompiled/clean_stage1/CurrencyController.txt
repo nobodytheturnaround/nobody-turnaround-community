@@ -1,0 +1,79 @@
+// ==== CurrencyController$$GetBalance @ 1806197c0   [residue 1]
+int32_t CurrencyController__GetBalance(MethodInfo *method)
+
+{
+  int32_t iVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar3 = STR_coins_26f1cd0;
+  iVar1 = (*DAT_1826cf108)(uVar3,10);
+  return iVar1;
+}
+
+
+// ==== CurrencyController$$SetBalance @ 180619870   [residue 0]
+void CurrencyController__SetBalance(int32_t value,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  return;
+}
+
+
+// ==== CurrencyController$$CreditBalance @ 1806198e0   [residue 0]
+void CurrencyController__CreditBalance(int32_t value,MethodInfo *method)
+
+{
+  FrameWork_TimerCallback_o *__this;
+  System_Action_int__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  CurrencyController__GetBalance((MethodInfo *)0x0);
+  __this = (FrameWork_TimerCallback_o *)CurrencyController_TypeInfo->static_fields->onBalanceChanged
+  ;
+  if (__this != (FrameWork_TimerCallback_o *)0x0) {
+    FrameWork_TimerCallback__Invoke(__this,(MethodInfo *)0x0);
+  }
+  pSVar1 = CurrencyController_TypeInfo->static_fields->onBallanceIncreased;
+  if (pSVar1 != (System_Action_int__o *)0x0) {
+    Steamworks_SteamAPI_CheckCallbackRegistered_t__Invoke
+              (pSVar1,value,Method_System_Action<int>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== CurrencyController$$DebitBalance @ 1806199f0   [residue 0]
+bool CurrencyController__DebitBalance(int32_t value,MethodInfo *method)
+
+{
+  FrameWork_TimerCallback_o *__this;
+  int32_t iVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  iVar1 = CurrencyController__GetBalance((MethodInfo *)0x0);
+  if (iVar1 < value) {
+    return false;
+  }
+  CurrencyController__SetBalance(iVar1 - value,(MethodInfo *)0x0);
+  __this = (FrameWork_TimerCallback_o *)CurrencyController_TypeInfo->static_fields->onBalanceChanged
+  ;
+  if (__this != (FrameWork_TimerCallback_o *)0x0) {
+    FrameWork_TimerCallback__Invoke(__this,(MethodInfo *)0x0);
+  }
+  return true;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)"}

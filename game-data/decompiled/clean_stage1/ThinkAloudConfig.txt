@@ -1,0 +1,30 @@
+// ==== ThinkAloudConfig$$Init @ 1804129e0   [residue 3]
+void ThinkAloudConfig__Init(ThinkAloudConfig_o *__this,MethodInfo *method)
+
+{
+  System_String_o *pSVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  System_Collections_Generic_List_string__o *pSVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).thinkAloud_1;
+  lVar2 = FUN_18010dcc0(char___TypeInfo,1);
+  if (lVar2 != 0) {
+    *(undefined2 *)(lVar2 + 0x20) = 0x23;
+    if (pSVar1 != (System_String_o *)0x0) {
+      uVar3 = System_String__SplitInternal(pSVar1,lVar2,0x7fffffff,0,0);
+      pSVar4 = (System_Collections_Generic_List_string__o *)
+               FUN_18011e230(System_Collections_Generic_List<string>_TypeInfo);
+      System_Collections_Generic_List<EventCallbackFunctorBase>___ctor
+                (pSVar4,uVar3,Method_System_Collections_Generic_List<string>__ctor__);
+      (__this->fields).think1 = pSVar4;
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

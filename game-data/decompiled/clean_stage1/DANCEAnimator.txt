@@ -1,0 +1,19 @@
+// ==== DANCEAnimator$$EndAnimator @ 180619ca0   [residue 1]
+void DANCEAnimator__EndAnimator(DANCEAnimator_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<Animator>__);
+  (*DAT_1826cdea0)(lVar1,0);
+  return;
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)"}

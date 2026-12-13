@@ -1,0 +1,89 @@
+// ==== ButtonTriggerPos$$Start @ 180877540   [residue 1]
+void ButtonTriggerPos__Start(ButtonTriggerPos_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  UnityEngine_Vector2_Fields local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_res18[0].x = 0.0;
+  local_res18[0].y = 0.0;
+  (*DAT_1826cec70)(lVar1,local_res18);
+  (__this->fields).initPos.fields = local_res18[0];
+  return;
+}
+
+
+// ==== ButtonTriggerPos$$OnPointerEnter @ 180877630   [residue 5]
+void ButtonTriggerPos__OnPointerEnter
+               (ButtonTriggerPos_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  undefined8 uVar2;
+  longlong lVar3;
+  UnityEngine_Vector2_Fields local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  ulonglong local_40;
+  undefined8 local_38;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,STR_showerM_270b398,(MethodInfo *)0x0);
+  uVar2 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_58 = (__this->fields).targetPos.fields;
+  if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  local_40 = local_40 & 0xffffffff00000000;
+  local_50 = 0;
+  lVar3 = DG_Tweening_ShortcutExtensions__DOLocalMove(uVar2,&local_58,DAT_182365d78,0,0);
+  if (((lVar3 != 0) && (*(char *)(lVar3 + 0xe8) != '\0')) && (*(char *)(lVar3 + 0x100) == '\0')) {
+    *(undefined1 *)(lVar3 + 0x9c) = 1;
+  }
+  return;
+}
+
+
+// ==== ButtonTriggerPos$$OnPointerExit @ 1808777a0   [residue 5]
+void ButtonTriggerPos__OnPointerExit
+               (ButtonTriggerPos_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  undefined8 uVar1;
+  longlong lVar2;
+  UnityEngine_Vector2_Fields local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  ulonglong local_40;
+  undefined8 local_38;
+
+  uVar1 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<RectTransform>__);
+  local_58 = (__this->fields).initPos.fields;
+  if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  local_40 = local_40 & 0xffffffff00000000;
+  local_50 = 0;
+  lVar2 = DG_Tweening_ShortcutExtensions__DOLocalMove(uVar1,&local_58,DAT_182365d78,0,0);
+  if (((lVar2 != 0) && (*(char *)(lVar2 + 0xe8) != '\0')) && (*(char *)(lVar2 + 0x100) == '\0')) {
+    *(undefined1 *)(lVar2 + 0x9c) = 1;
+  }
+  return;
+}
+
+
+// ICALLS {}

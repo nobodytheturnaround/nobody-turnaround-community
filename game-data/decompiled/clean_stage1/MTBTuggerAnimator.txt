@@ -1,0 +1,27 @@
+// ==== MTBTuggerAnimator$$AnimatorEnd @ 1806f90f0   [residue 2]
+void MTBTuggerAnimator__AnimatorEnd(MTBTuggerAnimator_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  RZMTBBoxManager_o *__this_00;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  if (lVar2 != 0) {
+    lVar2 = (*DAT_1826cabe8)(lVar2);
+    if (lVar2 != 0) {
+      __this_00 = (RZMTBBoxManager_o *)UnityEngine_Component__GetComponent<Renderer>(lVar2);
+      if (__this_00 != (RZMTBBoxManager_o *)0x0) {
+        RZMTBBoxManager__OnAnimatorEnd(__this_00,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826cabe8": "UnityEngine.Transform::GetParent()"}

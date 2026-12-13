@@ -1,0 +1,61 @@
+// ==== Mahjong.CardPair$$get_Type @ 180017380   [residue 2]
+int32_t Mahjong_CardPair__get_Type(Mahjong_CardPair_o __this,MethodInfo *method)
+
+{
+  undefined7 in_register_00000009;
+
+  return (uint)(*(byte *)(CONCAT71(in_register_00000009,__this.fields._value) + 0x10) >> 4);
+}
+
+
+// ==== Mahjong.CardPair$$get_Point @ 180017390   [residue 2]
+uint8_t Mahjong_CardPair__get_Point(Mahjong_CardPair_o __this,MethodInfo *method)
+
+{
+  undefined7 in_register_00000009;
+
+  return *(byte *)(CONCAT71(in_register_00000009,__this.fields._value) + 0x10) & 0xf;
+}
+
+
+// ==== Mahjong.CardPair$$.ctor @ 180017440   [residue 2]
+void Mahjong_CardPair___ctor
+               (Mahjong_CardPair_o __this,int32_t type,uint8_t point,MethodInfo *method)
+
+{
+  undefined7 in_register_00000009;
+
+  *(uint8_t *)(CONCAT71(in_register_00000009,__this.fields._value) + 0x10) = (char)type << 4 | point
+  ;
+  return;
+}
+
+
+// ==== Mahjong.CardPair$$ToString @ 180017550   [residue 6]
+System_String_o * Mahjong_CardPair__ToString(Mahjong_CardPair_o __this,MethodInfo *method)
+
+{
+  byte bVar1;
+  longlong *plVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  System_String_o *pSVar5;
+  undefined7 in_register_00000009;
+  uint local_res8 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  local_res8[0] = (uint)(*(byte *)(CONCAT71(in_register_00000009,__this.fields._value) + 0x10) >> 4)
+  ;
+  plVar2 = (longlong *)FUN_18011de60(Mahjong_PairType_TypeInfo,local_res8);
+  uVar3 = (**(code **)(*plVar2 + 0x160))(plVar2,*(undefined8 *)(*plVar2 + 0x168));
+  bVar1 = *(byte *)(CONCAT71(in_register_00000009,__this.fields._value) + 0x10);
+  uVar4 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+  uVar4 = System_Number__FormatInt32(bVar1 & 0xf,0,uVar4,0);
+  pSVar5 = (System_String_o *)System_String__Concat(uVar3,uVar4,0);
+  return pSVar5;
+}
+
+
+// ICALLS {}

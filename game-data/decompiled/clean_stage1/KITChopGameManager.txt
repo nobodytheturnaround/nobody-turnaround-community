@@ -1,0 +1,2081 @@
+// ==== KITChopGameManager$$Awake @ 180952d60   [residue 0]
+void KITChopGameManager__Awake(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  KITChopGameManager_TypeInfo->static_fields->SP = __this;
+  return;
+}
+
+
+// ==== KITChopGameManager$$OnDestroy @ 180952de0   [residue 0]
+void KITChopGameManager__OnDestroy(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  KITChopGameManager_TypeInfo->static_fields->SP = (KITChopGameManager_o *)0x0;
+  return;
+}
+
+
+// ==== KITChopGameManager$$get_NowTime @ 180952e60   [residue 0]
+float KITChopGameManager__get_NowTime(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).gametime - (__this->fields).curtime;
+}
+
+
+// ==== KITChopGameManager$$get_Score @ 180952e70   [residue 2]
+int32_t KITChopGameManager__get_Score(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  undefined4 uVar1;
+  UnityEngine_Events_UnityEvent_o *pUVar2;
+  uint uVar3;
+  DetectorsInst_o *pDVar4;
+  uint uVar5;
+  char local_18;
+
+  uVar3 = (__this->fields).count.fields.fakeValue;
+  uVar1 = *(undefined4 *)&(__this->fields).count.fields.fakeValueActive;
+  if ((__this->fields).count.fields.inited == false) {
+    MemoryCheck_RandomUtils__GenerateIntKey((MethodInfo *)0x0);
+    uVar5 = 0;
+  }
+  else {
+    uVar5 = (__this->fields).count.fields.hiddenValue ^
+            (__this->fields).count.fields.currentCryptoKey;
+    pDVar4 = DetectorsInst__get_Inst((MethodInfo *)0x0);
+    if (pDVar4 == (DetectorsInst_o *)0x0) {
+LAB_180952ef2:
+    }
+    if ((((pDVar4->fields).isCheckMemoryModify != false) &&
+        (local_18 = (char)uVar1, local_18 != '\0')) && (uVar5 != uVar3)) {
+      pDVar4 = DetectorsInst__get_Inst((MethodInfo *)0x0);
+      if (pDVar4 == (DetectorsInst_o *)0x0) goto LAB_180952ef2;
+      pUVar2 = (pDVar4->fields).detectionEvent;
+      if (pUVar2 != (UnityEngine_Events_UnityEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__Invoke(pUVar2,0);
+        return uVar5;
+      }
+    }
+  }
+  return uVar5;
+}
+
+
+// ==== KITChopGameManager$$AddScore @ 180952f00   [residue 8]
+void KITChopGameManager__AddScore(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  MemoryCheck_MemoryInt_o *pMVar2;
+  bool bVar3;
+  undefined4 uVar4;
+  UnityEngine_Events_UnityEvent_o *pUVar5;
+  KitchenPoolCfg_o *pKVar6;
+  RZKITChopUIPanel_o *pRVar7;
+  FrameWork_GameManager_o *pFVar8;
+  FrameWork_CoroutineManager_o *__this_00;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  intptr_t *piVar11;
+  uint uVar12;
+  int32_t money;
+  DetectorsInst_o *pDVar13;
+  System_Action_o *pCallback;
+  uint uVar14;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  char local_18;
+
+  piVar1 = &(__this->fields).Number;
+  *piVar1 = *piVar1 + 1;
+  pMVar2 = &(__this->fields).count;
+  uVar9 = (pMVar2->fields).hiddenValue;
+  uVar10 = (__this->fields).count.fields.fakeValue;
+  uVar4 = *(undefined4 *)&(__this->fields).count.fields.fakeValueActive;
+  if ((__this->fields).count.fields.inited == false) {
+    MemoryCheck_RandomUtils__GenerateIntKey((MethodInfo *)0x0);
+    local_28._0_4_ = 0;
+  }
+  else {
+    local_28._0_4_ = (uint)*(undefined7 *)&pMVar2->fields;
+    local_28._0_4_ = uVar9 ^ (uint)local_28;
+    pDVar13 = DetectorsInst__get_Inst((MethodInfo *)0x0);
+    if (pDVar13 == (DetectorsInst_o *)0x0) goto LAB_180953101;
+    if ((((pDVar13->fields).isCheckMemoryModify != false) &&
+        (local_18 = (char)uVar4, local_18 != '\0')) && ((uint)local_28 != uVar10)) {
+      pDVar13 = DetectorsInst__get_Inst((MethodInfo *)0x0);
+      if (pDVar13 == (DetectorsInst_o *)0x0) goto LAB_180953101;
+      pUVar5 = (pDVar13->fields).detectionEvent;
+      if (pUVar5 != (UnityEngine_Events_UnityEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__Invoke(pUVar5,0);
+      }
+    }
+  }
+  pKVar6 = (__this->fields).nowPool;
+  if (pKVar6 != (KitchenPoolCfg_o *)0x0) {
+    local_28._0_4_ = (uint)local_28 + (pKVar6->fields).poolAward;
+    uVar12 = MemoryCheck_RandomUtils__GenerateIntKey((MethodInfo *)0x0);
+    uVar14 = (uint)local_28 ^ uVar12;
+    pDVar13 = DetectorsInst__get_Inst((MethodInfo *)0x0);
+    if (pDVar13 != (DetectorsInst_o *)0x0) {
+      bVar3 = (pDVar13->fields).isCheckMemoryModify;
+      if (bVar3 == false) {
+        local_28._0_4_ = 0;
+      }
+      uStack_20 = (ulonglong)(uint)local_28 << 0x20;
+      (__this->fields).count.fields.currentCryptoKey = uVar12;
+      (__this->fields).count.fields.hiddenValue = uVar14;
+      (__this->fields).count.fields.inited = true;
+      *(undefined3 *)&(__this->fields).count.fields.field_0x9 = uStack_20._1_3_;
+      (__this->fields).count.fields.fakeValue = uStack_20._4_4_;
+      *(uint *)&(__this->fields).count.fields.fakeValueActive = (uint)bVar3;
+      pRVar7 = (__this->fields).UIPanel;
+      if (pRVar7 != (RZKITChopUIPanel_o *)0x0) {
+        RZKITChopUIPanel__SetTaskText(pRVar7,(__this->fields).Number,(MethodInfo *)0x0);
+        pRVar7 = (__this->fields).UIPanel;
+        money = KITChopGameManager__get_Score(__this,(MethodInfo *)0x0);
+        pKVar6 = (__this->fields).nowPool;
+        if ((pKVar6 != (KitchenPoolCfg_o *)0x0) && (pRVar7 != (RZKITChopUIPanel_o *)0x0)) {
+          RZKITChopUIPanel__ShowAddKPIAnima
+                    (pRVar7,money,(pKVar6->fields).poolAward,(MethodInfo *)0x0);
+          pFVar8 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if (pFVar8 != (FrameWork_GameManager_o *)0x0) {
+            __this_00 = (pFVar8->fields).m_CoroutineManager;
+            pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+            piVar11 = Method_KITChopGameManager_<AddScore>b__14_0__;
+            (pCallback->fields).super.super.method_ptr =
+                 *Method_KITChopGameManager_<AddScore>b__14_0__;
+            (pCallback->fields).super.super.method = (intptr_t)piVar11;
+            (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+            if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+              FrameWork_CoroutineManager__CallDelay
+                        (__this_00,DAT_182365d18,pCallback,(MethodInfo *)0x0);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180953101:
+}
+
+
+// ==== KITChopGameManager$$JudgmentFoodCurNeed @ 180953110   [residue 1]
+bool KITChopGameManager__JudgmentFoodCurNeed
+               (KITChopGameManager_o *__this,int32_t foodID,int32_t knikeCnt,MethodInfo *method)
+
+{
+  System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *pSVar1;
+  KITChopData_o *pKVar2;
+  longlong lVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pKVar2 = KITChopGameManager__get_Data(__this,(MethodInfo *)0x0);
+  if ((pKVar2 != (KITChopData_o *)0x0) &&
+     (pSVar1 = (pKVar2->fields).kitFoodCfgs,
+     pSVar1 != (System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *)0x0)) {
+    lVar3 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                      (pSVar1,foodID,
+                       Method_System_Collections_Generic_Dictionary<int,_KitchenFoodCfg>_get_Item__)
+    ;
+    if (lVar3 != 0) {
+      return *(int *)(lVar3 + 0x20) <= knikeCnt;
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$get_Data @ 1809531d0   [residue 1]
+KITChopData_o * KITChopGameManager__get_Data(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  KITChopData_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (__this->fields).data;
+  if (__this_00 == (KITChopData_o *)0x0) {
+    __this_00 = (KITChopData_o *)FUN_18011e230(KITChopData_TypeInfo);
+    KITChopData___ctor(__this_00,(MethodInfo *)0x0);
+    (__this->fields).data = __this_00;
+  }
+  return __this_00;
+}
+
+
+// ==== KITChopGameManager$$RandomKitPoolCfg @ 180953270   [residue 10]
+KitchenPoolCfg_o *
+KITChopGameManager__RandomKitPoolCfg(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_int__o **ppSVar1;
+  System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o *pSVar2;
+  System_Collections_Generic_List_int__o *pSVar3;
+  char cVar4;
+  uint uVar5;
+  KITChopData_o *pKVar6;
+  longlong lVar7;
+  code *pcVar8;
+  KitchenPoolCfg_o *pKVar9;
+  undefined8 uVar10;
+  int iVar11;
+  undefined8 local_70;
+  longlong lStack_68;
+  undefined8 local_60;
+  undefined4 local_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  uint uStack_4c;
+  longlong local_48;
+
+  ppSVar1 = &(__this->fields).listPoolCfgs;
+  if (*ppSVar1 == (System_Collections_Generic_List_int__o *)0x0) goto LAB_180953475;
+  if (((*ppSVar1)->fields)._size == 0) {
+    pKVar6 = KITChopGameManager__get_Data(__this,(MethodInfo *)0x0);
+    if (((pKVar6 == (KITChopData_o *)0x0) ||
+        (pSVar2 = (pKVar6->fields).kitPoolCfgs,
+        pSVar2 == (System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o *)0x0)) ||
+       (lVar7 = System_Collections_Generic_Dictionary<StyleSheetCache_SheetHandleKey,_object>__System_Collections_Generic_IReadOnlyDictionary<TKey,TValue>_get_Values
+                          (pSVar2,
+                           Method_System_Collections_Generic_Dictionary<int,_KitchenPoolCfg>_get_Values__
+                          ), lVar7 == 0)) goto LAB_180953475;
+    lVar7 = *(longlong *)(lVar7 + 0x10);
+    local_60 = 0;
+    local_70 = lVar7;
+    if (lVar7 == 0) goto LAB_180953475;
+    uStack_4c = *(uint *)(lVar7 + 0x24);
+    lStack_68 = (ulonglong)uStack_4c << 0x20;
+    local_60 = 0;
+    local_70._0_4_ = (undefined4)lVar7;
+    local_70._4_4_ = (undefined4)((ulonglong)lVar7 >> 0x20);
+    local_58 = (undefined4)local_70;
+    uStack_54 = local_70._4_4_;
+    uStack_50 = 0;
+    local_48 = 0;
+    while (cVar4 = FUN_180f57050(&local_58,
+                                 Method_System_Collections_Generic_Dictionary_ValueCollection_Enumerator<int,_KitchenPoolCfg>_MoveNext__
+                                ), lVar7 = local_48, cVar4 != '\0') {
+      iVar11 = 0;
+      for (; iVar11 < *(int *)(lVar7 + 0x20); iVar11 = iVar11 + 1) {
+        FUN_180003cf0(*ppSVar1,*(undefined4 *)(lVar7 + 0x10));
+      }
+    }
+  }
+  if (*ppSVar1 != (System_Collections_Generic_List_int__o *)0x0) {
+    uVar5 = (*DAT_1826cef00)(0);
+    pKVar6 = KITChopGameManager__get_Data(__this,(MethodInfo *)0x0);
+    if (pKVar6 != (KITChopData_o *)0x0) {
+      pSVar2 = (pKVar6->fields).kitPoolCfgs;
+      pSVar3 = *ppSVar1;
+      if (pSVar3 != (System_Collections_Generic_List_int__o *)0x0) {
+        if (pSVar2 != (System_Collections_Generic_Dictionary_int__KitchenPoolCfg__o *)0x0) {
+          pKVar9 = (KitchenPoolCfg_o *)
+                   System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                             (pSVar2,((pSVar3->fields)._items)->m_Items[(int)uVar5],
+                              Method_System_Collections_Generic_Dictionary<int,_KitchenPoolCfg>_get_Item__
+                             );
+          return pKVar9;
+        }
+      }
+    }
+  }
+LAB_180953475:
+}
+
+
+// ==== KITChopGameManager$$AddGameUI @ 1809534b0   [residue 1]
+void KITChopGameManager__AddGameUI(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  intptr_t *piVar2;
+  System_Action_o *act;
+  System_Object_array *objs;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).super.workID = 6;
+  (__this->fields).super.CurUIPanelName = 0x4c;
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_UIManager;
+    act = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+    piVar2 = Method_KITChopGameManager_<AddGameUI>b__39_0__;
+    (act->fields).super.super.method_ptr = *Method_KITChopGameManager_<AddGameUI>b__39_0__;
+    (act->fields).super.super.method = (intptr_t)piVar2;
+    (act->fields).super.super.m_target = (Il2CppObject *)__this;
+    objs = (System_Object_array *)
+           Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                     (Method_System_Array_Empty<object>__);
+    if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+      FrameWork_UIManager__ShowPanel(__this_00,0x4c,act,objs,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$Start @ 1809535b0   [residue 2]
+void KITChopGameManager__Start(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  DetectorsInst_o *pDVar2;
+  undefined8 local_28;
+  uint local_18;
+
+  SmallBaseManager__Start((SmallBaseManager_o *)__this,(MethodInfo *)0x0);
+  iVar1 = MemoryCheck_RandomUtils__GenerateIntKey((MethodInfo *)0x0);
+  pDVar2 = DetectorsInst__get_Inst((MethodInfo *)0x0);
+  local_18 = (uint)(pDVar2->fields).isCheckMemoryModify;
+  (__this->fields).count.fields.currentCryptoKey = iVar1;
+  (__this->fields).count.fields.hiddenValue = iVar1;
+  (__this->fields).count.fields.inited = true;
+  *(undefined3 *)&(__this->fields).count.fields.field_0x9 = 0;
+  (__this->fields).count.fields.fakeValue = 0;
+  *(uint *)&(__this->fields).count.fields.fakeValueActive = local_18;
+  (__this->fields).Number = 0;
+  (__this->fields).stopTime = 0.0;
+  (__this->fields).unStop = true;
+  (__this->fields).isWin = false;
+  return;
+}
+
+
+// ==== KITChopGameManager$$DelayStart @ 180953630   [residue 63]
+void KITChopGameManager__DelayStart(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_PlayerManager_o *pFVar3;
+  PlayerDataSystem_o *__this_00;
+  FMColor_o *pFVar4;
+  FrameWork_UIManager_o *__this_01;
+  UnityEngine_UI_Button_o *pUVar5;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar6;
+  KITChopMove_o *pKVar7;
+  GeneralUIFollow_array *pGVar8;
+  UnityEngine_Transform_array *pUVar9;
+  KITChopPlayer_o *__this_02;
+  undefined8 *puVar10;
+  int32_t iVar11;
+  int32_t iVar12;
+  int iVar13;
+  RZKITChopUIPanel_o *pRVar14;
+  undefined8 uVar15;
+  code *pcVar16;
+  longlong lVar17;
+  longlong *plVar18;
+  LanguageTools_o *pLVar19;
+  System_Object_array *pSVar20;
+  System_String_o *pSVar21;
+  Il2CppObject *pIVar22;
+  GeneralUIFollow_o *pGVar23;
+  UnityEngine_Transform_o *pUVar24;
+  UnityEngine_Transform_o *pUVar25;
+  KitchenPoolCfg_o *pKVar26;
+  undefined8 uVar27;
+  uint uVar28;
+  int iVar29;
+  UnityEngine_UI_Text_o *pUVar30;
+  float fVar31;
+  float fVar32;
+  float local_res18 [4];
+  undefined8 local_98;
+  undefined8 uStack_90;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined4 local_68;
+  undefined4 uStack_64;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+     (pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0)) {
+    iVar11 = FrameWork_PlayerManager__get_physiqueLevel(pFVar3,(MethodInfo *)0x0);
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+       ((pFVar3 = (pFVar2->fields).m_PlayerManager, pFVar3 != (FrameWork_PlayerManager_o *)0x0 &&
+        (__this_00 = (pFVar3->fields).GetPlayerDataSystem, __this_00 != (PlayerDataSystem_o *)0x0)))
+       ) {
+      iVar12 = PlayerDataSystem__GetAbilityValue(__this_00,0x3fc,(MethodInfo *)0x0);
+      (__this->fields).gametime = (float)iVar12 * DAT_182366380 + DAT_1823666e4;
+      fVar31 = DAT_182365f50;
+      fVar32 = (float)(iVar11 + -1) * DAT_182365cb8;
+      (__this->fields).normalTime = fVar32 + DAT_182365f50;
+      (__this->fields).time = 0.0;
+      (__this->fields).curtime = 0.0;
+      KITChopGameManager__InitDicVegesObj(__this,(MethodInfo *)0x0);
+      pFVar4 = (__this->fields).super.fM;
+      if ((((RZInsert_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((RZInsert_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050(RZInsert_TypeInfo);
+      }
+      if (pFVar4 != (FMColor_o *)0x0) {
+        (pFVar4->fields).PaintRadius = RZInsert_TypeInfo->static_fields->PaintRadius;
+        pFVar4 = (__this->fields).super.fM;
+        if (pFVar4 != (FMColor_o *)0x0) {
+          (pFVar4->fields).PaintBlurLevel = RZInsert_TypeInfo->static_fields->PaintBlurLevel;
+          pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if ((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+             (__this_01 = (pFVar2->fields).m_UIManager, __this_01 != (FrameWork_UIManager_o *)0x0))
+          {
+            pRVar14 = (RZKITChopUIPanel_o *)
+                      FrameWork_UIManager__GetPanel<TransitionPanel>
+                                (__this_01,0x4c,
+                                 Method_FrameWork_UIManager_GetPanel<RZKITChopUIPanel>__);
+            (__this->fields).UIPanel = pRVar14;
+            if (pRVar14 != (RZKITChopUIPanel_o *)0x0) {
+              SmallBaseManager__ShowSmallWorkTool
+                        ((UnityEngine_GameObject_o *)(pRVar14->fields).tooltipsObj,
+                         (__this->fields).super.workID,(MethodInfo *)0x0);
+              pRVar14 = (__this->fields).UIPanel;
+              fVar1 = (__this->fields).gametime;
+              if (pRVar14 != (RZKITChopUIPanel_o *)0x0) {
+                pUVar30 = (pRVar14->fields).countdownText;
+                local_res18[0] = fVar1;
+                uVar15 = FUN_18011de60(float_TypeInfo,local_res18);
+                uVar27 = STR__0_N0__271ac18;
+                local_98 = 0;
+                uStack_90 = 0;
+                local_88 = 0;
+                uStack_80 = 0;
+                FUN_181694ea0(&local_98,uVar15);
+                local_78 = local_98;
+                uStack_70 = uStack_90;
+                local_68 = (undefined4)local_88;
+                uStack_64 = local_88._4_4_;
+                uStack_60 = (undefined4)uStack_80;
+                uStack_5c = uStack_80._4_4_;
+                System_String__FormatHelper(0,uVar27,&local_78,0);
+                if (pUVar30 != (UnityEngine_UI_Text_o *)0x0) {
+                  (*(pUVar30->klass->vtable)._75_set_text.methodPtr)(pUVar30);
+                  pRVar14 = (__this->fields).UIPanel;
+                  if (pRVar14 != (RZKITChopUIPanel_o *)0x0) {
+                    RZKITChopUIPanel__SetTaskText(pRVar14,0,(MethodInfo *)0x0);
+                    pRVar14 = (__this->fields).UIPanel;
+                    if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                       (pUVar5 = (pRVar14->fields).CloseBtn,
+                       pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                      lVar17 = (*DAT_1826cda70)(pUVar5);
+                      if (lVar17 != 0) {
+                        (*DAT_1826ccce0)(lVar17,0);
+                        pRVar14 = (__this->fields).UIPanel;
+                        if (((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                            (pUVar5 = (pRVar14->fields).GuideCloseBtn,
+                            pUVar5 != (UnityEngine_UI_Button_o *)0x0)) &&
+                           (pUVar6 = (pUVar5->fields).m_OnClick,
+                           pUVar6 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                          UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar6,0);
+                          pRVar14 = (__this->fields).UIPanel;
+                          if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                             (pUVar5 = (pRVar14->fields).GuideCloseBtn,
+                             pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                            pUVar6 = (pUVar5->fields).m_OnClick;
+                            lVar17 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                            puVar10 = Method_KITChopGameManager_ClickGuideCloseButton__;
+                            *(undefined8 *)(lVar17 + 0x10) =
+                                 *Method_KITChopGameManager_ClickGuideCloseButton__;
+                            *(undefined8 **)(lVar17 + 0x28) = puVar10;
+                            *(KITChopGameManager_o **)(lVar17 + 0x20) = __this;
+                            if (pUVar6 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                              UnityEngine_Events_UnityEvent__AddListener(pUVar6,lVar17);
+                              pRVar14 = (__this->fields).UIPanel;
+                              if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                 (pUVar5 = (pRVar14->fields).GuideCloseBtn,
+                                 pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                                lVar17 = (*DAT_1826cdc30)(pUVar5);
+                                if (lVar17 != 0) {
+                                  lVar17 = (*DAT_1826cac48)(lVar17,0);
+                                  if (lVar17 != 0) {
+                                    plVar18 = (longlong *)
+                                              UnityEngine_Component__GetComponent<Renderer>
+                                                        (lVar17,
+                                                  Method_UnityEngine_Component_GetComponent<Text>__)
+                                    ;
+                                    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                                       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+                                      FUN_180125050();
+                                    }
+                                    pLVar19 = LanguageTools__get_Inst((MethodInfo *)0x0);
+                                    pSVar20 = (System_Object_array *)
+                                              FUN_18010dcc0(object___TypeInfo,1);
+                                    if (pSVar20 != (System_Object_array *)0x0) {
+                                      pSVar20->m_Items[0] = STR______2711210;
+                                      if ((pLVar19 != (LanguageTools_o *)0x0) &&
+                                         (pSVar21 = LanguageTools__GetLanguage
+                                                              (pLVar19,pSVar20,(MethodInfo *)0x0),
+                                         plVar18 != (longlong *)0x0)) {
+                                        (**(code **)(*plVar18 + 0x5e0))(plVar18,pSVar21);
+                                        pRVar14 = (__this->fields).UIPanel;
+                                        if (iVar11 + -1 < 9) {
+                                          if (pRVar14 == (RZKITChopUIPanel_o *)0x0)
+                                          goto LAB_1809544c1;
+                                          pUVar30 = (pRVar14->fields).ExplainText;
+                                          if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                                             ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+                                            FUN_180125050();
+                                          }
+                                          pLVar19 = LanguageTools__get_Inst((MethodInfo *)0x0);
+                                          pSVar20 = (System_Object_array *)
+                                                    FUN_18010dcc0(object___TypeInfo,3);
+                                          if (pSVar20 == (System_Object_array *)0x0)
+                                          goto LAB_1809544c1;
+                                          if ((STR____________________0_________1___26f1f18 !=
+                                               (Il2CppObject *)0x0) &&
+                                             (lVar17 = FUN_18011e180(
+                                                  STR____________________0_________1___26f1f18,
+                                                  (((pSVar20->obj).klass)->_1).element_class),
+                                             lVar17 == 0)) {
+                                            uVar27 = FUN_18015bd40();
+                                          }
+                                          pSVar20->m_Items[0] =
+                                               STR____________________0_________1___26f1f18;
+                                          System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+                                          pIVar22 = (Il2CppObject *)System_Number__FormatSingle();
+                                          pSVar20->m_Items[1] = pIVar22;
+                                          System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+                                          pIVar22 = (Il2CppObject *)System_Number__FormatSingle();
+                                          pSVar20->m_Items[2] = pIVar22;
+                                          if (pLVar19 == (LanguageTools_o *)0x0) goto LAB_1809544c1;
+                                        }
+                                        else {
+                                          fVar31 = (fVar31 - fVar32) * DAT_1823666f8;
+                                          if (pRVar14 == (RZKITChopUIPanel_o *)0x0)
+                                          goto LAB_1809544c1;
+                                          pUVar30 = (pRVar14->fields).ExplainText;
+                                          if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                                             ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+                                            FUN_180125050();
+                                          }
+                                          pLVar19 = LanguageTools__get_Inst((MethodInfo *)0x0);
+                                          pSVar20 = (System_Object_array *)
+                                                    FUN_18010dcc0(object___TypeInfo,2);
+                                          if (pSVar20 == (System_Object_array *)0x0)
+                                          goto LAB_1809544c1;
+                                          if ((STR____________________0___26f2d10 !=
+                                               (Il2CppObject *)0x0) &&
+                                             (lVar17 = FUN_18011e180(
+                                                  STR____________________0___26f2d10,
+                                                  (((pSVar20->obj).klass)->_1).element_class),
+                                             lVar17 == 0)) {
+                                            uVar27 = FUN_18015bd40();
+                                          }
+                                          pSVar20->m_Items[0] = STR____________________0___26f2d10;
+                                          local_res18[0] = fVar31;
+                                          pIVar22 = (Il2CppObject *)
+                                                    FUN_18011de60(float_TypeInfo,local_res18);
+                                          pSVar20->m_Items[1] = pIVar22;
+                                          if (pLVar19 == (LanguageTools_o *)0x0) goto LAB_1809544c1;
+                                        }
+                                        pSVar21 = LanguageTools__GetLanguage
+                                                            (pLVar19,pSVar20,(MethodInfo *)0x0);
+                                        if (pUVar30 != (UnityEngine_UI_Text_o *)0x0) {
+                                          (*(pUVar30->klass->vtable)._75_set_text.methodPtr)
+                                                    (pUVar30,pSVar21,
+                                                     (pUVar30->klass->vtable)._75_set_text.method);
+                                          pRVar14 = (__this->fields).UIPanel;
+                                          if (((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                              (pUVar5 = (pRVar14->fields).HelpBtn,
+                                              pUVar5 != (UnityEngine_UI_Button_o *)0x0)) &&
+                                             (pUVar6 = (pUVar5->fields).m_OnClick,
+                                             pUVar6 != (UnityEngine_UI_Button_ButtonClickedEvent_o *
+                                                       )0x0)) {
+                                            UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                      (pUVar6,0);
+                                            pRVar14 = (__this->fields).UIPanel;
+                                            if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                               (pUVar5 = (pRVar14->fields).HelpBtn,
+                                               pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                                              pUVar6 = (pUVar5->fields).m_OnClick;
+                                              lVar17 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                              puVar10 = Method_KITChopGameManager_ClickHelpButton__;
+                                              *(undefined8 *)(lVar17 + 0x10) =
+                                                   *Method_KITChopGameManager_ClickHelpButton__;
+                                              *(undefined8 **)(lVar17 + 0x28) = puVar10;
+                                              *(KITChopGameManager_o **)(lVar17 + 0x20) = __this;
+                                              if (pUVar6 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                              {
+                                                UnityEngine_Events_UnityEvent__AddListener
+                                                          (pUVar6,lVar17);
+                                                pRVar14 = (__this->fields).UIPanel;
+                                                if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                                   (pUVar5 = (pRVar14->fields).HelpBtn,
+                                                   pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                                                  lVar17 = (*DAT_1826cdc30)(pUVar5);
+                                                  if (lVar17 != 0) {
+                                                  lVar17 = (*DAT_1826cabe8)(lVar17);
+                                                  if (lVar17 != 0) {
+                                                  lVar17 = (*DAT_1826cda70)(lVar17);
+                                                  if (lVar17 != 0) {
+                                                  (*DAT_1826ccce0)(lVar17,0);
+                                                  pRVar14 = (__this->fields).UIPanel;
+                                                  if (pRVar14 != (RZKITChopUIPanel_o *)0x0) {
+                                                    RZKITChopUIPanel__ShowCurrentChooseFood
+                                                              (pRVar14,-1,(MethodInfo *)0x0);
+                                                    pRVar14 = (__this->fields).UIPanel;
+                                                    if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                                       (pUVar30 = (pRVar14->fields).wagesText,
+                                                       pUVar30 != (UnityEngine_UI_Text_o *)0x0)) {
+                                                      (*(pUVar30->klass->vtable)._75_set_text.
+                                                        methodPtr)(pUVar30,STR_0_26d6b90,
+                                                                   (pUVar30->klass->vtable).
+                                                                   _75_set_text.method);
+                                                      pRVar14 = (__this->fields).UIPanel;
+                                                      if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                                         ((pUVar5 = (pRVar14->fields).CloseBtn,
+                                                          pUVar5 != (UnityEngine_UI_Button_o *)0x0
+                                                          && (pUVar6 = (pUVar5->fields).m_OnClick,
+                                                             pUVar6 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0))
+                                                  )) {
+
+                                                  UnityEngine_Events_UnityEventBase__RemoveAllListeners
+                                                            (pUVar6,0);
+                                                  pRVar14 = (__this->fields).UIPanel;
+                                                  if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                                     (pUVar5 = (pRVar14->fields).CloseBtn,
+                                                     pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                                                    pUVar6 = (pUVar5->fields).m_OnClick;
+                                                    lVar17 = FUN_18011e230(
+                                                  UnityEngine_Events_UnityAction_TypeInfo);
+                                                  puVar10 =
+                                                  Method_KITChopGameManager_ClickQuitButton__;
+                                                  *(undefined8 *)(lVar17 + 0x10) =
+                                                       *Method_KITChopGameManager_ClickQuitButton__;
+                                                  *(undefined8 **)(lVar17 + 0x28) = puVar10;
+                                                  *(KITChopGameManager_o **)(lVar17 + 0x20) = __this
+                                                  ;
+                                                  if (pUVar6 != (
+                                                  UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)
+                                                  {
+                                                    UnityEngine_Events_UnityEvent__AddListener
+                                                              (pUVar6,lVar17,0);
+                                                    pRVar14 = (__this->fields).UIPanel;
+                                                    if ((pRVar14 != (RZKITChopUIPanel_o *)0x0) &&
+                                                       (pUVar5 = (pRVar14->fields).CloseBtn,
+                                                       pUVar5 != (UnityEngine_UI_Button_o *)0x0)) {
+                                                  lVar17 = (*DAT_1826cda70)(pUVar5);
+                                                  if (lVar17 != 0) {
+                                                  (*DAT_1826ccce0)(lVar17,0);
+                                                  (__this->fields).unStop = false;
+                                                  iVar29 = 0;
+                                                  while( true ) {
+                                                    pRVar14 = (__this->fields).UIPanel;
+                                                    if ((pRVar14 == (RZKITChopUIPanel_o *)0x0) ||
+                                                       (pUVar24 = (pRVar14->fields).FoodFollowTrans,
+                                                       pUVar24 == (UnityEngine_Transform_o *)0x0))
+                                                    goto LAB_1809544c1;
+                                                  iVar13 = (*DAT_1826ca918)(pUVar24);
+                                                  pRVar14 = (__this->fields).UIPanel;
+                                                  if (iVar13 <= iVar29) break;
+                                                  if ((pRVar14 == (RZKITChopUIPanel_o *)0x0) ||
+                                                     (pUVar24 = (pRVar14->fields).FoodFollowTrans,
+                                                     pUVar24 == (UnityEngine_Transform_o *)0x0))
+                                                  goto LAB_1809544c1;
+                                                  lVar17 = (*DAT_1826cac48)(pUVar24,iVar29);
+                                                  if (lVar17 == 0) goto LAB_1809544c1;
+                                                  pGVar23 = (GeneralUIFollow_o *)
+
+                                                  UnityEngine_Component__GetComponent<Renderer>
+                                                            (lVar17,
+                                                  Method_UnityEngine_Component_GetComponent<GeneralUIFollow>__
+                                                  );
+                                                  pKVar7 = (__this->fields).chopMoveCtrl;
+                                                  if ((pKVar7 == (KITChopMove_o *)0x0) ||
+                                                     (pUVar24 = (pKVar7->fields).VAMTrans,
+                                                     pUVar24 == (UnityEngine_Transform_o *)0x0))
+                                                  goto LAB_1809544c1;
+                                                  pUVar24 = (UnityEngine_Transform_o *)
+                                                            (*DAT_1826cac48)(pUVar24,iVar29);
+                                                  pRVar14 = (__this->fields).UIPanel;
+                                                  if (pRVar14 == (RZKITChopUIPanel_o *)0x0)
+                                                  goto LAB_1809544c1;
+                                                  lVar17 = (*DAT_1826cdc30)(pRVar14);
+                                                  if (lVar17 == 0) goto LAB_1809544c1;
+                                                  pUVar25 = (UnityEngine_Transform_o *)
+                                                            (*DAT_1826cabe8)(lVar17);
+                                                  if (pGVar23 == (GeneralUIFollow_o *)0x0)
+                                                  goto LAB_1809544c1;
+                                                  GeneralUIFollow__Init
+                                                            (pGVar23,pUVar24,pUVar25,
+                                                             (__this->fields).m_Camera,
+                                                             (MethodInfo *)0x0);
+                                                  iVar29 = iVar29 + 1;
+                                                  }
+                                                  uVar28 = 0;
+                                                  if (pRVar14 != (RZKITChopUIPanel_o *)0x0)
+                                                  goto LAB_180954340;
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_1809544c1:
+LAB_180954340:
+  pGVar8 = (pRVar14->fields).ChoppingBorads;
+  if (pGVar8 == (GeneralUIFollow_array *)0x0) goto LAB_1809544c1;
+  if ((int)pGVar8->max_length <= (int)uVar28) {
+    __this_02 = (__this->fields).player;
+    if (__this_02 != (KITChopPlayer_o *)0x0) {
+      KITChopPlayer__InitPlayer(__this_02,(MethodInfo *)0x0);
+      pKVar7 = (__this->fields).chopMoveCtrl;
+      if (pKVar7 != (KITChopMove_o *)0x0) {
+        KITChopMove__Init(pKVar7,(MethodInfo *)0x0);
+        pKVar26 = KITChopGameManager__RandomKitPoolCfg(__this,(MethodInfo *)0x0);
+        (__this->fields).nextPool = pKVar26;
+        KITChopGameManager__GetVegetable(__this,(MethodInfo *)0x0);
+        return;
+      }
+    }
+    goto LAB_1809544c1;
+  }
+  pGVar23 = pGVar8->m_Items[(int)uVar28];
+  pUVar9 = (__this->fields).chops;
+  pUVar24 = pUVar9->m_Items[(int)uVar28];
+  lVar17 = (*DAT_1826cdc30)(pRVar14);
+  if (lVar17 == 0) goto LAB_1809544c1;
+  pUVar25 = (UnityEngine_Transform_o *)(*DAT_1826cabe8)(lVar17);
+  if (pGVar23 == (GeneralUIFollow_o *)0x0) goto LAB_1809544c1;
+  GeneralUIFollow__Init(pGVar23,pUVar24,pUVar25,(__this->fields).m_Camera,(MethodInfo *)0x0);
+  uVar28 = uVar28 + 1;
+  pRVar14 = (__this->fields).UIPanel;
+  if (pRVar14 == (RZKITChopUIPanel_o *)0x0) goto LAB_1809544c1;
+  goto LAB_180954340;
+}
+
+
+// ==== KITChopGameManager$$ClickHelpButton @ 180954720   [residue 11]
+void KITChopGameManager__ClickHelpButton(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  RZKITChopUIPanel_o *pRVar1;
+  UnityEngine_UI_Button_o *pUVar2;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar3;
+  undefined8 *puVar4;
+  code *pcVar5;
+  longlong lVar6;
+  longlong *plVar7;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  System_String_o *pSVar8;
+  undefined8 uVar9;
+
+  pRVar1 = (__this->fields).UIPanel;
+  if ((pRVar1 != (RZKITChopUIPanel_o *)0x0) &&
+     (pUVar2 = (pRVar1->fields).GuideCloseBtn, pUVar2 != (UnityEngine_UI_Button_o *)0x0)) {
+    lVar6 = (*DAT_1826cdc30)(pUVar2);
+    if (lVar6 != 0) {
+      lVar6 = (*DAT_1826cac48)(lVar6,0);
+      if (lVar6 != 0) {
+        plVar7 = (longlong *)
+                 UnityEngine_Component__GetComponent<Renderer>
+                           (lVar6,Method_UnityEngine_Component_GetComponent<Text>__);
+        if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+        pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+        if (pars != (System_Object_array *)0x0) {
+          pars->m_Items[0] = STR______2711000;
+          if ((__this_00 != (LanguageTools_o *)0x0) &&
+             (pSVar8 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0),
+             plVar7 != (longlong *)0x0)) {
+            (**(code **)(*plVar7 + 0x5e0))(plVar7,pSVar8,*(undefined8 *)(*plVar7 + 0x5e8));
+            pRVar1 = (__this->fields).UIPanel;
+            if ((pRVar1 != (RZKITChopUIPanel_o *)0x0) &&
+               (pUVar2 = (pRVar1->fields).GuideCloseBtn, pUVar2 != (UnityEngine_UI_Button_o *)0x0))
+            {
+              lVar6 = (*DAT_1826cdc30)(pUVar2);
+              if (lVar6 != 0) {
+                lVar6 = (*DAT_1826cabe8)(lVar6);
+                if (lVar6 != 0) {
+                  lVar6 = (*DAT_1826cda70)(lVar6);
+                  if (lVar6 != 0) {
+                    (*DAT_1826ccce0)(lVar6);
+                    KITChopGameManager__GameStop(__this,(MethodInfo *)0x0);
+                    pRVar1 = (__this->fields).UIPanel;
+                    if (((pRVar1 != (RZKITChopUIPanel_o *)0x0) &&
+                        (pUVar2 = (pRVar1->fields).GuideCloseBtn,
+                        pUVar2 != (UnityEngine_UI_Button_o *)0x0)) &&
+                       (pUVar3 = (pUVar2->fields).m_OnClick,
+                       pUVar3 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+                      UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar3,0);
+                      pRVar1 = (__this->fields).UIPanel;
+                      if ((pRVar1 != (RZKITChopUIPanel_o *)0x0) &&
+                         (pUVar2 = (pRVar1->fields).GuideCloseBtn,
+                         pUVar2 != (UnityEngine_UI_Button_o *)0x0)) {
+                        pUVar3 = (pUVar2->fields).m_OnClick;
+                        lVar6 = FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+                        puVar4 = Method_KITChopGameManager_ClickHelpGuideCloseButtn__;
+                        *(undefined8 *)(lVar6 + 0x10) =
+                             *Method_KITChopGameManager_ClickHelpGuideCloseButtn__;
+                        *(undefined8 **)(lVar6 + 0x28) = puVar4;
+                        *(KITChopGameManager_o **)(lVar6 + 0x20) = __this;
+                        if (pUVar3 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+                          UnityEngine_Events_UnityEvent__AddListener(pUVar3,lVar6,0);
+                          return;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$ClickHelpGuideCloseButtn @ 180954b30   [residue 4]
+void KITChopGameManager__ClickHelpGuideCloseButtn(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  RZKITChopUIPanel_o *pRVar1;
+  UnityEngine_UI_Button_o *pUVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+
+  pRVar1 = (__this->fields).UIPanel;
+  if ((pRVar1 != (RZKITChopUIPanel_o *)0x0) &&
+     (pUVar2 = (pRVar1->fields).GuideCloseBtn, pUVar2 != (UnityEngine_UI_Button_o *)0x0)) {
+    lVar4 = (*DAT_1826cdc30)(pUVar2);
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cabe8)(lVar4);
+      if (lVar4 != 0) {
+        lVar4 = (*DAT_1826cda70)(lVar4);
+        if (lVar4 != 0) {
+          (*DAT_1826ccce0)(lVar4);
+          KITChopGameManager__GameContinue(__this,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$ClickGuideCloseButton @ 180954ca0   [residue 7]
+void KITChopGameManager__ClickGuideCloseButton(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FMColor_o *pFVar1;
+  RZKITChopUIPanel_o *pRVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_UIManager_o *__this_00;
+  UnityEngine_UI_Button_o *pUVar4;
+  undefined8 *puVar5;
+  System_Object_array *objs;
+  Il2CppObject *pIVar6;
+  longlong lVar7;
+  code *pcVar8;
+  undefined8 uVar9;
+
+  pFVar1 = (__this->fields).super.fM;
+  if (pFVar1 != (FMColor_o *)0x0) {
+    (pFVar1->fields).PaintRadius = 0;
+    pFVar1 = (__this->fields).super.fM;
+    if (pFVar1 != (FMColor_o *)0x0) {
+      (pFVar1->fields).PaintBlurLevel = 0;
+      pRVar2 = (__this->fields).UIPanel;
+      if (pRVar2 != (RZKITChopUIPanel_o *)0x0) {
+        RZKITChopUIPanel__SetTrans(pRVar2,true,(MethodInfo *)0x0);
+        pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if (pFVar3 != (FrameWork_GameManager_o *)0x0) {
+          __this_00 = (pFVar3->fields).m_UIManager;
+          objs = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+          pIVar6 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+          puVar5 = Method_KITChopGameManager_GameStart__;
+          pIVar6[1].klass = (Il2CppClass *)*Method_KITChopGameManager_GameStart__;
+          pIVar6[2].monitor = puVar5;
+          pIVar6[2].klass = (Il2CppClass *)__this;
+          if (objs != (System_Object_array *)0x0) {
+            lVar7 = FUN_18011e180(pIVar6,(((objs->obj).klass)->_1).element_class);
+            objs->m_Items[0] = pIVar6;
+            if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+              FrameWork_UIManager__ShowTopUI(__this_00,0x50,true,objs,(MethodInfo *)0x0);
+              pRVar2 = (__this->fields).UIPanel;
+              if ((pRVar2 != (RZKITChopUIPanel_o *)0x0) &&
+                 (pUVar4 = (pRVar2->fields).GuideCloseBtn, pUVar4 != (UnityEngine_UI_Button_o *)0x0)
+                 ) {
+                lVar7 = (*DAT_1826cdc30)(pUVar4);
+                if (lVar7 != 0) {
+                  lVar7 = (*DAT_1826cabe8)(lVar7);
+                  if (lVar7 != 0) {
+                    lVar7 = (*DAT_1826cda70)(lVar7);
+                    if (lVar7 != 0) {
+                      (*DAT_1826ccce0)(lVar7,0);
+                      return;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$GameStart @ 180954f90   [residue 9]
+void KITChopGameManager__GameStart(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  RZKITChopUIPanel_o *pRVar2;
+  UnityEngine_UI_Button_o *pUVar3;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+
+  pUVar1 = (__this->fields).m_bgm;
+  if (pUVar1 != (UnityEngine_AudioSource_o *)0x0) {
+    lVar5 = (*DAT_1826cda70)(pUVar1);
+    if (lVar5 != 0) {
+      (*DAT_1826ccce0)(lVar5,1);
+      pUVar1 = (__this->fields).m_bgm;
+      if (pUVar1 != (UnityEngine_AudioSource_o *)0x0) {
+        (*DAT_1826cdea0)(pUVar1,1);
+        pRVar2 = (__this->fields).UIPanel;
+        if ((pRVar2 != (RZKITChopUIPanel_o *)0x0) &&
+           (pUVar3 = (pRVar2->fields).CloseBtn, pUVar3 != (UnityEngine_UI_Button_o *)0x0)) {
+          lVar5 = (*DAT_1826cda70)(pUVar3);
+          if (lVar5 != 0) {
+            (*DAT_1826ccce0)(lVar5,1);
+            pRVar2 = (__this->fields).UIPanel;
+            (__this->fields).unStop = true;
+            if ((pRVar2 != (RZKITChopUIPanel_o *)0x0) &&
+               (pUVar3 = (pRVar2->fields).HelpBtn, pUVar3 != (UnityEngine_UI_Button_o *)0x0)) {
+              lVar5 = (*DAT_1826cdc30)(pUVar3);
+              if (lVar5 != 0) {
+                lVar5 = (*DAT_1826cabe8)(lVar5);
+                if (lVar5 != 0) {
+                  lVar5 = (*DAT_1826cda70)(lVar5);
+                  if (lVar5 != 0) {
+                    (*DAT_1826ccce0)(lVar5,1);
+                    (__this->fields).enable = true;
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$GameStop @ 1809552c0   [residue 11]
+void KITChopGameManager__GameStop(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  KITChopGo_o *pKVar1;
+  KITKnifeCtrl_o *pKVar2;
+  UnityEngine_Animator_o *pUVar3;
+  KITKnifeRay_o *pKVar4;
+  RZKITChopUIPanel_o *pRVar5;
+  KITChopPlayer_o *pKVar6;
+  RZKITPlayerCtrl_o *pRVar7;
+  FrameWork_GameManager_o *pFVar8;
+  FrameWork_AudioManager_o *__this_00;
+  char cVar9;
+  bool bVar10;
+  code *pcVar11;
+  undefined8 uVar12;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pKVar1 = (__this->fields).chopGo;
+  if (pKVar1 == (KITChopGo_o *)0x0) goto LAB_1809555bd;
+  pKVar2 = (pKVar1->fields).knife;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar9 = UnityEngine_Object__op_Inequality(pKVar2,0,0);
+  if (cVar9 != '\0') {
+    pKVar2 = (pKVar1->fields).knife;
+    if ((pKVar2 == (KITKnifeCtrl_o *)0x0) ||
+       (pUVar3 = (pKVar2->fields).anim, pUVar3 == (UnityEngine_Animator_o *)0x0))
+    goto LAB_1809555bd;
+    bVar10 = (bool)(*DAT_1826cde70)(pUVar3);
+    (pKVar2->fields).isSaveAnimaEnabled = bVar10;
+    pUVar3 = (pKVar2->fields).anim;
+    if (pUVar3 == (UnityEngine_Animator_o *)0x0) goto LAB_1809555bd;
+    (*DAT_1826cdea0)(pUVar3);
+    pKVar4 = (pKVar2->fields).knifeRay;
+    if (pKVar4 == (KITKnifeRay_o *)0x0) goto LAB_1809555bd;
+    (pKVar4->fields).isSaveLoding = (pKVar4->fields).isLoading;
+    (pKVar4->fields).isSaveUpdate = (pKVar4->fields).isUpdate;
+    (pKVar4->fields).isLoading = false;
+    (pKVar4->fields).isUpdate = false;
+  }
+  pRVar5 = (__this->fields).UIPanel;
+  if ((pRVar5 != (RZKITChopUIPanel_o *)0x0) &&
+     (pUVar3 = (pRVar5->fields).countdownAnima, pUVar3 != (UnityEngine_Animator_o *)0x0)) {
+    cVar9 = (*DAT_1826cde70)(pUVar3);
+    if (cVar9 != '\0') {
+      pUVar3 = (pRVar5->fields).countdownAnima;
+      if (pUVar3 == (UnityEngine_Animator_o *)0x0) goto LAB_1809555bd;
+      (*DAT_1826cdea0)(pUVar3);
+      (pRVar5->fields).isStop = true;
+    }
+    pKVar6 = (__this->fields).player;
+    if (pKVar6 != (KITChopPlayer_o *)0x0) {
+      (pKVar6->fields).isUpdate = false;
+      pRVar7 = (pKVar6->fields).playerCtrl;
+      if ((pRVar7 != (RZKITPlayerCtrl_o *)0x0) &&
+         (pUVar3 = (pRVar7->fields).animator, pUVar3 != (UnityEngine_Animator_o *)0x0)) {
+        (*DAT_1826cdea0)(pUVar3);
+        (__this->fields).enable = false;
+        pFVar8 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if ((pFVar8 != (FrameWork_GameManager_o *)0x0) &&
+           (__this_00 = (pFVar8->fields).m_AudioManager,
+           __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+          FrameWork_AudioManager__ToPause(__this_00,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+LAB_1809555bd:
+}
+
+
+// ==== KITChopGameManager$$GameContinue @ 180955620   [residue 5]
+void KITChopGameManager__GameContinue(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  KITChopPlayer_o *pKVar2;
+  RZKITPlayerCtrl_o *pRVar3;
+  UnityEngine_Animator_o *pUVar4;
+  RZKITChopUIPanel_o *pRVar5;
+  FrameWork_GameManager_o *pFVar6;
+  FrameWork_AudioManager_o *__this_00;
+  KITChopGo_o *pKVar7;
+  KITKnifeCtrl_o *pKVar8;
+  KITKnifeRay_o *pKVar9;
+  char cVar10;
+  code *pcVar11;
+  undefined8 uVar12;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).unStop = true;
+  pKVar2 = (__this->fields).player;
+  if (pKVar2 != (KITChopPlayer_o *)0x0) {
+    (pKVar2->fields).isUpdate = true;
+    pRVar3 = (pKVar2->fields).playerCtrl;
+    if ((pRVar3 != (RZKITPlayerCtrl_o *)0x0) &&
+       (pUVar4 = (pRVar3->fields).animator, pUVar4 != (UnityEngine_Animator_o *)0x0)) {
+      (*DAT_1826cdea0)(pUVar4);
+      pRVar5 = (__this->fields).UIPanel;
+      if (pRVar5 != (RZKITChopUIPanel_o *)0x0) {
+        if ((pRVar5->fields).isStop != false) {
+          pUVar4 = (pRVar5->fields).countdownAnima;
+          if (pUVar4 == (UnityEngine_Animator_o *)0x0) goto LAB_18095589c;
+          (*DAT_1826cdea0)(pUVar4);
+          (pRVar5->fields).isStop = false;
+        }
+        (__this->fields).enable = true;
+        pFVar6 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if ((pFVar6 != (FrameWork_GameManager_o *)0x0) &&
+           (__this_00 = (pFVar6->fields).m_AudioManager,
+           __this_00 != (FrameWork_AudioManager_o *)0x0)) {
+          FrameWork_AudioManager__ToResume(__this_00,(MethodInfo *)0x0);
+          pKVar7 = (__this->fields).chopGo;
+          if (pKVar7 != (KITChopGo_o *)0x0) {
+            pKVar8 = (pKVar7->fields).knife;
+            if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+               ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+              FUN_180125050();
+            }
+            cVar10 = UnityEngine_Object__op_Inequality(pKVar8,0,0);
+            if (cVar10 == '\0') {
+              return;
+            }
+            pKVar8 = (pKVar7->fields).knife;
+            if (pKVar8 != (KITKnifeCtrl_o *)0x0) {
+              pUVar4 = (pKVar8->fields).anim;
+              bVar1 = (pKVar8->fields).isSaveAnimaEnabled;
+              if (pUVar4 != (UnityEngine_Animator_o *)0x0) {
+                (*DAT_1826cdea0)(pUVar4,bVar1);
+                pKVar9 = (pKVar8->fields).knifeRay;
+                if (pKVar9 != (KITKnifeRay_o *)0x0) {
+                  (pKVar9->fields).isLoading = (pKVar9->fields).isSaveLoding;
+                  (pKVar9->fields).isUpdate = (pKVar9->fields).isSaveUpdate;
+                  return;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_18095589c:
+}
+
+
+// ==== KITChopGameManager$$AudioStop @ 1809558d0   [residue 0]
+void KITChopGameManager__AudioStop(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__ToPause(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== KITChopGameManager$$AudioContinue @ 180955960   [residue 0]
+void KITChopGameManager__AudioContinue(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__ToResume(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== KITChopGameManager$$ClickQuitButton @ 1809559f0   [residue 7]
+void KITChopGameManager__ClickQuitButton(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  undefined8 *puVar2;
+  System_Object_array *objs;
+  LanguageTools_o *__this_01;
+  System_Object_array *pars;
+  longlong lVar3;
+  System_String_o *pSVar4;
+  Il2CppObject *pIVar5;
+  undefined8 uVar6;
+
+  KITChopGameManager__GameStop(__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_UIManager;
+    objs = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,3);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      pars->m_Items[0] = STR__________________270fa80;
+      if ((__this_01 != (LanguageTools_o *)0x0) &&
+         (pSVar4 = LanguageTools__GetLanguage(__this_01,pars,(MethodInfo *)0x0),
+         objs != (System_Object_array *)0x0)) {
+        objs->m_Items[0] = (Il2CppObject *)pSVar4;
+        pIVar5 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        puVar2 = Method_KITChopGameManager_QuitGame__;
+        pIVar5[1].klass = (Il2CppClass *)*Method_KITChopGameManager_QuitGame__;
+        pIVar5[2].monitor = puVar2;
+        pIVar5[2].klass = (Il2CppClass *)__this;
+        lVar3 = FUN_18011e180(pIVar5,(((objs->obj).klass)->_1).element_class);
+        objs->m_Items[1] = pIVar5;
+        pIVar5 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        puVar2 = Method_KITChopGameManager_GameContinue__;
+        pIVar5[1].klass = (Il2CppClass *)*Method_KITChopGameManager_GameContinue__;
+        pIVar5[2].monitor = puVar2;
+        pIVar5[2].klass = (Il2CppClass *)__this;
+        lVar3 = FUN_18011e180(pIVar5,(((objs->obj).klass)->_1).element_class);
+        objs->m_Items[2] = pIVar5;
+        if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+          FrameWork_UIManager__ShowPanel(__this_00,0xc,false,objs,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$ShowSmallGSTipUI @ 180955cc0   [residue 8]
+void KITChopGameManager__ShowSmallGSTipUI(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  undefined8 *puVar2;
+  Il2CppObject *pIVar3;
+  LanguageTools_o *__this_01;
+  System_Object_array *pSVar4;
+  longlong lVar5;
+  Il2CppObject *pIVar6;
+  System_String_o *pSVar7;
+  undefined8 uVar8;
+  int32_t local_res18 [2];
+
+  pIVar3 = (Il2CppObject *)FUN_18011e230(System_Collections_Generic_List<string>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pIVar3,Method_System_Collections_Generic_List<string>__ctor__);
+  if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+  pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+  if (pSVar4 != (System_Object_array *)0x0) {
+    pSVar4->m_Items[0] = STR_________0___26f1bb0;
+    local_res18[0] = (__this->fields).Number;
+    pIVar6 = (Il2CppObject *)FUN_18011de60(int_TypeInfo,local_res18);
+    pSVar4->m_Items[1] = pIVar6;
+    if ((__this_01 != (LanguageTools_o *)0x0) &&
+       (pSVar7 = LanguageTools__GetLanguage(__this_01,pSVar4,(MethodInfo *)0x0),
+       pIVar3 != (Il2CppObject *)0x0)) {
+      System_Collections_Generic_List<lossItemInfo>__Add
+                (pIVar3,pSVar7,Method_System_Collections_Generic_List<string>_Add__);
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        __this_00 = (pFVar1->fields).m_UIManager;
+        pSVar4 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,2);
+        if (pSVar4 != (System_Object_array *)0x0) {
+          lVar5 = FUN_18011e180(pIVar3,(((pSVar4->obj).klass)->_1).element_class);
+          pSVar4->m_Items[0] = pIVar3;
+          pIVar3 = (Il2CppObject *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+          puVar2 = Method_KITChopGameManager_End__;
+          pIVar3[1].klass = (Il2CppClass *)*Method_KITChopGameManager_End__;
+          pIVar3[2].monitor = puVar2;
+          pIVar3[2].klass = (Il2CppClass *)__this;
+          lVar5 = FUN_18011e180(pIVar3,(((pSVar4->obj).klass)->_1).element_class);
+          pSVar4->m_Items[1] = pIVar3;
+          if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+            FrameWork_UIManager__ShowTopUI(__this_00,0x49,true,pSVar4,(MethodInfo *)0x0);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$JudgeOver @ 180955fc0   [residue 1]
+void KITChopGameManager__JudgeOver(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  KITChopGameManager_c *pKVar1;
+
+  pKVar1 = __this->klass;
+  if ((__this->fields).Number < (__this->fields).achieveNumber) {
+    (__this->fields).gameOver = 2;
+    (*(pKVar1->vtable)._7_GameOver.methodPtr)(__this,0,(pKVar1->vtable)._7_GameOver.method);
+    return;
+  }
+  (__this->fields).gameOver = 0;
+  (*(pKVar1->vtable)._7_GameOver.methodPtr)
+            (__this,CONCAT71((int7)((ulonglong)method >> 8),1),(pKVar1->vtable)._7_GameOver.method);
+  return;
+}
+
+
+// ==== KITChopGameManager$$QuitGame @ 180956010   [residue 0]
+void KITChopGameManager__QuitGame(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  KITChopGameManager_c *pKVar1;
+
+  pKVar1 = __this->klass;
+  (__this->fields).gameOver = 1;
+  (*(pKVar1->vtable)._7_GameOver.methodPtr)(__this,0,(pKVar1->vtable)._7_GameOver.method);
+  return;
+}
+
+
+// ==== KITChopGameManager$$SmallOverAction @ 180956030   [residue 0]
+void KITChopGameManager__SmallOverAction(KITChopGameManager_o *__this,bool isWin,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  System_Object_array *objs;
+
+  (*(__this->klass->vtable)._8_ReleaseSmallGame.methodPtr)
+            (__this,(__this->klass->vtable)._8_ReleaseSmallGame.method);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_UIManager;
+    objs = (System_Object_array *)
+           Newtonsoft_Json_Utilities_CollectionUtils__ArrayEmpty<string>
+                     (Method_System_Array_Empty<object>__);
+    if (__this_00 != (FrameWork_UIManager_o *)0x0) {
+      FrameWork_UIManager__ShowPanel(__this_00,7,false,objs,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$GameOver @ 180956100   [residue 1]
+void KITChopGameManager__GameOver(KITChopGameManager_o *__this,bool isWin,MethodInfo *method)
+
+{
+  int iVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_PlayerManager_o *pFVar3;
+  BuffSystem_o *__this_00;
+  int32_t iVar4;
+  PlayerDeBuffInfo_o *pPVar5;
+
+  iVar1 = (__this->fields).gameOver;
+  (__this->fields).super.overState = iVar1;
+  if (iVar1 == 0) {
+    iVar4 = KITChopGameManager__get_Score(__this,(MethodInfo *)0x0);
+    (__this->fields).super.extrawages = (float)iVar4;
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pPVar5 = BuffSystem__isHoldDebuff(__this_00,0x29,(MethodInfo *)0x0);
+    if (pPVar5 != (PlayerDeBuffInfo_o *)0x0) {
+      (__this->fields).super.extrawages = (__this->fields).super.extrawages * DAT_182365ee8;
+    }
+  }
+  SmallBaseManager__ProcessMoney((SmallBaseManager_o *)__this,(MethodInfo *)0x0);
+  (*(__this->klass->vtable)._10_ProcessOverFun.methodPtr)
+            (__this,(__this->klass->vtable)._10_ProcessOverFun.method);
+  return;
+}
+
+
+// ==== KITChopGameManager$$PlayNPCAnimator @ 180956200   [residue 4]
+void KITChopGameManager__PlayNPCAnimator(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_CoroutineManager_o *pFVar2;
+  intptr_t *piVar3;
+  System_Action_o *pSVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    pFVar2 = (pFVar1->fields).m_CoroutineManager;
+    pSVar4 = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+    piVar3 = Method_KITChopGameManager_<PlayNPCAnimator>b__59_0__;
+    (pSVar4->fields).super.super.method_ptr = *Method_KITChopGameManager_<PlayNPCAnimator>b__59_0__;
+    (pSVar4->fields).super.super.method = (intptr_t)piVar3;
+    (pSVar4->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (pFVar2 != (FrameWork_CoroutineManager_o *)0x0) {
+      FrameWork_CoroutineManager__CallDelay(pFVar2,DAT_182365dc8,pSVar4,(MethodInfo *)0x0);
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+        pFVar2 = (pFVar1->fields).m_CoroutineManager;
+        pSVar4 = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar3 = Method_KITChopGameManager_<PlayNPCAnimator>b__59_1__;
+        (pSVar4->fields).super.super.method_ptr =
+             *Method_KITChopGameManager_<PlayNPCAnimator>b__59_1__;
+        (pSVar4->fields).super.super.method = (intptr_t)piVar3;
+        (pSVar4->fields).super.super.m_target = (Il2CppObject *)__this;
+        if (pFVar2 != (FrameWork_CoroutineManager_o *)0x0) {
+          FrameWork_CoroutineManager__CallDelay(pFVar2,DAT_1823663e8,pSVar4,(MethodInfo *)0x0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$Update @ 180956330   [residue 2]
+void KITChopGameManager__Update(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  float fVar3;
+  float fVar4;
+
+  if ((__this->fields).enable != false) {
+    fVar4 = (__this->fields).time;
+    fVar3 = (float)(*DAT_1826cb4a8)();
+    fVar3 = fVar3 + fVar4;
+    (__this->fields).time = fVar3;
+    if ((__this->fields).normalTime <= fVar3) {
+      fVar4 = (__this->fields).curtime + DAT_182365f50;
+      (__this->fields).time = 0.0;
+      (__this->fields).curtime = fVar4;
+    }
+    if ((__this->fields).gametime - (__this->fields).curtime <= 0.0) {
+      (__this->fields).enable = false;
+      KITChopGameManager__GameStop(__this,(MethodInfo *)0x0);
+      KITChopGameManager__ShowSmallGSTipUI(__this,(MethodInfo *)0x0);
+    }
+  }
+  return;
+}
+
+
+// ==== KITChopGameManager$$Loading @ 180956400   [residue 2]
+void KITChopGameManager__Loading(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  float fVar3;
+  float fVar4;
+
+  fVar4 = (__this->fields).time;
+  fVar3 = (float)(*DAT_1826cb4a8)();
+  fVar3 = fVar3 + fVar4;
+  (__this->fields).time = fVar3;
+  if ((__this->fields).normalTime <= fVar3) {
+    fVar4 = (__this->fields).curtime + DAT_182365f50;
+    (__this->fields).time = 0.0;
+    (__this->fields).curtime = fVar4;
+  }
+  if ((__this->fields).gametime - (__this->fields).curtime <= 0.0) {
+    (__this->fields).enable = false;
+    KITChopGameManager__GameStop(__this,(MethodInfo *)0x0);
+    KITChopGameManager__ShowSmallGSTipUI(__this,(MethodInfo *)0x0);
+  }
+  return;
+}
+
+
+// ==== KITChopGameManager$$InitDicVegesObj @ 1809564d0   [residue 10]
+void KITChopGameManager__InitDicVegesObj(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  System_Collections_Generic_Dictionary_int__GameObject__o *pSVar2;
+  longlong lVar3;
+  System_Collections_Generic_List_GameObject__o *pSVar4;
+  uint uVar5;
+  longlong lVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar5 = 0;
+  pSVar2 = (System_Collections_Generic_Dictionary_int__GameObject__o *)
+           FUN_18011e230(System_Collections_Generic_Dictionary<int,_GameObject>_TypeInfo);
+  if (pSVar2 != (System_Collections_Generic_Dictionary_int__GameObject__o *)0x0) {
+    puVar1 = (undefined8 *)
+             **(undefined8 **)
+               (*(longlong *)
+                 (Method_System_Collections_Generic_Dictionary<int,_GameObject>__ctor__ + 0x18) +
+               0xc0);
+    (*(code *)*puVar1)(pSVar2,0,0,puVar1);
+    (__this->fields).DicVegesObj = pSVar2;
+    pSVar4 = (__this->fields).VegesObj;
+    if (pSVar4 != (System_Collections_Generic_List_GameObject__o *)0x0) {
+      lVar6 = 0x20;
+      while( true ) {
+        if ((pSVar4->fields)._size <= (int)uVar5) {
+          return;
+        }
+        if (pSVar4 == (System_Collections_Generic_List_GameObject__o *)0x0) break;
+        if ((uint)(pSVar4->fields)._size <= uVar5) {
+LAB_18095664f:
+          System_ThrowHelper__ThrowArgumentOutOfRangeException(0);
+        }
+        lVar3 = *(longlong *)((longlong)((pSVar4->fields)._items)->m_Items + lVar6 + -0x20);
+        if (lVar3 == 0) break;
+        lVar3 = UnityEngine_GameObject__GetComponent<Renderer>
+                          (lVar3,Method_UnityEngine_GameObject_GetComponent<KITSlicerCom>__);
+        pSVar2 = (__this->fields).DicVegesObj;
+        if ((lVar3 == 0) ||
+           (pSVar4 = (__this->fields).VegesObj,
+           pSVar4 == (System_Collections_Generic_List_GameObject__o *)0x0)) break;
+        if ((uint)(pSVar4->fields)._size <= uVar5) goto LAB_18095664f;
+        if (pSVar2 == (System_Collections_Generic_Dictionary_int__GameObject__o *)0x0) break;
+        puVar1 = *(undefined8 **)
+                  (*(longlong *)
+                    (*(longlong *)
+                      (Method_System_Collections_Generic_Dictionary<int,_GameObject>_Add__ + 0x18) +
+                    0xc0) + 0x90);
+        (*(code *)*puVar1)(pSVar2,*(undefined4 *)(lVar3 + 0x18),
+                           *(undefined8 *)
+                            ((longlong)((pSVar4->fields)._items)->m_Items + lVar6 + -0x20),2,puVar1)
+        ;
+        uVar5 = uVar5 + 1;
+        lVar6 = lVar6 + 8;
+        pSVar4 = (__this->fields).VegesObj;
+        if (pSVar4 == (System_Collections_Generic_List_GameObject__o *)0x0) break;
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$InitVegetable @ 180956660   [residue 0]
+void KITChopGameManager__InitVegetable(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  KitchenPoolCfg_o *pKVar1;
+
+  pKVar1 = KITChopGameManager__RandomKitPoolCfg(__this,(MethodInfo *)0x0);
+  (__this->fields).nextPool = pKVar1;
+  KITChopGameManager__GetVegetable(__this,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== KITChopGameManager$$GetVegetable @ 180956690   [residue 14]
+void KITChopGameManager__GetVegetable(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  RZKITChopUIPanel_o *pRVar1;
+  System_Int32_array *pSVar2;
+  System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *pSVar3;
+  KitchenPoolCfg_o *pKVar4;
+  System_Collections_Generic_List_int__o *pSVar5;
+  LanguageTools_o *pLVar6;
+  System_Object_array *pSVar7;
+  KITChopData_o *pKVar8;
+  longlong lVar9;
+  System_String_o *pSVar10;
+  undefined8 uVar11;
+  Il2CppObject *pIVar12;
+  uint uVar13;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+
+  (__this->fields).nowPool = (__this->fields).nextPool;
+  pKVar4 = KITChopGameManager__RandomKitPoolCfg(__this,(MethodInfo *)0x0);
+  (__this->fields).nextPool = pKVar4;
+  pRVar1 = (__this->fields).UIPanel;
+  if (pRVar1 != (RZKITChopUIPanel_o *)0x0) {
+    RZKITChopUIPanel__DelNowAndNextTipTransChild(pRVar1,(MethodInfo *)0x0);
+    pSVar5 = (System_Collections_Generic_List_int__o *)
+             FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+    FUN_18000a950(pSVar5);
+    (__this->fields).needFoodsID = pSVar5;
+    uVar13 = 0;
+    pKVar4 = (__this->fields).nowPool;
+    if (pKVar4 != (KitchenPoolCfg_o *)0x0) {
+      while (pSVar2 = (pKVar4->fields).PoolArray, pSVar2 != (System_Int32_array *)0x0) {
+        if ((int)pSVar2->max_length <= (int)uVar13) {
+          uVar13 = 0;
+          goto LAB_180956931;
+        }
+        pSVar5 = (__this->fields).needFoodsID;
+        if (pSVar5 == (System_Collections_Generic_List_int__o *)0x0) break;
+        FUN_180003cf0(pSVar5,pSVar2->m_Items[(int)uVar13]);
+        pRVar1 = (__this->fields).UIPanel;
+        if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+        pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo);
+        pKVar8 = KITChopGameManager__get_Data(__this,(MethodInfo *)0x0);
+        if (pKVar8 == (KITChopData_o *)0x0) break;
+        pSVar3 = (pKVar8->fields).kitFoodCfgs;
+        pKVar4 = (__this->fields).nowPool;
+        if ((pSVar3 == (System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *)0x0) ||
+           (lVar9 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                              (pSVar3,pSVar2->m_Items[(int)uVar13]), lVar9 == 0)) break;
+        pIVar12 = STR__270fd88;
+        if (*(Il2CppObject **)(lVar9 + 0x18) != (Il2CppObject *)0x0) {
+          pIVar12 = *(Il2CppObject **)(lVar9 + 0x18);
+        }
+        pSVar7->m_Items[0] = pIVar12;
+        if (pLVar6 == (LanguageTools_o *)0x0) break;
+        pSVar10 = LanguageTools__GetLanguage(pLVar6,pSVar7,(MethodInfo *)0x0);
+        pKVar4 = (__this->fields).nowPool;
+        if (pRVar1 == (RZKITChopUIPanel_o *)0x0) break;
+        RZKITChopUIPanel__ShowNowTipText
+                  (pRVar1,pSVar10,pSVar2->m_Items[(int)uVar13],uVar13,(MethodInfo *)0x0);
+        uVar13 = uVar13 + 1;
+        pKVar4 = (__this->fields).nowPool;
+        if (pKVar4 == (KitchenPoolCfg_o *)0x0) break;
+      }
+    }
+  }
+LAB_180956acf:
+LAB_180956931:
+  pKVar4 = (__this->fields).nextPool;
+  if ((pKVar4 == (KitchenPoolCfg_o *)0x0) ||
+     (pSVar2 = (pKVar4->fields).PoolArray, pSVar2 == (System_Int32_array *)0x0)) goto LAB_180956acf;
+  if ((int)pSVar2->max_length <= (int)uVar13) {
+    return;
+  }
+  pRVar1 = (__this->fields).UIPanel;
+  if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  pLVar6 = LanguageTools__get_Inst((MethodInfo *)0x0);
+  pSVar7 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo);
+  pKVar8 = KITChopGameManager__get_Data(__this,(MethodInfo *)0x0);
+  if (pKVar8 == (KITChopData_o *)0x0) goto LAB_180956acf;
+  pSVar3 = (pKVar8->fields).kitFoodCfgs;
+  pKVar4 = (__this->fields).nextPool;
+  if ((pSVar3 == (System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *)0x0) ||
+     (lVar9 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                        (pSVar3,pSVar2->m_Items[(int)uVar13]), lVar9 == 0)) goto LAB_180956acf;
+  pIVar12 = STR__270fd88;
+  if (*(Il2CppObject **)(lVar9 + 0x18) != (Il2CppObject *)0x0) {
+    pIVar12 = *(Il2CppObject **)(lVar9 + 0x18);
+  }
+  pSVar7->m_Items[0] = pIVar12;
+  if (pLVar6 == (LanguageTools_o *)0x0) goto LAB_180956acf;
+  pSVar10 = LanguageTools__GetLanguage(pLVar6,pSVar7,(MethodInfo *)0x0);
+  pKVar4 = (__this->fields).nextPool;
+  if (pRVar1 == (RZKITChopUIPanel_o *)0x0) goto LAB_180956acf;
+  RZKITChopUIPanel__ShowNextTipText
+            (pRVar1,pSVar10,pSVar2->m_Items[(int)uVar13],uVar13,(MethodInfo *)0x0);
+  uVar13 = uVar13 + 1;
+  goto LAB_180956931;
+}
+
+
+// ==== KITChopGameManager$$NeedArrayContainFoodID @ 180956b60   [residue 1]
+bool KITChopGameManager__NeedArrayContainFoodID
+               (KITChopGameManager_o *__this,int32_t foodid,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_int__o *pSVar1;
+  undefined1 uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).needFoodsID;
+  uVar2 = FUN_180002540(pSVar1,foodid);
+  return (bool)uVar2;
+}
+
+
+// ==== KITChopGameManager$$NeedArrayDelFoodID @ 180956bf0   [residue 8]
+void KITChopGameManager__NeedArrayDelFoodID
+               (KITChopGameManager_o *__this,int32_t foodid,MethodInfo *method)
+
+{
+  uint uVar1;
+  System_Collections_Generic_List_int__o *pSVar2;
+  RZKITChopUIPanel_o *__this_00;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_CoroutineManager_o *pFVar4;
+  intptr_t *piVar5;
+  System_Action_o *pSVar6;
+  longlong lVar7;
+  uint uVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  uVar8 = 0;
+  pSVar2 = (__this->fields).needFoodsID;
+  if (pSVar2 != (System_Collections_Generic_List_int__o *)0x0) {
+    uVar1 = (pSVar2->fields)._size;
+    lVar7 = 0x20;
+    for (; (int)uVar8 < (int)uVar1; uVar8 = uVar8 + 1) {
+      if (*(int *)((longlong)((pSVar2->fields)._items)->m_Items + lVar7 + -0x20) == foodid) {
+        __this_00 = (__this->fields).UIPanel;
+        if (__this_00 == (RZKITChopUIPanel_o *)0x0) goto LAB_180956e1d;
+        RZKITChopUIPanel__ShowGetFoodId(__this_00,foodid,(MethodInfo *)0x0);
+        pSVar2 = (__this->fields).needFoodsID;
+        if (pSVar2 == (System_Collections_Generic_List_int__o *)0x0) goto LAB_180956e1d;
+        FUN_18000a780(pSVar2,uVar8);
+        break;
+      }
+      lVar7 = lVar7 + 4;
+    }
+    pSVar2 = (__this->fields).needFoodsID;
+    if (pSVar2 != (System_Collections_Generic_List_int__o *)0x0) {
+      if (0 < (pSVar2->fields)._size) {
+        return;
+      }
+      pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar3 != (FrameWork_GameManager_o *)0x0) {
+        pFVar4 = (pFVar3->fields).m_CoroutineManager;
+        pSVar6 = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar5 = Method_KITChopGameManager_<PlayNPCAnimator>b__59_0__;
+        (pSVar6->fields).super.super.method_ptr =
+             *Method_KITChopGameManager_<PlayNPCAnimator>b__59_0__;
+        (pSVar6->fields).super.super.method = (intptr_t)piVar5;
+        (pSVar6->fields).super.super.m_target = (Il2CppObject *)__this;
+        if (pFVar4 != (FrameWork_CoroutineManager_o *)0x0) {
+          FrameWork_CoroutineManager__CallDelay(pFVar4,DAT_182365dc8,pSVar6,(MethodInfo *)0x0);
+          pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+          if (pFVar3 != (FrameWork_GameManager_o *)0x0) {
+            pFVar4 = (pFVar3->fields).m_CoroutineManager;
+            pSVar6 = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+            piVar5 = Method_KITChopGameManager_<PlayNPCAnimator>b__59_1__;
+            (pSVar6->fields).super.super.method_ptr =
+                 *Method_KITChopGameManager_<PlayNPCAnimator>b__59_1__;
+            (pSVar6->fields).super.super.method = (intptr_t)piVar5;
+            (pSVar6->fields).super.super.m_target = (Il2CppObject *)__this;
+            if (pFVar4 != (FrameWork_CoroutineManager_o *)0x0) {
+              FrameWork_CoroutineManager__CallDelay(pFVar4,DAT_1823663e8,pSVar6,(MethodInfo *)0x0);
+              KITChopGameManager__AddScore(__this,(MethodInfo *)0x0);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180956e1d:
+}
+
+
+// ==== KITChopGameManager$$GameVin @ 180956e30   [residue 5]
+void KITChopGameManager__GameVin(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  Il2CppClass *pIVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_CoroutineManager_o *__this_00;
+  undefined8 *puVar3;
+  intptr_t *piVar4;
+  void *pvVar5;
+  Il2CppObject *pIVar6;
+  System_Action_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pvVar5 = (void *)FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+  puVar3 = Method_KITChopGameManager_ClearOver__;
+  *(undefined8 *)((longlong)pvVar5 + 0x10) = *Method_KITChopGameManager_ClearOver__;
+  *(undefined8 **)((longlong)pvVar5 + 0x28) = puVar3;
+  *(KITChopGameManager_o **)((longlong)pvVar5 + 0x20) = __this;
+  pIVar1 = (Il2CppClass *)(__this->fields).MainCamera;
+  if (pIVar1 != (Il2CppClass *)0x0) {
+    pIVar6 = (Il2CppObject *)FUN_18011e230(KITMainCamera_<>c__DisplayClass19_0_TypeInfo);
+    if (pIVar6 != (Il2CppObject *)0x0) {
+      pIVar6[1].klass = pIVar1;
+      pIVar6[1].monitor = pvVar5;
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (pFVar2 != (FrameWork_GameManager_o *)0x0) {
+        __this_00 = (pFVar2->fields).m_CoroutineManager;
+        pCallback = (System_Action_o *)FUN_18011e230(System_Action_TypeInfo);
+        piVar4 = Method_KITMainCamera_<>c__DisplayClass19_0_<EndMove>b__0__;
+        (pCallback->fields).super.super.method_ptr =
+             *Method_KITMainCamera_<>c__DisplayClass19_0_<EndMove>b__0__;
+        (pCallback->fields).super.super.method = (intptr_t)piVar4;
+        (pCallback->fields).super.super.m_target = pIVar6;
+        if (__this_00 != (FrameWork_CoroutineManager_o *)0x0) {
+          FrameWork_CoroutineManager__CallDelay(__this_00,DAT_182365f50,pCallback,(MethodInfo *)0x0)
+          ;
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$ClearOver @ 180956fc0   [residue 2]
+void KITChopGameManager__ClearOver(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  RZKITChopUIPanel_o *pRVar1;
+  KITChopGameManager_o *pKVar2;
+  UnityEngine_UI_Button_o *pUVar3;
+  KITChopPlayer_o *pKVar4;
+  RZKITPlayerCtrl_o *__this_00;
+  code *pcVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pRVar1 = (__this->fields).UIPanel;
+  if (pRVar1 != (RZKITChopUIPanel_o *)0x0) {
+    pKVar2 = KITChopGameManager_TypeInfo->static_fields->SP;
+    if (pKVar2 != (KITChopGameManager_o *)0x0) {
+      (pKVar2->fields).unStop = true;
+      pUVar3 = (pRVar1->fields).CloseBtn;
+      if (pUVar3 != (UnityEngine_UI_Button_o *)0x0) {
+        lVar6 = (*DAT_1826cda70)(pUVar3);
+        if (lVar6 != 0) {
+          (*DAT_1826ccce0)(lVar6);
+          pKVar4 = (__this->fields).player;
+          if (pKVar4 != (KITChopPlayer_o *)0x0) {
+            (pKVar4->fields).isUpdate = true;
+            __this_00 = (pKVar4->fields).playerCtrl;
+            if (__this_00 != (RZKITPlayerCtrl_o *)0x0) {
+              RZKITPlayerCtrl__OnContinue(__this_00,(MethodInfo *)0x0);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$UIShowStartCutTips @ 180957130   [residue 1]
+void KITChopGameManager__UIShowStartCutTips
+               (KITChopGameManager_o *__this,int32_t foodID,MethodInfo *method)
+
+{
+  RZKITChopUIPanel_o *__this_00;
+  System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *pSVar1;
+  KITChopData_o *pKVar2;
+  longlong lVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (__this->fields).UIPanel;
+  pKVar2 = KITChopGameManager__get_Data(__this,(MethodInfo *)0x0);
+  if ((pKVar2 != (KITChopData_o *)0x0) &&
+     (pSVar1 = (pKVar2->fields).kitFoodCfgs,
+     pSVar1 != (System_Collections_Generic_Dictionary_int__KitchenFoodCfg__o *)0x0)) {
+    lVar3 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                      (pSVar1,foodID);
+    if ((lVar3 != 0) && (__this_00 != (RZKITChopUIPanel_o *)0x0)) {
+      RZKITChopUIPanel__ShowStartCutTips(__this_00,*(int32_t *)(lVar3 + 0x20),(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$.ctor @ 180957200   [residue 2]
+void KITChopGameManager___ctor(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_int__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_int__o *)
+           FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+  FUN_18000a950(pSVar1);
+  (__this->fields).listPoolCfgs = pSVar1;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ==== KITChopGameManager$$<AddScore>b__14_0 @ 1809572a0   [residue 0]
+void KITChopGameManager__<AddScore>b__14_0(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  RZKITChopUIPanel_o *__this_00;
+
+  __this_00 = (__this->fields).UIPanel;
+  RZKITChopUIPanel__AddScoreShowTipUI(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== KITChopGameManager$$<AddGameUI>b__39_0 @ 1809572d0   [residue 3]
+void KITChopGameManager__<AddGameUI>b__39_0(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  System_Object_array *pParam;
+  Il2CppObject *pIVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined1 local_res18 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pParam = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    local_res18[0] = 0;
+    pIVar2 = (Il2CppObject *)FUN_18011de60(bool_TypeInfo,local_res18);
+    if (pParam != (System_Object_array *)0x0) {
+      if (pIVar2 != (Il2CppObject *)0x0) {
+        lVar3 = FUN_18011e180(pIVar2,(((pParam->obj).klass)->_1).element_class);
+      }
+      pParam->m_Items[0] = pIVar2;
+      if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+        FrameWork_MessageManager__DelayDispatchMessage(__this_00,0x138a,pParam,(MethodInfo *)0x0);
+        KITChopGameManager__DelayStart(__this,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== KITChopGameManager$$<PlayNPCAnimator>b__59_0 @ 180957410   [residue 16]
+void KITChopGameManager__<PlayNPCAnimator>b__59_0(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Transform_o *pUVar1;
+  UnityEngine_Animator_o *pUVar2;
+  int iVar3;
+  undefined4 uVar4;
+  code *pcVar5;
+  longlong lVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  undefined8 local_38;
+  undefined4 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((__this->fields).enable == false) {
+    return;
+  }
+  pUVar1 = (__this->fields).DishTrans;
+  if (pUVar1 != (UnityEngine_Transform_o *)0x0) {
+    iVar3 = (*DAT_1826ca918)(pUVar1);
+    while (uVar8 = STR_walk_2736828, iVar3 = iVar3 + -1, -1 < iVar3) {
+      pUVar1 = (__this->fields).DishTrans;
+      if (pUVar1 == (UnityEngine_Transform_o *)0x0) goto LAB_180957767;
+      lVar6 = (*DAT_1826cac48)(pUVar1,iVar3);
+      pUVar1 = (__this->fields).DishTrans;
+      if (pUVar1 == (UnityEngine_Transform_o *)0x0) goto LAB_180957767;
+      lVar7 = (*DAT_1826cac48)(pUVar1,iVar3);
+      if (lVar7 == 0) goto LAB_180957767;
+      local_38 = 0;
+      local_30 = 0;
+      (*DAT_1826cb250)(lVar7,&local_38);
+      if (lVar6 == 0) goto LAB_180957767;
+      lVar7 = (*DAT_1826cdc30)(lVar6);
+      if (lVar7 == 0) goto LAB_180957767;
+      pUVar1 = (__this->fields).NpcDishTrans;
+      (*DAT_1826cb658)(lVar7,pUVar1,1);
+      local_28 = local_38;
+      local_20 = CONCAT44(local_20._4_4_,local_30);
+      (*DAT_1826ca9c0)(lVar6);
+    }
+    pUVar2 = (__this->fields).NpcAnima;
+    if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+      (*DAT_1826d1a40)(pUVar2,uVar8,1);
+      uVar8 = STR_Start_271c118;
+      pUVar2 = (__this->fields).NpcAnima;
+      if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+        uVar4 = (*DAT_1826d1b88)(uVar8);
+        (*DAT_1826d19c8)(pUVar2,uVar4,1,0);
+        return;
+      }
+    }
+  }
+LAB_180957767:
+}
+
+
+// ==== KITChopGameManager$$<PlayNPCAnimator>b__59_1 @ 180957840   [residue 4]
+void KITChopGameManager__<PlayNPCAnimator>b__59_1(KITChopGameManager_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  UnityEngine_Transform_o *pUVar2;
+  int iVar3;
+  code *pcVar4;
+  longlong lVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((__this->fields).enable == false) {
+    return;
+  }
+  pUVar1 = (__this->fields).NpcAnima;
+  if (pUVar1 != (UnityEngine_Animator_o *)0x0) {
+    UnityEngine_Animator__SetBoolString(pUVar1,STR_walk_2736828,0,0);
+    pUVar2 = (__this->fields).NpcDishTrans;
+    if (pUVar2 != (UnityEngine_Transform_o *)0x0) {
+      iVar3 = (*DAT_1826ca918)(pUVar2);
+      while( true ) {
+        iVar3 = iVar3 + -1;
+        if (iVar3 < 0) {
+          return;
+        }
+        pUVar2 = (__this->fields).NpcDishTrans;
+        if (pUVar2 == (UnityEngine_Transform_o *)0x0) break;
+        lVar5 = (*DAT_1826cac48)(pUVar2);
+        if (lVar5 == 0) break;
+        uVar6 = (*DAT_1826cda70)(lVar5);
+        if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        UnityEngine_Object__Destroy(uVar6);
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826cdc30": "UnityEngine.Component::get_transform()", "1826cabe8": "UnityEngine.Transform::GetParent()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826cde70": "UnityEngine.Behaviour::get_enabled()", "1826cb4a8": "UnityEngine.Time::get_deltaTime()", "1826ca918": "UnityEngine.Transform::get_childCount()", "1826d1b88": "UnityEngine.Animator::StringToHash(System.String)"}

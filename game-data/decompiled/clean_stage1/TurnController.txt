@@ -1,0 +1,40 @@
+// ==== TurnController$$PassDependencies @ 18097b0b0   [residue 0]
+void TurnController__PassDependencies
+               (TurnController_o *__this,ShotResultController_o *shotResultController,
+               Player_o *playerOne,Player_o *playerTwo,MethodInfo *method)
+
+{
+  ShotResultController_c *pSVar1;
+
+  (__this->fields).shotResultController = shotResultController;
+  (__this->fields).playerOne = playerOne;
+  (__this->fields).playerTwo = playerTwo;
+  pSVar1 = shotResultController->klass;
+  (shotResultController->fields).playerOne = playerOne;
+  (shotResultController->fields).playerTwo = playerTwo;
+  (*(pSVar1->vtable)._5_OnPlayersAssigned.methodPtr)
+            (shotResultController,(pSVar1->vtable)._5_OnPlayersAssigned.method);
+  return;
+}
+
+
+// ==== TurnController$$PassPlayers @ 18097b0f0   [residue 0]
+void TurnController__PassPlayers(TurnController_o *__this,MethodInfo *method)
+
+{
+  ShotResultController_o *pSVar1;
+  Player_o *pPVar2;
+  ShotResultController_c *pSVar3;
+
+  pSVar1 = (__this->fields).shotResultController;
+  pPVar2 = (__this->fields).playerTwo;
+  (pSVar1->fields).playerOne = (__this->fields).playerOne;
+  pSVar3 = pSVar1->klass;
+  (pSVar1->fields).playerTwo = pPVar2;
+  (*(pSVar3->vtable)._5_OnPlayersAssigned.methodPtr)
+            (pSVar1,(pSVar3->vtable)._5_OnPlayersAssigned.method);
+  return;
+}
+
+
+// ICALLS {}

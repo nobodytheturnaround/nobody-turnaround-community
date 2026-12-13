@@ -1,0 +1,40 @@
+// ==== FrameWork.BaseManager$$Initialize @ 18027db50   [residue 0]
+void FrameWork_BaseManager__Initialize(FrameWork_BaseManager_o *__this,MethodInfo *method)
+
+{
+  (*(__this->klass->vtable)._5_OnInitialize.methodPtr)
+            (__this,(__this->klass->vtable)._5_OnInitialize.method);
+  return;
+}
+
+
+// ==== FrameWork.BaseManager$$Update @ 18027db70   [residue 0]
+void FrameWork_BaseManager__Update(FrameWork_BaseManager_o *__this,MethodInfo *method)
+
+{
+  (*(__this->klass->vtable)._4_OnUpdate.methodPtr)
+            (__this,(__this->klass->vtable)._4_OnUpdate.method);
+  return;
+}
+
+
+// ==== FrameWork.BaseManager$$Dispose @ 18027db90   [residue 0]
+void FrameWork_BaseManager__Dispose(FrameWork_BaseManager_o *__this,MethodInfo *method)
+
+{
+  (*(__this->klass->vtable)._6_OnDispose.methodPtr)
+            (__this,(__this->klass->vtable)._6_OnDispose.method);
+  return;
+}
+
+
+// ==== FrameWork.BaseManager$$Reset @ 18027dbb0   [residue 0]
+void FrameWork_BaseManager__Reset(FrameWork_BaseManager_o *__this,MethodInfo *method)
+
+{
+  (*(__this->klass->vtable)._7_OnReset.methodPtr)(__this,(__this->klass->vtable)._7_OnReset.method);
+  return;
+}
+
+
+// ICALLS {}

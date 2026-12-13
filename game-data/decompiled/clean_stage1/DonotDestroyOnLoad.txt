@@ -1,0 +1,48 @@
+// ==== DonotDestroyOnLoad$$Awake @ 181d7e7b0   [residue 7]
+void DonotDestroyOnLoad__Awake(DonotDestroyOnLoad_o *__this,MethodInfo *method)
+
+{
+  DonotDestroyOnLoad_o *pDVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar1 = DonotDestroyOnLoad_TypeInfo->static_fields->instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Equality(pDVar1,0,0);
+  if (cVar2 == '\0') {
+    pDVar1 = DonotDestroyOnLoad_TypeInfo->static_fields->instance;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Inequality(pDVar1,__this,0);
+    if (cVar2 != '\0') {
+      uVar4 = (*DAT_1826cda70)(__this);
+      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      UnityEngine_Object__Destroy(uVar4,0);
+    }
+  }
+  else {
+    DonotDestroyOnLoad_TypeInfo->static_fields->instance = __this;
+  }
+  uVar4 = (*DAT_1826cda70)(__this);
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  (*DAT_1826ceb38)(uVar4);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ceb38": "UnityEngine.Object::DontDestroyOnLoad(UnityEngine.Object)"}

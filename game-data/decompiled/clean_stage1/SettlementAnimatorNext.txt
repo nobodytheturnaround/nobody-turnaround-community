@@ -1,0 +1,101 @@
+// ==== SettlementAnimatorNext$$Start @ 181d2b680   [residue 5]
+void SettlementAnimatorNext__Start(SettlementAnimatorNext_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_Animator_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).com;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar1 = (__this->fields).com;
+    if (pUVar1 == (UnityEngine_Animator_o *)0x0) goto LAB_181d2b7de;
+    (*DAT_1826cdea0)(pUVar1,0);
+  }
+  pUVar1 = (__this->fields).com2;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar2 = UnityEngine_Object__op_Inequality(pUVar1,0,0);
+  if (cVar2 != '\0') {
+    pUVar1 = (__this->fields).com2;
+    if (pUVar1 == (UnityEngine_Animator_o *)0x0) {
+LAB_181d2b7de:
+    }
+    (*DAT_1826cdea0)(pUVar1,0);
+  }
+  return;
+}
+
+
+// ==== SettlementAnimatorNext$$PlayNextAnimator @ 181d2b800   [residue 12]
+void SettlementAnimatorNext__PlayNextAnimator(SettlementAnimatorNext_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  UnityEngine_Animator_o *pUVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar5 = (__this->fields).com;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Inequality(pUVar5,0,0);
+  if (cVar1 == '\0') {
+LAB_181d2b963:
+    pUVar5 = (__this->fields).com2;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar1 = UnityEngine_Object__op_Inequality(pUVar5,0,0);
+    if (cVar1 == '\0') {
+      return;
+    }
+    pUVar5 = (__this->fields).com2;
+    if (pUVar5 == (UnityEngine_Animator_o *)0x0) goto LAB_181d2ba29;
+    lVar3 = (*DAT_1826cda70)(pUVar5);
+    if (lVar3 == 0) goto LAB_181d2ba29;
+    cVar1 = (*DAT_1826cc9b8)(lVar3);
+    if (cVar1 == '\0') {
+      return;
+    }
+    pUVar5 = (__this->fields).com2;
+  }
+  else {
+    pUVar5 = (__this->fields).com;
+    if (pUVar5 == (UnityEngine_Animator_o *)0x0) goto LAB_181d2ba29;
+    lVar3 = (*DAT_1826cda70)(pUVar5);
+    if (lVar3 == 0) goto LAB_181d2ba29;
+    cVar1 = (*DAT_1826cc9b8)(lVar3);
+    if (cVar1 == '\0') goto LAB_181d2b963;
+    pUVar5 = (__this->fields).com;
+    if (pUVar5 == (UnityEngine_Animator_o *)0x0) goto LAB_181d2ba29;
+    UnityEngine_Behaviour__set_enabled(pUVar5,1,0);
+    pUVar5 = (__this->fields).com;
+  }
+  if (pUVar5 != (UnityEngine_Animator_o *)0x0) {
+    UnityEngine_Animator__Play(pUVar5,STR__270fd88,0,0,0);
+    return;
+  }
+LAB_181d2ba29:
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826cda70": "UnityEngine.Component::get_gameObject()", "1826cc9b8": "UnityEngine.GameObject::get_activeSelf()"}

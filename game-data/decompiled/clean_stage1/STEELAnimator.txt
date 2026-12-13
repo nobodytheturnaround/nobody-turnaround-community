@@ -1,0 +1,67 @@
+// ==== STEELAnimator$$OnCutSteelBar @ 1809450d0   [residue 0]
+void STEELAnimator__OnCutSteelBar(STEELAnimator_o *__this,MethodInfo *method)
+
+{
+  RZSteelManager_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = RZSteelManager_TypeInfo->static_fields->SP;
+  RZSteelManager__StartCut(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== STEELAnimator$$OnCutEnd @ 180945160   [residue 0]
+void STEELAnimator__OnCutEnd(STEELAnimator_o *__this,MethodInfo *method)
+
+{
+  RZSteelManager_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = RZSteelManager_TypeInfo->static_fields->SP;
+  RZSteelManager__EndCut(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== STEELAnimator$$MachineMoveAnimatorEnd @ 1809451f0   [residue 2]
+void STEELAnimator__MachineMoveAnimatorEnd(STEELAnimator_o *__this,MethodInfo *method)
+
+{
+  RZSteelManager_o *pRVar1;
+  STEELMachine_o *pSVar2;
+  UnityEngine_Animator_o *pUVar3;
+  STEELSlicerCtrl_o *pSVar4;
+  RZSteelBarCtrl_o *pRVar5;
+  UnityEngine_AudioSource_o *pUVar6;
+  code *pcVar7;
+  undefined8 uVar8;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pRVar1 = RZSteelManager_TypeInfo->static_fields->SP;
+  if (((pRVar1 != (RZSteelManager_o *)0x0) &&
+      (pSVar2 = (pRVar1->fields).machineCtrl, pSVar2 != (STEELMachine_o *)0x0)) &&
+     (pUVar3 = (pSVar2->fields).MachineAnimator, pUVar3 != (UnityEngine_Animator_o *)0x0)) {
+    (*DAT_1826cdea0)(pUVar3,0);
+    pSVar4 = (pRVar1->fields).slicerCtrl;
+    if ((pSVar4 != (STEELSlicerCtrl_o *)0x0) &&
+       (pRVar5 = (pSVar4->fields).steelCtrl, pRVar5 != (RZSteelBarCtrl_o *)0x0)) {
+      (pRVar5->fields).isUpdate = true;
+      (pRVar1->fields).isCtrl = true;
+      pUVar6 = (pRVar1->fields).audioCtrl;
+      if (pUVar6 != (UnityEngine_AudioSource_o *)0x0) {
+        (*DAT_1826cdea0)(pUVar6,1);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)"}

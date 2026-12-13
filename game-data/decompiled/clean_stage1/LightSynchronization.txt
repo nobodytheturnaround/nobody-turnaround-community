@@ -1,0 +1,31 @@
+// ==== LightSynchronization$$OnEnable @ 1808f50b0   [residue 2]
+void LightSynchronization__OnEnable(LightSynchronization_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_SceneManager_o *pFVar2;
+  UnityEngine_Light_o *pUVar3;
+  longlong lVar4;
+  code *pcVar5;
+  undefined8 uVar6;
+  undefined4 uVar7;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  lVar4 = UnityEngine_Component__GetComponent<Renderer>
+                    (__this,Method_UnityEngine_Component_GetComponent<Light>__);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+      (pFVar2 = (pFVar1->fields).m_SceneManager, pFVar2 != (FrameWork_SceneManager_o *)0x0)) &&
+     (pUVar3 = (pFVar2->fields).DirectionalLight, pUVar3 != (UnityEngine_Light_o *)0x0)) {
+    uVar7 = (*DAT_1826cc558)(pUVar3);
+    if (lVar4 != 0) {
+      (*DAT_1826cc108)(lVar4,uVar7);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826cc558": "UnityEngine.Light::get_intensity()", "1826cc108": "UnityEngine.Light::set_intensity(System.Single)"}

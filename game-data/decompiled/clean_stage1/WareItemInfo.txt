@@ -1,0 +1,28 @@
+// ==== WareItemInfo$$get_config @ 181cb8a60   [residue 0]
+ItemGoodsConfig_o * WareItemInfo__get_config(WareItemInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemGoodsConfig_o *pIVar2;
+
+  if ((__this->fields)._config == (ItemGoodsConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetItemConfig
+                       (__this_00,(__this->fields).itemmID,(MethodInfo *)0x0);
+    (__this->fields)._config = pIVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ==== WareItemInfo$$.ctor @ 181cb8b10   [residue 0]
+void WareItemInfo___ctor(WareItemInfo_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).Durability = 100;
+  return;
+}
+
+
+// ICALLS {}

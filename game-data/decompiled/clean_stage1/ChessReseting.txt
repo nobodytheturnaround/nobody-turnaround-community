@@ -1,0 +1,13 @@
+// ==== ChessReseting$$.ctor @ 181d49bc0   [residue 1]
+void ChessReseting___ctor(ChessReseting_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+
+  lVar1 = FUN_181d30110();
+  (__this->fields).gameManager = *(RZGameManager_o **)(lVar1 + 0x38);
+  return;
+}
+
+
+// ICALLS {}

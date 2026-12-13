@@ -1,0 +1,24 @@
+// ==== UIPnlMatchResult$$Activate @ 180994c00   [residue 2]
+void UIPnlMatchResult__Activate
+               (UIPnlMatchResult_o *__this,System_String_o *message,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).txtResult;
+  if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+    (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+              (pUVar1,message,(pUVar1->klass->vtable)._75_set_text.method);
+    lVar3 = (*DAT_1826cda70)(__this);
+    if (lVar3 != 0) {
+      (*DAT_1826ccce0)(lVar3,1);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

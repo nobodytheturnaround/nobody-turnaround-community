@@ -1,0 +1,61 @@
+// ==== FirstSceneController$$Awake @ 1808e58b0   [residue 3]
+void FirstSceneController__Awake(FirstSceneController_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  FirstSceneController_TypeInfo->static_fields->instance = __this;
+  (*DAT_1826ce2f8)(0x3c);
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) != 0) && ((CUtils_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  bVar1 = CPlayerPrefs__GetBool(STR_init_game_2726b58,false,(MethodInfo *)0x0);
+  if (!bVar1) {
+    if ((((CUtils_TypeInfo->_2).bitflags2 & 2) != 0) && ((CUtils_TypeInfo->_2).cctor_finished == 0))
+    {
+      FUN_180125050();
+    }
+  }
+  return;
+}
+
+
+// ==== FirstSceneController$$Update @ 1808e5a80   [residue 1]
+void FirstSceneController__Update(FirstSceneController_o *__this,MethodInfo *method)
+
+{
+  DialogController_o *pDVar1;
+  char cVar2;
+  bool bVar3;
+  code *pcVar4;
+  Dialog_o *dialog;
+  undefined8 uVar5;
+
+  cVar2 = (*DAT_1826d4a60)(0x1b);
+  if (cVar2 == '\0') {
+    return;
+  }
+  pDVar1 = DialogController_TypeInfo->static_fields->instance;
+  if (pDVar1 != (DialogController_o *)0x0) {
+    bVar3 = DialogController__IsDialogShowing(pDVar1,(MethodInfo *)0x0);
+    if (bVar3) {
+      return;
+    }
+    if (QuitGame_TypeInfo->static_fields->instance != (QuitGame_o *)0x0) {
+      pDVar1 = DialogController_TypeInfo->static_fields->instance;
+      if (pDVar1 != (DialogController_o *)0x0) {
+        dialog = DialogController__GetDialog(pDVar1,2,(MethodInfo *)0x0);
+        DialogController__ShowDialog(pDVar1,dialog,1,(MethodInfo *)0x0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826ce2f8": "UnityEngine.Application::set_targetFrameRate(System.Int32)", "1826d4a60": "UnityEngine.Input::GetKeyDownInt(UnityEngine.KeyCode)"}

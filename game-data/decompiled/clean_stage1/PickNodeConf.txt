@@ -1,0 +1,187 @@
+// ==== PickNodeConf$$UpdateMeshRender @ 1803683d0   [residue 29]
+void PickNodeConf__UpdateMeshRender(PickNodeConf_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_BirthInfo__o *pSVar1;
+  BirthInfo_o *pBVar2;
+  NPCConf_o *pNVar3;
+  UnityEngine_GameObject_o *pUVar4;
+  char cVar5;
+  int iVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  longlong lVar9;
+  undefined8 *puVar10;
+  code *pcVar11;
+  undefined8 local_38;
+  undefined4 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (__this->fields).birthinfolist;
+  if (pSVar1 == (System_Collections_Generic_List_BirthInfo__o *)0x0) goto LAB_180368a1b;
+  if (0 < (pSVar1->fields)._size) {
+    pBVar2 = ((pSVar1->fields)._items)->m_Items[0];
+    if (pBVar2 == (BirthInfo_o *)0x0) goto LAB_180368a1b;
+    pNVar3 = (pBVar2->fields).conf;
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar5 = UnityEngine_Object__op_Inequality(pNVar3,0,0);
+    if (cVar5 != '\0') {
+      if (pNVar3 == (NPCConf_o *)0x0) goto LAB_180368a1b;
+      pUVar4 = (pNVar3->fields).prefab;
+      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      cVar5 = UnityEngine_Object__op_Inequality(pUVar4,0,0);
+      if (cVar5 != '\0') {
+        lVar7 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(__this,0);
+        if (lVar7 != 0) {
+          lVar7 = UnityEngine_Transform__Find(lVar7,STR_Child_26f5728,0);
+          if (lVar7 != 0) {
+            iVar6 = UnityEngine_Transform__get_childCount(lVar7,0);
+            if (0 < iVar6) {
+              lVar7 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(__this,0);
+              if (lVar7 == 0) goto LAB_180368a1b;
+              lVar7 = UnityEngine_Transform__Find(lVar7,STR_Child_26f5728,0);
+              if (lVar7 == 0) goto LAB_180368a1b;
+              lVar7 = UnityEngine_Transform__GetChild(lVar7,0,0);
+              if (lVar7 == 0) goto LAB_180368a1b;
+              uVar8 = UnityEngine_UI_MaskableGraphic__UnityEngine_UI_IClippable_get_gameObject
+                                (lVar7,0);
+              if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                 ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+                FUN_180125050();
+              }
+              UnityEngine_Object__DestroyImmediate(uVar8,0);
+            }
+            lVar7 = UnityEngine_Component__GetComponent<Renderer>
+                              (__this,Method_UnityEngine_Component_GetComponent<MeshRenderer>__);
+            if (lVar7 != 0) {
+              UnityEngine_Renderer__set_enabled(lVar7,0,0);
+              lVar7 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform(__this,0);
+              if (lVar7 != 0) {
+                lVar7 = UnityEngine_Transform__Find(lVar7,STR_Cube_26f47e8,0);
+                if (lVar7 != 0) {
+                  lVar7 = UnityEngine_Component__GetComponent<Renderer>
+                                    (lVar7,Method_UnityEngine_Component_GetComponent<MeshRenderer>__
+                                    );
+                  if (lVar7 != 0) {
+                    UnityEngine_Renderer__set_enabled(lVar7,0,0);
+                    pUVar4 = (pNVar3->fields).prefab;
+                    lVar7 = TMPro_TMP_InputField__UnityEngine_UI_ICanvasElement_get_transform
+                                      (__this,0);
+                    if (lVar7 != 0) {
+                      uVar8 = UnityEngine_Transform__Find(lVar7,STR_Child_26f5728,0);
+                      if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                         ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+                        FUN_180125050();
+                      }
+                      lVar7 = UnityEngine_Object__Instantiate<object>
+                                        (pUVar4,uVar8,
+                                         Method_UnityEngine_Object_Instantiate<GameObject>__);
+                      if (lVar7 != 0) {
+                        lVar9 = UnityEngine_GameObject__get_transform(lVar7,0);
+                        if ((((UnityEngine_Vector3_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                           ((UnityEngine_Vector3_TypeInfo->_2).cctor_finished == 0)) {
+                          FUN_180125050();
+                        }
+                        puVar10 = (undefined8 *)UnityEngine_Vector3__get_zero(&local_28,0);
+                        if (lVar9 != 0) {
+                          local_38 = *puVar10;
+                          local_30 = *(undefined4 *)(puVar10 + 1);
+                          (*DAT_1826ca9c0)(lVar9,&local_38);
+                          lVar9 = UnityEngine_GameObject__get_transform(lVar7,0);
+                          puVar10 = (undefined8 *)UnityEngine_Vector3__get_zero(&local_28,0);
+                          if (lVar9 != 0) {
+                            local_38 = *puVar10;
+                            local_30 = *(undefined4 *)(puVar10 + 1);
+                            UnityEngine_Transform__set_localEulerAngles(lVar9,&local_38,0);
+                            lVar7 = UnityEngine_GameObject__get_transform(lVar7,0);
+                            puVar10 = (undefined8 *)UnityEngine_Vector3__get_one(&local_28,0);
+                            if (lVar7 != 0) {
+                              local_38 = *puVar10;
+                              local_30 = *(undefined4 *)(puVar10 + 1);
+                              (*DAT_1826cae70)(lVar7,&local_38);
+                              return;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        goto LAB_180368a1b;
+      }
+    }
+  }
+  lVar7 = (*DAT_1826cdc30)(__this);
+  if (lVar7 != 0) {
+    lVar7 = UnityEngine_Transform__Find(lVar7,STR_Child_26f5728,0);
+    if (lVar7 != 0) {
+      iVar6 = (*DAT_1826ca918)(lVar7);
+      if (0 < iVar6) {
+        lVar7 = (*DAT_1826cdc30)(__this);
+        if (lVar7 == 0) goto LAB_180368a1b;
+        lVar7 = UnityEngine_Transform__Find(lVar7,STR_Child_26f5728,0);
+        if (lVar7 == 0) goto LAB_180368a1b;
+        lVar7 = (*DAT_1826cac48)(lVar7,0);
+        if (lVar7 == 0) goto LAB_180368a1b;
+        uVar8 = (*DAT_1826cda70)(lVar7);
+        if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        UnityEngine_Object__DestroyImmediate(uVar8,0);
+      }
+      lVar7 = UnityEngine_Component__GetComponent<Renderer>
+                        (__this,Method_UnityEngine_Component_GetComponent<MeshRenderer>__);
+      if (lVar7 != 0) {
+        (*DAT_1826cee48)(lVar7,1);
+        lVar7 = (*DAT_1826cdc30)(__this);
+        if (lVar7 != 0) {
+          lVar7 = UnityEngine_Transform__Find(lVar7,STR_Cube_26f47e8,0);
+          if (lVar7 != 0) {
+            lVar7 = UnityEngine_Component__GetComponent<Renderer>
+                              (lVar7,Method_UnityEngine_Component_GetComponent<MeshRenderer>__);
+            if (lVar7 != 0) {
+              (*DAT_1826cee48)(lVar7,1);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180368a1b:
+}
+
+
+// ==== PickNodeConf$$.ctor @ 180368b80   [residue 1]
+void PickNodeConf___ctor(PickNodeConf_o *__this,MethodInfo *method)
+
+{
+  System_Collections_Generic_List_BirthInfo__o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_Generic_List_BirthInfo__o *)
+           FUN_18011e230(System_Collections_Generic_List<BirthInfo>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar1,Method_System_Collections_Generic_List<BirthInfo>__ctor__);
+  (__this->fields).birthinfolist = pSVar1;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()", "1826ca918": "UnityEngine.Transform::get_childCount()", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826cda70": "UnityEngine.Component::get_gameObject()", "1826cee48": "UnityEngine.Renderer::set_enabled(System.Boolean)"}

@@ -1,0 +1,10 @@
+// ==== CookFood$$.ctor @ 1806c8550   [residue 0]
+void CookFood___ctor(CookFood_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).freshDays = 10;
+  return;
+}
+
+
+// ICALLS {}

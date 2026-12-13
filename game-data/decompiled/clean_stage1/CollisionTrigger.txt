@@ -1,0 +1,81 @@
+// ==== CollisionTrigger$$OnTriggerEnter2D @ 1806c6570   [residue 0]
+void CollisionTrigger__OnTriggerEnter2D
+               (CollisionTrigger_o *__this,UnityEngine_Collider2D_o *collider,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).onTriggerEnter;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)collider,Method_System_Action<Collider2D>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== CollisionTrigger$$OnTriggerExit2D @ 1806c6600   [residue 0]
+void CollisionTrigger__OnTriggerExit2D
+               (CollisionTrigger_o *__this,UnityEngine_Collider2D_o *collider,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).onTriggerExit;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)collider,Method_System_Action<Collider2D>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== CollisionTrigger$$OnCollisionEnter2D @ 1806c6690   [residue 0]
+void CollisionTrigger__OnCollisionEnter2D
+               (CollisionTrigger_o *__this,UnityEngine_Collision2D_o *coll,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).onCollisionEnter;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)coll,Method_System_Action<Collision2D>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== CollisionTrigger$$OnCollisionExit2D @ 1806c6720   [residue 0]
+void CollisionTrigger__OnCollisionExit2D
+               (CollisionTrigger_o *__this,UnityEngine_Collision2D_o *coll,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).onCollisionExit;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)coll,Method_System_Action<Collision2D>_Invoke__);
+  }
+  return;
+}
+
+
+// ICALLS {}

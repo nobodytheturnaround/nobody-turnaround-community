@@ -1,0 +1,80 @@
+// ==== PathNode$$OnDrawGizmos @ 180636f50   [residue 7]
+void PathNode__OnDrawGizmos(PathNode_o *__this,MethodInfo *method)
+
+{
+  char cVar1;
+  UnityEngine_SphereCollider_o *pUVar2;
+  code *pcVar3;
+  longlong lVar4;
+  undefined8 uVar5;
+  undefined4 uVar6;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+
+  pUVar2 = (UnityEngine_SphereCollider_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<SphereCollider>__);
+  (__this->fields).collider = pUVar2;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar1 = UnityEngine_Object__op_Equality(pUVar2,0,0);
+  if (cVar1 != '\0') {
+    return;
+  }
+  local_38._0_4_ = (__this->fields).c.fields.r;
+  local_38._4_4_ = (__this->fields).c.fields.g;
+  uStack_30._0_4_ = (__this->fields).c.fields.b;
+  uStack_30._4_4_ = (__this->fields).c.fields.a;
+  (*DAT_1826cbf18)(&local_38);
+  lVar4 = (*DAT_1826cdc30)(__this);
+  if (lVar4 != 0) {
+    local_48 = 0;
+    local_40 = 0;
+    (*DAT_1826cade8)(lVar4,&local_48);
+    pUVar2 = (__this->fields).collider;
+    if (pUVar2 != (UnityEngine_SphereCollider_o *)0x0) {
+      local_38 = local_48;
+      uStack_30 = CONCAT44(uStack_30._4_4_,local_40);
+      uVar6 = (*DAT_1826d2f98)(pUVar2);
+      (*DAT_1826ccf30)(&local_38,uVar6);
+      return;
+    }
+  }
+}
+
+
+// ==== PathNode$$.ctor @ 1806371c0   [residue 1]
+void PathNode___ctor(PathNode_o *__this,MethodInfo *method)
+
+{
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  System_Collections_Generic_List_PathNode__o *pSVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar4 = (System_Collections_Generic_List_PathNode__o *)
+           FUN_18011e230(System_Collections_Generic_List<PathNode>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (pSVar4,Method_System_Collections_Generic_List<PathNode>__ctor__);
+  (__this->fields).nodelist = pSVar4;
+  fVar3 = _UNK_182366e0c;
+  fVar2 = _UNK_182366e08;
+  fVar1 = _UNK_182366e04;
+  (__this->fields).c.fields.r = _DAT_182366e00;
+  (__this->fields).c.fields.g = fVar1;
+  (__this->fields).c.fields.b = fVar2;
+  (__this->fields).c.fields.a = fVar3;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cbf18": "UnityEngine.Gizmos::set_color_Injected(UnityEngine.Color&)", "1826cdc30": "UnityEngine.Component::get_transform()", "1826d2f98": "UnityEngine.SphereCollider::get_radius()"}

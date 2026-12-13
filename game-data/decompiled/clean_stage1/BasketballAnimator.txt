@@ -1,0 +1,66 @@
+// ==== BasketballAnimator$$OnTipEnd @ 1806d29b0   [residue 2]
+void BasketballAnimator__OnTipEnd(BasketballAnimator_o *__this,MethodInfo *method)
+
+{
+  BasketballGameManager_o *pBVar1;
+  RZBasketballUIPanel_o *pRVar2;
+  UnityEngine_Transform_o *pUVar3;
+  UnityEngine_Events_UnityEvent_o *pUVar4;
+  code *pcVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pBVar1 = BasketballGameManager_TypeInfo->static_fields->SP;
+  if (((pBVar1 != (BasketballGameManager_o *)0x0) &&
+      (pRVar2 = (pBVar1->fields).UIPanel, pRVar2 != (RZBasketballUIPanel_o *)0x0)) &&
+     (pUVar3 = (pRVar2->fields).StartTipsPanel, pUVar3 != (UnityEngine_Transform_o *)0x0)) {
+    lVar6 = (*DAT_1826cda70)(pUVar3);
+    if (lVar6 != 0) {
+      (*DAT_1826ccce0)(lVar6,0);
+      pUVar4 = (pRVar2->fields).TipEndEvent;
+      if (pUVar4 != (UnityEngine_Events_UnityEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__Invoke(pUVar4,0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== BasketballAnimator$$BlankAnimatorEnd @ 1806d2b00   [residue 0]
+void BasketballAnimator__BlankAnimatorEnd(BasketballAnimator_o *__this,MethodInfo *method)
+
+{
+  BasketballGameManager_o *pBVar1;
+  RZBasketballUIPanel_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pBVar1 = BasketballGameManager_TypeInfo->static_fields->SP;
+  RZBasketballUIPanel__HideBlankPanel(__this_00,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== BasketballAnimator$$BlankAnimatorMid @ 1806d2b90   [residue 0]
+void BasketballAnimator__BlankAnimatorMid(BasketballAnimator_o *__this,MethodInfo *method)
+
+{
+  BasketballGameManager_o *pBVar1;
+  RZBasketballUIPanel_o *pRVar2;
+  UnityEngine_Events_UnityEvent_o *pUVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pBVar1 = BasketballGameManager_TypeInfo->static_fields->SP;
+  UnityEngine_Events_UnityEvent__Invoke(pUVar3,0);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

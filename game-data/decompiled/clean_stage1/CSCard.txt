@@ -1,0 +1,10 @@
+// ==== SmallGame.CSCard$$Equals @ 18048aeb0   [residue 0]
+bool SmallGame_CSCard__Equals
+               (SmallGame_CSCard_o *__this,SmallGame_CSCard_o *_card,MethodInfo *method)
+
+{
+  return (_card->fields).cardID == (__this->fields).cardID;
+}
+
+
+// ICALLS {}

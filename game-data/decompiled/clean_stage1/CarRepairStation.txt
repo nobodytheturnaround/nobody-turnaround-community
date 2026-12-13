@@ -1,0 +1,176 @@
+// ==== CarRepairStation$$get_IsWorking @ 180538b40   [residue 0]
+bool CarRepairStation__get_IsWorking(CarRepairStation_o *__this,MethodInfo *method)
+
+{
+  return (__this->fields).car != (CarRepairCar_o *)0x0;
+}
+
+
+// ==== CarRepairStation$$.ctor @ 180538b50   [residue 0]
+void CarRepairStation___ctor(CarRepairStation_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_PlayerManager_o *pFVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  (__this->fields)._sys = (pFVar2->fields).carRepirSystem;
+  (__this->fields).equipId = -1;
+  (__this->fields).totalTime = 0.0;
+  (__this->fields).curTime = 0.0;
+  (__this->fields).car = (CarRepairCar_o *)0x0;
+  return;
+}
+
+
+// ==== CarRepairStation$$BeginRepair @ 180538c10   [residue 4]
+void CarRepairStation__BeginRepair
+               (CarRepairStation_o *__this,CarRepairCar_o *car,MethodInfo *method)
+
+{
+  CarRepairCar_o *pCVar1;
+  CarRepirSystem_o *__this_00;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  Il2CppObject *message;
+  int32_t local_res8 [2];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  pCVar1 = (__this->fields).car;
+  if (pCVar1 == (CarRepairCar_o *)0x0) {
+    (__this->fields).car = car;
+    __this_00 = (__this->fields)._sys;
+    if (__this_00 != (CarRepirSystem_o *)0x0) {
+      CarRepirSystem__UpdateStationUi(__this_00,(MethodInfo *)0x0);
+      return;
+    }
+  }
+  else {
+    local_res8[0] = (pCVar1->fields).index;
+    uVar3 = FUN_18011de60(int_TypeInfo,local_res8);
+    if (car != (CarRepairCar_o *)0x0) {
+      local_res8[0] = (car->fields).index;
+      uVar4 = FUN_18011de60(int_TypeInfo,local_res8);
+      uVar2 = STR_BeginRepair__0____1__270c5b8;
+      local_48 = 0;
+      uStack_40 = 0;
+      local_38 = 0;
+      uStack_30 = 0;
+      FUN_181694f60(&local_48,uVar3,uVar4);
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      local_18 = (undefined4)local_38;
+      uStack_14 = local_38._4_4_;
+      uStack_10 = (undefined4)uStack_30;
+      uStack_c = uStack_30._4_4_;
+      message = (Il2CppObject *)System_String__FormatHelper(0,uVar2,&local_28,0);
+      if ((((Log_TypeInfo->_2).bitflags2 & 2) != 0) && ((Log_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      Log__Error(message,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== CarRepairStation$$EndRepair @ 180538d80   [residue 6]
+void CarRepairStation__EndRepair(CarRepairStation_o *__this,CarRepairCar_o *car,MethodInfo *method)
+
+{
+  CarRepairCar_o *pCVar1;
+  CarRepirSystem_o *__this_00;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  Il2CppObject *message;
+  int local_res8 [2];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  pCVar1 = (__this->fields).car;
+  if (pCVar1 == (CarRepairCar_o *)0x0) {
+    if ((((Log_TypeInfo->_2).bitflags2 & 2) != 0) && ((Log_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    message = STR_this_car____null_270c718;
+LAB_180538efc:
+    Log__Error(message,(MethodInfo *)0x0);
+    return;
+  }
+  if (car != (CarRepairCar_o *)0x0) {
+    local_res8[0] = (pCVar1->fields).index;
+    if (local_res8[0] != (car->fields).index) {
+      uVar3 = FUN_18011de60(int_TypeInfo,local_res8);
+      local_res8[0] = (car->fields).index;
+      uVar4 = FUN_18011de60(int_TypeInfo,local_res8);
+      uVar2 = STR_EndRepair__0____1__270c868;
+      local_48 = 0;
+      uStack_40 = 0;
+      local_38 = 0;
+      uStack_30 = 0;
+      FUN_181694f60(&local_48,uVar3,uVar4);
+      local_28 = (undefined4)local_48;
+      uStack_24 = local_48._4_4_;
+      uStack_20 = (undefined4)uStack_40;
+      uStack_1c = uStack_40._4_4_;
+      local_18 = (undefined4)local_38;
+      uStack_14 = local_38._4_4_;
+      uStack_10 = (undefined4)uStack_30;
+      uStack_c = uStack_30._4_4_;
+      message = (Il2CppObject *)System_String__FormatHelper(0,uVar2,&local_28,0);
+      if ((((Log_TypeInfo->_2).bitflags2 & 2) != 0) && ((Log_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      goto LAB_180538efc;
+    }
+    (__this->fields).car = (CarRepairCar_o *)0x0;
+    __this_00 = (__this->fields)._sys;
+    if (__this_00 != (CarRepirSystem_o *)0x0) {
+      CarRepirSystem__UpdateStationUi(__this_00,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== CarRepairStation$$Reset @ 180538f20   [residue 0]
+void CarRepairStation__Reset(CarRepairStation_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).equipId = -1;
+  (__this->fields).totalTime = 0.0;
+  (__this->fields).curTime = 0.0;
+  (__this->fields).car = (CarRepairCar_o *)0x0;
+  return;
+}
+
+
+// ICALLS {}

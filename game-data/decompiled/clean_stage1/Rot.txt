@@ -1,0 +1,31 @@
+// ==== Rot$$Update @ 18092ce40   [residue 1]
+void Rot__Update(Rot_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  float local_18;
+  float local_14;
+  float local_10;
+
+  lVar2 = (*DAT_1826cdc30)(__this);
+  local_18 = (__this->fields).RotSpeedX;
+  local_14 = (__this->fields).RotSpeed;
+  local_10 = (__this->fields).RotSpeedZ;
+  UnityEngine_Transform__Rotate(lVar2,&local_18,1);
+  return;
+}
+
+
+// ==== Rot$$.ctor @ 18092ced0   [residue 0]
+void Rot___ctor(Rot_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).RotSpeed = -1.0;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

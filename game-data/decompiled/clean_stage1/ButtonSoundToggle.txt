@@ -1,0 +1,25 @@
+// ==== ButtonSoundToggle$$Start @ 180876760   [residue 0]
+void ButtonSoundToggle__Start(ButtonSoundToggle_o *__this,MethodInfo *method)
+
+{
+  MyButton__Start((MyButton_o *)__this,(MethodInfo *)0x0);
+  TButton__set_IsOn((TButton_o *)__this,true,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== ButtonSoundToggle$$OnButtonClick @ 180876800   [residue 0]
+void ButtonSoundToggle__OnButtonClick(ButtonSoundToggle_o *__this,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+
+  MyButton__OnButtonClick((MyButton_o *)__this,(MethodInfo *)0x0);
+  TButton__set_IsOn((TButton_o *)__this,(__this->fields).super.isOn == false,(MethodInfo *)0x0);
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

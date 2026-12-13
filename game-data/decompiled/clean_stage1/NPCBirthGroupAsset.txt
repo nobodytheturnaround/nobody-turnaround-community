@@ -1,0 +1,100 @@
+// ==== NPCBirthGroupAsset$$.ctor @ 1804f6df0   [residue 7]
+void NPCBirthGroupAsset___ctor
+               (NPCBirthGroupAsset_o *__this,System_Collections_Generic_List_NPCBirthGroup__o *n,
+               System_Collections_Generic_Dictionary_int__List_PathNode___o *d,MethodInfo *method)
+
+{
+  int32_t *piVar1;
+  uint uVar2;
+  int iVar3;
+  NPCBirthGroup_o *__this_00;
+  NPCBirthGroupData_array *pNVar4;
+  System_Collections_Generic_List_NPCBirthGroupData__o *pSVar5;
+  NPCBirthGroupData_o *pNVar6;
+  undefined8 uVar7;
+  uint uVar8;
+  longlong lVar9;
+
+  uVar8 = 0;
+  UnityEngine_ScriptableObject___ctor(__this,0);
+  pSVar5 = (System_Collections_Generic_List_NPCBirthGroupData__o *)
+           FUN_18011e230(System_Collections_Generic_List<NPCBirthGroupData>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor(pSVar5);
+  (__this->fields).npcbirths = pSVar5;
+  if (n == (System_Collections_Generic_List_NPCBirthGroup__o *)0x0) {
+LAB_1804f6f81:
+  }
+  lVar9 = 0x20;
+  do {
+    uVar2 = (n->fields)._size;
+    if ((int)uVar2 <= (int)uVar8) {
+      return;
+    }
+    if (uVar2 <= uVar8) {
+LAB_1804f6f97:
+      System_ThrowHelper__ThrowArgumentOutOfRangeException(0);
+    }
+    __this_00 = *(NPCBirthGroup_o **)((longlong)((n->fields)._items)->m_Items + lVar9 + -0x20);
+    if (__this_00 == (NPCBirthGroup_o *)0x0) goto LAB_1804f6f81;
+    NPCBirthGroup__CheckNode(__this_00,(MethodInfo *)0x0);
+    pSVar5 = (__this->fields).npcbirths;
+    if ((uint)(n->fields)._size <= uVar8) goto LAB_1804f6f97;
+    pNVar6 = NPCBirthGroupData__FromNPCBirthData
+                       (*(NPCBirthGroup_o **)
+                         ((longlong)((n->fields)._items)->m_Items + lVar9 + -0x20),d,
+                        (MethodInfo *)0x0);
+    if ((pSVar5 == (System_Collections_Generic_List_NPCBirthGroupData__o *)0x0) ||
+       (pNVar4 = (pSVar5->fields)._items, pNVar4 == (NPCBirthGroupData_array *)0x0))
+    goto LAB_1804f6f81;
+    iVar3 = (pSVar5->fields)._size;
+    if (iVar3 == (int)pNVar4->max_length) {
+      (*(code *)**(undefined8 **)
+                  (*(longlong *)
+                    (*(longlong *)
+                      (Method_System_Collections_Generic_List<NPCBirthGroupData>_Add__ + 0x18) +
+                    0xc0) + 0x60))(pSVar5,iVar3 + 1);
+    }
+    pNVar4 = (pSVar5->fields)._items;
+    uVar2 = (pSVar5->fields)._size;
+    (pSVar5->fields)._size = uVar2 + 1;
+    pNVar4->m_Items[(int)uVar2] = pNVar6;
+    piVar1 = &(pSVar5->fields)._version;
+    *piVar1 = *piVar1 + 1;
+    uVar8 = uVar8 + 1;
+    lVar9 = lVar9 + 8;
+  } while( true );
+}
+
+
+// ==== NPCBirthGroupAsset$$Load @ 1804f6fa0   [residue 0]
+NPCBirthGroupAsset_o * NPCBirthGroupAsset__Load(MethodInfo *method)
+
+{
+  NPCBirthGroupAsset_o *pNVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pNVar1 = (NPCBirthGroupAsset_o *)
+           UnityEngine_Resources__Load<object>
+                     (STR_assetdata_mapconf_newnpcbirthGroupda_270f460,
+                      Method_UnityEngine_Resources_Load<NPCBirthGroupAsset>__);
+  return pNVar1;
+}
+
+
+// ==== NPCBirthGroupAsset$$.cctor @ 1804f7020   [residue 0]
+void NPCBirthGroupAsset___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  NPCBirthGroupAsset_TypeInfo->static_fields->Path =
+       STR_Assets_Resources_assetdata_mapconf_n_2711270;
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,277 @@
+// ==== testscrorect$$Start @ 181786db0   [residue 10]
+void testscrorect__Start(testscrorect_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  UnityEngine_UI_Slider_o *pUVar2;
+  UnityEngine_UI_ScrollRect_ScrollRectEvent_o *pUVar3;
+  undefined8 *puVar4;
+  UnityEngine_UI_Slider_SliderEvent_o *pUVar5;
+  UnityEngine_UI_ScrollRect_o *pUVar6;
+  code *pcVar7;
+  longlong lVar8;
+  undefined8 uVar9;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar6 = (UnityEngine_UI_ScrollRect_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<ScrollRect>__);
+  (__this->fields).rect = pUVar6;
+  (__this->fields).str = STR_____________________272a220;
+  pUVar1 = (__this->fields).text;
+  if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+    (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+              (pUVar1,STR_____________________272a220,(pUVar1->klass->vtable)._75_set_text.method);
+    pUVar2 = (__this->fields).slider;
+    if (pUVar2 != (UnityEngine_UI_Slider_o *)0x0) {
+      lVar8 = (*DAT_1826cda70)(pUVar2);
+      if (lVar8 != 0) {
+        (*DAT_1826ccce0)(lVar8,0);
+        pUVar6 = (__this->fields).rect;
+        if (pUVar6 != (UnityEngine_UI_ScrollRect_o *)0x0) {
+          pUVar3 = (pUVar6->fields).m_OnValueChanged;
+          lVar8 = FUN_18011e230(UnityEngine_Events_UnityAction<Vector2>_TypeInfo);
+          puVar4 = Method_testscrorect_<Start>b__4_0__;
+          *(undefined8 *)(lVar8 + 0x10) = *Method_testscrorect_<Start>b__4_0__;
+          *(undefined8 **)(lVar8 + 0x28) = puVar4;
+          *(testscrorect_o **)(lVar8 + 0x20) = __this;
+          if (pUVar3 != (UnityEngine_UI_ScrollRect_ScrollRectEvent_o *)0x0) {
+            puVar4 = (undefined8 *)
+                     **(undefined8 **)
+                       (*(longlong *)
+                         (Method_UnityEngine_Events_UnityEvent<Vector2>_AddListener__ + 0x18) + 0xc0
+                       );
+            uVar9 = (*(code *)*puVar4)(lVar8,puVar4);
+            UnityEngine_Events_UnityEventBase__AddCall(pUVar3,uVar9,0);
+            pUVar2 = (__this->fields).slider;
+            if (pUVar2 != (UnityEngine_UI_Slider_o *)0x0) {
+              pUVar5 = (pUVar2->fields).m_OnValueChanged;
+              lVar8 = FUN_18011e230(UnityEngine_Events_UnityAction<float>_TypeInfo);
+              puVar4 = Method_testscrorect_<Start>b__4_1__;
+              *(undefined8 *)(lVar8 + 0x10) = *Method_testscrorect_<Start>b__4_1__;
+              *(undefined8 **)(lVar8 + 0x28) = puVar4;
+              *(testscrorect_o **)(lVar8 + 0x20) = __this;
+              if (pUVar5 != (UnityEngine_UI_Slider_SliderEvent_o *)0x0) {
+                puVar4 = (undefined8 *)
+                         **(undefined8 **)
+                           (*(longlong *)
+                             (Method_UnityEngine_Events_UnityEvent<float>_AddListener__ + 0x18) +
+                           0xc0);
+                uVar9 = (*(code *)*puVar4)(lVar8,puVar4);
+                UnityEngine_Events_UnityEventBase__AddCall(pUVar5,uVar9,0);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== testscrorect$$AddText @ 181786fe0   [residue 10]
+void testscrorect__AddText(testscrorect_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Text_o *pUVar1;
+  UnityEngine_UI_ScrollRect_o *pUVar2;
+  UnityEngine_RectTransform_o *pUVar3;
+  UnityEngine_UI_Slider_o *pUVar4;
+  UnityEngine_UI_Scrollbar_o *pUVar5;
+  char cVar6;
+  System_String_o *pSVar7;
+  longlong *plVar8;
+  code *pcVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  undefined4 uVar12;
+  float fVar13;
+  undefined8 local_res8;
+  undefined8 local_res18;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pSVar7 = (System_String_o *)
+           System_String__Concat((__this->fields).str,STR_____________________272a220,0);
+  (__this->fields).str = pSVar7;
+  pUVar1 = (__this->fields).text;
+  if (pUVar1 != (UnityEngine_UI_Text_o *)0x0) {
+    (*(pUVar1->klass->vtable)._75_set_text.methodPtr)
+              (pUVar1,pSVar7,(pUVar1->klass->vtable)._75_set_text.method);
+    pUVar1 = (__this->fields).text;
+    if ((pUVar1 != (UnityEngine_UI_Text_o *)0x0) &&
+       (plVar8 = (longlong *)
+                 UnityEngine_Component__GetComponent<Renderer>
+                           (pUVar1,Method_UnityEngine_Component_GetComponent<ContentSizeFitter>__),
+       plVar8 != (longlong *)0x0)) {
+      (**(code **)(*plVar8 + 0x270))(plVar8,*(undefined8 *)(*plVar8 + 0x278));
+      pUVar2 = (__this->fields).rect;
+      if ((pUVar2 != (UnityEngine_UI_ScrollRect_o *)0x0) &&
+         (pUVar3 = (pUVar2->fields).m_Content, pUVar3 != (UnityEngine_RectTransform_o *)0x0)) {
+        local_res8 = 0;
+        (*DAT_1826ceea8)(pUVar3,&local_res8);
+        pUVar2 = (__this->fields).rect;
+        if ((pUVar2 != (UnityEngine_UI_ScrollRect_o *)0x0) &&
+           (lVar10 = UnityEngine_Component__GetComponent<Renderer>
+                               (pUVar2,Method_UnityEngine_Component_GetComponent<RectTransform>__),
+           lVar10 != 0)) {
+          local_res18 = 0;
+          (*DAT_1826ceea8)(lVar10,&local_res18);
+          if (local_res8._4_4_ < local_res18._4_4_) {
+            return;
+          }
+          pUVar2 = (__this->fields).rect;
+          if ((pUVar2 != (UnityEngine_UI_ScrollRect_o *)0x0) &&
+             (pUVar3 = (pUVar2->fields).m_Content, pUVar3 != (UnityEngine_RectTransform_o *)0x0)) {
+            local_res8 = UnityEngine_RectTransform__get_sizeDelta(pUVar3,0);
+            pUVar2 = (__this->fields).rect;
+            if ((pUVar2 != (UnityEngine_UI_ScrollRect_o *)0x0) &&
+               (lVar10 = UnityEngine_Component__GetComponent<Renderer>
+                                   (pUVar2,
+                                    Method_UnityEngine_Component_GetComponent<RectTransform>__),
+               lVar10 != 0)) {
+              uVar11 = UnityEngine_RectTransform__get_sizeDelta(lVar10,0);
+              local_res18._4_4_ = (float)((ulonglong)uVar11 >> 0x20);
+              fVar13 = local_res8._4_4_ - local_res18._4_4_;
+              local_res18 = uVar11;
+              if ((((UnityEngine_Vector2_TypeInfo->_2).bitflags2 & 2) != 0) &&
+                 ((UnityEngine_Vector2_TypeInfo->_2).cctor_finished == 0)) {
+                FUN_180125050();
+              }
+              local_res8 = (ulonglong)(uint)fVar13 << 0x20;
+              (*DAT_1826ced28)(pUVar3,&local_res8);
+              pUVar4 = (__this->fields).slider;
+              if (pUVar4 != (UnityEngine_UI_Slider_o *)0x0) {
+                lVar10 = (*DAT_1826cda70)(pUVar4);
+                if (lVar10 != 0) {
+                  cVar6 = (*DAT_1826cc9b8)(lVar10);
+                  if (cVar6 == '\0') {
+                    pUVar4 = (__this->fields).slider;
+                    if (pUVar4 == (UnityEngine_UI_Slider_o *)0x0) goto LAB_18178736a;
+                    lVar10 = (*DAT_1826cda70)(pUVar4);
+                    if (lVar10 == 0) goto LAB_18178736a;
+                    UnityEngine_GameObject__SetActive(lVar10,1,0);
+                  }
+                  pUVar4 = (__this->fields).slider;
+                  pUVar2 = (__this->fields).rect;
+                  if (((pUVar2 != (UnityEngine_UI_ScrollRect_o *)0x0) &&
+                      (pUVar5 = (pUVar2->fields).m_VerticalScrollbar,
+                      pUVar5 != (UnityEngine_UI_Scrollbar_o *)0x0)) &&
+                     (uVar12 = UnityEngine_UI_Scrollbar__get_value(pUVar5,0),
+                     pUVar4 != (UnityEngine_UI_Slider_o *)0x0)) {
+                    (*(pUVar4->klass->vtable)._47_set_value.methodPtr)
+                              (pUVar4,uVar12,(pUVar4->klass->vtable)._47_set_value.method);
+                    return;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_18178736a:
+}
+
+
+// ==== testscrorect$$SetValue @ 1817873f0   [residue 1]
+void testscrorect__SetValue(testscrorect_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_ScrollRect_o *pUVar1;
+  UnityEngine_UI_Scrollbar_o *pUVar2;
+
+  pUVar1 = (__this->fields).rect;
+  UnityEngine_UI_Scrollbar__Set(pUVar2,DAT_182365f50,1,0);
+  return;
+}
+
+
+// ==== testscrorect$$test @ 181787430   [residue 2]
+System_Collections_IEnumerator_o * testscrorect__test(testscrorect_o *__this,MethodInfo *method)
+
+{
+  System_Collections_IEnumerator_o *pSVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar1 = (System_Collections_IEnumerator_o *)FUN_18011e230(testscrorect_<test>d__7_TypeInfo);
+  *(undefined4 *)&pSVar1[1].klass = 0;
+  return pSVar1;
+}
+
+
+// ==== testscrorect$$<Start>b__4_0 @ 1817874b0   [residue 0]
+void testscrorect__<Start>b__4_0(testscrorect_o *__this,UnityEngine_Vector2_o a,MethodInfo *method)
+
+{
+  UnityEngine_UI_Slider_o *pUVar1;
+  UnityEngine_UI_ScrollRect_o *pUVar2;
+  UnityEngine_UI_Scrollbar_o *pUVar3;
+  undefined4 uVar4;
+
+  pUVar1 = (__this->fields).slider;
+  pUVar2 = (__this->fields).rect;
+  if ((pUVar2 != (UnityEngine_UI_ScrollRect_o *)0x0) &&
+     (pUVar3 = (pUVar2->fields).m_VerticalScrollbar, pUVar3 != (UnityEngine_UI_Scrollbar_o *)0x0)) {
+    uVar4 = UnityEngine_UI_Scrollbar__get_value(pUVar3,0);
+    if (pUVar1 != (UnityEngine_UI_Slider_o *)0x0) {
+      (*(pUVar1->klass->vtable)._47_set_value.methodPtr)
+                (pUVar1,uVar4,(pUVar1->klass->vtable)._47_set_value.method);
+      return;
+    }
+  }
+}
+
+
+// ==== testscrorect$$<Start>b__4_1 @ 181787500   [residue 0]
+void testscrorect__<Start>b__4_1(testscrorect_o *__this,float f,MethodInfo *method)
+
+{
+  UnityEngine_UI_ScrollRect_o *pUVar1;
+  UnityEngine_UI_Scrollbar_o *pUVar2;
+
+  pUVar1 = (__this->fields).rect;
+  UnityEngine_UI_Scrollbar__Set(pUVar2,f,1,0);
+  return;
+}
+
+
+// ==== testscrorect.<test>d__7$$MoveNext @ 181787530   [residue 0]
+bool testscrorect_<test>d__7__MoveNext(testscrorect__test_d__7_o *__this,MethodInfo *method)
+
+{
+  int iVar1;
+
+  iVar1 = (__this->fields).__1__state;
+  if (iVar1 == 0) {
+    (__this->fields).__2__current = (Il2CppObject *)0x0;
+    (__this->fields).__1__state = 1;
+    return true;
+  }
+  if (iVar1 == 1) {
+    (__this->fields).__1__state = -1;
+  }
+  return false;
+}
+
+
+// ==== testscrorect.<test>d__7$$System.Collections.IEnumerator.Reset @ 181787560   [residue 0]
+void testscrorect_<test>d__7__System_Collections_IEnumerator_Reset
+               (testscrorect__test_d__7_o *__this,MethodInfo *method)
+
+{
+  undefined8 uVar1;
+
+  uVar1 = thunk_FUN_18011e230(System_NotSupportedException_TypeInfo);
+  System_NotSupportedException___ctor(uVar1,0);
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826cc9b8": "UnityEngine.GameObject::get_activeSelf()"}

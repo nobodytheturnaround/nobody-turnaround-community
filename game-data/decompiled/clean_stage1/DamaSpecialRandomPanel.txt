@@ -1,0 +1,1058 @@
+// ==== DamaSpecialRandomPanel.<ShowPanel>d__7$$MoveNext @ 180015dc0   [residue 1]
+void DamaSpecialRandomPanel_<ShowPanel>d__7__MoveNext
+               (DamaSpecialRandomPanel__ShowPanel_d__7_o *__this,MethodInfo *method)
+
+{
+  FUN_180623bd0(&(__this->fields).__t__builder.fields.m_coreState);
+  return;
+}
+
+
+// ==== DamaSpecialRandomPanel$$HidePanel @ 180621360   [residue 0]
+void DamaSpecialRandomPanel__HidePanel(DamaSpecialRandomPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,0xda,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== DamaSpecialRandomPanel$$GetSurname @ 180621410   [residue 6]
+System_String_o *
+DamaSpecialRandomPanel__GetSurname(DamaSpecialRandomPanel_o *__this,MethodInfo *method)
+
+{
+  int32_t iVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_DataManager_o *pFVar3;
+  System_Collections_Generic_List_StaffNameConfig__o *pSVar4;
+  StaffNameConfig_o *pSVar5;
+  uint uVar6;
+  code *pcVar7;
+  LanguageTools_o *__this_00;
+  System_Object_array *pars;
+  undefined8 uVar8;
+  Il2CppObject *pIVar9;
+  longlong lVar10;
+  System_String_o *pSVar11;
+  undefined8 uVar12;
+  undefined2 local_res18 [8];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+      (pFVar3 = (pFVar2->fields).m_DataManager, pFVar3 != (FrameWork_DataManager_o *)0x0)) &&
+     (pSVar4 = (pFVar3->fields).StaffNameConfigList,
+     pSVar4 != (System_Collections_Generic_List_StaffNameConfig__o *)0x0)) {
+    iVar1 = (pSVar4->fields)._size;
+    uVar6 = (*DAT_1826cef00)(0,iVar1);
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (((pFVar2 != (FrameWork_GameManager_o *)0x0) &&
+        (pFVar3 = (pFVar2->fields).m_DataManager, pFVar3 != (FrameWork_DataManager_o *)0x0)) &&
+       (pSVar4 = (pFVar3->fields).StaffNameConfigList,
+       pSVar4 != (System_Collections_Generic_List_StaffNameConfig__o *)0x0)) {
+      pSVar5 = ((pSVar4->fields)._items)->m_Items[(int)uVar6];
+      if (pSVar5 != (StaffNameConfig_o *)0x0) {
+        pSVar11 = (pSVar5->fields).maleName;
+        if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        __this_00 = LanguageTools__get_Inst((MethodInfo *)0x0);
+        pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+        if (pSVar11 != (System_String_o *)0x0) {
+          local_res18[0] = System_String__get_Chars(pSVar11,0,0);
+          uVar8 = FUN_18011de60(char_TypeInfo,local_res18);
+          uVar12 = STR__0__26dbc50;
+          local_48 = 0;
+          uStack_40 = 0;
+          local_38 = 0;
+          uStack_30 = 0;
+          FUN_181694ea0(&local_48,uVar8);
+          local_28 = (undefined4)local_48;
+          uStack_24 = local_48._4_4_;
+          uStack_20 = (undefined4)uStack_40;
+          uStack_1c = uStack_40._4_4_;
+          local_18 = (undefined4)local_38;
+          uStack_14 = local_38._4_4_;
+          uStack_10 = (undefined4)uStack_30;
+          uStack_c = uStack_30._4_4_;
+          pIVar9 = (Il2CppObject *)System_String__FormatHelper(0,uVar12,&local_28,0);
+          if (pars != (System_Object_array *)0x0) {
+            if (pIVar9 != (Il2CppObject *)0x0) {
+              lVar10 = FUN_18011e180(pIVar9,(((pars->obj).klass)->_1).element_class);
+            }
+            pars->m_Items[0] = pIVar9;
+            if (__this_00 != (LanguageTools_o *)0x0) {
+              pSVar11 = LanguageTools__GetLanguage(__this_00,pars,(MethodInfo *)0x0);
+              return pSVar11;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel$$ShowPanel @ 180621690   [residue 6]
+void DamaSpecialRandomPanel__ShowPanel
+               (DamaSpecialRandomPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  longlong *local_98;
+  undefined8 uStack_90;
+  undefined8 uStack_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  longlong *plStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  DamaSpecialRandomPanel_o *pDStack_50;
+  System_Object_array *local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined8 local_18;
+
+  local_78 = 0;
+  plStack_70 = (longlong *)0x0;
+  local_68 = 0;
+  uStack_60 = 0;
+  local_58 = 0;
+  uStack_40 = 0;
+  local_38 = 0;
+  uStack_30 = 0;
+  local_28 = 0;
+  uStack_20 = 0;
+  local_18 = 0;
+  pDStack_50 = __this;
+  local_48 = objs;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_180621782;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_180621782:
+  uStack_90 = 0;
+  uStack_88 = 0;
+  uStack_80 = 0;
+  local_68 = 0;
+  uStack_60 = 0;
+  local_58 = 0;
+  local_78 = CONCAT44(local_78._4_4_,0xffffffff);
+  local_98 = plVar2;
+  plStack_70 = plVar2;
+  FUN_180c1db90(&local_98,&local_78,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<DamaSpecialRandomPanel_<ShowPanel>d__7>__
+               );
+  return;
+}
+
+
+// ==== DamaSpecialRandomPanel$$GetNpcIDToWordsID @ 1806217f0   [residue 114]
+System_String_o *
+DamaSpecialRandomPanel__GetNpcIDToWordsID
+          (DamaSpecialRandomPanel_o *__this,int32_t npcID,MethodInfo *method)
+
+{
+  undefined4 uVar1;
+  FrameWork_DataManager_o *pFVar2;
+  System_Collections_Generic_List_WordsPoolCfg__o *pSVar3;
+  FrameWork_PlayerManager_o *pFVar4;
+  PlayerDataSystem_o *pPVar5;
+  PlayerDataModel_o *pPVar6;
+  System_Collections_Generic_Dictionary_int__LoveChatData__o *pSVar7;
+  longlong lVar8;
+  undefined8 *puVar9;
+  System_Collections_Generic_List_WordsCfg__o *pSVar10;
+  WordsCfg_array *pWVar11;
+  WordsCfg_o *pWVar12;
+  char cVar13;
+  int iVar14;
+  int iVar15;
+  longlong lVar16;
+  FrameWork_GameManager_o *pFVar17;
+  longlong lVar18;
+  undefined8 uVar19;
+  code *pcVar20;
+  undefined8 uVar21;
+  System_String_o *pSVar22;
+  longlong lVar23;
+  longlong lVar24;
+  uint uVar25;
+  System_String_o *pSVar26;
+  FrameWork_GameManager_c *pFVar27;
+  uint uVar28;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+
+  uVar28 = 0;
+  lVar16 = FUN_18011e230(System_Collections_Generic_List<WordsPoolCfg>_TypeInfo);
+  System_Collections_Generic_List<npcBriefConfig>___ctor
+            (lVar16,Method_System_Collections_Generic_List<WordsPoolCfg>__ctor__);
+  uVar25 = 0;
+  pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar17 != (FrameWork_GameManager_o *)0x0) {
+    lVar23 = 0x20;
+    pFVar27 = FrameWork_GameManager_TypeInfo;
+    while( true ) {
+      pFVar2 = (pFVar17->fields).m_DataManager;
+      if ((pFVar2 == (FrameWork_DataManager_o *)0x0) ||
+         (pSVar3 = (pFVar2->fields).wordsPoolCfgs,
+         pSVar3 == (System_Collections_Generic_List_WordsPoolCfg__o *)0x0)) goto LAB_180622154;
+      if ((pSVar3->fields)._size <= (int)uVar25) break;
+      pFVar17 = pFVar27->static_fields->Instance;
+      if (((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+          (pFVar2 = (pFVar17->fields).m_DataManager, pFVar2 == (FrameWork_DataManager_o *)0x0)) ||
+         (pSVar3 = (pFVar2->fields).wordsPoolCfgs,
+         pSVar3 == (System_Collections_Generic_List_WordsPoolCfg__o *)0x0)) goto LAB_180622154;
+      if ((uint)(pSVar3->fields)._size <= uVar25) goto LAB_18062215a;
+      lVar24 = *(longlong *)((longlong)((pSVar3->fields)._items)->m_Items + lVar23 + -0x20);
+      if (lVar24 == 0) goto LAB_180622154;
+      if ((*(int *)(lVar24 + 0x2c) == npcID) && (*(int *)(lVar24 + 0x28) == 1)) {
+        if (lVar16 == 0) goto LAB_180622154;
+        System_Collections_Generic_List<lossItemInfo>__Add
+                  (lVar16,lVar24,Method_System_Collections_Generic_List<WordsPoolCfg>_Add__);
+        pFVar27 = FrameWork_GameManager_TypeInfo;
+      }
+      uVar25 = uVar25 + 1;
+      lVar23 = lVar23 + 8;
+      pFVar17 = pFVar27->static_fields->Instance;
+      if (pFVar17 == (FrameWork_GameManager_o *)0x0) goto LAB_180622154;
+    }
+    lVar23 = FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+    FUN_18000a950(lVar23);
+    uVar25 = 0;
+    if (lVar16 != 0) {
+      lVar24 = 0x20;
+      goto LAB_1806219a0;
+    }
+  }
+  goto LAB_180622154;
+LAB_1806219a0:
+  iVar14 = *(int *)(lVar16 + 0x18);
+  if ((int)uVar25 < iVar14) {
+    pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+         (pFVar4 = (pFVar17->fields).m_PlayerManager, pFVar4 == (FrameWork_PlayerManager_o *)0x0))
+        || (pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 == (PlayerDataSystem_o *)0x0)) ||
+       (((pPVar6 = (pPVar5->fields).model, pPVar6 == (PlayerDataModel_o *)0x0 ||
+         (pSVar7 = (pPVar6->fields).loveChatData,
+         pSVar7 == (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0)) ||
+        (lVar18 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                            (pSVar7,npcID,
+                             Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                            ), lVar18 == 0)))) goto LAB_180622154;
+    if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+    lVar8 = *(longlong *)(lVar24 + *(longlong *)(lVar16 + 0x10));
+    if ((lVar8 == 0) || (*(longlong *)(lVar18 + 0x18) == 0)) goto LAB_180622154;
+    puVar9 = *(undefined8 **)
+              (*(longlong *)
+                (*(longlong *)
+                  (Method_System_Collections_Generic_Dictionary<int,_bool>_ContainsKey__ + 0x18) +
+                0xc0) + 0x88);
+    iVar14 = (*(code *)*puVar9)(*(longlong *)(lVar18 + 0x18),*(undefined4 *)(lVar8 + 0x10),puVar9);
+    if (iVar14 < 0) {
+      if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+      lVar18 = *(longlong *)(lVar24 + *(longlong *)(lVar16 + 0x10));
+      if ((lVar18 == 0) || (lVar23 == 0)) goto LAB_180622154;
+      FUN_180003cf0(lVar23,*(undefined4 *)(lVar18 + 0x10));
+      pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+          (((pFVar4 = (pFVar17->fields).m_PlayerManager, pFVar4 == (FrameWork_PlayerManager_o *)0x0
+            || (pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 == (PlayerDataSystem_o *)0x0))
+           || (pPVar6 = (pPVar5->fields).model, pPVar6 == (PlayerDataModel_o *)0x0)))) ||
+         ((pSVar7 = (pPVar6->fields).loveChatData,
+          pSVar7 == (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0 ||
+          (lVar18 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                              (pSVar7,npcID,
+                               Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                              ), lVar18 == 0)))) goto LAB_180622154;
+      lVar18 = *(longlong *)(lVar18 + 0x10);
+      if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+      lVar8 = *(longlong *)(lVar24 + *(longlong *)(lVar16 + 0x10));
+      if (lVar8 == 0) goto LAB_180622154;
+      uVar1 = *(undefined4 *)(lVar8 + 0x10);
+      uVar19 = FUN_18011e230(System_Collections_Generic_List<int>_TypeInfo);
+      FUN_18000a950(uVar19);
+      if (lVar18 == 0) goto LAB_180622154;
+      puVar9 = *(undefined8 **)
+                (*(longlong *)
+                  (*(longlong *)
+                    (Method_System_Collections_Generic_Dictionary<int,_List<int>>_Add__ + 0x18) +
+                  0xc0) + 0x90);
+      (*(code *)*puVar9)(lVar18,uVar1,uVar19,
+                         CONCAT71((int7)((ulonglong)
+                                         *(longlong *)
+                                          (
+                                          Method_System_Collections_Generic_Dictionary<int,_List<int>>_Add__
+                                          + 0x18) >> 8),2),puVar9);
+      pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+          (pFVar4 = (pFVar17->fields).m_PlayerManager, pFVar4 == (FrameWork_PlayerManager_o *)0x0))
+         || ((pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 == (PlayerDataSystem_o *)0x0 ||
+             (((pPVar6 = (pPVar5->fields).model, pPVar6 == (PlayerDataModel_o *)0x0 ||
+               (pSVar7 = (pPVar6->fields).loveChatData,
+               pSVar7 == (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0)) ||
+              (lVar18 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                                  (pSVar7,npcID,
+                                   Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                                  ), lVar18 == 0)))))) goto LAB_180622154;
+      if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+      lVar8 = *(longlong *)(lVar24 + *(longlong *)(lVar16 + 0x10));
+      if ((lVar8 == 0) || (*(longlong *)(lVar18 + 0x18) == 0)) goto LAB_180622154;
+      puVar9 = *(undefined8 **)
+                (*(longlong *)
+                  (*(longlong *)
+                    (Method_System_Collections_Generic_Dictionary<int,_bool>_Add__ + 0x18) + 0xc0) +
+                0x90);
+      (*(code *)*puVar9)(*(longlong *)(lVar18 + 0x18),*(undefined4 *)(lVar8 + 0x10),0,2,puVar9);
+      uVar25 = uVar25 + 1;
+      lVar24 = lVar24 + 8;
+    }
+    else {
+      pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+            (pFVar4 = (pFVar17->fields).m_PlayerManager, pFVar4 == (FrameWork_PlayerManager_o *)0x0)
+            ) || (pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 == (PlayerDataSystem_o *)0x0
+                 )) ||
+          ((pPVar6 = (pPVar5->fields).model, pPVar6 == (PlayerDataModel_o *)0x0 ||
+           (pSVar7 = (pPVar6->fields).loveChatData,
+           pSVar7 == (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0)))) ||
+         (lVar18 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                             (pSVar7,npcID,
+                              Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                             ), lVar18 == 0)) goto LAB_180622154;
+      if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+      if ((*(longlong *)(lVar24 + *(longlong *)(lVar16 + 0x10)) == 0) ||
+         (*(longlong *)(lVar18 + 0x18) == 0)) goto LAB_180622154;
+      cVar13 = FUN_180015c10();
+      if (cVar13 == '\0') {
+        if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+        if ((*(longlong *)(lVar24 + *(longlong *)(lVar16 + 0x10)) == 0) || (lVar23 == 0))
+        goto LAB_180622154;
+        FUN_180003cf0(lVar23);
+      }
+      uVar25 = uVar25 + 1;
+      lVar24 = lVar24 + 8;
+    }
+    goto LAB_1806219a0;
+  }
+  if (lVar23 != 0) {
+    iVar15 = *(int *)(lVar23 + 0x18);
+    if (iVar15 == 0) {
+      uVar28 = (*DAT_1826cef00)(0,iVar14);
+      if (*(uint *)(lVar16 + 0x18) <= uVar28) goto LAB_18062215a;
+      lVar16 = *(longlong *)(*(longlong *)(lVar16 + 0x10) + 0x20 + (longlong)(int)uVar28 * 8);
+      if (lVar16 != 0) {
+        return *(System_String_o **)(lVar16 + 0x18);
+      }
+    }
+    else {
+      uVar25 = (*DAT_1826cef00)(0,iVar15);
+      if (*(uint *)(lVar23 + 0x18) <= uVar25) {
+LAB_18062215a:
+        System_ThrowHelper__ThrowArgumentOutOfRangeException(0);
+      }
+      iVar14 = *(int *)(*(longlong *)(lVar23 + 0x10) + 0x20 + (longlong)(int)uVar25 * 4);
+      pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar17 != (FrameWork_GameManager_o *)0x0) &&
+          (pFVar4 = (pFVar17->fields).m_PlayerManager, pFVar4 != (FrameWork_PlayerManager_o *)0x0))
+         && ((pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 != (PlayerDataSystem_o *)0x0 &&
+             ((((pPVar6 = (pPVar5->fields).model, pPVar6 != (PlayerDataModel_o *)0x0 &&
+                (pSVar7 = (pPVar6->fields).loveChatData,
+                pSVar7 != (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0)) &&
+               (lVar23 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                                   (pSVar7,npcID,
+                                    Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                                   ), lVar23 != 0)) && (*(longlong *)(lVar23 + 0x18) != 0)))))) {
+        puVar9 = *(undefined8 **)
+                  (*(longlong *)
+                    (*(longlong *)
+                      (Method_System_Collections_Generic_Dictionary<int,_bool>_ContainsKey__ + 0x18)
+                    + 0xc0) + 0x88);
+        iVar15 = (*(code *)*puVar9)(*(longlong *)(lVar23 + 0x18),iVar14,puVar9);
+        pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+        if (iVar15 < 0) {
+          if ((((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+               (pFVar4 = (pFVar17->fields).m_PlayerManager,
+               pFVar4 == (FrameWork_PlayerManager_o *)0x0)) ||
+              (pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 == (PlayerDataSystem_o *)0x0))
+             || (((pPVar6 = (pPVar5->fields).model, pPVar6 == (PlayerDataModel_o *)0x0 ||
+                  (pSVar7 = (pPVar6->fields).loveChatData,
+                  pSVar7 == (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0)) ||
+                 ((lVar23 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                                      (pSVar7,npcID,
+                                       Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                                      ), lVar23 == 0 ||
+                  (lVar23 = *(longlong *)(lVar23 + 0x18), lVar23 == 0)))))) goto LAB_180622154;
+          uVar19 = 2;
+          lVar24 = Method_System_Collections_Generic_Dictionary<int,_bool>_Add__;
+        }
+        else {
+          if ((((pFVar17 == (FrameWork_GameManager_o *)0x0) ||
+               (pFVar4 = (pFVar17->fields).m_PlayerManager,
+               pFVar4 == (FrameWork_PlayerManager_o *)0x0)) ||
+              ((pPVar5 = (pFVar4->fields).GetPlayerDataSystem, pPVar5 == (PlayerDataSystem_o *)0x0
+               || ((pPVar6 = (pPVar5->fields).model, pPVar6 == (PlayerDataModel_o *)0x0 ||
+                   (pSVar7 = (pPVar6->fields).loveChatData,
+                   pSVar7 == (System_Collections_Generic_Dictionary_int__LoveChatData__o *)0x0))))))
+             || ((lVar23 = System_Collections_Generic_Dictionary<int,_TerrainUtility_TerrainMap>__get_Item
+                                     (pSVar7,npcID,
+                                      Method_System_Collections_Generic_Dictionary<int,_LoveChatData>_get_Item__
+                                     ), lVar23 == 0 ||
+                 (lVar23 = *(longlong *)(lVar23 + 0x18), lVar23 == 0)))) goto LAB_180622154;
+          uVar19 = 1;
+          lVar24 = Method_System_Collections_Generic_Dictionary<int,_bool>_set_Item__;
+        }
+        puVar9 = *(undefined8 **)(*(longlong *)(*(longlong *)(lVar24 + 0x18) + 0xc0) + 0x90);
+        (*(code *)*puVar9)(lVar23,iVar14,1,uVar19,puVar9);
+        lVar24 = 0x20;
+        lVar23 = 0x20;
+        pSVar22 = STR__270fd88;
+        pSVar26 = STR__270fd88;
+        for (uVar25 = 0; (int)uVar25 < (int)*(uint *)(lVar16 + 0x18); uVar25 = uVar25 + 1) {
+          if (*(uint *)(lVar16 + 0x18) <= uVar25) goto LAB_18062215a;
+          lVar18 = *(longlong *)(lVar23 + *(longlong *)(lVar16 + 0x10));
+          if (lVar18 == 0) goto LAB_180622154;
+          if (*(int *)(lVar18 + 0x10) == iVar14) {
+            pSVar26 = *(System_String_o **)(lVar18 + 0x20);
+            pSVar22 = *(System_String_o **)(lVar18 + 0x18);
+          }
+          lVar23 = lVar23 + 8;
+        }
+        lVar16 = FUN_18010dcc0(char___TypeInfo,1);
+        if (lVar16 != 0) {
+          *(undefined2 *)(lVar16 + 0x20) = 0x3b;
+          if ((pSVar26 != (System_String_o *)0x0) &&
+             (lVar16 = System_String__SplitInternal(pSVar26,lVar16,0x7fffffff,0,0), lVar16 != 0)) {
+            uVar1 = *(undefined4 *)(lVar16 + 0x18);
+            uVar25 = (*DAT_1826cef00)(0,uVar1);
+            uVar19 = *(undefined8 *)(lVar16 + 0x20 + (longlong)(int)uVar25 * 8);
+            uVar21 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+            iVar14 = System_Number__ParseInt32(uVar19,7,uVar21);
+            pFVar17 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+            if ((pFVar17 != (FrameWork_GameManager_o *)0x0) &&
+               (pFVar2 = (pFVar17->fields).m_DataManager, pFVar2 != (FrameWork_DataManager_o *)0x0))
+            {
+              while (pSVar10 = (pFVar2->fields).wordsCfgs,
+                    pSVar10 != (System_Collections_Generic_List_WordsCfg__o *)0x0) {
+                uVar25 = (pSVar10->fields)._size;
+                if ((int)uVar25 <= (int)uVar28) {
+                  return pSVar22;
+                }
+                if (pFVar2 == (FrameWork_DataManager_o *)0x0) break;
+                if (uVar25 <= uVar28) goto LAB_18062215a;
+                pWVar11 = (pSVar10->fields)._items;
+                lVar16 = *(longlong *)((longlong)pWVar11->m_Items + lVar24 + -0x20);
+                if (lVar16 == 0) break;
+                if (*(int *)(lVar16 + 0x10) == iVar14) {
+                  pWVar12 = pWVar11->m_Items[(int)uVar28];
+                  if (pWVar12 != (WordsCfg_o *)0x0) {
+                    return (pWVar12->fields).wordsName;
+                  }
+                  break;
+                }
+                uVar28 = uVar28 + 1;
+                lVar24 = lVar24 + 8;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_180622154:
+}
+
+
+// ==== DamaSpecialRandomPanel$$<ShowPanel>b__7_1 @ 1806221b0   [residue 8]
+void DamaSpecialRandomPanel__<ShowPanel>b__7_1(DamaSpecialRandomPanel_o *__this,MethodInfo *method)
+
+{
+  longlong lVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar1 = DG_Tweening_DOTweenModuleUI__DOFade((__this->fields).blackIm,0,DAT_182365f50,0);
+  if ((lVar1 != 0) && (*(char *)(lVar1 + 0xe8) != '\0')) {
+    *(undefined4 *)(lVar1 + 0xb4) = 1;
+    *(undefined8 *)(lVar1 + 0xb8) = 0;
+  }
+  lVar1 = DG_Tweening_TweenSettingsExtensions__SetDelay<object>
+                    (lVar1,DAT_182365d78,
+                     Method_DG_Tweening_TweenSettingsExtensions_SetDelay<TweenerCore<Color,_Color,_ColorOptions>>__
+                    );
+  if (((lVar1 != 0) && (*(char *)(lVar1 + 0xe8) != '\0')) && (*(char *)(lVar1 + 0x100) == '\0')) {
+    *(undefined1 *)(lVar1 + 0x9c) = 1;
+  }
+  return;
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$.cctor @ 180622290   [residue 1]
+void DamaSpecialRandomPanel_<>c___cctor(MethodInfo *method)
+
+{
+  DamaSpecialRandomPanel___c_o *pDVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar1 = (DamaSpecialRandomPanel___c_o *)FUN_18011e230(DamaSpecialRandomPanel_<>c_TypeInfo);
+  DamaSpecialRandomPanel_<>c_TypeInfo->static_fields->__9 = pDVar1;
+  return;
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$<ShowPanel>b__7_0 @ 180622310   [residue 0]
+void DamaSpecialRandomPanel_<>c__<ShowPanel>b__7_0
+               (DamaSpecialRandomPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__ExitPanel(__this_00,0xda,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$<ShowPanel>b__7_2 @ 1806223b0   [residue 7]
+void DamaSpecialRandomPanel_<>c__<ShowPanel>b__7_2
+               (DamaSpecialRandomPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *pFVar2;
+  TransitionPanel_o *pTVar3;
+  longlong *plVar4;
+  LanguageTools_o *pLVar5;
+  System_Object_array *pSVar6;
+  longlong lVar7;
+  System_String_o *pSVar8;
+  longlong lVar9;
+  undefined8 uVar10;
+  undefined4 local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (pFVar2 = (pFVar1->fields).m_UIManager, pFVar2 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar3 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (pFVar2,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar4 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pSVar6 != (System_Object_array *)0x0) {
+      pSVar6->m_Items[0] = STR____2706188;
+      if (pLVar5 != (LanguageTools_o *)0x0) {
+        pSVar8 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+        lVar7 = System_String__Concat(pSVar8,STR___2_26f0f60,0);
+        if (plVar4 != (longlong *)0x0) {
+          plVar4[4] = lVar7;
+          local_res18[0] = 2;
+          lVar7 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar4[5] = lVar7;
+          if (pTVar3 != (TransitionPanel_o *)0x0) {
+            (*(pTVar3->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar3,plVar4,(pTVar3->klass->vtable)._10_ShowPanel.method);
+            pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+            if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+               (pFVar2 = (pFVar1->fields).m_UIManager, pFVar2 != (FrameWork_UIManager_o *)0x0)) {
+              pTVar3 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                                 (pFVar2,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+              plVar4 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+              pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+              pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+              if (pSVar6 != (System_Object_array *)0x0) {
+                pSVar6->m_Items[0] = STR____2705998;
+                if (pLVar5 != (LanguageTools_o *)0x0) {
+                  pSVar8 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+                  lVar7 = System_String__Concat(pSVar8,STR___20_26f1928,0);
+                  if (plVar4 != (longlong *)0x0) {
+                    plVar4[4] = lVar7;
+                    local_res18[0] = 2;
+                    lVar7 = FUN_18011de60(int_TypeInfo,local_res18);
+                    plVar4[5] = lVar7;
+                    if (pTVar3 != (TransitionPanel_o *)0x0) {
+                      (*(pTVar3->klass->vtable)._10_ShowPanel.methodPtr)
+                                (pTVar3,plVar4,(pTVar3->klass->vtable)._10_ShowPanel.method);
+                      return;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$<ShowPanel>b__7_3 @ 180622800   [residue 4]
+void DamaSpecialRandomPanel_<>c__<ShowPanel>b__7_3
+               (DamaSpecialRandomPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  TransitionPanel_o *pTVar2;
+  longlong *plVar3;
+  LanguageTools_o *__this_01;
+  System_Object_array *pars;
+  longlong lVar4;
+  System_String_o *pSVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined4 local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar2 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (__this_00,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar3 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      pars->m_Items[0] = STR____2703ce0;
+      if (__this_01 != (LanguageTools_o *)0x0) {
+        pSVar5 = LanguageTools__GetLanguage(__this_01,pars,(MethodInfo *)0x0);
+        lVar4 = System_String__Concat(pSVar5,STR___10_26f1710,0);
+        if (plVar3 != (longlong *)0x0) {
+          plVar3[4] = lVar4;
+          local_res18[0] = 2;
+          lVar4 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar3[5] = lVar4;
+          if (pTVar2 != (TransitionPanel_o *)0x0) {
+            (*(pTVar2->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar2,plVar3,(pTVar2->klass->vtable)._10_ShowPanel.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$<ShowPanel>b__7_4 @ 180622a70   [residue 4]
+void DamaSpecialRandomPanel_<>c__<ShowPanel>b__7_4
+               (DamaSpecialRandomPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  TransitionPanel_o *pTVar2;
+  longlong *plVar3;
+  LanguageTools_o *__this_01;
+  System_Object_array *pars;
+  longlong lVar4;
+  System_String_o *pSVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined4 local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar2 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (__this_00,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar3 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      pars->m_Items[0] = STR____2705998;
+      if (__this_01 != (LanguageTools_o *)0x0) {
+        pSVar5 = LanguageTools__GetLanguage(__this_01,pars,(MethodInfo *)0x0);
+        lVar4 = System_String__Concat(pSVar5,STR___20_26f0ed0,0);
+        if (plVar3 != (longlong *)0x0) {
+          plVar3[4] = lVar4;
+          local_res18[0] = 1;
+          lVar4 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar3[5] = lVar4;
+          if (pTVar2 != (TransitionPanel_o *)0x0) {
+            (*(pTVar2->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar2,plVar3,(pTVar2->klass->vtable)._10_ShowPanel.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$<ShowPanel>b__7_5 @ 180622ce0   [residue 4]
+void DamaSpecialRandomPanel_<>c__<ShowPanel>b__7_5
+               (DamaSpecialRandomPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  TransitionPanel_o *pTVar2;
+  longlong *plVar3;
+  LanguageTools_o *__this_01;
+  System_Object_array *pars;
+  longlong lVar4;
+  System_String_o *pSVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined4 local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar2 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (__this_00,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar3 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      pars->m_Items[0] = STR____2706188;
+      if (__this_01 != (LanguageTools_o *)0x0) {
+        pSVar5 = LanguageTools__GetLanguage(__this_01,pars,(MethodInfo *)0x0);
+        lVar4 = System_String__Concat(pSVar5,STR___2_26f1b80,0);
+        if (plVar3 != (longlong *)0x0) {
+          plVar3[4] = lVar4;
+          local_res18[0] = 1;
+          lVar4 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar3[5] = lVar4;
+          if (pTVar2 != (TransitionPanel_o *)0x0) {
+            (*(pTVar2->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar2,plVar3,(pTVar2->klass->vtable)._10_ShowPanel.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c$$<ShowPanel>b__7_6 @ 180622f50   [residue 4]
+void DamaSpecialRandomPanel_<>c__<ShowPanel>b__7_6
+               (DamaSpecialRandomPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  TransitionPanel_o *pTVar2;
+  longlong *plVar3;
+  LanguageTools_o *__this_01;
+  System_Object_array *pars;
+  longlong lVar4;
+  System_String_o *pSVar5;
+  longlong lVar6;
+  undefined8 uVar7;
+  undefined4 local_res18 [2];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar2 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (__this_00,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar3 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      pars->m_Items[0] = STR____2705998;
+      if (__this_01 != (LanguageTools_o *)0x0) {
+        pSVar5 = LanguageTools__GetLanguage(__this_01,pars,(MethodInfo *)0x0);
+        lVar4 = System_String__Concat(pSVar5,STR___10_26f21a0,0);
+        if (plVar3 != (longlong *)0x0) {
+          plVar3[4] = lVar4;
+          local_res18[0] = 1;
+          lVar4 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar3[5] = lVar4;
+          if (pTVar2 != (TransitionPanel_o *)0x0) {
+            (*(pTVar2->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar2,plVar3,(pTVar2->klass->vtable)._10_ShowPanel.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c__DisplayClass7_0$$<ShowPanel>b__7 @ 1806231c0   [residue 6]
+void DamaSpecialRandomPanel_<>c__DisplayClass7_0__<ShowPanel>b__7
+               (DamaSpecialRandomPanel___c__DisplayClass7_0_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  npcBriefConfig_o *pnVar2;
+  TransitionPanel_o *pTVar3;
+  longlong *plVar4;
+  LanguageTools_o *pLVar5;
+  System_Object_array *pSVar6;
+  longlong lVar7;
+  System_String_o *pSVar8;
+  System_String_o *pSVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  undefined4 local_res18 [4];
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar3 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (__this_00,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar4 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    pnVar2 = (__this->fields).cfg;
+    if (pnVar2 != (npcBriefConfig_o *)0x0) {
+      pSVar8 = (pnVar2->fields).npcName;
+      pSVar9 = STR__270fd88;
+      if (pSVar8 != (System_String_o *)0x0) {
+        pSVar9 = pSVar8;
+      }
+      if (pSVar6 != (System_Object_array *)0x0) {
+        pSVar6->m_Items[0] = (Il2CppObject *)pSVar9;
+        if (pLVar5 != (LanguageTools_o *)0x0) {
+          pSVar8 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+          if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+             ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+            FUN_180125050();
+          }
+          pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+          pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+          if (pSVar6 != (System_Object_array *)0x0) {
+            pSVar6->m_Items[0] = STR____2703ec0;
+            if (pLVar5 != (LanguageTools_o *)0x0) {
+              pSVar9 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+              lVar7 = System_String__Concat(pSVar8,pSVar9,STR___2_26f1b80,0);
+              if (plVar4 != (longlong *)0x0) {
+                plVar4[4] = lVar7;
+                local_res18[0] = 1;
+                lVar7 = FUN_18011de60(int_TypeInfo,local_res18);
+                plVar4[5] = lVar7;
+                if (pTVar3 != (TransitionPanel_o *)0x0) {
+                  (*(pTVar3->klass->vtable)._10_ShowPanel.methodPtr)
+                            (pTVar3,plVar4,(pTVar3->klass->vtable)._10_ShowPanel.method);
+                  return;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c__DisplayClass7_1$$<ShowPanel>b__8 @ 180623500   [residue 4]
+void DamaSpecialRandomPanel_<>c__DisplayClass7_1__<ShowPanel>b__8
+               (DamaSpecialRandomPanel___c__DisplayClass7_1_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+  System_String_o *pSVar2;
+  TransitionPanel_o *pTVar3;
+  longlong *plVar4;
+  LanguageTools_o *__this_01;
+  System_Object_array *pars;
+  longlong lVar5;
+  System_String_o *pSVar6;
+  longlong lVar7;
+  undefined8 uVar8;
+  undefined4 local_res18 [4];
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (__this_00 = (pFVar1->fields).m_UIManager, __this_00 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar3 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (__this_00,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar4 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    pSVar2 = (__this->fields).rsdrname;
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    __this_01 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pars = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pars != (System_Object_array *)0x0) {
+      pars->m_Items[0] = STR____2703ec0;
+      if (__this_01 != (LanguageTools_o *)0x0) {
+        pSVar6 = LanguageTools__GetLanguage(__this_01,pars,(MethodInfo *)0x0);
+        lVar5 = System_String__Concat(pSVar2,pSVar6,STR___2_26f1b80,0);
+        if (plVar4 != (longlong *)0x0) {
+          plVar4[4] = lVar5;
+          local_res18[0] = 1;
+          lVar5 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar4[5] = lVar5;
+          if (pTVar3 != (TransitionPanel_o *)0x0) {
+            (*(pTVar3->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar3,plVar4,(pTVar3->klass->vtable)._10_ShowPanel.method);
+            return;
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ==== DamaSpecialRandomPanel.<>c__DisplayClass7_2$$<ShowPanel>b__9 @ 180623780   [residue 7]
+void DamaSpecialRandomPanel_<>c__DisplayClass7_2__<ShowPanel>b__9
+               (DamaSpecialRandomPanel___c__DisplayClass7_2_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *pFVar2;
+  TransitionPanel_o *pTVar3;
+  longlong *plVar4;
+  LanguageTools_o *pLVar5;
+  System_Object_array *pSVar6;
+  longlong lVar7;
+  System_String_o *pSVar8;
+  longlong lVar9;
+  System_String_o *pSVar10;
+  undefined8 uVar11;
+  undefined4 local_res18 [4];
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+     (pFVar2 = (pFVar1->fields).m_UIManager, pFVar2 != (FrameWork_UIManager_o *)0x0)) {
+    pTVar3 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                       (pFVar2,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+    plVar4 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+    pSVar10 = (__this->fields).laname;
+    if ((((LanguageTools_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((LanguageTools_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+    pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+    if (pSVar6 != (System_Object_array *)0x0) {
+      pSVar6->m_Items[0] = STR____2703ec0;
+      if (pLVar5 != (LanguageTools_o *)0x0) {
+        pSVar8 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+        lVar7 = System_String__Concat(pSVar10,pSVar8,STR___2_26f1b80,0);
+        if (plVar4 != (longlong *)0x0) {
+          plVar4[4] = lVar7;
+          local_res18[0] = 1;
+          lVar7 = FUN_18011de60(int_TypeInfo,local_res18);
+          plVar4[5] = lVar7;
+          if (pTVar3 != (TransitionPanel_o *)0x0) {
+            (*(pTVar3->klass->vtable)._10_ShowPanel.methodPtr)
+                      (pTVar3,plVar4,(pTVar3->klass->vtable)._10_ShowPanel.method);
+            pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+            if ((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+               (pFVar2 = (pFVar1->fields).m_UIManager, pFVar2 != (FrameWork_UIManager_o *)0x0)) {
+              pTVar3 = FrameWork_UIManager__GetPanel<TransitionPanel>
+                                 (pFVar2,8,Method_FrameWork_UIManager_GetPanel<TipsPanel>__);
+              plVar4 = (longlong *)FUN_18010dcc0(object___TypeInfo,2);
+              pLVar5 = LanguageTools__get_Inst((MethodInfo *)0x0);
+              pSVar6 = (System_Object_array *)FUN_18010dcc0(object___TypeInfo,1);
+              if (pSVar6 != (System_Object_array *)0x0) {
+                pSVar6->m_Items[0] = STR____2705998;
+                if (pLVar5 != (LanguageTools_o *)0x0) {
+                  pSVar10 = LanguageTools__GetLanguage(pLVar5,pSVar6,(MethodInfo *)0x0);
+                  lVar7 = System_String__Concat(pSVar10,STR___10_26f21a0,0);
+                  if (plVar4 != (longlong *)0x0) {
+                    plVar4[4] = lVar7;
+                    local_res18[0] = 1;
+                    lVar7 = FUN_18011de60(int_TypeInfo,local_res18);
+                    plVar4[5] = lVar7;
+                    if (pTVar3 != (TransitionPanel_o *)0x0) {
+                      (*(pTVar3->klass->vtable)._10_ShowPanel.methodPtr)
+                                (pTVar3,plVar4,(pTVar3->klass->vtable)._10_ShowPanel.method);
+                      return;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {}

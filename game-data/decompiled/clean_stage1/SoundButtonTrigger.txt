@@ -1,0 +1,16 @@
+// ==== SoundButtonTrigger$$OnPointerEnter @ 180461660   [residue 0]
+void SoundButtonTrigger__OnPointerEnter
+               (SoundButtonTrigger_o *__this,UnityEngine_EventSystems_PointerEventData_o *eventData,
+               MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_AudioManager__PlaySound(__this_00,(__this->fields).clip,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {}

@@ -1,0 +1,69 @@
+// ==== PickNodeData$$FromPickNodeData @ 180368c20   [residue 7]
+PickNodeData_o * PickNodeData__FromPickNodeData(PickNodeConf_o *n,MethodInfo *method)
+
+{
+  int iVar1;
+  uint uVar2;
+  System_Collections_Generic_List_BirthInfo__o *pSVar3;
+  longlong lVar4;
+  PickNodeData_o *pPVar5;
+  code *pcVar6;
+  longlong lVar7;
+  BirthInfo_array *pBVar8;
+  BirthInfo_o *pBVar9;
+  longlong lVar10;
+  undefined8 uVar11;
+  uint uVar12;
+  undefined8 local_48;
+  ulonglong local_40;
+  undefined8 local_38;
+
+  uVar12 = 0;
+  pPVar5 = (PickNodeData_o *)FUN_18011e230(PickNodeData_TypeInfo);
+  if (n != (PickNodeConf_o *)0x0) {
+    lVar7 = (*DAT_1826cdc30)(n);
+    if (lVar7 != 0) {
+      local_48 = 0;
+      local_40 = local_40 & 0xffffffff00000000;
+      (*DAT_1826cade8)(lVar7,&local_48);
+      if (pPVar5 != (PickNodeData_o *)0x0) {
+        (pPVar5->fields).pos.fields.x = (float)(undefined4)local_48;
+        (pPVar5->fields).pos.fields.y = (float)local_48._4_4_;
+        (pPVar5->fields).pos.fields.z = (float)local_40;
+        (pPVar5->fields).rotateY = (n->fields).RotateY;
+        pSVar3 = (n->fields).birthinfolist;
+        if ((pSVar3 == (System_Collections_Generic_List_BirthInfo__o *)0x0) ||
+           (iVar1 = (pSVar3->fields)._size, iVar1 < 1)) {
+          return pPVar5;
+        }
+        pBVar8 = (BirthInfo_array *)FUN_18010dcc0(BirthInfo___TypeInfo,iVar1);
+        (pPVar5->fields).birthinfoArray = pBVar8;
+        lVar7 = 0x20;
+        while (pSVar3 = (n->fields).birthinfolist,
+              pSVar3 != (System_Collections_Generic_List_BirthInfo__o *)0x0) {
+          uVar2 = (pSVar3->fields)._size;
+          if ((int)uVar2 <= (int)uVar12) {
+            return pPVar5;
+          }
+          lVar4 = *(longlong *)((longlong)((pSVar3->fields)._items)->m_Items + lVar7 + -0x20);
+          pBVar8 = (pPVar5->fields).birthinfoArray;
+          if (pBVar8->m_Items[(int)uVar12] == (BirthInfo_o *)0x0) {
+            pBVar9 = (BirthInfo_o *)FUN_18011e230(BirthInfo_TypeInfo);
+            pBVar8->m_Items[(int)uVar12] = pBVar9;
+          }
+          pBVar8 = (pPVar5->fields).birthinfoArray;
+          if ((lVar4 == 0) || (pBVar8->m_Items[(int)uVar12] == (BirthInfo_o *)0x0)) break;
+          (pBVar8->m_Items[(int)uVar12]->fields).conf = *(NPCConf_o **)(lVar4 + 0x10);
+          pBVar8 = (pPVar5->fields).birthinfoArray;
+          if (pBVar8->m_Items[(int)uVar12] == (BirthInfo_o *)0x0) break;
+          (pBVar8->m_Items[(int)uVar12]->fields).probability = *(int32_t *)(lVar4 + 0x18);
+          uVar12 = uVar12 + 1;
+          lVar7 = lVar7 + 8;
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdc30": "UnityEngine.Component::get_transform()"}

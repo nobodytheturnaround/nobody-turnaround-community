@@ -1,0 +1,197 @@
+// ==== RZOperationTips$$Init @ 180a299d0   [residue 2]
+void RZOperationTips__Init(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+
+  lVar2 = (*DAT_1826cda70)(__this);
+  (*DAT_1826ccce0)(lVar2,1);
+  (__this->fields).isPick = false;
+  (__this->fields).isPut = false;
+  (__this->fields).isRotate = false;
+  (__this->fields).isPutTwo = false;
+  return;
+}
+
+
+// ==== RZOperationTips$$ShowTargetAnimator @ 180a29a90   [residue 5]
+void RZOperationTips__ShowTargetAnimator
+               (RZOperationTips_o *__this,UnityEngine_Transform_o *target,MethodInfo *method)
+
+{
+  char cVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (target != (UnityEngine_Transform_o *)0x0) {
+    lVar3 = (*DAT_1826cac48)(target,0);
+    if (lVar3 != 0) {
+      lVar3 = (*DAT_1826cda70)(lVar3);
+      if (lVar3 != 0) {
+        lVar3 = UnityEngine_GameObject__GetComponent<Renderer>
+                          (lVar3,Method_UnityEngine_GameObject_GetComponent<Animator>__);
+        if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        cVar1 = UnityEngine_Object__op_Inequality(lVar3,0,0);
+        if (cVar1 != '\0') {
+          if (lVar3 == 0) goto LAB_180a29c1e;
+          (*DAT_1826cdea0)(lVar3,1);
+          UnityEngine_Animator__Play(lVar3,STR__270fd88,0,0,0);
+        }
+        return;
+      }
+    }
+  }
+LAB_180a29c1e:
+}
+
+
+// ==== RZOperationTips$$ShowPickTip @ 180a29c60   [residue 2]
+void RZOperationTips__ShowPickTip(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *target;
+  undefined8 uVar3;
+
+  if ((__this->fields).isPick != false) {
+    return;
+  }
+  pUVar1 = (__this->fields).PickObj;
+  (__this->fields).isPick = true;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(pUVar1,1);
+    pUVar1 = (__this->fields).PickObj;
+    if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+      target = (UnityEngine_Transform_o *)(*DAT_1826cbf40)(pUVar1);
+      RZOperationTips__ShowTargetAnimator(__this,target,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== RZOperationTips$$HidePickTip @ 180a29d30   [residue 1]
+void RZOperationTips__HidePickTip(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  if ((__this->fields).isPick == false) {
+    return;
+  }
+  pUVar1 = (__this->fields).PickObj;
+  (__this->fields).isPick = false;
+  (*DAT_1826ccce0)(pUVar1,0);
+  return;
+}
+
+
+// ==== RZOperationTips$$ShowPutTip @ 180a29db0   [residue 4]
+void RZOperationTips__ShowPutTip(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *target;
+  undefined8 uVar3;
+
+  if ((__this->fields).isPut != false) {
+    return;
+  }
+  pUVar1 = (__this->fields).PutObj;
+  (__this->fields).isPut = true;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(pUVar1,1);
+    pUVar1 = (__this->fields).PutObj;
+    if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+      target = (UnityEngine_Transform_o *)(*DAT_1826cbf40)(pUVar1);
+      RZOperationTips__ShowTargetAnimator(__this,target,(MethodInfo *)0x0);
+      if ((__this->fields).isRotate != false) {
+        (__this->fields).isRotate = false;
+        pUVar1 = (__this->fields).RotateObj;
+        if (pUVar1 == (UnityEngine_GameObject_o *)0x0) goto LAB_180a29e99;
+        (*DAT_1826ccce0)(pUVar1,0);
+      }
+      return;
+    }
+  }
+LAB_180a29e99:
+}
+
+
+// ==== RZOperationTips$$HidePutTip @ 180a29ef0   [residue 1]
+void RZOperationTips__HidePutTip(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  if ((__this->fields).isPut == false) {
+    return;
+  }
+  pUVar1 = (__this->fields).PutObj;
+  (__this->fields).isPut = false;
+  (*DAT_1826ccce0)(pUVar1,0);
+  return;
+}
+
+
+// ==== RZOperationTips$$ShowRotateTip @ 180a29f70   [residue 2]
+void RZOperationTips__ShowRotateTip(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  UnityEngine_Transform_o *target;
+  undefined8 uVar3;
+
+  if ((__this->fields).isRotate != false) {
+    return;
+  }
+  pUVar1 = (__this->fields).RotateObj;
+  (__this->fields).isRotate = true;
+  if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+    (*DAT_1826ccce0)(pUVar1,1);
+    pUVar1 = (__this->fields).RotateObj;
+    if (pUVar1 != (UnityEngine_GameObject_o *)0x0) {
+      target = (UnityEngine_Transform_o *)(*DAT_1826cbf40)(pUVar1);
+      RZOperationTips__ShowTargetAnimator(__this,target,(MethodInfo *)0x0);
+      RZOperationTips__HidePickTip(__this,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== RZOperationTips$$HideRotateTip @ 180a2a050   [residue 1]
+void RZOperationTips__HideRotateTip(RZOperationTips_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  if ((__this->fields).isRotate == false) {
+    return;
+  }
+  pUVar1 = (__this->fields).RotateObj;
+  (__this->fields).isRotate = false;
+  (*DAT_1826ccce0)(pUVar1,0);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)", "1826cac48": "UnityEngine.Transform::GetChild(System.Int32)", "1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826cbf40": "UnityEngine.GameObject::get_transform()"}

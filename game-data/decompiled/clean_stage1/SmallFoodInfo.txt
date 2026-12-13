@@ -1,0 +1,19 @@
+// ==== SmallFoodInfo$$get_config @ 18048a660   [residue 0]
+ItemToolConfig_o * SmallFoodInfo__get_config(SmallFoodInfo_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_DataManager_o *__this_00;
+  ItemToolConfig_o *pIVar2;
+
+  if ((__this->fields)._config == (ItemToolConfig_o *)0x0) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    pIVar2 = FrameWork_DataManager__GetToolConfig
+                       (__this_00,(__this->fields).foodId,(MethodInfo *)0x0);
+    (__this->fields)._config = pIVar2;
+  }
+  return (__this->fields)._config;
+}
+
+
+// ICALLS {}

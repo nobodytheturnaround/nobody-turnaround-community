@@ -1,0 +1,113 @@
+// ==== KITLineRenderer$$LineTo @ 180966150   [residue 10]
+void KITLineRenderer__LineTo
+               (KITLineRenderer_o *__this,UnityEngine_Vector3_o *startPos,
+               UnityEngine_Vector3_o *endPos,MethodInfo *method)
+
+{
+  UnityEngine_LineRenderer_o *pUVar1;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_LineRenderer_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<LineRenderer>__);
+  (__this->fields).line = pUVar1;
+  if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+    (*DAT_1826cee48)(pUVar1,1);
+    lVar3 = FUN_18010dcc0(UnityEngine_Vector3___TypeInfo,2);
+    if (lVar3 != 0) {
+      *(undefined8 *)(lVar3 + 0x20) = *(undefined8 *)&startPos->fields;
+      *(float *)(lVar3 + 0x28) = (startPos->fields).z;
+      *(undefined8 *)(lVar3 + 0x2c) = *(undefined8 *)&endPos->fields;
+      *(float *)(lVar3 + 0x34) = (endPos->fields).z;
+      pUVar1 = (__this->fields).line;
+      if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+        (*DAT_1826cca18)(pUVar1,2);
+        pUVar1 = (__this->fields).line;
+        if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+          (*DAT_1826cc1a0)(pUVar1,lVar3);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== KITLineRenderer$$LineTo @ 180966360   [residue 4]
+void KITLineRenderer__LineTo
+               (KITLineRenderer_o *__this,UnityEngine_Vector3_o *startPos,MethodInfo *method)
+
+{
+  UnityEngine_LineRenderer_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (UnityEngine_LineRenderer_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<LineRenderer>__);
+  (__this->fields).line = pUVar1;
+  if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+    (*DAT_1826cee48)(pUVar1,1);
+    pUVar1 = (__this->fields).line;
+    if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+      (*DAT_1826cca18)(pUVar1,1);
+      pUVar1 = (__this->fields).line;
+      if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+        local_28._0_4_ = (startPos->fields).x;
+        local_28._4_4_ = (startPos->fields).y;
+        local_20 = CONCAT44(local_20._4_4_,(startPos->fields).z);
+        (*DAT_1826ccaf8)(pUVar1,0,&local_28);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== KITLineRenderer$$AddPosition @ 180966510   [residue 5]
+void KITLineRenderer__AddPosition
+               (KITLineRenderer_o *__this,UnityEngine_Vector3_o *pos,MethodInfo *method)
+
+{
+  UnityEngine_LineRenderer_o *pUVar1;
+  int iVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar1 = (__this->fields).line;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  UnityEngine_Object__op_Equality(pUVar1,0,0);
+  pUVar1 = (__this->fields).line;
+  if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+    iVar2 = (*DAT_1826cc980)(pUVar1);
+    pUVar1 = (__this->fields).line;
+    if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+      (*DAT_1826cca18)(pUVar1,iVar2 + 1);
+      pUVar1 = (__this->fields).line;
+      if (pUVar1 != (UnityEngine_LineRenderer_o *)0x0) {
+        local_28._0_4_ = (pos->fields).x;
+        local_28._4_4_ = (pos->fields).y;
+        local_20 = CONCAT44(local_20._4_4_,(pos->fields).z);
+        (*DAT_1826ccaf8)(pUVar1,iVar2,&local_28);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cee48": "UnityEngine.Renderer::set_enabled(System.Boolean)", "1826cca18": "UnityEngine.LineRenderer::set_positionCount(System.Int32)", "1826cc980": "UnityEngine.LineRenderer::get_positionCount()"}

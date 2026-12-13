@@ -1,0 +1,102 @@
+// ==== SingerChoose$$Awake @ 18047fc40   [residue 1]
+void SingerChoose__Awake(SingerChoose_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  intptr_t *piVar2;
+  FrameWork_MessageCallback_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pCallback = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar2 = Method_SingerChoose_OnNoticeSingerChooseASong__;
+    (pCallback->fields).super.super.method_ptr = *Method_SingerChoose_OnNoticeSingerChooseASong__;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__AddHandler(__this_00,0x13a5,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ==== SingerChoose$$OnNoticeSingerChooseASong @ 18047fd10   [residue 2]
+void SingerChoose__OnNoticeSingerChooseASong
+               (SingerChoose_o *__this,System_Object_array *pars,MethodInfo *method)
+
+{
+  uint uVar1;
+  Il2CppObject *pIVar2;
+  Il2CppClass *pIVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (pars != (System_Object_array *)0x0) {
+    uVar1 = (uint)pars->max_length;
+    pIVar2 = pars->m_Items[0];
+    if (pIVar2 != (Il2CppObject *)0x0) {
+      pIVar3 = (int_TypeInfo->_1).element_class;
+      if (*(int *)&pIVar2[1].klass == 2) {
+        pIVar2 = pars->m_Items[1];
+        if (*(int *)&pIVar2[1].klass == 4) {
+          Extension__SetVisable((__this->fields).sing2,false,(MethodInfo *)0x0);
+          Extension__SetVisable((__this->fields).sing3,true,(MethodInfo *)0x0);
+          return;
+        }
+        Extension__SetVisable((__this->fields).sing3,false,(MethodInfo *)0x0);
+        Extension__SetVisable((__this->fields).sing2,true,(MethodInfo *)0x0);
+      }
+      return;
+    }
+  }
+LAB_18047fe1f:
+}
+
+
+// ==== SingerChoose$$OnDestroy @ 18047fe50   [residue 2]
+void SingerChoose__OnDestroy(SingerChoose_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_MessageManager_o *__this_00;
+  intptr_t *piVar2;
+  char cVar3;
+  FrameWork_MessageCallback_o *pCallback;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Equality(pFVar1,0,0);
+  if (cVar3 != '\0') {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 != (FrameWork_GameManager_o *)0x0) {
+    __this_00 = (pFVar1->fields).m_MessageManager;
+    pCallback = (FrameWork_MessageCallback_o *)FUN_18011e230(FrameWork_MessageCallback_TypeInfo);
+    piVar2 = Method_SingerChoose_OnNoticeSingerChooseASong__;
+    (pCallback->fields).super.super.method_ptr = *Method_SingerChoose_OnNoticeSingerChooseASong__;
+    (pCallback->fields).super.super.method = (intptr_t)piVar2;
+    (pCallback->fields).super.super.m_target = (Il2CppObject *)__this;
+    if (__this_00 != (FrameWork_MessageManager_o *)0x0) {
+      FrameWork_MessageManager__RemoveHandler(__this_00,0x13a5,pCallback,(MethodInfo *)0x0);
+      return;
+    }
+  }
+}
+
+
+// ICALLS {}

@@ -1,0 +1,63 @@
+// ==== JobWorker$$Awake @ 1809503b0   [residue 0]
+void JobWorker__Awake(JobWorker_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  JobWorker_TypeInfo->static_fields->instance = __this;
+  return;
+}
+
+
+// ==== JobWorker$$Start @ 180950430   [residue 2]
+void JobWorker__Start(JobWorker_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  longlong lVar2;
+  System_Action_int__o *pSVar3;
+  System_Action_int__o *pSVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pSVar4 = (System_Action_int__o *)0x0;
+  pSVar3 = CurrencyController_TypeInfo->static_fields->onBallanceIncreased;
+  lVar2 = FUN_18011e230(System_Action<int>_TypeInfo);
+  puVar1 = Method_JobWorker_OnBallanceIncreased__;
+  *(undefined8 *)(lVar2 + 0x10) = *Method_JobWorker_OnBallanceIncreased__;
+  *(undefined8 **)(lVar2 + 0x28) = puVar1;
+  *(JobWorker_o **)(lVar2 + 0x20) = __this;
+  pSVar3 = (System_Action_int__o *)System_Delegate__Combine(pSVar3,lVar2,0);
+  if (pSVar3 != (System_Action_int__o *)0x0) {
+    if (pSVar3->klass == System_Action<int>_TypeInfo) {
+      pSVar4 = pSVar3;
+    }
+  }
+  CurrencyController_TypeInfo->static_fields->onBallanceIncreased = pSVar4;
+  return;
+}
+
+
+// ==== JobWorker$$OnBallanceIncreased @ 180950520   [residue 2]
+void JobWorker__OnBallanceIncreased(JobWorker_o *__this,int32_t value,MethodInfo *method)
+
+{
+  code *pcVar1;
+  undefined8 uVar2;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((CUtils_TypeInfo->_2).bitflags2 & 2) != 0) && ((CUtils_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  uVar2 = STR_leaderboard_score_2726880;
+  (*DAT_1826cf108)(uVar2,0);
+  return;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)"}

@@ -1,0 +1,126 @@
+// ==== TabBehaviour$$Start @ 1807f6230   [residue 1]
+void TabBehaviour__Start(TabBehaviour_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_o *pUVar1;
+  char cVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  UnityEngine_GameObject_array *pUVar5;
+  uint uVar6;
+
+  pUVar5 = (__this->fields).tabContents;
+  uVar6 = 0;
+  if (pUVar5 != (UnityEngine_GameObject_array *)0x0) {
+    do {
+      if ((int)pUVar5->max_length <= (int)uVar6) {
+        return;
+      }
+      pUVar1 = pUVar5->m_Items[(int)uVar6];
+      if (pUVar1 == (UnityEngine_GameObject_o *)0x0) break;
+      cVar2 = (*DAT_1826cc9b8)(pUVar1);
+      if (cVar2 != '\0') {
+        (__this->fields).currentTab = uVar6;
+        return;
+      }
+      pUVar5 = (__this->fields).tabContents;
+      uVar6 = uVar6 + 1;
+    } while (pUVar5 != (UnityEngine_GameObject_array *)0x0);
+  }
+}
+
+
+// ==== TabBehaviour$$SetCurrentTab @ 1807f6300   [residue 0]
+void TabBehaviour__SetCurrentTab(TabBehaviour_o *__this,int32_t index,MethodInfo *method)
+
+{
+  Sound_o *__this_00;
+  UnityEngine_GameObject_array *pUVar1;
+  TabBehaviour_c *pTVar2;
+  int iVar3;
+  ulonglong uVar4;
+
+  uVar4 = 0;
+  __this_00 = Sound_TypeInfo->static_fields->instance;
+  if (__this_00 != (Sound_o *)0x0) {
+    Sound__PlayButton(__this_00,0,(MethodInfo *)0x0);
+    (__this->fields).currentTab = index;
+    pUVar1 = (__this->fields).tabButtons;
+    while (pUVar1 != (UnityEngine_GameObject_array *)0x0) {
+      iVar3 = (int)uVar4;
+      if ((int)pUVar1->max_length <= iVar3) {
+        return;
+      }
+      (*(__this->klass->vtable)._4_TabVisible.methodPtr)
+                (__this,uVar4,(__this->klass->vtable)._4_TabVisible.method);
+      pTVar2 = __this->klass;
+      if (iVar3 == index) {
+        (*(pTVar2->vtable)._5_TabSelected.methodPtr)
+                  (__this,uVar4,(pTVar2->vtable)._5_TabSelected.method);
+      }
+      else {
+        (*(pTVar2->vtable)._6_TabUnselected.methodPtr)
+                  (__this,uVar4,(pTVar2->vtable)._6_TabUnselected.method);
+      }
+      uVar4 = (ulonglong)(iVar3 + 1);
+      pUVar1 = (__this->fields).tabButtons;
+    }
+  }
+}
+
+
+// ==== TabBehaviour$$TabSelected @ 1807f6410   [residue 2]
+void TabBehaviour__TabSelected(TabBehaviour_o *__this,int32_t index,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_array *pUVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).tabContents;
+  if (pUVar1 != (UnityEngine_GameObject_array *)0x0) {
+    pUVar2 = pUVar1->m_Items[index];
+    if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+      (*DAT_1826ccce0)(pUVar2,1);
+      pUVar1 = (__this->fields).selectedTabs;
+      if (pUVar1 != (UnityEngine_GameObject_array *)0x0) {
+        pUVar2 = pUVar1->m_Items[index];
+        if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+          (*DAT_1826ccce0)(pUVar2,1);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ==== TabBehaviour$$TabUnselected @ 1807f6530   [residue 2]
+void TabBehaviour__TabUnselected(TabBehaviour_o *__this,int32_t index,MethodInfo *method)
+
+{
+  UnityEngine_GameObject_array *pUVar1;
+  UnityEngine_GameObject_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  pUVar1 = (__this->fields).tabContents;
+  if (pUVar1 != (UnityEngine_GameObject_array *)0x0) {
+    pUVar2 = pUVar1->m_Items[index];
+    if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+      (*DAT_1826ccce0)(pUVar2,0);
+      pUVar1 = (__this->fields).selectedTabs;
+      if (pUVar1 != (UnityEngine_GameObject_array *)0x0) {
+        pUVar2 = pUVar1->m_Items[index];
+        if (pUVar2 != (UnityEngine_GameObject_o *)0x0) {
+          (*DAT_1826ccce0)(pUVar2,0);
+          return;
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cc9b8": "UnityEngine.GameObject::get_activeSelf()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

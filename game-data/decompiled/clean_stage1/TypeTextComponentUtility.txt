@@ -1,0 +1,124 @@
+// ==== TypeTextComponentUtility$$TypeText @ 18097c730   [residue 3]
+void TypeTextComponentUtility__TypeText
+               (UnityEngine_UI_Text_o *label,System_String_o *text,float speed,
+               TypeTextComponent_OnComplete_o *onComplete,MethodInfo *method)
+
+{
+  char cVar1;
+  TypeTextComponent_o *__this;
+  code *pcVar2;
+  longlong lVar3;
+  undefined8 uVar4;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  if (label != (UnityEngine_UI_Text_o *)0x0) {
+    __this = (TypeTextComponent_o *)
+             UnityEngine_Component__GetComponent<Renderer>
+                       (label,Method_UnityEngine_Component_GetComponent<TypeTextComponent>__);
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar1 = UnityEngine_Object__op_Equality(__this,0,0);
+    if (cVar1 != '\0') {
+      lVar3 = (*DAT_1826cda70)(label);
+      if (lVar3 == 0) goto LAB_18097c880;
+      __this = (TypeTextComponent_o *)
+               UnityEngine_GameObject__AddComponent<object>
+                         (lVar3,Method_UnityEngine_GameObject_AddComponent<TypeTextComponent>__);
+    }
+    if (__this != (TypeTextComponent_o *)0x0) {
+      TypeTextComponent__SetText(__this,text,speed,(MethodInfo *)0x0);
+      (__this->fields)._onCompleteCallback = onComplete;
+      return;
+    }
+  }
+LAB_18097c880:
+}
+
+
+// ==== TypeTextComponentUtility$$IsSkippable @ 18097c890   [residue 4]
+bool TypeTextComponentUtility__IsSkippable(UnityEngine_UI_Text_o *label,MethodInfo *method)
+
+{
+  char cVar1;
+  longlong lVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (label != (UnityEngine_UI_Text_o *)0x0) {
+    lVar2 = UnityEngine_Component__GetComponent<Renderer>
+                      (label,Method_UnityEngine_Component_GetComponent<TypeTextComponent>__);
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar1 = UnityEngine_Object__op_Equality(lVar2,0,0);
+    if (cVar1 != '\0') {
+      lVar2 = (*DAT_1826cda70)(label);
+      if (lVar2 == 0) goto LAB_18097c9af;
+      lVar2 = UnityEngine_GameObject__AddComponent<object>
+                        (lVar2,Method_UnityEngine_GameObject_AddComponent<TypeTextComponent>__);
+    }
+    if (lVar2 != 0) {
+      return *(longlong *)(lVar2 + 0x38) != 0;
+    }
+  }
+LAB_18097c9af:
+}
+
+
+// ==== TypeTextComponentUtility$$SkipTypeText @ 18097c9c0   [residue 8]
+void TypeTextComponentUtility__SkipTypeText(UnityEngine_UI_Text_o *label,MethodInfo *method)
+
+{
+  longlong *plVar1;
+  char cVar2;
+  longlong lVar3;
+  code *pcVar4;
+  undefined8 uVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (label != (UnityEngine_UI_Text_o *)0x0) {
+    lVar3 = UnityEngine_Component__GetComponent<Renderer>
+                      (label,Method_UnityEngine_Component_GetComponent<TypeTextComponent>__);
+    if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    cVar2 = UnityEngine_Object__op_Equality(lVar3,0,0);
+    if (cVar2 != '\0') {
+      lVar3 = (*DAT_1826cda70)(label);
+      if (lVar3 == 0) goto LAB_18097cb2d;
+      lVar3 = UnityEngine_GameObject__AddComponent<object>
+                        (lVar3,Method_UnityEngine_GameObject_AddComponent<TypeTextComponent>__);
+    }
+    if (lVar3 != 0) {
+      if (*(longlong *)(lVar3 + 0x38) != 0) {
+        UnityEngine_MonoBehaviour__StopCoroutine(lVar3,*(longlong *)(lVar3 + 0x38),0);
+      }
+      *(undefined8 *)(lVar3 + 0x38) = 0;
+      plVar1 = *(longlong **)(lVar3 + 0x20);
+      if (plVar1 != (longlong *)0x0) {
+        (**(code **)(*plVar1 + 0x5e0))
+                  (plVar1,*(undefined8 *)(lVar3 + 0x30),*(undefined8 *)(*plVar1 + 0x5e8));
+        if (*(FrameWork_TimerCallback_o **)(lVar3 + 0x40) != (FrameWork_TimerCallback_o *)0x0) {
+          FrameWork_TimerCallback__Invoke
+                    (*(FrameWork_TimerCallback_o **)(lVar3 + 0x40),(MethodInfo *)0x0);
+        }
+        return;
+      }
+    }
+  }
+LAB_18097cb2d:
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()"}

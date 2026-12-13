@@ -1,0 +1,69 @@
+// ==== uvRectMove$$Start @ 181787c30   [residue 1]
+void uvRectMove__Start(uvRectMove_o *__this,MethodInfo *method)
+
+{
+  code *pcVar1;
+  longlong lVar2;
+  UnityEngine_UI_RawImage_o *pUVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  lVar2 = (*DAT_1826cda70)(__this);
+  pUVar3 = (UnityEngine_UI_RawImage_o *)
+           UnityEngine_GameObject__GetComponent<Renderer>
+                     (lVar2,Method_UnityEngine_GameObject_GetComponent<RawImage>__);
+  (__this->fields).img = pUVar3;
+  return;
+}
+
+
+// ==== uvRectMove$$Update @ 181787d00   [residue 1]
+void uvRectMove__Update(uvRectMove_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_RawImage_o *pUVar1;
+  UnityEngine_UI_RawImage_c *pUVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  code *pcVar6;
+  undefined8 uVar7;
+  float fVar8;
+  float fVar9;
+
+  fVar9 = (__this->fields).speed;
+  fVar8 = (float)(*DAT_1826cb4a8)();
+  pUVar1 = (__this->fields).img;
+  fVar3 = (pUVar1->fields).m_UVRect.fields.m_YMin;
+  fVar4 = (pUVar1->fields).m_UVRect.fields.m_Width;
+  fVar5 = (pUVar1->fields).m_UVRect.fields.m_Height;
+  fVar9 = (pUVar1->fields).m_UVRect.fields.m_XMin + fVar8 * fVar9;
+  if (((((pUVar1->fields).m_UVRect.fields.m_XMin != fVar9) ||
+       ((pUVar1->fields).m_UVRect.fields.m_YMin != fVar3)) ||
+      ((pUVar1->fields).m_UVRect.fields.m_Width != fVar4)) ||
+     ((pUVar1->fields).m_UVRect.fields.m_Height != fVar5)) {
+    pUVar2 = pUVar1->klass;
+    (pUVar1->fields).m_UVRect.fields.m_XMin = fVar9;
+    (pUVar1->fields).m_UVRect.fields.m_YMin = fVar3;
+    (pUVar1->fields).m_UVRect.fields.m_Width = fVar4;
+    (pUVar1->fields).m_UVRect.fields.m_Height = fVar5;
+    (*(pUVar2->vtable)._28_SetVerticesDirty.methodPtr)
+              (pUVar1,(pUVar2->vtable)._28_SetVerticesDirty.method);
+  }
+  return;
+}
+
+
+// ==== uvRectMove$$.ctor @ 181787df0   [residue 0]
+void uvRectMove___ctor(uvRectMove_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).speed = 0.2;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826cb4a8": "UnityEngine.Time::get_deltaTime()"}

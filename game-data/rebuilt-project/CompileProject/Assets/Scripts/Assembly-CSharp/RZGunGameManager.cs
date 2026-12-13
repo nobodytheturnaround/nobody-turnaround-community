@@ -1,0 +1,257 @@
+﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using MemoryCheck;
+using UnityEngine;
+using UnityEngine.ResourceManagement.AsyncOperations;
+
+public class RZGunGameManager : MonoBehaviour
+{
+
+
+
+
+	[HideInInspector]
+	public static RZGunGameManager SP;
+
+	public AsyncOperationHandle<GameObject> SmallGamehandler;
+
+	public BalloonColor color;
+
+	public Light m_light;
+
+	public FMColor m_fmcolor;
+
+	public Camera Camera;
+
+	public Transform CROSSHAIR;
+
+	public Transform EffeTrans;
+
+	public GameObject[] Effects;
+
+	public GameObject Confetti;
+
+	[DisplayOnly]
+	public int BulletMax;
+
+	[DisplayOnly]
+	public int BulletCnt;
+
+	public int level1score;
+
+	public int level2score;
+
+	[DisplayOnly]
+	public bool balloonIsNumber;
+
+	public Material shuziMat;
+
+	public Material noszMat;
+
+	public Transform[] balloonTrans;
+
+	[HideInInspector]
+	public int sub;
+
+	[HideInInspector]
+	public int add;
+
+	[HideInInspector]
+	public int HitCnt;
+
+	[HideInInspector]
+	public int MissCnt;
+
+	[HideInInspector]
+	public int MisplayCnt;
+
+	public AudioSource AudioBgm;
+
+	internal MemoryInt score;
+
+	[SerializeField]
+	internal GunBalloonControl balloonCtrl;
+
+	[SerializeField]
+	internal RZGunMainCamera rzgCamera;
+
+	[SerializeField]
+	internal GunControl GunCtrl;
+
+	internal RZGunUIPanel UIPanel;
+
+	public float EndTime;
+
+	internal float curtime;
+
+	public Transform[] Lights;
+
+	public bool IsEnable;
+
+	internal bool ESC;
+
+	internal bool isShowSet;
+
+	internal int qinxu;
+
+	public int Score
+	{
+		get
+		{
+			return default;
+		}
+	}
+
+	public float NowTime
+	{
+		get
+		{
+			// AUTOGEN RZGunGameManager.get_NowTime
+			float fVar1 = default;
+			float fVar4 = default;
+			fVar1 = this.EndTime;
+			fVar4 = ((float)UnityEngine.Time.time);
+			return fVar1 - (fVar4 - this.curtime);
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
+		}
+	}
+
+	internal void Awake()
+	{
+		// AUTOGEN RZGunGameManager.Awake
+		RZGunGameManager.SP = this;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void Start()
+	{
+		// AUTOGEN RZGunGameManager.Start
+		this.ResetStart();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void ResetStart()
+	{
+	}
+
+	internal void ShowMat(bool _balloonIsNumber)
+	{
+	}
+
+	internal void Update()
+	{
+	}
+
+	internal void DelayStart()
+	{
+	}
+
+	internal IEnumerator Init()
+	{
+		return null;
+	}
+
+	internal void GameStop()
+	{
+	}
+
+	internal void GameContinue()
+	{
+	}
+
+	public void OnHit()
+	{
+	}
+
+	public void OnContinue()
+	{
+		// AUTOGEN RZGunGameManager.OnContinue
+		GunControl pGVar1 = default;
+		RZGunMainCamera pRVar2 = default;
+		RZGunUIPanel pRVar4 = default;
+		UnityEngine.Animator pUVar3 = default;
+		pGVar1 = this.GunCtrl;
+		if (pGVar1 != null) {
+			pGVar1.isUpdate = true;
+			pRVar2 = this.rzgCamera;
+			if (pRVar2 != null) {
+				pUVar3 = pRVar2.anima;
+				pRVar2.isUpdate = true;
+				if (pUVar3 != null) {
+					pUVar3.enabled = false;
+					pRVar4 = this.UIPanel;
+					if (pRVar4 != null) {
+						pRVar4.isFollow = true;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	public void ShowConfetti()
+	{
+	}
+
+	public void ShowColorEffect(BalloonColor _color)
+	{
+	}
+
+	internal void HideButtle()
+	{
+	}
+
+	internal void ShowSettlementPanel()
+	{
+	}
+
+	public void ReleaseSmallGame()
+	{
+	}
+
+	internal void SmallOverAction(int count)
+	{
+	}
+
+	public int GetCnt()
+	{
+		// AUTOGEN RZGunGameManager.GetCnt
+		int iVar1 = default;
+		iVar1 = this.Score;
+		if (iVar1 < 1) {
+			return 0;
+		}
+		iVar1 = this.Score;
+		return iVar1;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	public void GameOver()
+	{
+	}
+
+	public RZGunGameManager()
+	{
+	}
+
+	internal void _003CDelayStart_003Eb__43_0()
+	{
+	}
+
+	internal void _003CHideButtle_003Eb__52_0()
+	{
+	}
+
+	internal void _003CGameOver_003Eb__58_0()
+	{
+	}
+}

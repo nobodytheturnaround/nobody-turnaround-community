@@ -1,0 +1,28 @@
+// ==== RTEndAnimator$$SettlementEndAnimator @ 181ced460   [residue 2]
+void RTEndAnimator__SettlementEndAnimator(RTEndAnimator_o *__this,MethodInfo *method)
+
+{
+  RecruitmentTestUIPanel_o *pRVar1;
+  UnityEngine_Animator_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pRVar1 = RecruitmentTestUIPanel_TypeInfo->static_fields->SP;
+  if (pRVar1 != (RecruitmentTestUIPanel_o *)0x0) {
+    pUVar2 = (pRVar1->fields).RTendAnima;
+    if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+      (*DAT_1826cdea0)(pUVar2,1);
+      pUVar2 = (pRVar1->fields).RTendAnima;
+      if (pUVar2 != (UnityEngine_Animator_o *)0x0) {
+        UnityEngine_Animator__Play(pUVar2,STR__270fd88,0,DAT_182366b58,0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)"}

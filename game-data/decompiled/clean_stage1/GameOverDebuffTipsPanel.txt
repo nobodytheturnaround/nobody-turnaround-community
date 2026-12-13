@@ -1,0 +1,238 @@
+// ==== GameOverDebuffTipsPanel.<OpenShowPanel>d__13$$MoveNext @ 18001d940   [residue 1]
+void GameOverDebuffTipsPanel_<OpenShowPanel>d__13__MoveNext
+               (GameOverDebuffTipsPanel__OpenShowPanel_d__13_o *__this,MethodInfo *method)
+
+{
+  FUN_1808bff30(&(__this->fields).__t__builder.fields.m_coreState);
+  return;
+}
+
+
+// ==== GameOverDebuffTipsPanel$$OnInit @ 1808bf910   [residue 3]
+void GameOverDebuffTipsPanel__OnInit(GameOverDebuffTipsPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  UnityEngine_UI_Button_ButtonClickedEvent_o *pUVar2;
+  Il2CppObject *pIVar3;
+  intptr_t *piVar4;
+  UnityEngine_Events_UnityAction_o *pUVar5;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  FrameWork_BasePanel__OnInit((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pUVar1 = (__this->fields).closeBtn;
+  if ((pUVar1 != (UnityEngine_UI_Button_o *)0x0) &&
+     (pUVar2 = (pUVar1->fields).m_OnClick,
+     pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0)) {
+    UnityEngine_Events_UnityEventBase__RemoveAllListeners(pUVar2,0);
+    pUVar1 = (__this->fields).closeBtn;
+    if (pUVar1 != (UnityEngine_UI_Button_o *)0x0) {
+      pUVar2 = (pUVar1->fields).m_OnClick;
+      if ((((GameOverDebuffTipsPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((GameOverDebuffTipsPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      pUVar5 = GameOverDebuffTipsPanel_<>c_TypeInfo->static_fields->__9__8_0;
+      if (pUVar5 == (UnityEngine_Events_UnityAction_o *)0x0) {
+        if ((((GameOverDebuffTipsPanel_<>c_TypeInfo->_2).bitflags2 & 2) != 0) &&
+           ((GameOverDebuffTipsPanel_<>c_TypeInfo->_2).cctor_finished == 0)) {
+          FUN_180125050();
+        }
+        pIVar3 = (Il2CppObject *)GameOverDebuffTipsPanel_<>c_TypeInfo->static_fields->__9;
+        pUVar5 = (UnityEngine_Events_UnityAction_o *)
+                 FUN_18011e230(UnityEngine_Events_UnityAction_TypeInfo);
+        piVar4 = Method_GameOverDebuffTipsPanel_<>c_<OnInit>b__8_0__;
+        (pUVar5->fields).super.super.method_ptr =
+             *Method_GameOverDebuffTipsPanel_<>c_<OnInit>b__8_0__;
+        (pUVar5->fields).super.super.method = (intptr_t)piVar4;
+        (pUVar5->fields).super.super.m_target = pIVar3;
+        GameOverDebuffTipsPanel_<>c_TypeInfo->static_fields->__9__8_0 = pUVar5;
+      }
+      if (pUVar2 != (UnityEngine_UI_Button_ButtonClickedEvent_o *)0x0) {
+        UnityEngine_Events_UnityEvent__AddListener(pUVar2,pUVar5,0);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== GameOverDebuffTipsPanel$$HidePanel @ 1808bfa70   [residue 0]
+void GameOverDebuffTipsPanel__HidePanel(GameOverDebuffTipsPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__UnloadPanel(__this_00,0x54,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ==== GameOverDebuffTipsPanel$$OnWillShowPanel @ 1808bfb20   [residue 1]
+void GameOverDebuffTipsPanel__OnWillShowPanel(GameOverDebuffTipsPanel_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_UI_Button_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).closeBtn;
+  (*DAT_1826cdea0)(pUVar1,0);
+  return;
+}
+
+
+// ==== GameOverDebuffTipsPanel$$ShowPanel @ 1808bfb80   [residue 5]
+void GameOverDebuffTipsPanel__ShowPanel
+               (GameOverDebuffTipsPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  System_Object_array *local_20;
+  GameOverDebuffTipsPanel_o *local_18;
+  undefined8 local_10;
+
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  local_44 = 0;
+  local_10 = 0;
+  local_20 = objs;
+  local_18 = __this;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_1808bfc52;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_1808bfc52:
+  uStack_60 = 0;
+  uStack_58 = 0;
+  uStack_50 = 0;
+  local_68._0_4_ = SUB84(plVar2,0);
+  local_68._4_4_ = (undefined4)((ulonglong)plVar2 >> 0x20);
+  local_40 = (undefined4)local_68;
+  uStack_3c = local_68._4_4_;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  local_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  local_48 = 0xffffffff;
+  local_68 = plVar2;
+  FUN_180c20c50(&local_68,&local_48,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<GameOverDebuffTipsPanel_<OpenShowPanel>d__13>__
+               );
+  return;
+}
+
+
+// ==== GameOverDebuffTipsPanel$$OpenShowPanel @ 1808bfcc0   [residue 5]
+void GameOverDebuffTipsPanel__OpenShowPanel
+               (GameOverDebuffTipsPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  longlong lVar1;
+  longlong *plVar2;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined4 local_48;
+  undefined4 local_44;
+  undefined4 local_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  System_Object_array *local_20;
+  GameOverDebuffTipsPanel_o *local_18;
+  undefined8 local_10;
+
+  local_44 = 0;
+  local_10 = 0;
+  local_20 = objs;
+  local_18 = __this;
+  lVar1 = System_Threading_Thread__get_CurrentThread(0);
+  if ((*(longlong *)(lVar1 + 0x40) == 0) ||
+     (plVar2 = *(longlong **)(*(longlong *)(lVar1 + 0x40) + 0x18), plVar2 == (longlong *)0x0)) {
+    plVar2 = (longlong *)System_Threading_SynchronizationContext__GetThreadLocalContext(0);
+    if (plVar2 == (longlong *)0x0) goto LAB_1808bfd8a;
+  }
+  (**(code **)(*plVar2 + 400))(plVar2,*(undefined8 *)(*plVar2 + 0x198));
+LAB_1808bfd8a:
+  uStack_60 = 0;
+  uStack_58 = 0;
+  uStack_50 = 0;
+  local_68._0_4_ = SUB84(plVar2,0);
+  local_68._4_4_ = (undefined4)((ulonglong)plVar2 >> 0x20);
+  local_40 = (undefined4)local_68;
+  uStack_3c = local_68._4_4_;
+  uStack_38 = 0;
+  uStack_34 = 0;
+  local_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  uStack_24 = 0;
+  local_48 = 0xffffffff;
+  local_68 = plVar2;
+  FUN_180c20c50(&local_68,&local_48,
+                Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<GameOverDebuffTipsPanel_<OpenShowPanel>d__13>__
+               );
+  return;
+}
+
+
+// ==== GameOverDebuffTipsPanel.<>c$$.cctor @ 1808bfe10   [residue 1]
+void GameOverDebuffTipsPanel_<>c___cctor(MethodInfo *method)
+
+{
+  GameOverDebuffTipsPanel___c_o *pGVar1;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pGVar1 = (GameOverDebuffTipsPanel___c_o *)FUN_18011e230(GameOverDebuffTipsPanel_<>c_TypeInfo);
+  GameOverDebuffTipsPanel_<>c_TypeInfo->static_fields->__9 = pGVar1;
+  return;
+}
+
+
+// ==== GameOverDebuffTipsPanel.<>c$$<OnInit>b__8_0 @ 1808bfe90   [residue 0]
+void GameOverDebuffTipsPanel_<>c__<OnInit>b__8_0
+               (GameOverDebuffTipsPanel___c_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_UIManager_o *__this_00;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  FrameWork_UIManager__CloseTopUI(__this_00,0x54,(MethodInfo *)0x0);
+  return;
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)"}

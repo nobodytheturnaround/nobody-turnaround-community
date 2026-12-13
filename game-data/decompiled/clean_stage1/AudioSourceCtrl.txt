@@ -1,0 +1,485 @@
+// ==== AudioSourceCtrl$$.ctor @ 180876330   [residue 0]
+void AudioSourceCtrl___ctor(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).type = 1;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$Awake @ 180a4d300   [residue 11]
+void AudioSourceCtrl__Awake(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_AudioManager_o *pFVar3;
+  System_Collections_Generic_List_AudioSourceCtrl__o *pSVar4;
+  UnityEngine_AudioSource_o *pUVar5;
+  code *pcVar6;
+  undefined8 uVar7;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pUVar5 = (UnityEngine_AudioSource_o *)
+           UnityEngine_Component__GetComponent<Renderer>
+                     (__this,Method_UnityEngine_Component_GetComponent<AudioSource>__);
+  (__this->fields).source = pUVar5;
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((__this->fields).type == 0) {
+    if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+        (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0)) ||
+       (pSVar4 = (pFVar3->fields).allmusicCtrlList,
+       pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0)) goto LAB_180a4d5ff;
+    System_Collections_Generic_List<lossItemInfo>__Add
+              (pSVar4,__this,Method_System_Collections_Generic_List<AudioSourceCtrl>_Add__);
+    pUVar5 = (__this->fields).source;
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (pFVar2 == (FrameWork_GameManager_o *)0x0) goto LAB_180a4d5ff;
+    pFVar3 = (pFVar2->fields).m_AudioManager;
+  }
+  else {
+    if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+        (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0)) ||
+       (pSVar4 = (pFVar3->fields).allsoundCtrlList,
+       pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0)) goto LAB_180a4d5ff;
+    System_Collections_Generic_List<lossItemInfo>__Add
+              (pSVar4,__this,Method_System_Collections_Generic_List<AudioSourceCtrl>_Add__);
+    pUVar5 = (__this->fields).source;
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (pFVar2 == (FrameWork_GameManager_o *)0x0) goto LAB_180a4d5ff;
+    pFVar3 = (pFVar2->fields).m_AudioManager;
+  }
+  if ((pFVar3 == (FrameWork_AudioManager_o *)0x0) || (pUVar5 == (UnityEngine_AudioSource_o *)0x0))
+  goto LAB_180a4d5ff;
+  UnityEngine_AudioSource__set_volume(pUVar5,pUVar5,0);
+  if ((__this->fields).isEnvir != false) {
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+        (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0)) ||
+       (pSVar4 = (pFVar3->fields).sceneCtrlList,
+       pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0)) goto LAB_180a4d5ff;
+    System_Collections_Generic_List<lossItemInfo>__Add(pSVar4,__this);
+    pUVar5 = (__this->fields).source;
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+        (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0)) ||
+       (bVar1 = (pFVar3->fields).m_envirSwitch, pUVar5 == (UnityEngine_AudioSource_o *)0x0))
+    goto LAB_180a4d5ff;
+    (*DAT_1826cdea0)(pUVar5,bVar1);
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+       (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0))
+    goto LAB_180a4d5ff;
+    if ((pFVar3->fields).m_ctrltoForceenvir == false) {
+      AudioSourceCtrl__SetVolume(__this,0.0,(MethodInfo *)0x0);
+    }
+  }
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+     (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0)) {
+LAB_180a4d5ff:
+  }
+  if ((pFVar3->fields).isPause != false) {
+    pUVar5 = (__this->fields).source;
+    if (pUVar5 == (UnityEngine_AudioSource_o *)0x0) goto LAB_180a4d5ff;
+    (*DAT_1826d42f8)(pUVar5);
+  }
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$OnDestroy @ 180a4d620   [residue 11]
+void AudioSourceCtrl__OnDestroy(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_AudioManager_o *pFVar2;
+  char cVar3;
+  System_Collections_Generic_List_AudioSourceCtrl__o *pSVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if ((((UnityEngine_Object_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((UnityEngine_Object_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  cVar3 = UnityEngine_Object__op_Equality(pFVar1,0,0);
+  if (cVar3 != '\0') {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (pFVar1 == (FrameWork_GameManager_o *)0x0) goto LAB_180a4d82f;
+  pFVar2 = (pFVar1->fields).m_AudioManager;
+  if (pFVar2 == (FrameWork_AudioManager_o *)0x0) {
+    return;
+  }
+  if ((__this->fields).type == 0) {
+    pSVar4 = (pFVar2->fields).allmusicCtrlList;
+    if (pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0) goto LAB_180a4d82f;
+    cVar3 = System_Collections_Generic_List<Node>__Contains
+                      (pSVar4,__this,
+                       Method_System_Collections_Generic_List<AudioSourceCtrl>_Contains__);
+    if (cVar3 != '\0') {
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if ((pFVar1 == (FrameWork_GameManager_o *)0x0) ||
+         (pFVar2 = (pFVar1->fields).m_AudioManager, pFVar2 == (FrameWork_AudioManager_o *)0x0))
+      goto LAB_180a4d82f;
+      pSVar4 = (pFVar2->fields).allmusicCtrlList;
+      goto LAB_180a4d79c;
+    }
+  }
+  else {
+    pSVar4 = (pFVar2->fields).allsoundCtrlList;
+    if (pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0) goto LAB_180a4d82f;
+    cVar3 = System_Collections_Generic_List<Node>__Contains
+                      (pSVar4,__this,
+                       Method_System_Collections_Generic_List<AudioSourceCtrl>_Contains__);
+    if (cVar3 != '\0') {
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if ((pFVar1 == (FrameWork_GameManager_o *)0x0) ||
+         (pFVar2 = (pFVar1->fields).m_AudioManager, pFVar2 == (FrameWork_AudioManager_o *)0x0))
+      goto LAB_180a4d82f;
+      pSVar4 = (pFVar2->fields).allsoundCtrlList;
+LAB_180a4d79c:
+      if (pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0) goto LAB_180a4d82f;
+      FUN_180021f70(pSVar4,__this);
+    }
+  }
+  if ((__this->fields).isEnvir != false) {
+    pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (((pFVar1 == (FrameWork_GameManager_o *)0x0) ||
+        (pFVar2 = (pFVar1->fields).m_AudioManager, pFVar2 == (FrameWork_AudioManager_o *)0x0)) ||
+       (pSVar4 = (pFVar2->fields).sceneCtrlList,
+       pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0)) {
+LAB_180a4d82f:
+    }
+    cVar3 = System_Collections_Generic_List<Node>__Contains
+                      (pSVar4,__this,
+                       Method_System_Collections_Generic_List<AudioSourceCtrl>_Contains__);
+    if (cVar3 != '\0') {
+      pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar1 == (FrameWork_GameManager_o *)0x0) ||
+          (pFVar2 = (pFVar1->fields).m_AudioManager, pFVar2 == (FrameWork_AudioManager_o *)0x0)) ||
+         (pSVar4 = (pFVar2->fields).sceneCtrlList,
+         pSVar4 == (System_Collections_Generic_List_AudioSourceCtrl__o *)0x0)) goto LAB_180a4d82f;
+      FUN_180021f70(pSVar4,__this);
+    }
+  }
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$ToPause @ 180a4d840   [residue 1]
+void AudioSourceCtrl__ToPause(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).source;
+  (*DAT_1826d42f8)(pUVar1);
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$ToResume @ 180a4d8a0   [residue 1]
+void AudioSourceCtrl__ToResume(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).source;
+  (*DAT_1826d3ff0)(pUVar1);
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$ToLowerVolum @ 180a4d900   [residue 14]
+void AudioSourceCtrl__ToLowerVolum(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  DG_Tweening_Tween_o *pDVar1;
+  UnityEngine_AudioSource_o *pUVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_AudioManager_o *pFVar4;
+  undefined8 *puVar5;
+  char cVar6;
+  code *pcVar7;
+  longlong lVar8;
+  longlong lVar9;
+  undefined8 uVar10;
+  float fVar11;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar1 = (__this->fields).ctrlTween;
+  if ((pDVar1 != (DG_Tweening_Tween_o *)0x0) && ((pDVar1->fields)._active_k__BackingField != false))
+  {
+    DG_Tweening_TweenExtensions__Kill(pDVar1,0,0);
+  }
+  pUVar2 = (__this->fields).source;
+  if (pUVar2 == (UnityEngine_AudioSource_o *)0x0) goto LAB_180a4db01;
+  cVar6 = (*DAT_1826cde70)(pUVar2);
+  if (cVar6 != '\0') {
+    pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((__this->fields).type == 0) {
+      if ((pFVar3 == (FrameWork_GameManager_o *)0x0) ||
+         (pFVar4 = (pFVar3->fields).m_AudioManager, pFVar4 == (FrameWork_AudioManager_o *)0x0))
+      goto LAB_180a4db01;
+      fVar11 = (pFVar4->fields).m_musicVolum;
+    }
+    else {
+      if ((pFVar3 == (FrameWork_GameManager_o *)0x0) ||
+         (pFVar4 = (pFVar3->fields).m_AudioManager, pFVar4 == (FrameWork_AudioManager_o *)0x0)) {
+LAB_180a4db01:
+      }
+      fVar11 = (pFVar4->fields).m_soundVolum;
+    }
+    if (DAT_182365d18 < fVar11) {
+      lVar8 = FUN_18011e230(DG_Tweening_Core_DOGetter<float>_TypeInfo);
+      puVar5 = Method_AudioSourceCtrl_<ToLowerVolum>b__7_0__;
+      *(undefined8 *)(lVar8 + 0x10) = *Method_AudioSourceCtrl_<ToLowerVolum>b__7_0__;
+      *(undefined8 **)(lVar8 + 0x28) = puVar5;
+      *(AudioSourceCtrl_o **)(lVar8 + 0x20) = __this;
+      lVar9 = FUN_18011e230(DG_Tweening_Core_DOSetter<float>_TypeInfo);
+      puVar5 = Method_AudioSourceCtrl_<ToLowerVolum>b__7_1__;
+      *(undefined8 *)(lVar9 + 0x10) = *Method_AudioSourceCtrl_<ToLowerVolum>b__7_1__;
+      *(undefined8 **)(lVar9 + 0x28) = puVar5;
+      *(AudioSourceCtrl_o **)(lVar9 + 0x20) = __this;
+      if ((((DG_Tweening_DOTween_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((DG_Tweening_DOTween_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      lVar8 = DG_Tweening_DOTween__To(lVar8,lVar9,DAT_182365cd4,DAT_182366380,0);
+      if (((lVar8 != 0) && (*(char *)(lVar8 + 0xe8) != '\0')) && (*(char *)(lVar8 + 0x100) == '\0'))
+      {
+        *(undefined1 *)(lVar8 + 0x9c) = 1;
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$ToClose @ 180a4db10   [residue 6]
+void AudioSourceCtrl__ToClose(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  undefined8 *puVar1;
+  longlong lVar2;
+  longlong lVar3;
+  DG_Tweening_Tween_o *pDVar4;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pDVar4 = (__this->fields).ctrlTween;
+  if ((pDVar4 != (DG_Tweening_Tween_o *)0x0) && ((pDVar4->fields)._active_k__BackingField != false))
+  {
+    DG_Tweening_TweenExtensions__Kill(pDVar4,0,0);
+  }
+  lVar2 = FUN_18011e230(DG_Tweening_Core_DOGetter<float>_TypeInfo);
+  puVar1 = Method_AudioSourceCtrl_<ToClose>b__8_0__;
+  *(undefined8 *)(lVar2 + 0x10) = *Method_AudioSourceCtrl_<ToClose>b__8_0__;
+  *(undefined8 **)(lVar2 + 0x28) = puVar1;
+  *(AudioSourceCtrl_o **)(lVar2 + 0x20) = __this;
+  lVar3 = FUN_18011e230(DG_Tweening_Core_DOSetter<float>_TypeInfo);
+  puVar1 = Method_AudioSourceCtrl_<ToClose>b__8_1__;
+  *(undefined8 *)(lVar3 + 0x10) = *Method_AudioSourceCtrl_<ToClose>b__8_1__;
+  *(undefined8 **)(lVar3 + 0x28) = puVar1;
+  *(AudioSourceCtrl_o **)(lVar3 + 0x20) = __this;
+  if ((((DG_Tweening_DOTween_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((DG_Tweening_DOTween_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050();
+  }
+  pDVar4 = (DG_Tweening_Tween_o *)DG_Tweening_DOTween__To(lVar2,lVar3,0,DAT_182366380,0);
+  if (((pDVar4 != (DG_Tweening_Tween_o *)0x0) && ((pDVar4->fields)._active_k__BackingField != false)
+      ) && ((pDVar4->fields).creationLocked == false)) {
+    (pDVar4->fields).autoKill = true;
+  }
+  (__this->fields).ctrlTween = pDVar4;
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$ToHighVolum @ 180a4dc60   [residue 12]
+void AudioSourceCtrl__ToHighVolum(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_AudioManager_o *pFVar3;
+  undefined8 *puVar4;
+  char cVar5;
+  code *pcVar6;
+  longlong lVar7;
+  longlong lVar8;
+  DG_Tweening_Tween_o *pDVar9;
+  undefined8 uVar10;
+  float fVar11;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pDVar9 = (__this->fields).ctrlTween;
+  if ((pDVar9 != (DG_Tweening_Tween_o *)0x0) && ((pDVar9->fields)._active_k__BackingField != false))
+  {
+    DG_Tweening_TweenExtensions__Kill(pDVar9,0,0);
+  }
+  pUVar1 = (__this->fields).source;
+  if (pUVar1 == (UnityEngine_AudioSource_o *)0x0) {
+LAB_180a4dea5:
+  }
+  cVar5 = (*DAT_1826cde70)(pUVar1);
+  if (cVar5 != '\0') {
+    pUVar1 = (__this->fields).source;
+    if (pUVar1 == (UnityEngine_AudioSource_o *)0x0) goto LAB_180a4dea5;
+    fVar11 = (float)(*DAT_1826d4328)(pUVar1);
+    if (fVar11 != DAT_182365f50) {
+      pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if ((__this->fields).type == 0) {
+        if ((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+           (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0))
+        goto LAB_180a4dea5;
+        fVar11 = (pFVar3->fields).m_musicVolum;
+      }
+      else {
+        if ((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+           (pFVar3 = (pFVar2->fields).m_AudioManager, pFVar3 == (FrameWork_AudioManager_o *)0x0))
+        goto LAB_180a4dea5;
+        fVar11 = (pFVar3->fields).m_soundVolum;
+      }
+      lVar7 = FUN_18011e230(DG_Tweening_Core_DOGetter<float>_TypeInfo);
+      puVar4 = Method_AudioSourceCtrl_<ToHighVolum>b__10_0__;
+      *(undefined8 *)(lVar7 + 0x10) = *Method_AudioSourceCtrl_<ToHighVolum>b__10_0__;
+      *(undefined8 **)(lVar7 + 0x28) = puVar4;
+      *(AudioSourceCtrl_o **)(lVar7 + 0x20) = __this;
+      lVar8 = FUN_18011e230(DG_Tweening_Core_DOSetter<float>_TypeInfo);
+      puVar4 = Method_AudioSourceCtrl_<ToHighVolum>b__10_1__;
+      *(undefined8 *)(lVar8 + 0x10) = *Method_AudioSourceCtrl_<ToHighVolum>b__10_1__;
+      *(undefined8 **)(lVar8 + 0x28) = puVar4;
+      *(AudioSourceCtrl_o **)(lVar8 + 0x20) = __this;
+      if ((((DG_Tweening_DOTween_TypeInfo->_2).bitflags2 & 2) != 0) &&
+         ((DG_Tweening_DOTween_TypeInfo->_2).cctor_finished == 0)) {
+        FUN_180125050();
+      }
+      pDVar9 = (DG_Tweening_Tween_o *)DG_Tweening_DOTween__To(lVar7,lVar8,fVar11,DAT_18236609c,0);
+      if (((pDVar9 != (DG_Tweening_Tween_o *)0x0) &&
+          ((pDVar9->fields)._active_k__BackingField != false)) &&
+         ((pDVar9->fields).creationLocked == false)) {
+        (pDVar9->fields).autoKill = true;
+      }
+      (__this->fields).ctrlTween = pDVar9;
+    }
+  }
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$CloseOrOpenAudio @ 180a4ded0   [residue 1]
+void AudioSourceCtrl__CloseOrOpenAudio(AudioSourceCtrl_o *__this,bool isopen,MethodInfo *method)
+
+{
+  DG_Tweening_Tween_o *pDVar1;
+  UnityEngine_AudioSource_o *pUVar2;
+  code *pcVar3;
+  undefined8 uVar4;
+
+  pDVar1 = (__this->fields).ctrlTween;
+  if ((pDVar1 != (DG_Tweening_Tween_o *)0x0) && ((pDVar1->fields)._active_k__BackingField != false))
+  {
+    DG_Tweening_TweenExtensions__Kill(pDVar1,0,0);
+  }
+  pUVar2 = (__this->fields).source;
+  (*DAT_1826cdea0)(pUVar2,isopen);
+  return;
+}
+
+
+// ==== AudioSourceCtrl$$SetVolume @ 180a4df60   [residue 1]
+void AudioSourceCtrl__SetVolume(AudioSourceCtrl_o *__this,float _volume,MethodInfo *method)
+
+{
+  DG_Tweening_Tween_o *pDVar1;
+  UnityEngine_AudioSource_o *pUVar2;
+  FrameWork_GameManager_o *pFVar3;
+  FrameWork_AudioManager_o *pFVar4;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  pDVar1 = (__this->fields).ctrlTween;
+  if ((pDVar1 != (DG_Tweening_Tween_o *)0x0) && ((pDVar1->fields)._active_k__BackingField != false))
+  {
+    DG_Tweening_TweenExtensions__Kill(pDVar1,0,0);
+  }
+  if (_volume == DAT_182365f50) {
+    pUVar2 = (__this->fields).source;
+    if ((__this->fields).type == 0) {
+      pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar3 != (FrameWork_GameManager_o *)0x0) &&
+          (pFVar4 = (pFVar3->fields).m_AudioManager, pFVar4 != (FrameWork_AudioManager_o *)0x0)) &&
+         (pUVar2 != (UnityEngine_AudioSource_o *)0x0)) {
+        UnityEngine_AudioSource__set_volume(pUVar2,(pFVar4->fields).m_musicVolum,0);
+        return;
+      }
+    }
+    else {
+      pFVar3 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+      if (((pFVar3 != (FrameWork_GameManager_o *)0x0) &&
+          (pFVar4 = (pFVar3->fields).m_AudioManager, pFVar4 != (FrameWork_AudioManager_o *)0x0)) &&
+         (pUVar2 != (UnityEngine_AudioSource_o *)0x0)) {
+        UnityEngine_AudioSource__set_volume(pUVar2,(pFVar4->fields).m_soundVolum,0);
+        return;
+      }
+    }
+  }
+  else {
+    pUVar2 = (__this->fields).source;
+    if (pUVar2 != (UnityEngine_AudioSource_o *)0x0) {
+      UnityEngine_AudioSource__set_volume(pUVar2,_volume,0);
+      return;
+    }
+  }
+}
+
+
+// ==== AudioSourceCtrl$$<ToHighVolum>b__10_0 @ 180a4e0b0   [residue 1]
+float AudioSourceCtrl__<ToHighVolum>b__10_0(AudioSourceCtrl_o *__this,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  float fVar4;
+
+  pUVar1 = (__this->fields).source;
+  fVar4 = (float)(*DAT_1826d4328)(pUVar1);
+  return fVar4;
+}
+
+
+// ==== AudioSourceCtrl$$<ToHighVolum>b__10_1 @ 180a4e110   [residue 1]
+void AudioSourceCtrl__<ToHighVolum>b__10_1(AudioSourceCtrl_o *__this,float x,MethodInfo *method)
+
+{
+  UnityEngine_AudioSource_o *pUVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+
+  pUVar1 = (__this->fields).source;
+  (*DAT_1826d4050)(pUVar1,x);
+  return;
+}
+
+
+// ICALLS {"1826cdea0": "UnityEngine.Behaviour::set_enabled(System.Boolean)", "1826d42f8": "UnityEngine.AudioSource::Pause()", "1826d3ff0": "UnityEngine.AudioSource::UnPause()", "1826cde70": "UnityEngine.Behaviour::get_enabled()", "1826d4328": "UnityEngine.AudioSource::get_volume()", "1826d4050": "UnityEngine.AudioSource::set_volume(System.Single)"}

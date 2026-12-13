@@ -1,0 +1,43 @@
+// ==== CookBook$$Init @ 1806c7230   [residue 6]
+void CookBook__Init(CookBook_o *__this,MethodInfo *method)
+
+{
+  System_String_o *pSVar1;
+  int32_t iVar2;
+  longlong lVar3;
+  System_Int32_array *pSVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  uint uVar7;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+
+  uVar7 = 0;
+  pSVar1 = (__this->fields).recipe;
+  lVar3 = FUN_18010dcc0(char___TypeInfo,1);
+  if (lVar3 != 0) {
+    *(undefined2 *)(lVar3 + 0x20) = 0x23;
+    if (pSVar1 != (System_String_o *)0x0) {
+      lVar3 = System_String__SplitInternal(pSVar1,lVar3,0x7fffffff,0,0);
+      if (lVar3 != 0) {
+        pSVar4 = (System_Int32_array *)FUN_18010dcc0(int___TypeInfo,*(undefined4 *)(lVar3 + 0x18));
+        (__this->fields).recipeList = pSVar4;
+        while( true ) {
+          if ((int)*(uint *)(lVar3 + 0x18) <= (int)uVar7) {
+            return;
+          }
+          pSVar4 = (__this->fields).recipeList;
+          uVar6 = *(undefined8 *)(lVar3 + 0x20 + (longlong)(int)uVar7 * 8);
+          uVar5 = System_Globalization_NumberFormatInfo__get_CurrentInfo(0);
+          iVar2 = System_Number__ParseInt32(uVar6,7,uVar5);
+          pSVar4->m_Items[(int)uVar7] = iVar2;
+          uVar7 = uVar7 + 1;
+        }
+      }
+    }
+  }
+}
+
+
+// ICALLS {}

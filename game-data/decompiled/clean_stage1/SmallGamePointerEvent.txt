@@ -1,0 +1,164 @@
+// ==== SmallGamePointerEvent$$OnBeginDrag @ 18048f390   [residue 0]
+void SmallGamePointerEvent__OnBeginDrag
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).BeginDrag
+  ;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnDrag @ 18048f420   [residue 0]
+void SmallGamePointerEvent__OnDrag
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).Drag;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnEndDrag @ 18048f4b0   [residue 0]
+void SmallGamePointerEvent__OnEndDrag
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).EndDrag;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnPointerClick @ 18048f540   [residue 0]
+void SmallGamePointerEvent__OnPointerClick
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).OnClick;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnPointerDown @ 18048f5d0   [residue 0]
+void SmallGamePointerEvent__OnPointerDown
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)
+              (__this->fields).PointerDown;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnPointerUp @ 18048f660   [residue 0]
+void SmallGamePointerEvent__OnPointerUp
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).PointerUp
+  ;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnPointerEnter @ 18048f6f0   [residue 0]
+void SmallGamePointerEvent__OnPointerEnter
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).OnEnter;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ==== SmallGamePointerEvent$$OnPointerExit @ 18048f780   [residue 0]
+void SmallGamePointerEvent__OnPointerExit
+               (SmallGamePointerEvent_o *__this,
+               UnityEngine_EventSystems_PointerEventData_o *eventData,MethodInfo *method)
+
+{
+  System_Xml_Serialization_XmlSerializationWriteCallback_o *__this_00;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  __this_00 = (System_Xml_Serialization_XmlSerializationWriteCallback_o *)(__this->fields).OnExit;
+  if (__this_00 != (System_Xml_Serialization_XmlSerializationWriteCallback_o *)0x0) {
+    System_Xml_Serialization_XmlSerializationWriteCallback__Invoke
+              (__this_00,(Il2CppObject *)eventData,Method_System_Action<PointerEventData>_Invoke__);
+  }
+  return;
+}
+
+
+// ICALLS {}

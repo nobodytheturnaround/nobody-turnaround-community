@@ -1,0 +1,100 @@
+// ==== BlankPanel$$HidePanel @ 1806ebac0   [residue 2]
+void BlankPanel__HidePanel(BlankPanel_o *__this,MethodInfo *method)
+
+{
+  FrameWork_GameManager_o *pFVar1;
+  FrameWork_CameraManager_o *pFVar2;
+  UnityEngine_Transform_o *pUVar3;
+  longlong lVar4;
+  code *pcVar5;
+  undefined8 uVar6;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  FrameWork_BasePanel__HidePanel((FrameWork_BasePanel_o *)__this,(MethodInfo *)0x0);
+  if ((__this->fields).isclosetop == false) {
+    return;
+  }
+  pFVar1 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar1 != (FrameWork_GameManager_o *)0x0) &&
+      (pFVar2 = (pFVar1->fields).m_CameraManager, pFVar2 != (FrameWork_CameraManager_o *)0x0)) &&
+     (pUVar3 = (pFVar2->fields).Canvas, pUVar3 != (UnityEngine_Transform_o *)0x0)) {
+    lVar4 = UnityEngine_Transform__Find(pUVar3,STR_TopUI_26db798,0);
+    if (lVar4 != 0) {
+      lVar4 = (*DAT_1826cda70)(lVar4);
+      if (lVar4 != 0) {
+        (*DAT_1826ccce0)(lVar4,1);
+        return;
+      }
+    }
+  }
+}
+
+
+// ==== BlankPanel$$ShowPanel @ 1806ebc20   [residue 8]
+void BlankPanel__ShowPanel(BlankPanel_o *__this,System_Object_array *objs,MethodInfo *method)
+
+{
+  Il2CppObject *pIVar1;
+  FrameWork_GameManager_o *pFVar2;
+  FrameWork_CameraManager_o *pFVar3;
+  UnityEngine_Transform_o *pUVar4;
+  FrameWork_TaskManager_o *pFVar5;
+  System_Collections_Generic_List_string__o *pSVar6;
+  char cVar7;
+  longlong lVar8;
+  code *pcVar9;
+  undefined8 uVar10;
+
+  FrameWork_BasePanel__ShowPanel((FrameWork_BasePanel_o *)__this,objs,(MethodInfo *)0x0);
+  if (objs == (System_Object_array *)0x0) goto LAB_1806ebe30;
+  if (objs->max_length != 0) {
+    pIVar1 = objs->m_Items[0];
+    (__this->fields).isclosetop = *(bool *)&pIVar1[1].klass;
+  }
+  if ((__this->fields).isclosetop != false) {
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+        (pFVar3 = (pFVar2->fields).m_CameraManager, pFVar3 == (FrameWork_CameraManager_o *)0x0)) ||
+       (pUVar4 = (pFVar3->fields).Canvas, pUVar4 == (UnityEngine_Transform_o *)0x0))
+    goto LAB_1806ebe30;
+    lVar8 = UnityEngine_Transform__Find(pUVar4,STR_TopUI_26db798,0);
+    if (lVar8 == 0) goto LAB_1806ebe30;
+    lVar8 = (*DAT_1826cda70)(lVar8);
+    if (lVar8 == 0) goto LAB_1806ebe30;
+    (*DAT_1826ccce0)(lVar8,0);
+  }
+  pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+  if (((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+      (pFVar5 = (pFVar2->fields).m_TaskManager, pFVar5 == (FrameWork_TaskManager_o *)0x0)) ||
+     (pSVar6 = (pFVar5->fields).holdtasklist,
+     pSVar6 == (System_Collections_Generic_List_string__o *)0x0)) {
+LAB_1806ebe30:
+  }
+  cVar7 = System_Collections_Generic_List<Node>__Contains
+                    (pSVar6,STR_________2710de8,
+                     Method_System_Collections_Generic_List<string>_Contains__);
+  if (cVar7 != '\0') {
+    pFVar2 = FrameWork_GameManager_TypeInfo->static_fields->Instance;
+    if ((pFVar2 == (FrameWork_GameManager_o *)0x0) ||
+       (pFVar3 = (pFVar2->fields).m_CameraManager, pFVar3 == (FrameWork_CameraManager_o *)0x0))
+    goto LAB_1806ebe30;
+    FrameWork_CameraManager__GuideToBoard(pFVar3,(MethodInfo *)0x0);
+  }
+  return;
+}
+
+
+// ==== BlankPanel$$.ctor @ 1806ebe70   [residue 0]
+void BlankPanel___ctor(BlankPanel_o *__this,MethodInfo *method)
+
+{
+  (__this->fields).isclosetop = true;
+  (__this->fields).super.panelType = 1;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cda70": "UnityEngine.Component::get_gameObject()", "1826ccce0": "UnityEngine.GameObject::SetActive(System.Boolean)"}

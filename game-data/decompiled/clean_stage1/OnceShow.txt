@@ -1,0 +1,38 @@
+// ==== OnceShow$$OnEnable @ 180923a40   [residue 3]
+void OnceShow__OnEnable(OnceShow_o *__this,MethodInfo *method)
+
+{
+  System_String_o *pSVar1;
+  int iVar2;
+  code *pcVar3;
+  UnityEngine_GameObject_o *obj;
+  undefined8 uVar4;
+
+  pSVar1 = (__this->fields).Flag;
+  iVar2 = (*DAT_1826cf108)(pSVar1);
+  if (iVar2 == 1) {
+    obj = (UnityEngine_GameObject_o *)(*DAT_1826cda70)(__this);
+    Extension__SetVisable(obj,false,(MethodInfo *)0x0);
+    return;
+  }
+  UnityEngine_PlayerPrefs__SetInt((__this->fields).Flag,1);
+  (*DAT_1826cefc8)();
+  return;
+}
+
+
+// ==== OnceShow$$.ctor @ 180923b50   [residue 0]
+void OnceShow___ctor(OnceShow_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  (__this->fields).Flag = STR_None_26de288;
+  UnityEngine_Component___ctor(__this,0);
+  return;
+}
+
+
+// ICALLS {"1826cf108": "UnityEngine.PlayerPrefs::GetInt(System.String,System.Int32)", "1826cda70": "UnityEngine.Component::get_gameObject()", "1826cefc8": "UnityEngine.PlayerPrefs::Save()"}

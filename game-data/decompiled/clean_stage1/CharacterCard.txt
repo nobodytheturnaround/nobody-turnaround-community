@@ -1,0 +1,36 @@
+// ==== Mahjong.CharacterCard$$.ctor @ 180703540   [residue 0]
+void Mahjong_CharacterCard___ctor
+               (Mahjong_CharacterCard_o *__this,Mahjong_Character_o *character,Mahjong_Card_o card,
+               Mahjong_CharacterCard_o *gang,MethodInfo *method)
+
+{
+  (__this->fields).character = character;
+  (__this->fields).card.fields._value = (uint8_t)card.fields._value;
+  (__this->fields).gang = gang;
+  return;
+}
+
+
+// ==== Mahjong.CharacterCard$$ToString @ 180703550   [residue 1]
+System_String_o *
+Mahjong_CharacterCard__ToString(Mahjong_CharacterCard_o *__this,MethodInfo *method)
+
+{
+  Mahjong_Character_o *pMVar1;
+  undefined8 uVar2;
+  System_String_o *pSVar3;
+  Mahjong_Card_Fields local_res8 [8];
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  pMVar1 = (__this->fields).character;
+  pSVar3 = (pMVar1->fields)._name;
+  local_res8[0]._value = (__this->fields).card.fields._value;
+  uVar2 = FUN_18011de60(Mahjong_Card_TypeInfo,local_res8);
+  pSVar3 = (System_String_o *)System_String__Concat(pSVar3,STR___26dba48,uVar2,0);
+  return pSVar3;
+}
+
+
+// ICALLS {}

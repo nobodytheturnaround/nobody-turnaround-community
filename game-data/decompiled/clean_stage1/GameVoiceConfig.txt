@@ -1,0 +1,30 @@
+// ==== GameVoiceConfig$$onSpeaker @ 1808c2f20   [residue 1]
+bool GameVoiceConfig__onSpeaker(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if ((((GameVoiceConfig_TypeInfo->_2).bitflags2 & 2) != 0) &&
+     ((GameVoiceConfig_TypeInfo->_2).cctor_finished == 0)) {
+    FUN_180125050(GameVoiceConfig_TypeInfo);
+  }
+  return GameVoiceConfig_TypeInfo->static_fields->m_OnSpeaker;
+}
+
+
+// ==== GameVoiceConfig$$.cctor @ 1808c2fc0   [residue 0]
+void GameVoiceConfig___cctor(MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  GameVoiceConfig_TypeInfo->static_fields->m_OnSpeaker = true;
+  return;
+}
+
+
+// ICALLS {}

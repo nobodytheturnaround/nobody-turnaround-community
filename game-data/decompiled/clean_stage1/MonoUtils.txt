@@ -1,0 +1,14 @@
+// ==== MonoUtils$$Awake @ 180759bb0   [residue 0]
+void MonoUtils__Awake(MonoUtils_o *__this,MethodInfo *method)
+
+{
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  MonoUtils_TypeInfo->static_fields->instance = __this;
+  return;
+}
+
+
+// ICALLS {}

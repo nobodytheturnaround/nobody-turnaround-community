@@ -1,0 +1,33 @@
+// ==== GameStartupScript$$Awake @ 1808c2c70   [residue 7]
+void GameStartupScript__Awake(GameStartupScript_o *__this,MethodInfo *method)
+
+{
+  bool bVar1;
+  code *pcVar2;
+  undefined8 uVar3;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+
+  if (GameStartupScript_TypeInfo->static_fields->setupRan == false) {
+    GameStartupScript_TypeInfo->static_fields->setupRan = true;
+    if ((((HelperFunctions_TypeInfo->_2).bitflags2 & 2) != 0) &&
+       ((HelperFunctions_TypeInfo->_2).cctor_finished == 0)) {
+      FUN_180125050();
+    }
+    bVar1 = HelperFunctions__IsTouchPlatform((MethodInfo *)0x0);
+    if (bVar1) {
+      (*DAT_1826cac50)(0xffffffff);
+      (*DAT_1826caa38)(4,1);
+      (*DAT_1826caa38)(8,1);
+      (*DAT_1826caa38)(1);
+      (*DAT_1826caa38)(2);
+      (*DAT_1826cb168)(5);
+      return;
+    }
+  }
+  return;
+}
+
+
+// ICALLS {"1826cac50": "UnityEngine.Screen::set_sleepTimeout(System.Int32)"}
