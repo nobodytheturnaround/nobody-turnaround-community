@@ -39,12 +39,6 @@ public class PauseDialog : YesNoDialog
 
 	public void OnToggleChanged()
 	{
-		// AUTOGEN PauseDialog.OnToggleChanged
-		Sound __this_00 = default;
-		__this_00 = Sound.instance;
-		__this_00.PlayButton(0);
-		return;
-		// END-AUTOGEN
 	}
 
 	public PauseDialog()

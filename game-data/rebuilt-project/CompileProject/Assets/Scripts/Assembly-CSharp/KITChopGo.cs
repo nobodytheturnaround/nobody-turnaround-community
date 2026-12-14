@@ -150,6 +150,37 @@ public class KITChopGo : MonoBehaviour
 
 	internal void Loading()
 	{
+		// AUTOGEN KITChopGo.Loading
+		RZKITChopUIPanel __this_00 = default;
+		KITKnifeCtrl __this_01 = default;
+		bool cVar4 = default;
+		KITChopGameManager pKVar1 = default;
+		KITChopPlayer pKVar2 = default;
+		KITChopWork pKVar3 = default;
+		cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x20));
+		if (!cVar4) {
+			return;
+		}
+		this.isCtrl = false;
+		pKVar1 = KITChopGameManager.SP;
+		if ((pKVar1 != null) && (Comma.Seq(__this_00 = pKVar1.UIPanel, __this_00 != null))) {
+			__this_00.HideDelTipUI();
+			this.DisplayDustbin();
+			__this_01 = this.knife;
+			if (__this_01 != null) {
+				__this_01.Interrupt();
+				pKVar1 = KITChopGameManager.SP;
+				if (((pKVar1 != null) && (Comma.Seq(pKVar2 = pKVar1.player, pKVar2 != null))) && (Comma.Seq(pKVar3 = pKVar2.tarWorkCom, pKVar3 != null))) {
+					pKVar3.isOccupied = false;
+					pKVar1 = KITChopGameManager.SP;
+					if (pKVar1 != null) {
+						pKVar1.GameVin();
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void SetKnifeCount()

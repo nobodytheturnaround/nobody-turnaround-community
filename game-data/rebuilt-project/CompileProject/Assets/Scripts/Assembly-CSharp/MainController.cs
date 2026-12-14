@@ -291,21 +291,6 @@ public class MainController : BaseController
 
 	public void OnResumeClick()
 	{
-		// AUTOGEN MainController.OnResumeClick
-		Sound __this_00 = default;
-		UnityEngine.GameObject pUVar1 = default;
-		this.gameState = 0;
-		__this_00 = Sound.instance;
-		if (__this_00 != null) {
-			__this_00.PlayButton(0);
-			this.UpdatePanels();
-			pUVar1 = this.rulePanel;
-			if (pUVar1 != null) {
-				pUVar1.SetActive(false);
-				return;
-			}
-		}
-		// END-AUTOGEN
 	}
 
 	public void OnEscClick()

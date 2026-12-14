@@ -274,10 +274,45 @@ public class BrickGameManager : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN BrickGameManager.Update
+		bool cVar1 = default;
+		float fVar4 = default;
+		if (this.enable != false) {
+			if (this.isEsc == false) {
+				cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+				if (cVar1) {
+					this.isEsc = true;
+					this.ClickQuitButton();
+				}
+			}
+			fVar4 = (float)(this.NowTime);
+			if (fVar4 <= 0.0f) {
+				this.SceneStop();
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()
 	{
+		// AUTOGEN BrickGameManager.Loading
+		bool cVar1 = default;
+		float fVar4 = default;
+		if (this.isEsc == false) {
+			cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+			if (cVar1) {
+				this.isEsc = true;
+				this.ClickQuitButton();
+			}
+		}
+		fVar4 = (float)(this.NowTime);
+		if (fVar4 <= 0.0f) {
+			this.SceneStop();
+			return;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void SceneStop()

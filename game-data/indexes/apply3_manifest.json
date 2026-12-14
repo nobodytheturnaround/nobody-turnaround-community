@@ -3,6 +3,9 @@
 "FrameWork.ABInfo.Dispose",
 "FrameWork.ABInfo.RefCount"
 ],
+"AIOpponent.cs": [
+"AIOpponent.SetShotPower"
+],
 "AbilityImprovePanel.cs": [
 "AbilityImprovePanel.TriggerExit",
 "AbilityImprovePanel.HidePanel",
@@ -30,7 +33,9 @@
 "LOLMini.Actor.Reborn",
 "LOLMini.Actor.Dispose",
 "LOLMini.Actor.hpPercent",
-"LOLMini.Actor.Transform"
+"LOLMini.Actor.Transform",
+"LOLMini.Actor.Atk",
+"LOLMini.Actor.Def"
 ],
 "AfterSaleItemInfo.cs": [
 "AfterSaleItemInfo.DeleteItem"
@@ -137,7 +142,8 @@
 "BallGoalsCtrl.Init"
 ],
 "BaseController.cs": [
-"BaseController.Awake"
+"BaseController.Awake",
+"BaseController.OnApplicationPause"
 ],
 "BasketballAnimator.cs": [
 "BasketballAnimator.OnTipEnd",
@@ -197,6 +203,7 @@
 "BingXiangItem.Food"
 ],
 "BingXiangPanel.cs": [
+"BingXiangPanel.HidePanel",
 "BingXiangPanel.unitMoney"
 ],
 "BingXiangPanelNew.cs": [
@@ -226,6 +233,8 @@
 "BrickGameManager.AudioContinue",
 "BrickGameManager.ClickQuitBtn",
 "BrickGameManager.OnContinue",
+"BrickGameManager.Update",
+"BrickGameManager.Loading",
 "BrickGameManager.End",
 "BrickGameManager.Data",
 "BrickGameManager.NowTime"
@@ -245,15 +254,13 @@
 "ButtonMoreGames.OnButtonClick"
 ],
 "ButtonMusicToggle.cs": [
-"ButtonMusicToggle.Start",
-"ButtonMusicToggle.OnButtonClick"
+"ButtonMusicToggle.Start"
 ],
 "ButtonPlay.cs": [
 "ButtonPlay.OnButtonClick"
 ],
 "ButtonSoundToggle.cs": [
-"ButtonSoundToggle.Start",
-"ButtonSoundToggle.OnButtonClick"
+"ButtonSoundToggle.Start"
 ],
 "ButtonTriggerActiveObj.cs": [
 "ButtonTriggerActiveObj.OnPointerExit",
@@ -376,6 +383,7 @@
 "CalculatorGameManager.GameContinue",
 "CalculatorGameManager.GetBitSound",
 "CalculatorGameManager.OnDot",
+"CalculatorGameManager.IsError",
 "CalculatorGameManager.NowTime"
 ],
 "CalculatorUIPanel.cs": [
@@ -547,9 +555,12 @@
 "ClawCraneGameManager.Awake",
 "ClawCraneGameManager.OnDestroy",
 "ClawCraneGameManager.SetEnable",
+"ClawCraneGameManager.GetClawSetting",
 "ClawCraneGameManager.SaveClawCount",
 "ClawCraneGameManager.GameStart",
+"ClawCraneGameManager.Loading",
 "ClawCraneGameManager.MoveToZero",
+"ClawCraneGameManager.Controller",
 "ClawCraneGameManager.EnableFalse",
 "ClawCraneGameManager.showClawAim",
 "ClawCraneGameManager.IsEnable",
@@ -567,6 +578,9 @@
 "ClawCraneSmallEnter.Over"
 ],
 "ClawTest.cs": [
+"ClawTest.Update",
+"ClawTest.Loading",
+"ClawTest.Controller",
 "ClawTest.ControllerEnd"
 ],
 "SmallGame\\ClawTrans.cs": [
@@ -633,6 +647,7 @@
 "DANCEGameManager.ComboLate",
 "DANCEGameManager.SetEnable",
 "DANCEGameManager.ShowFirstCountdown",
+"DANCEGameManager.Update",
 "DANCEGameManager.ShowKeyLight",
 "DANCEGameManager.HideKeyLight",
 "DANCEGameManager.ShowKeyCodeUIPanel",
@@ -668,6 +683,7 @@
 "DartsGameManager.Update",
 "DartsGameManager.OnCtrl",
 "DartsGameManager.Count",
+"DartsGameManager.delayac",
 "DartsGameManager.IsEnable",
 "DartsGameManager.UICamera",
 "DartsGameManager.isScreen"
@@ -696,6 +712,9 @@
 "DetectorsInst.cs": [
 "DetectorsInst.OnCheatingDetected"
 ],
+"DevicePerformanceUtil.cs": [
+"DevicePerformanceUtil.isMediumDevice"
+],
 "Dialog.cs": [
 "Dialog.Hide",
 "Dialog.IsShowing"
@@ -708,6 +727,9 @@
 ],
 "DialogPanel_B.cs": [
 "DialogPanel_B.HidePanel"
+],
+"DialogPanel_D.cs": [
+"DialogPanel_D.OnInit"
 ],
 "DiceComUI.cs": [
 "DiceComUI.HideTipsPanel",
@@ -762,6 +784,9 @@
 "EmotionSystem.InitEmotionSysstem",
 "EmotionSystem.GetCurEmotion"
 ],
+"EmployeeMgrPanel.cs": [
+"EmployeeMgrPanel.Init"
+],
 "EndGamePanel.cs": [
 "EndGamePanel.SetEnoughTimeState"
 ],
@@ -812,6 +837,7 @@
 ],
 "FMGameManager.cs": [
 "FMGameManager.Awake",
+"FMGameManager.Update",
 "FMGameManager.FixedUpdate"
 ],
 "FMNumberCom.cs": [
@@ -905,7 +931,6 @@
 "GameMaster.Awake"
 ],
 "GameMode.cs": [
-"GameMode.OnSelectMode",
 "GameMode.IsClassicMode"
 ],
 "GameOptionPanel.cs": [
@@ -1008,14 +1033,15 @@
 ],
 "HelperFunctions.cs": [
 "HelperFunctions.EditorLogMessage",
-"HelperFunctions.IsTouchPlatform"
+"HelperFunctions.IsTouchPlatform",
+"HelperFunctions.GetRandomBool"
 ],
 "HomeCamera.cs": [
 "HomeCamera.LateUpdate"
 ],
 "HomeController.cs": [
 "HomeController.Awake",
-"HomeController.OnPlayClick"
+"HomeController.OnRemoveAdsClick"
 ],
 "HomeLockerPanel.cs": [
 "HomeLockerPanel.HidePanel",
@@ -1040,7 +1066,8 @@
 "IOHelper.cs": [
 "IOHelper.IsFileExists",
 "IOHelper.IsDirectoryExists",
-"IOHelper.CreateDirectory"
+"IOHelper.CreateDirectory",
+"IOHelper.DeserializeObject"
 ],
 "InterludePanel.cs": [
 "InterludePanel.OnWillShowPanel",
@@ -1089,7 +1116,8 @@
 "JoystickInput.OnDestroy"
 ],
 "KITAnimator.cs": [
-"KITAnimator.Start"
+"KITAnimator.Start",
+"KITAnimator.KnifeAnimatorEnd"
 ],
 "KITChopGameManager.cs": [
 "KITChopGameManager.Awake",
@@ -1104,7 +1132,8 @@
 "KITChopGo.OnStop",
 "KITChopGo.OnContinue",
 "KITChopGo.Init",
-"KITChopGo.OnKnife"
+"KITChopGo.OnKnife",
+"KITChopGo.Loading"
 ],
 "KITChopPlayer.cs": [
 "KITChopPlayer.Loading",
@@ -1252,9 +1281,6 @@
 "LeaveHomePanel.cs": [
 "LeaveHomePanel.HidePanel"
 ],
-"LevelButton.cs": [
-"LevelButton.OnClick"
-],
 "LevelController.cs": [
 "LevelController.SetCurrentWorld",
 "LevelController.SetUnlockWorld",
@@ -1276,6 +1302,11 @@
 "LoanPanel.cs": [
 "LoanPanel.HidePanel",
 "LoanPanel.hide"
+],
+"Log.cs": [
+"Log.Error",
+"Log.Info",
+"Log.Warning"
 ],
 "LogoPanel.cs": [
 "LogoPanel.OnWillShowPanel",
@@ -1309,12 +1340,18 @@
 "LyricCheck.cs": [
 "LyricCheck.Start"
 ],
+"MTBCollision.cs": [
+"MTBCollision.OnTriggerEnter",
+"MTBCollision.OnTriggerExit"
+],
 "MTBCubeForce.cs": [
 "MTBCubeForce.Update",
-"MTBCubeForce.Loading"
+"MTBCubeForce.Loading",
+"MTBCubeForce.OnTriggerExit"
 ],
 "MTBCubeVo.cs": [
-"MTBCubeVo.SetStop"
+"MTBCubeVo.SetStop",
+"MTBCubeVo.InitToGround"
 ],
 "MTBData.cs": [
 "MTBData.overtime"
@@ -1326,7 +1363,8 @@
 "MahjongHuTip.Show"
 ],
 "MahjongSystem.cs": [
-"MahjongSystem.UpdateDay"
+"MahjongSystem.UpdateDay",
+"MahjongSystem.CheckCatch"
 ],
 "MainBottomDetail.cs": [
 "MainBottomDetail.CheckCondition"
@@ -1342,7 +1380,6 @@
 "MainController.OnDownPressUp",
 "MainController.OnRotatePress",
 "MainController.OnMoveFlashPress",
-"MainController.OnResumeClick",
 "MainController.UpdatePanels",
 "MainController.IsPlaying",
 "MainController.IsPaused",
@@ -1408,9 +1445,6 @@
 "Music.Awake",
 "Music.Stop"
 ],
-"MyButton.cs": [
-"MyButton.OnButtonClick"
-],
 "NBCameraFollow.cs": [
 "NBCameraFollow.LateUpdate"
 ],
@@ -1452,6 +1486,7 @@
 "NetBarGameUIPanel.ShowPanel",
 "NetBarGameUIPanel.SetNeedTextTime",
 "NetBarGameUIPanel.Update",
+"NetBarGameUIPanel.ResetUI",
 "NetBarGameUIPanel.StopCountdownAnimator",
 "NetBarGameUIPanel.SetPlayerWorkTips",
 "NetBarGameUIPanel.Player"
@@ -1547,6 +1582,7 @@
 "OnLineShopSystem.cs": [
 "OnLineShopSystem.InitData",
 "OnLineShopSystem.DeleteWaitPayOrderInfo",
+"OnLineShopSystem.FansEveryOneHourByAd",
 "OnLineShopSystem.CheckShopType",
 "OnLineShopSystem.CloseOnLineShop",
 "OnLineShopSystem.GetOnLineCreditLevel",
@@ -1600,8 +1636,7 @@
 "PauseDialog.cs": [
 "PauseDialog.GotoMenu",
 "PauseDialog.ContinueClick",
-"PauseDialog.SaveSetting",
-"PauseDialog.OnToggleChanged"
+"PauseDialog.SaveSetting"
 ],
 "PhoneChatAnim.cs": [
 "PhoneChatAnim.HidePanel"
@@ -1870,6 +1905,7 @@
 "RZGunGameManager.cs": [
 "RZGunGameManager.Awake",
 "RZGunGameManager.Start",
+"RZGunGameManager.Update",
 "RZGunGameManager.OnContinue",
 "RZGunGameManager.GetCnt",
 "RZGunGameManager.NowTime"
@@ -1993,6 +2029,9 @@
 "RZMTBUIDailyWork.cs": [
 "RZMTBUIDailyWork.ResetGround"
 ],
+"RZMoveTheBoxPanel.cs": [
+"RZMoveTheBoxPanel.GetUIManager"
+],
 "RZNPCConfig.cs": [
 "RZNPCConfig.DestroyThisNPC",
 "RZNPCConfig.ChangeSpeed"
@@ -2051,7 +2090,9 @@
 "RZUIManager.cs": [
 "RZUIManager.ShowZD",
 "RZUIManager.HideZD",
-"RZUIManager.ShowImgToStart"
+"RZUIManager.ShowImgToNull",
+"RZUIManager.ShowImgToStart",
+"RZUIManager.Update"
 ],
 "RZUINPCTips.cs": [
 "RZUINPCTips.Init"
@@ -2130,10 +2171,13 @@
 "RepairGameManager.cs": [
 "RepairGameManager.Awake",
 "RepairGameManager.OnDestroy",
+"RepairGameManager.Start",
 "RepairGameManager.AudioStop",
 "RepairGameManager.AudioContinue",
 "RepairGameManager.SetEnable",
 "RepairGameManager.ContinueTimeUI",
+"RepairGameManager.Update",
+"RepairGameManager.Loading",
 "RepairGameManager.MouseGetProp",
 "RepairGameManager.SetCFButton",
 "RepairGameManager.CreateCatAnimatorEnd",
@@ -2343,6 +2387,7 @@
 "ShakeDiceGameManager.OnDestroy",
 "ShakeDiceGameManager.End",
 "ShakeDiceGameManager.NewRound",
+"ShakeDiceGameManager.Update",
 "ShakeDiceGameManager.PersonSeats.ResetHP",
 "ShakeDiceGameManager.PersonSeats.CameraAim",
 "ShakeDiceGameManager.PersonSeats.ChangeHP",
@@ -2368,6 +2413,9 @@
 "Shooter.cs": [
 "Shooter.Start"
 ],
+"ShopDialog.cs": [
+"ShopDialog.OnBuyProduct"
+],
 "ShoppongPanel.cs": [
 "ShoppongPanel.InitShopList"
 ],
@@ -2392,7 +2440,8 @@
 ],
 "astar\\ShowPath.cs": [
 "astar.ShowPath.StartFind",
-"astar.ShowPath.ResetMap"
+"astar.ShowPath.ResetMap",
+"astar.ShowPath.Update"
 ],
 "SiChuanMahjongCatch.cs": [
 "SiChuanMahjongCatch.HidePanel"
@@ -2432,6 +2481,7 @@
 "SingGameUIPanel.OnPlayAgein",
 "SingGameUIPanel.OnClickOriginal",
 "SingGameUIPanel.ResetClickOriginal",
+"SingGameUIPanel.SerPlayAgeinBtn",
 "SingGameUIPanel.BreakOff",
 "SingGameUIPanel.PlayCountdown",
 "SingGameUIPanel.GetStartCountdownSecond"
@@ -2461,9 +2511,7 @@
 "Small_Splash.Start"
 ],
 "SnapScrollRect.cs": [
-"SnapScrollRect.OnBeginDrag",
-"SnapScrollRect.NextPage",
-"SnapScrollRect.PreviousPage"
+"SnapScrollRect.OnBeginDrag"
 ],
 "SongLrc.cs": [
 "SongLrc.QueueRemove",
@@ -2534,6 +2582,7 @@
 "LOLMini.StateStandBy.DoBeforeEnter"
 ],
 "SteamManager.cs": [
+"SteamManager.SteamAPIDebugTextHook",
 "SteamManager.InitOnPlayMode",
 "SteamManager.OnDestroy"
 ],
@@ -2682,6 +2731,9 @@
 "UICamera.cs": [
 "UICamera.Awake"
 ],
+"UICountdownAudio.cs": [
+"UICountdownAudio.PlayCountdownAudio"
+],
 "UIFindHelper.cs": [
 "UIFindHelper.FindDeepChild"
 ],
@@ -2708,9 +2760,6 @@
 "FrameWork\\UnityWebRequestAsync.cs": [
 "FrameWork.UnityWebRequestAsync.Dispose",
 "FrameWork.UnityWebRequestAsync.ByteDownloaded"
-],
-"UpDownNumber.cs": [
-"UpDownNumber.OnNumberChanged"
 ],
 "UpGradePanel.cs": [
 "UpGradePanel.OnWillShowPanel",

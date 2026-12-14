@@ -394,6 +394,15 @@ public class SingGameUIPanel : BasePanel
 
 	internal void SerPlayAgeinBtn(bool isRe)
 	{
+		// AUTOGEN SingGameUIPanel.SerPlayAgeinBtn
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.PlayAgeinBtn;
+		pUVar1.interactable = Cv.B(isRe);
+		if (isRe) {
+			UnityEngine.Debug.Log("\u5b58\u5728\u5f55\u97f3\u6587\u4ef6", null);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void SetScore(float number)

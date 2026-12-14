@@ -271,6 +271,17 @@ public class DANCEGameManager : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN DANCEGameManager.Update
+		bool cVar1 = default;
+		if ((this.enable != false) && (this.ESC == false)) {
+			cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+			if (cVar1) {
+				this.ClickQuitButton();
+				return;
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void CallNoticeGameEscape(params object[] pars)

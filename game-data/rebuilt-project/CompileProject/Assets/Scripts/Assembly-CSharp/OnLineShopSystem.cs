@@ -189,7 +189,36 @@ public class OnLineShopSystem
 
 	public int FansEveryOneHourByAd()
 	{
-		return default;
+		// AUTOGEN OnLineShopSystem.FansEveryOneHourByAd
+		FrameWork.DataManager __this_00 = default;
+		int iVar1 = default;
+		int iVar4 = default;
+		FrameWork.GameManager pFVar3 = default;
+		OnLineShopModel pOVar2 = default;
+		OnlineShopCreditScoreConfig pOVar5 = default;
+		pOVar2 = this._model;
+		if (pOVar2 != null) {
+			iVar4 = (int)(pOVar2.Advisitors);
+			if (iVar4 < 1) {
+				return 0;
+			}
+			pFVar3 = FrameWork.GameManager.Instance;
+			if (pFVar3 != null) {
+				__this_00 = pFVar3.m_DataManager;
+				pOVar2 = this._model;
+				if ((pOVar2 != null) && (__this_00 != null)) {
+					pOVar5 = __this_00.GetOnLineCreditLevelByScore(pOVar2._creditscore);
+					if (pOVar5 != null) {
+						iVar4 = (int)(pOVar5.minFansNum);
+						iVar1 = (int)(pOVar5.maxFansNum);
+						iVar4 = (int)(UnityEngine.Random.Range(iVar4, iVar1));
+						return iVar4;
+					}
+				}
+			}
+		}
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public void AddShopType(OnLineShopType _type)

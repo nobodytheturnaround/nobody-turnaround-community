@@ -31,6 +31,10 @@ public class SteamManager : MonoBehaviour
 
 	protected static void SteamAPIDebugTextHook(int nSeverity, StringBuilder pchDebugText)
 	{
+		// AUTOGEN SteamManager.SteamAPIDebugTextHook
+		UnityEngine.Debug.LogWarning(pchDebugText, null);
+		return;
+		// END-AUTOGEN
 	}
 
 	internal static void InitOnPlayMode()

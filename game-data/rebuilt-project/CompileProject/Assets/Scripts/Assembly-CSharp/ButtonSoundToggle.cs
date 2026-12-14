@@ -12,14 +12,6 @@ public class ButtonSoundToggle : TButton
 
 	public override void OnButtonClick()
 	{
-		// AUTOGEN ButtonSoundToggle.OnButtonClick
-		Sound __this_00 = default;
-		this.OnButtonClick();
-		this.IsOn = Cv.B(this.isOn == false);
-		__this_00 = Sound.instance;
-		__this_00.PlayButton(0);
-		return;
-		// END-AUTOGEN
 	}
 
 	public ButtonSoundToggle()

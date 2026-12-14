@@ -119,7 +119,12 @@ public class DartsGameManager : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN DartsGameManager.get_delayac
+			DelayAciton pDVar1 = default;
+			pDVar1 = this.GetComponent<DelayAciton>();
+			return pDVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

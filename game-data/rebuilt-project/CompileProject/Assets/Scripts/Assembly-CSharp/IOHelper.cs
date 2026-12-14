@@ -71,7 +71,12 @@ public static class IOHelper
 
 	internal static object DeserializeObject(string pString, Type pType)
 	{
-		return null;
+		// AUTOGEN IOHelper.DeserializeObject
+		object pIVar1 = default;
+		pIVar1 = Newtonsoft.Json.JsonConvert.DeserializeObject(pString, pType, null);
+		return pIVar1;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public static List<T> DeserializeJsonToList<T>(string json) where T : class

@@ -147,6 +147,36 @@ public class RZGunGameManager : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN RZGunGameManager.Update
+		bool _balloonIsNumber = default;
+		bool cVar1 = default;
+		float fVar4 = default;
+		if (this.IsEnable == false) {
+			UnityEngine.Cursor.visible = true;
+			return;
+		}
+		if (this.ESC == false) {
+			cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+			if (cVar1) {
+				this.GameStop();
+				return;
+			}
+		}
+		fVar4 = (float)(this.NowTime);
+		if (fVar4 <= 0.0f) {
+			this.IsEnable = false;
+			this.ShowSettlementPanel();
+			return;
+		}
+		cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)9));
+		if (cVar1) {
+			_balloonIsNumber = Cv.B(this.balloonIsNumber == false);
+			this.balloonIsNumber = _balloonIsNumber;
+			this.ShowMat(Cv.B(_balloonIsNumber));
+		}
+		UnityEngine.Cursor.visible = false;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void DelayStart()

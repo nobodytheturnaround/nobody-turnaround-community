@@ -64,24 +64,10 @@ public class SnapScrollRect : MonoBehaviour, IDragHandler, IEventSystemHandler, 
 
 	public void NextPage()
 	{
-		// AUTOGEN SnapScrollRect.NextPage
-		Sound __this_00 = default;
-		this.MoveToPage(this.index + 1);
-		__this_00 = Sound.instance;
-		__this_00.PlayButton(0);
-		return;
-		// END-AUTOGEN
 	}
 
 	public void PreviousPage()
 	{
-		// AUTOGEN SnapScrollRect.PreviousPage
-		Sound __this_00 = default;
-		this.MoveToPage(this.index + -1);
-		__this_00 = Sound.instance;
-		__this_00.PlayButton(0);
-		return;
-		// END-AUTOGEN
 	}
 
 	public void MoveToPage(int pageIndex)

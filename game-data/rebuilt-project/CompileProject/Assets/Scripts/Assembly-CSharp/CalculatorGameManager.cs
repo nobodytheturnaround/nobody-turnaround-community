@@ -331,7 +331,18 @@ public class CalculatorGameManager : SmallBaseManager
 
 	internal bool IsError()
 	{
-		return default;
+		// AUTOGEN CalculatorGameManager.IsError
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		if ((long)this.BufferZoneState != 999) {
+			return false;
+		}
+		UnityEngine.Debug.Log("\u6309\u952e\u9519\u8bef", null);
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("CalculatorCuoWu");
+		return true;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	internal void ShowTopUISmallGameSettlementTip()

@@ -73,6 +73,24 @@ namespace astar
 
 		internal void Update()
 		{
+			// AUTOGEN astar.ShowPath.Update
+		astar.Map __this_00 = default;
+		bool cVar2 = default;
+		int iVar1 = default;
+		iVar1 = (int)(this.resetMapKey);
+		cVar2 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)iVar1));
+		if (cVar2) {
+			if (this.onFind == false) {
+				__this_00 = this.map;
+				__this_00.CreateMap();
+				this.InitFind();
+				this.FindPath();
+				return;
+			}
+			UnityEngine.Debug.Log("ShowPath - onFind - cannot ResetMap", null);
+		}
+		return;
+			// END-AUTOGEN
 		}
 
 		public ShowPath()

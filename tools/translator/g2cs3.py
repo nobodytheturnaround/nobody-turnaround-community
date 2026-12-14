@@ -111,6 +111,8 @@ def E(n, cx):
             return f'!Cv.B({E(arg, cx)})'
         return f'{op}{E(arg, cx)}'
     if ty == 'pointer_expression':
+        if os.environ.get('PTRLOG'):
+            open(os.environ['PTRLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n.parent)) [:160] + '\n')
         raise Reject('ptr')
     if ty == 'binary_expression':
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
@@ -257,6 +259,22 @@ def call(n, cx):
             if len(argn) < 2: raise Reject('genstatic')
             vals = [E(a, cx) for a in argn[:-1]]
             return emit_instance_call(gm, vals[0], vals[1:])
+        _mm = re.match(r'^(\w+?)__(\w+)<[\w,]+>$', name)
+        _la = strip_parens(argn[-1]) if argn else None
+        if _mm and _la is not None and _la.type == 'identifier':
+            _g = re.match(r'^Method_(\w+)<([\w]+)>__$', T(_la))
+            if _g and _g.group(1) == _mm.group(1) + '_' + _mm.group(2) and len(argn) == 2:
+                _g = type('G', (), {'group': lambda self, i, _g=_g, _mm=_mm: _mm.group(2) if i == 1 else _g.group(2)})()
+                _t = CLASSES.get(_g.group(2))
+                if not _t: raise Reject('gent:' + _g.group(2)[:16])
+                _t = _t.replace('/', '.')
+                _r = E(argn[0], cx)
+                if _mm.group(1) == 'UnityEngine_Component' or _mm.group(1) == 'UnityEngine_GameObject':
+                    cx.last_ret = _t
+                    return f'{_r}.{_g.group(1)}<{_t}>()'
+        if '<' in name: raise Reject('gen:' + name[-14:])
+        if name not in FUNCS and re.sub(r'[<>,]', '_', name) in FUNCS:
+            name = re.sub(r'[<>,]', '_', name)
         if name not in FUNCS:
             raise Reject('fn:' + name[:14])
         infos = [FUNCS[name] | {'c': name}]
@@ -277,7 +295,8 @@ def call(n, cx):
     inf = cand
     cls, m = inf['cls'].replace('/', '.'), inf['m']
     if m == '.ctor': raise Reject('ctor')
-    if '<' in m or '`' in cls or '<' in cls: raise Reject('generic')
+    if '`' in cls or '<' in cls: raise Reject('generic')
+    if '<' in m and re.search(r'<(object|T|[A-Z])[,>]', m): raise Reject('genshared')
     vals = [E(a, cx) for a in a2]
     sg = SIGS.get(str(inf.get('addr')))
     if sg and not m.startswith('op_'):
@@ -289,6 +308,8 @@ def call(n, cx):
                     vals[j] = {'0': 'false', '1': 'true'}.get(v) or f'Cv.B({v})'
                 elif t in ENUMS and v not in ('null',):
                     vals[j] = f'({t}){v}'
+                elif v == '0' and t not in PRIMS_CS and t not in ENUMS and not t.endswith('[]') and t[0].isupper() and t not in ('Vector2', 'Vector3', 'Quaternion', 'Color', 'Rect', 'Matrix4x4', 'Vector4', 'Bounds', 'IntPtr', 'Int32', 'Single'):
+                    vals[j] = 'null'
     cx.last_ret = None
     if sg:
         r = sg['r']
@@ -296,6 +317,14 @@ def call(n, cx):
             cx.last_ret = r
     if m.startswith('op_'):
         return optable(m, vals)
+    MAPPED = {('UnityEngine.Input', 'GetKeyDownInt'): 'UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode){0})',
+              ('UnityEngine.Input', 'GetKeyInt'): 'UnityEngine.Input.GetKey((UnityEngine.KeyCode){0})',
+              ('UnityEngine.Input', 'GetKeyUpInt'): 'UnityEngine.Input.GetKeyUp((UnityEngine.KeyCode){0})',
+              ('UnityEngine.Random', 'RandomRangeInt'): 'UnityEngine.Random.Range({0}, {1})',
+              ('UnityEngine.SystemInfo', 'GetPhysicalMemoryMB'): 'UnityEngine.SystemInfo.systemMemorySize',
+              ('UnityEngine.SystemInfo', 'GetGraphicsMemorySize'): 'UnityEngine.SystemInfo.graphicsMemorySize'}
+    mp = MAPPED.get((cls, m))
+    if mp and inf['static']: return mp.format(*vals)
     if inf['static']:
         if m.startswith('get_') and not vals: return f'{cls}.{m[4:]}'
         if m.startswith('set_') and len(vals) == 1: return f'({cls}.{m[4:]} = {vals[0]})'

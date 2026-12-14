@@ -31,6 +31,13 @@ public class EmployeeMgrPanel : MonoBehaviour
 
 	public void Init(OnlineShopPanel _panel)
 	{
+		// AUTOGEN EmployeeMgrPanel.Init
+		EmployeeMgrPanelViewCom pEVar1 = default;
+		pEVar1 = this.GetComponent<EmployeeMgrPanelViewCom>();
+		this.viewCom = pEVar1;
+		this.onlineShopPanel = _panel;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void SetToggleUIState(Transform t, bool b)

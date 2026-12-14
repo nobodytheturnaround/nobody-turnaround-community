@@ -37,6 +37,16 @@ public class MahjongSystem
 
 	internal void CheckCatch()
 	{
+		// AUTOGEN MahjongSystem.CheckCatch
+		int iVar2 = default;
+		MahjongModel pMVar1 = default;
+		iVar2 = (int)(UnityEngine.Random.Range(0, 100));
+		pMVar1 = this.mahjongModel;
+		if (iVar2 < pMVar1.play20Num * 10) {
+			this.isCatchedToday = true;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Catched()

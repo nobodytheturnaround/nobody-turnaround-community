@@ -162,6 +162,42 @@ public class RepairGameManager : SmallBaseManager
 
 	protected override void Start()
 	{
+		// AUTOGEN RepairGameManager.Start
+		RepairCamera pRVar3 = default;
+		UnityEngine.Camera pUVar1 = default;
+		UnityEngine.AudioSource pUVar2 = default;
+		this.Start();
+		pUVar1 = this.m_Camera;
+		if (pUVar1 != null) {
+			pRVar3 = pUVar1.GetComponent<RepairCamera>();
+			this.cameraCtrl = pRVar3;
+			pUVar2 = this.repleceAudio;
+			if (pUVar2 != null) {
+				pUVar2.Pause();
+				pUVar2 = this.bgmAudio;
+				if (pUVar2 != null) {
+					pUVar2.Pause();
+					pUVar2 = this.pourAudio;
+					if (pUVar2 != null) {
+						pUVar2.Pause();
+						pUVar2 = this.repleceAudio;
+						if (pUVar2 != null) {
+							pUVar2.enabled = false;
+							pUVar2 = this.bgmAudio;
+							if (pUVar2 != null) {
+								pUVar2.enabled = false;
+								pUVar2 = this.pourAudio;
+								if (pUVar2 != null) {
+									pUVar2.enabled = false;
+									return;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	protected override void AddGameUI()
@@ -298,10 +334,68 @@ public class RepairGameManager : SmallBaseManager
 
 	internal void Update()
 	{
+		// AUTOGEN RepairGameManager.Update
+		bool bVar1 = default;
+		bool cVar2 = default;
+		float fVar5 = default;
+		if (this._IsEnable != false) {
+			bVar1 = Cv.B(this.showMouse);
+			UnityEngine.Cursor.visible = Cv.B(bVar1);
+			UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x66);
+			if (this.IsJugde != false) {
+				this.Judge();
+			}
+			if (this.IsMouse != false) {
+				this.MouseCheckCtrl();
+			}
+			if (this.IsRepair != false) {
+				if (this.isProp == false) {
+					cVar2 = Cv.B(UnityEngine.Input.GetMouseButtonDown(0));
+					if (cVar2) {
+						this.GetProp();
+						this.isProp = true;
+					}
+				} else {
+					this.MouseRepair();
+				}
+				this.MouseRepairCtrl();
+			}
+			fVar5 = (float)(this.NowTime);
+			if (fVar5 <= 0.0f) {
+				this.ShowTopUISmallGameSettlementTip();
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()
 	{
+		// AUTOGEN RepairGameManager.Loading
+		bool cVar1 = default;
+		UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x66);
+		if (this.IsJugde != false) {
+			this.Judge();
+		}
+		if (this.IsMouse != false) {
+			this.MouseCheckCtrl();
+		}
+		if (this.IsRepair == false) {
+			return;
+		}
+		if (this.isProp != false) {
+			this.MouseRepair();
+			this.MouseRepairCtrl();
+			return;
+		}
+		cVar1 = Cv.B(UnityEngine.Input.GetMouseButtonDown(0));
+		if (cVar1) {
+			this.GetProp();
+			this.isProp = true;
+		}
+		this.MouseRepairCtrl();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void MouseCheckCtrl()

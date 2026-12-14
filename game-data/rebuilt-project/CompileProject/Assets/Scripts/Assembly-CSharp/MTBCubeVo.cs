@@ -28,6 +28,13 @@ public class MTBCubeVo : MonoBehaviour
 
 	public void InitToGround()
 	{
+		// AUTOGEN MTBCubeVo.InitToGround
+		ForwardbodyCom __this_00 = default;
+		this.isMove = false;
+		__this_00 = this.GetComponent<ForwardbodyCom>();
+		__this_00.Init(-1);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void InitToContainer()

@@ -163,6 +163,45 @@ public class NetBarGameUIPanel : BasePanel
 
 	internal void ResetUI()
 	{
+		// AUTOGEN NetBarGameUIPanel.ResetUI
+		GeneralUIFollow pGVar2 = default;
+		System.Collections.Generic.List<NetBarUIGuestNeeds> pSVar3 = default;
+		System.Collections.Generic.List<GeneralUIFillAmount> pSVar4 = default;
+		UnityEngine.RectTransform pUVar1 = default;
+		GeneralUIFillAmount uVar5 = default;
+		pUVar1 = this.smallGameGuideContent;
+		UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(pUVar1);
+		this.isTask = false;
+		this.namecnt = 0;
+		pSVar3 = new System.Collections.Generic.List<NetBarUIGuestNeeds>();
+		this.nowNeeds = pSVar3;
+		pSVar4 = new System.Collections.Generic.List<GeneralUIFillAmount>();
+		this.nowFillAmount = pSVar4;
+		pGVar2 = this.playerXLTip;
+		if (pGVar2 != null) {
+			uVar5 = pGVar2.GetComponent<GeneralUIFillAmount>();
+			if (pSVar4 != null) {
+				pSVar4.Add(uVar5);
+				pSVar4 = this.nowFillAmount;
+				pGVar2 = this.playerPMTip;
+				if (pGVar2 != null) {
+					uVar5 = pGVar2.GetComponent<GeneralUIFillAmount>();
+					if (pSVar4 != null) {
+						pSVar4.Add(uVar5);
+						pSVar4 = this.nowFillAmount;
+						pGVar2 = this.playerXFTip;
+						if (pGVar2 != null) {
+							uVar5 = pGVar2.GetComponent<GeneralUIFillAmount>();
+							if (pSVar4 != null) {
+								pSVar4.Add(uVar5);
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowTime(float time)

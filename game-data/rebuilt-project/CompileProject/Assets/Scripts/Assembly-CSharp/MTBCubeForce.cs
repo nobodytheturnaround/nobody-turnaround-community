@@ -46,6 +46,24 @@ public class MTBCubeForce : MonoBehaviour
 
 	internal void OnTriggerExit(Collider other)
 	{
+		// AUTOGEN MTBCubeForce.OnTriggerExit
+		bool cVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		RZMTBPlayer uVar3 = default;
+		uVar3 = other.GetComponent<RZMTBPlayer>();
+		cVar2 = Cv.B((uVar3 != null));
+		if (cVar2) {
+			this.isTrigger = false;
+			this.player = null;
+			pUVar1 = this.m_test;
+			cVar2 = Cv.B((pUVar1 != null));
+			if (cVar2) {
+				pUVar1 = this.m_test;
+				UnityEngine.Object.Destroy(pUVar1);
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public MTBCubeForce()

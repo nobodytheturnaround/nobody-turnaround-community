@@ -106,6 +106,17 @@ public class FMGameManager : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN FMGameManager.Update
+		bool cVar1 = default;
+		if (this.ESC == false) {
+			cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+			if (cVar1) {
+				this.ClickQuitButton();
+				return;
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void FixedUpdate()

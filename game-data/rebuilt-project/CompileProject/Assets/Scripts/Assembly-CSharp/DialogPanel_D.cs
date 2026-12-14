@@ -18,6 +18,13 @@ public class DialogPanel_D : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN DialogPanel_D.OnInit
+		DialogPanel_DViewCom pDVar1 = default;
+		this.OnInit();
+		pDVar1 = this.GetComponent<DialogPanel_DViewCom>();
+		this.viewCom = pDVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	protected override void OnWillShowPanel()

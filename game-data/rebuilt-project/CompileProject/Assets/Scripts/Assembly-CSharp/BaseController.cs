@@ -29,6 +29,10 @@ public class BaseController : MonoBehaviour
 
 	public virtual void OnApplicationPause(bool pause)
 	{
+		// AUTOGEN BaseController.OnApplicationPause
+		UnityEngine.Debug.Log("On Application Pause", null);
+		return;
+		// END-AUTOGEN
 	}
 
 	internal IEnumerator SavePrefs()

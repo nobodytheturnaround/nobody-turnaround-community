@@ -27,16 +27,6 @@ public class LevelButton : MonoBehaviour
 
 	public void OnClick()
 	{
-		// AUTOGEN LevelButton.OnClick
-		Sound __this_00 = default;
-		if (this.level <= this.unlockLvl) {
-			__this_00 = Sound.instance;
-			__this_00.PlayButton(0);
-			Superpow.Utils.SetGameMode(GameMode.CHALLENGE_MODE);
-			LevelController.SetCurrentLevel(this.currWorld, this.level);
-		}
-		return;
-		// END-AUTOGEN
 	}
 
 	public LevelButton()

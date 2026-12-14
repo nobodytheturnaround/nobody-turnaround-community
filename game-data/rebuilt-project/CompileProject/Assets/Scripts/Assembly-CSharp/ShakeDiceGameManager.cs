@@ -392,6 +392,19 @@ public class ShakeDiceGameManager : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN ShakeDiceGameManager.Update
+		bool cVar1 = default;
+		if ((this.enable == false) || (this.ESC != false)) {
+			return;
+		}
+		cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+		if (!cVar1) {
+			this.Loading();
+			return;
+		}
+		this.ClickQuitButton();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()

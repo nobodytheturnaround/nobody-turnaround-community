@@ -20,6 +20,17 @@ public class KITAnimator : MonoBehaviour
 
 	public void KnifeAnimatorEnd()
 	{
+		// AUTOGEN KITAnimator.KnifeAnimatorEnd
+		Transform lVar2 = default;
+		lVar2 = this.transform;
+		if (lVar2 != null) {
+			lVar2 = lVar2.parent;
+			if (lVar2 != null) {
+				lVar2.GetComponent<KITKnifeCtrl>();
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void KnifeAnimatorMid()

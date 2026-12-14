@@ -111,7 +111,18 @@ namespace LOLMini
 		{
 			get
 			{
-				return default;
+				// AUTOGEN LOLMini.Actor.get_Atk
+			int iVar1 = default;
+			int iVar2 = default;
+			int iVar4 = default;
+			LOLMini.Attr pLVar3 = default;
+			pLVar3 = this.attr;
+			iVar1 = (int)(pLVar3.ATK_2);
+			iVar2 = (int)(pLVar3.ATK_1);
+			iVar4 = (int)(UnityEngine.Random.Range(iVar2, iVar1));
+			return (iVar4 * this.atkAdd) / 100 + iVar4;
+					throw new System.InvalidOperationException();
+				// END-AUTOGEN
 			}
 		}
 
@@ -119,7 +130,17 @@ namespace LOLMini
 		{
 			get
 			{
-				return default;
+				// AUTOGEN LOLMini.Actor.get_Def
+			int iVar1 = default;
+			int iVar3 = default;
+			LOLMini.Attr pLVar2 = default;
+			pLVar2 = this.attr;
+			iVar3 = (int)(pLVar2.DEF_1);
+			iVar1 = (int)(pLVar2.DEF_2);
+			iVar3 = (int)(UnityEngine.Random.Range(iVar3, iVar1));
+			return iVar3;
+					throw new System.InvalidOperationException();
+				// END-AUTOGEN
 			}
 		}
 

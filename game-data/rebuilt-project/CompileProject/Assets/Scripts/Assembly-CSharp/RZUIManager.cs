@@ -93,6 +93,18 @@ public class RZUIManager : MonoBehaviour
 
 	public void ShowImgToNull()
 	{
+		// AUTOGEN RZUIManager.ShowImgToNull
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.tipUIImage;
+		if (pUVar1 != null) {
+			pUVar1.sprite = null;
+			pUVar1 = this.tipUIImage;
+			if (pUVar1 != null) {
+				pUVar1.enabled = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowImgToStart()
@@ -152,6 +164,17 @@ public class RZUIManager : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN RZUIManager.Update
+		bool cVar1 = default;
+		if (this.ESC == false) {
+			cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+			if (cVar1) {
+				this.ReturnThis();
+				return;
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public RZUIManager()

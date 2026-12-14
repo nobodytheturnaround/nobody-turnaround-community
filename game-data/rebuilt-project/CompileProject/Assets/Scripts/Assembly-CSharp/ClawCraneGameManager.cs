@@ -166,7 +166,30 @@ public class ClawCraneGameManager : MonoBehaviour
 
 	public bool GetClawSetting()
 	{
-		return default;
+		// AUTOGEN ClawCraneGameManager.GetClawSetting
+		int iVar1 = default;
+		int iVar11 = default;
+		int iVar2 = default;
+		int iVar3 = default;
+		int iVar8 = default;
+		FrameWork.GameManager pFVar4 = default;
+		PlayerDataModel pPVar7 = default;
+		pFVar4 = FrameWork.GameManager.Instance;
+		this.count = pPVar7.clawCount;
+		iVar1 = (int)(this.probability);
+		iVar8 = (int)(UnityEngine.Random.Range(0, iVar1));
+		iVar11 = (int)(this.defaultPrice);
+		iVar2 = (int)(this.count);
+		iVar3 = (int)(this.degree);
+		if (iVar3 < iVar2) {
+			iVar11 = (int)(iVar11 + ((iVar2 - iVar3) / this.degreeCount) * this.price);
+		}
+		if (iVar8 < 0) {
+			return false;
+		}
+		return iVar8 < iVar11;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	internal void AnObject(Collider other)
@@ -213,6 +236,31 @@ public class ClawCraneGameManager : MonoBehaviour
 
 	internal void Loading()
 	{
+		// AUTOGEN ClawCraneGameManager.Loading
+		ClawCraneCamera __this_00 = default;
+		bool cVar2 = default;
+		float fVar1 = default;
+		float fVar5 = default;
+		fVar1 = (float)(this.startTime);
+		fVar5 = (float)(((float)UnityEngine.Time.deltaTime));
+		fVar5 = (float)(fVar5 + fVar1);
+		this.startTime = fVar5;
+		if (fVar5 < this.gameTime) {
+			cVar2 = Cv.B(UnityEngine.Input.GetMouseButtonDown(1));
+			if (cVar2) {
+				__this_00 = this.cameraCtrl;
+				__this_00.ClickChangeBtn();
+			}
+			cVar2 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x20));
+			if (cVar2) {
+				this.ControllerEnd();
+			}
+			this.OnCtrl();
+			return;
+		}
+		this.ControllerEnd();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void obf11_1()
@@ -237,6 +285,21 @@ public class ClawCraneGameManager : MonoBehaviour
 
 	internal void Controller()
 	{
+		// AUTOGEN ClawCraneGameManager.Controller
+		ClawCraneCamera __this_00 = default;
+		bool cVar1 = default;
+		cVar1 = Cv.B(UnityEngine.Input.GetMouseButtonDown(1));
+		if (cVar1) {
+			__this_00 = this.cameraCtrl;
+			__this_00.ClickChangeBtn();
+		}
+		cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x20));
+		if (!cVar1) {
+			return;
+		}
+		this.ControllerEnd();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void EnableFalse()

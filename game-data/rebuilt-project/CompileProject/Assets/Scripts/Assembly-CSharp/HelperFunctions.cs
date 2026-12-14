@@ -20,7 +20,12 @@ public static class HelperFunctions
 	{
 		get
 		{
-			return default;
+			// AUTOGEN HelperFunctions.get_GetRandomBool
+			int iVar1 = default;
+			iVar1 = (int)(UnityEngine.Random.Range(0, 2));
+			return iVar1 == 0;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

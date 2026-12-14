@@ -14,7 +14,14 @@ public class RZMoveTheBoxPanel : BasePanel
 	{
 		get
 		{
-			return null;
+			// AUTOGEN RZMoveTheBoxPanel.get_GetUIManager
+			GameObject lVar2 = default;
+			RZMTBUIDailyWork pRVar3 = default;
+			lVar2 = this.gameObject;
+			pRVar3 = lVar2.GetComponent<RZMTBUIDailyWork>();
+			return pRVar3;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
