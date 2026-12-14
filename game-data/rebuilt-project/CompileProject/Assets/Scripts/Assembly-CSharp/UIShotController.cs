@@ -122,6 +122,23 @@ public class UIShotController : MonoBehaviour
 
 	public void SetAimArrowFunctions(UnityAction leftButtonDownFunction, UnityAction leftButtonUpFunction, UnityAction rightButtonDownFunction, UnityAction rightButtonUpFunction)
 	{
+		// AUTOGEN UIShotController.SetAimArrowFunctions
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.EventSystems.EventTrigger pUVar2 = default;
+		pUVar1 = this.btnAimArrowLeft;
+		if (pUVar1 != null) {
+			pUVar2 = pUVar1.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+			this.SetEventTriggerEvent(pUVar2, (EventTriggerType)2, leftButtonDownFunction);
+			this.SetEventTriggerEvent(pUVar2, (EventTriggerType)3, leftButtonUpFunction);
+			pUVar1 = this.btnAimArrowRight;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.GetComponent<UnityEngine.EventSystems.EventTrigger>();
+				this.SetEventTriggerEvent(pUVar2, (EventTriggerType)2, rightButtonDownFunction);
+				this.SetEventTriggerEvent(pUVar2, (EventTriggerType)3, rightButtonUpFunction);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void SetEventTriggerEvent(EventTrigger trigger, EventTriggerType type, UnityAction action)

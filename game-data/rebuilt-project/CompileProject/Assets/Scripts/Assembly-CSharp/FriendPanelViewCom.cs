@@ -93,7 +93,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UIcon_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UIcon_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UIcon");
+				this.m_UIcon_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UIcon_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -109,7 +131,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UName_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UName_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UName");
+				this.m_UName_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UName_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -125,7 +169,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UShip_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UShip_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UShip");
+				this.m_UShip_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UShip_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -141,7 +207,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UDetail_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDetail_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDetail");
+				this.m_UDetail_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDetail_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -157,7 +245,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UReleation_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UReleation_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UReleation");
+				this.m_UReleation_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UReleation_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -173,7 +283,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UTanBan_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UTanBan_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UTanBan");
+				this.m_UTanBan_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UTanBan_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -189,7 +321,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UDCloseAct_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCloseAct_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDCloseAct");
+				this.m_UDCloseAct_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDCloseAct_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -205,7 +359,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_ULabelDesic_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_ULabelDesic_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/ULabelDesic");
+				this.m_ULabelDesic_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_ULabelDesic_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -237,7 +413,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UDays_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDays_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UAction/UDays");
+				this.m_UDays_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDays_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -253,7 +451,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMHug_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMHug_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UAction/UQMHug");
+				this.m_UQMHug_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UQMHug_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -261,7 +481,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMHug_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMHug_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "Image/UAction/UQMHug");
+				this.m_UQMHug_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UQMHug_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -277,7 +519,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMJgg_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMJgg_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UAction/UQMJgg");
+				this.m_UQMJgg_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UQMJgg_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -285,7 +549,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMJgg_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMJgg_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "Image/UAction/UQMJgg");
+				this.m_UQMJgg_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UQMJgg_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -301,7 +587,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMKiss_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMKiss_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UAction/UQMKiss");
+				this.m_UQMKiss_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UQMKiss_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -309,7 +617,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMKiss_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMKiss_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "Image/UAction/UQMKiss");
+				this.m_UQMKiss_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UQMKiss_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -325,7 +655,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMZJ_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMZJ_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UAction/UQMZJ");
+				this.m_UQMZJ_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UQMZJ_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -333,7 +685,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UQMZJ_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UQMZJ_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "Image/UAction/UQMZJ");
+				this.m_UQMZJ_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UQMZJ_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -349,7 +723,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UFSButton_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UFSButton_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "Image/UFSButton");
+				this.m_UFSButton_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UFSButton_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -357,7 +753,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UFSButton_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UFSButton_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UFSButton");
+				this.m_UFSButton_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UFSButton_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -373,7 +791,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UDCloseBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCloseBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UDCloseBtn");
+				this.m_UDCloseBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UDCloseBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -381,7 +821,29 @@ public class FriendPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN FriendPanelViewCom.get_UDCloseBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCloseBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UDCloseBtn");
+				this.m_UDCloseBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDCloseBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

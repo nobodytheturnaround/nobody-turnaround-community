@@ -28,6 +28,12 @@ public class BallSpinApplicator : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN BallSpinApplicator.Awake
+		UnityEngine.Rigidbody pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Rigidbody>();
+		this.rigidBodyRef = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Start()

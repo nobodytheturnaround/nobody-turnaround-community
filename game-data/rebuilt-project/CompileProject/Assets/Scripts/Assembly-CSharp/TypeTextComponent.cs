@@ -29,6 +29,17 @@ public class TypeTextComponent : MonoBehaviour
 
 	internal void Init()
 	{
+		// AUTOGEN TypeTextComponent.Init
+		bool cVar1 = default;
+		UnityEngine.UI.Text pUVar2 = default;
+		pUVar2 = this.label;
+		cVar1 = Cv.B((pUVar2 == null));
+		if (cVar1) {
+			pUVar2 = this.GetComponent<UnityEngine.UI.Text>();
+			this.label = pUVar2;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Awake()

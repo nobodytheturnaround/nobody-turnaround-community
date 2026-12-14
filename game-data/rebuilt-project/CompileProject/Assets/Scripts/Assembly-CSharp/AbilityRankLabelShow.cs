@@ -23,6 +23,28 @@ public class AbilityRankLabelShow : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN AbilityRankLabelShow.Awake
+		Transform lVar2 = default;
+		UnityEngine.UI.Image pUVar3 = default;
+		UnityEngine.UI.Text pUVar4 = default;
+		lVar2 = this.transform;
+		if (lVar2 != null) {
+			lVar2 = lVar2.Find("GetNameBg");
+			if (lVar2 != null) {
+				pUVar3 = lVar2.GetComponent<UnityEngine.UI.Image>();
+				this.im = pUVar3;
+				lVar2 = this.transform;
+				if (lVar2 != null) {
+					lVar2 = lVar2.Find("GetNameBg/GetName");
+					if (lVar2 != null) {
+						pUVar4 = lVar2.GetComponent<UnityEngine.UI.Text>();
+						this.getname = pUVar4;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void Start()

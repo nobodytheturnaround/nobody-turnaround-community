@@ -49,7 +49,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_UHead_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UHead_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UHead");
+				this.m_UHead_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UHead_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -65,7 +87,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_UName_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UName_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UName");
+				this.m_UName_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UName_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -81,7 +125,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_Uwarning_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Uwarning_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Uwarning");
+				this.m_Uwarning_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_Uwarning_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -105,7 +171,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_UJobTitle_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UJobTitle_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Uhave/UJobTitle");
+				this.m_UJobTitle_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UJobTitle_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -129,7 +217,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_UMood_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UMood_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Uhave/UMood");
+				this.m_UMood_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UMood_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -145,7 +255,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_UEmotionSlider_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UEmotionSlider_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Uhave/UMood/Image/UEmotionSlider");
+				this.m_UEmotionSlider_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UEmotionSlider_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -161,7 +293,29 @@ public class EmployeeItemViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmployeeItemViewCom.get_UEmotionValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UEmotionValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Uhave/UMood/UEmotionValue");
+				this.m_UEmotionValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UEmotionValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

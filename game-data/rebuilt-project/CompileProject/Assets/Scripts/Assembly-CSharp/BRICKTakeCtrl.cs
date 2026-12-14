@@ -9,6 +9,12 @@ public class BRICKTakeCtrl : MonoBehaviour
 
 	internal void Start()
 	{
+		// AUTOGEN BRICKTakeCtrl.Start
+		UnityEngine.Collider pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Collider>();
+		this.Colliders = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Init()

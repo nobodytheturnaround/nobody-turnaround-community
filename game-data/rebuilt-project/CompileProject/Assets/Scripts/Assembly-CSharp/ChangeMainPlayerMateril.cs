@@ -6,6 +6,12 @@ public class ChangeMainPlayerMateril : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN ChangeMainPlayerMateril.Awake
+		UnityEngine.SkinnedMeshRenderer pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.SkinnedMeshRenderer>();
+		this.meshrender = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal Material[] GetMaterials(string materialname)

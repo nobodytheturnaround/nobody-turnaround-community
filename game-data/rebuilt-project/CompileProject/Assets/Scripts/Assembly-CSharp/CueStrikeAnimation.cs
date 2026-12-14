@@ -17,6 +17,13 @@ public class CueStrikeAnimation : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN CueStrikeAnimation.Awake
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Animator>();
+		this.animator = pUVar1;
+		pUVar1.enabled = false;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ChangeLocation(float speed)

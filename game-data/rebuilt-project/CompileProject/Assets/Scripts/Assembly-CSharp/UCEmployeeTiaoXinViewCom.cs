@@ -59,7 +59,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UDaySalay_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDaySalay_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UDaySalay");
+				this.m_UDaySalay_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDaySalay_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -75,7 +97,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UEmotionChange_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UEmotionChange_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UEmotionChange");
+				this.m_UEmotionChange_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UEmotionChange_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -91,7 +135,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UInputText_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UInputText_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UInputText");
+				this.m_UInputText_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UInputText_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -107,7 +173,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UReduceBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UReduceBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "Image/UReduceBtn");
+				this.m_UReduceBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UReduceBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -115,7 +203,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UReduceBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UReduceBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UReduceBtn");
+				this.m_UReduceBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UReduceBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -131,7 +241,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UAddBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UAddBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "Image/UAddBtn");
+				this.m_UAddBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UAddBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -139,7 +271,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UAddBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UAddBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UAddBtn");
+				this.m_UAddBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UAddBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -155,7 +309,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UNoButton_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UNoButton_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UNoButton");
+				this.m_UNoButton_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UNoButton_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -163,7 +339,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UNoButton_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UNoButton_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UNoButton");
+				this.m_UNoButton_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UNoButton_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -179,7 +377,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UYesButton_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYesButton_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UYesButton");
+				this.m_UYesButton_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UYesButton_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -187,7 +407,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UYesButton_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYesButton_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UYesButton");
+				this.m_UYesButton_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UYesButton_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -203,7 +445,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UAutoBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UAutoBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UAutoBtn");
+				this.m_UAutoBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UAutoBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -211,7 +475,29 @@ public class UCEmployeeTiaoXinViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN UCEmployeeTiaoXinViewCom.get_UAutoBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UAutoBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UAutoBtn");
+				this.m_UAutoBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UAutoBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

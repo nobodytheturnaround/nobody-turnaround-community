@@ -58,7 +58,12 @@ public class CardSkillCard : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN CardSkillCard.get_curImg
+			UnityEngine.UI.Image pUVar1 = default;
+			pUVar1 = this.GetComponent<UnityEngine.UI.Image>();
+			return pUVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

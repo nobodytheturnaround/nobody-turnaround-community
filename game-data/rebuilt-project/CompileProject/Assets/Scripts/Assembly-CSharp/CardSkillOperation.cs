@@ -31,6 +31,14 @@ public class CardSkillOperation : MonoBehaviour
 
 	internal void Start()
 	{
+		// AUTOGEN CardSkillOperation.Start
+		UnityEngine.UI.GridLayoutGroup pUVar1 = default;
+		this.isMove = false;
+		this.nowlength = -1;
+		pUVar1 = this.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+		this.group = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ResetInit()

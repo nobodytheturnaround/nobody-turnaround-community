@@ -17,6 +17,19 @@ public class TButton : MyButton
 		}
 		set
 		{
+			// AUTOGEN TButton.set_IsOn
+			UnityEngine.UI.Image lVar1 = default;
+			UnityEngine.Sprite pUVar2 = default;
+			this.isOn = value;
+			lVar1 = this.GetComponent<UnityEngine.UI.Image>();
+			if (this.isOn == false) {
+				pUVar2 = this.off;
+			} else {
+				pUVar2 = this.on;
+			}
+			lVar1.sprite = pUVar2;
+			return;
+			// END-AUTOGEN
 		}
 	}
 
@@ -31,6 +44,18 @@ public class TButton : MyButton
 
 	public void UpdateButtons()
 	{
+		// AUTOGEN TButton.UpdateButtons
+		UnityEngine.UI.Image lVar1 = default;
+		UnityEngine.Sprite pUVar2 = default;
+		lVar1 = this.GetComponent<UnityEngine.UI.Image>();
+		if (this.isOn == false) {
+			pUVar2 = this.off;
+		} else {
+			pUVar2 = this.on;
+		}
+		lVar1.sprite = pUVar2;
+		return;
+		// END-AUTOGEN
 	}
 
 	public TButton()

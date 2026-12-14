@@ -17,6 +17,36 @@ public class PointerCityTrigger : MonoBehaviour, IPointerEnterHandler, IEventSys
 
 	internal void Awake()
 	{
+		// AUTOGEN PointerCityTrigger.Awake
+		Transform lVar3 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		UnityEngine.GameObject pUVar4 = default;
+		pUVar1 = this.GetComponent<UnityEngine.UI.Image>();
+		this.frame = pUVar1;
+		lVar3 = this.transform;
+		if (lVar3 != null) {
+			lVar3 = lVar3.parent;
+			if (lVar3 != null) {
+				lVar3 = lVar3.Find("Name/Image");
+				if (lVar3 != null) {
+					pUVar1 = lVar3.GetComponent<UnityEngine.UI.Image>();
+					this.icon = pUVar1;
+					lVar3 = this.transform;
+					if (lVar3 != null) {
+						lVar3 = lVar3.parent;
+						if (lVar3 != null) {
+							lVar3 = lVar3.Find("arrow");
+							if (lVar3 != null) {
+								pUVar4 = lVar3.gameObject;
+								this.arrow = pUVar4;
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnEnable()

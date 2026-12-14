@@ -29,6 +29,17 @@ public class Dialog : MonoBehaviour
 
 	protected virtual void Awake()
 	{
+		// AUTOGEN Dialog.Awake
+		bool cVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pUVar2 = this.anim;
+		cVar1 = Cv.B((pUVar2 == null));
+		if (cVar1) {
+			pUVar2 = this.GetComponent<UnityEngine.Animator>();
+			this.anim = pUVar2;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	protected virtual void Start()

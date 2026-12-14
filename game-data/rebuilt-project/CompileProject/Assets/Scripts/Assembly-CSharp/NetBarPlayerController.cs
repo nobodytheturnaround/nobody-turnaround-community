@@ -19,6 +19,30 @@ public class NetBarPlayerController : MonoBehaviour
 
 	public void Init(GameObject prefab, float speed)
 	{
+		// AUTOGEN NetBarPlayerController.Init
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		UnityEngine.CharacterController pUVar4 = default;
+		this.PlayerPrefab = prefab;
+		if (prefab != null) {
+			pUVar2 = prefab.GetComponent<UnityEngine.Animator>();
+			this.animator = pUVar2;
+			if (pUVar2 != null) {
+				pUVar2.speed = speed;
+				pUVar1 = this.PlayerPrefab;
+				if (pUVar1 != null) {
+					pUVar4 = pUVar1.GetComponent<UnityEngine.CharacterController>();
+					this.character = pUVar4;
+					if (pUVar4 != null) {
+						pUVar4.enabled = true;
+						this.tween = null;
+						this.isUpdate = true;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public bool MoveState()

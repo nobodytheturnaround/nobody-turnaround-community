@@ -87,7 +87,14 @@ public class SingAudioRecording : MonoBehaviour
 	{
 		get
 		{
-			return default;
+			// AUTOGEN SingAudioRecording.get_volume
+			float fVar4 = default;
+			UnityEngine.AudioSource lVar1 = default;
+			lVar1 = this.GetComponent<UnityEngine.AudioSource>();
+			fVar4 = (float)(((float)lVar1.volume));
+			return fVar4;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -95,7 +102,12 @@ public class SingAudioRecording : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN SingAudioRecording.get_audioSource
+			UnityEngine.AudioSource pUVar1 = default;
+			pUVar1 = this.GetComponent<UnityEngine.AudioSource>();
+			return pUVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

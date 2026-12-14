@@ -8,6 +8,12 @@ public class Rb2DFollowTarget : MonoBehaviour
 
 	internal void Start()
 	{
+		// AUTOGEN Rb2DFollowTarget.Start
+		UnityEngine.Rigidbody2D pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Rigidbody2D>();
+		this.rb = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void FixedUpdate()

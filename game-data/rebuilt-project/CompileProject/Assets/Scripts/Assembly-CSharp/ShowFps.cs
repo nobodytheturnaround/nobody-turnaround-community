@@ -19,6 +19,12 @@ public class ShowFps : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN ShowFps.Awake
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.UI.Text>();
+		this.mText = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Start()

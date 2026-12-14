@@ -79,7 +79,7 @@ def translate_full(head, body, icalls, stub_params, ret):
         if n in pnames or n == 'this': continue
         t = cx.locals.get(n)
         if t is None: raise Reject('undeclared:' + n)
-        cs = 'bool' if n in cx.boolvars else (cx.override.get(n) or g.ctype_to_cs(t))
+        cs = 'bool' if n in cx.boolvars else ('UnityEngine.Component' if n in cx.gen_local else (cx.override.get(n) or g.ctype_to_cs(t)))
         if not cs: raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
     return decls, s

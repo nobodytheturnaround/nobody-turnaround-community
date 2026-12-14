@@ -15,6 +15,9 @@
 "AbilityNode.isActiveMax",
 "AbilityNode.Config"
 ],
+"AbilityRankLabelShow.cs": [
+"AbilityRankLabelShow.Awake"
+],
 "AchievementContext.cs": [
 "AchievementContext.Init"
 ],
@@ -41,6 +44,7 @@
 "AfterSaleItemInfo.DeleteItem"
 ],
 "AimLineController.cs": [
+"AimLineController.Awake",
 "AimLineController.DeactivateLine"
 ],
 "AirPaneAward.cs": [
@@ -121,14 +125,19 @@
 "BRICKOKCom.Start"
 ],
 "BRICKPlayer.cs": [
+"BRICKPlayer.Awake",
 "BRICKPlayer.SetPlayerTipsState",
 "BRICKPlayer.OnTimeOver",
 "BRICKPlayer.OnContinue",
 "BRICKPlayer.IsBrickOkCtrlUpdate"
 ],
 "BRICKPlayerController.cs": [
+"BRICKPlayerController.Init",
 "BRICKPlayerController.OnStop",
 "BRICKPlayerController.OnContinue"
+],
+"BRICKTakeCtrl.cs": [
+"BRICKTakeCtrl.Start"
 ],
 "BaccaraSelectPosTrigger.cs": [
 "BaccaraSelectPosTrigger.OnDisable"
@@ -140,6 +149,9 @@
 ],
 "BallGoalsCtrl.cs": [
 "BallGoalsCtrl.Init"
+],
+"BallSpinApplicator.cs": [
+"BallSpinApplicator.Awake"
 ],
 "BaseController.cs": [
 "BaseController.Awake",
@@ -196,6 +208,9 @@
 "BearGameManager.CountDownTime",
 "BearGameManager.IsEnable"
 ],
+"BikeNode.cs": [
+"BikeNode.Awake"
+],
 "BingXiangItem.cs": [
 "BingXiangItem.Init",
 "BingXiangItem.SetData",
@@ -250,6 +265,9 @@
 "ButtonGotoScene.cs": [
 "ButtonGotoScene.OnButtonClick"
 ],
+"ButtonLanguage.cs": [
+"ButtonLanguage.PointerUp"
+],
 "ButtonMoreGames.cs": [
 "ButtonMoreGames.OnButtonClick"
 ],
@@ -268,6 +286,20 @@
 ],
 "BuyCarPanel.cs": [
 "BuyCarPanel.HidePanel"
+],
+"BuyCarPanelViewCom.cs": [
+"BuyCarPanelViewCom.UDCarIcon_Image",
+"BuyCarPanelViewCom.UBuyFlag_Image",
+"BuyCarPanelViewCom.UDCarName_Text",
+"BuyCarPanelViewCom.UDCarDesc_Text",
+"BuyCarPanelViewCom.UDCarPrice_Text",
+"BuyCarPanelViewCom.UDCarpurchase_Text",
+"BuyCarPanelViewCom.UDCarInsureFees_Text",
+"BuyCarPanelViewCom.UTotalPrice_Text",
+"BuyCarPanelViewCom.UBuyButton_Button",
+"BuyCarPanelViewCom.UBuyButton_Image",
+"BuyCarPanelViewCom.UDCloseBtn_Button",
+"BuyCarPanelViewCom.UDCloseBtn_Image"
 ],
 "BuyCarShowPanel.cs": [
 "BuyCarShowPanel.HidePanel",
@@ -294,6 +326,7 @@
 "BuyJiaJuPanel.HidePanel"
 ],
 "CARClickState.cs": [
+"CARClickState.Start",
 "CARClickState.JudgeState"
 ],
 "CARGameManager.cs": [
@@ -402,6 +435,7 @@
 "LOLMini.Camp.EnemyWater"
 ],
 "CancelCityArtAnim.cs": [
+"CancelCityArtAnim.Awake",
 "CancelCityArtAnim.Cancel"
 ],
 "CarCleanerCom.cs": [
@@ -455,7 +489,8 @@
 "CardSkillCard.SetSkillCD",
 "CardSkillCard.AllowSkill",
 "CardSkillCard.AllowAttack",
-"CardSkillCard.gameManager"
+"CardSkillCard.gameManager",
+"CardSkillCard.curImg"
 ],
 "CardSkillCom.cs": [
 "CardSkillCom.SetPos",
@@ -489,11 +524,15 @@
 "CardSkillGameManager.NowTime"
 ],
 "CardSkillOperation.cs": [
+"CardSkillOperation.Start",
 "CardSkillOperation.ResetInit"
 ],
 "CardSkillPlayer.cs": [
 "CardSkillPlayer.AddHandCards",
 "CardSkillPlayer.UnderHit"
+],
+"ChangeMainPlayerMateril.cs": [
+"ChangeMainPlayerMateril.Awake"
 ],
 "Mahjong\\Character.cs": [
 "Mahjong.Character.DaCardAction",
@@ -550,6 +589,9 @@
 ],
 "ClawArm.cs": [
 "ClawArm.TriggerExtine"
+],
+"ClawConnectRigid.cs": [
+"ClawConnectRigid.rigidbodyRef"
 ],
 "ClawCraneGameManager.cs": [
 "ClawCraneGameManager.Awake",
@@ -616,6 +658,9 @@
 "CookVegetables.Awake",
 "CookVegetables.Refresh"
 ],
+"CopyCamera.cs": [
+"CopyCamera.Start"
+],
 "CreateBallCtrl.cs": [
 "CreateBallCtrl.Init",
 "CreateBallCtrl.ResetBasket",
@@ -634,8 +679,17 @@
 "CrimeWhoringPanel.cs": [
 "CrimeWhoringPanel.OnWillShowPanel"
 ],
+"CueStrikeAnimation.cs": [
+"CueStrikeAnimation.Awake"
+],
 "CurrencyController.cs": [
 "CurrencyController.SetBalance"
+],
+"CustomTextLanguage.cs": [
+"CustomTextLanguage.Awake"
+],
+"DANCEAnimator.cs": [
+"DANCEAnimator.EndAnimator"
 ],
 "DANCECntroller.cs": [
 "DANCECntroller.OnCtrl"
@@ -652,6 +706,9 @@
 "DANCEGameManager.HideKeyLight",
 "DANCEGameManager.ShowKeyCodeUIPanel",
 "DANCEGameManager.GetEmo"
+],
+"DDOLCameraUI.cs": [
+"DDOLCameraUI.SetCamera"
 ],
 "DNEatPanel.cs": [
 "DNEatPanel.HidePanel"
@@ -672,7 +729,13 @@
 "DartsAnimator.OnPlay"
 ],
 "DartsCircle.cs": [
-"DartsCircle.SetMove"
+"DartsCircle.SetMove",
+"DartsCircle.m_rect",
+"DartsCircle.m_aim",
+"DartsCircle.posRect"
+],
+"DartsCom.cs": [
+"DartsCom.m_collider"
 ],
 "DartsGameManager.cs": [
 "DartsGameManager.Awake",
@@ -690,7 +753,8 @@
 ],
 "DartsGameUIPanel.cs": [
 "DartsGameUIPanel.ReRoundUI",
-"DartsGameUIPanel.UICamera"
+"DartsGameUIPanel.UICamera",
+"DartsGameUIPanel.UICanvas"
 ],
 "LOLMini\\DataStatics.cs": [
 "LOLMini.DataStatics.Init"
@@ -716,11 +780,15 @@
 "DevicePerformanceUtil.isMediumDevice"
 ],
 "Dialog.cs": [
+"Dialog.Awake",
 "Dialog.Hide",
 "Dialog.IsShowing"
 ],
 "DialogController.cs": [
 "DialogController.Awake"
+],
+"DialogOverlay.cs": [
+"DialogOverlay.Awake"
 ],
 "DialogPanel.cs": [
 "DialogPanel.OnDispose"
@@ -731,6 +799,18 @@
 "DialogPanel_D.cs": [
 "DialogPanel_D.OnInit"
 ],
+"DialogPanel_DViewCom.cs": [
+"DialogPanel_DViewCom.UHead_Image",
+"DialogPanel_DViewCom.UText_Text",
+"DialogPanel_DViewCom.UBtn1_Button",
+"DialogPanel_DViewCom.UBtn1_Image",
+"DialogPanel_DViewCom.UBtn2_Button",
+"DialogPanel_DViewCom.UBtn2_Image",
+"DialogPanel_DViewCom.UBtn3_Button",
+"DialogPanel_DViewCom.UBtn3_Image",
+"DialogPanel_DViewCom.UBtn4_Button",
+"DialogPanel_DViewCom.UBtn4_Image"
+],
 "DiceComUI.cs": [
 "DiceComUI.HideTipsPanel",
 "DiceComUI.Update"
@@ -740,6 +820,7 @@
 ],
 "DoormanController.cs": [
 "DoormanController.MoveState",
+"DoormanController.Init",
 "DoormanController.AllStop",
 "DoormanController.AllContinue",
 "DoormanController.OnContinue",
@@ -780,12 +861,114 @@
 "ElectricWeldingGameManager.NowTime",
 "ElectricWeldingGameManager.IsEnable"
 ],
+"EmotionPanelNewViewCom.cs": [
+"EmotionPanelNewViewCom.UEmotionSlider_Image",
+"EmotionPanelNewViewCom.URedEmotion_Image",
+"EmotionPanelNewViewCom.URedEmotion_CanvasGroup",
+"EmotionPanelNewViewCom.UDRedColor_Image",
+"EmotionPanelNewViewCom.URedMaxValue_Text",
+"EmotionPanelNewViewCom.URedDesc_Text",
+"EmotionPanelNewViewCom.UYelloEmotion_Image",
+"EmotionPanelNewViewCom.UYelloEmotion_CanvasGroup",
+"EmotionPanelNewViewCom.UDYelloColor_Image",
+"EmotionPanelNewViewCom.UYelloMaxValue_Text",
+"EmotionPanelNewViewCom.UYelloDesc_Text",
+"EmotionPanelNewViewCom.UGaryEmotion_Image",
+"EmotionPanelNewViewCom.UGaryEmotion_CanvasGroup",
+"EmotionPanelNewViewCom.UDGrayColor_Image",
+"EmotionPanelNewViewCom.UGrayMaxValue_Text",
+"EmotionPanelNewViewCom.UGrayDesc_Text",
+"EmotionPanelNewViewCom.UGreenEmotion_Image",
+"EmotionPanelNewViewCom.UGreenEmotion_CanvasGroup",
+"EmotionPanelNewViewCom.UDGreenColor_Image",
+"EmotionPanelNewViewCom.UGreeMaxValue_Text",
+"EmotionPanelNewViewCom.UGreenDesc_Text",
+"EmotionPanelNewViewCom.Ustate3_CanvasGroup",
+"EmotionPanelNewViewCom.Ust3event1_Image",
+"EmotionPanelNewViewCom.Ust3event2_Image",
+"EmotionPanelNewViewCom.Ust3event3_Image",
+"EmotionPanelNewViewCom.Ust3event4_Image",
+"EmotionPanelNewViewCom.Ust3event5_Image",
+"EmotionPanelNewViewCom.Ust3event6_Image",
+"EmotionPanelNewViewCom.Ustate2_CanvasGroup",
+"EmotionPanelNewViewCom.Ust2event1_Image",
+"EmotionPanelNewViewCom.Ust2event2_Image",
+"EmotionPanelNewViewCom.Ust2event3_Image",
+"EmotionPanelNewViewCom.Ust2event4_Image",
+"EmotionPanelNewViewCom.Ust2event5_Image",
+"EmotionPanelNewViewCom.Ust2event6_Image",
+"EmotionPanelNewViewCom.UEmotionValue_Text",
+"EmotionPanelNewViewCom.UAttributeBuffTips_Text",
+"EmotionPanelNewViewCom.UItem1_Image",
+"EmotionPanelNewViewCom.UItem1_CanvasGroup",
+"EmotionPanelNewViewCom.UItem2_Image",
+"EmotionPanelNewViewCom.UItem2_CanvasGroup",
+"EmotionPanelNewViewCom.UItem3_Image",
+"EmotionPanelNewViewCom.UItem3_CanvasGroup",
+"EmotionPanelNewViewCom.UItem4_Image",
+"EmotionPanelNewViewCom.UItem4_CanvasGroup",
+"EmotionPanelNewViewCom.UItem5_Image",
+"EmotionPanelNewViewCom.UItem5_CanvasGroup",
+"EmotionPanelNewViewCom.UItem6_Image",
+"EmotionPanelNewViewCom.UItem6_CanvasGroup",
+"EmotionPanelNewViewCom.UItem7_Image",
+"EmotionPanelNewViewCom.UItem7_CanvasGroup",
+"EmotionPanelNewViewCom.UItem8_Image",
+"EmotionPanelNewViewCom.UItem8_CanvasGroup",
+"EmotionPanelNewViewCom.UItem9_Image",
+"EmotionPanelNewViewCom.UItem9_CanvasGroup",
+"EmotionPanelNewViewCom.UItem10_Image",
+"EmotionPanelNewViewCom.UItem10_CanvasGroup",
+"EmotionPanelNewViewCom.UItem11_Image",
+"EmotionPanelNewViewCom.UItem11_CanvasGroup",
+"EmotionPanelNewViewCom.UItem12_Image",
+"EmotionPanelNewViewCom.UItem12_CanvasGroup",
+"EmotionPanelNewViewCom.UDayitem1_Image",
+"EmotionPanelNewViewCom.UDayitem1_CanvasGroup",
+"EmotionPanelNewViewCom.UDayitem2_Image",
+"EmotionPanelNewViewCom.UDayitem2_CanvasGroup",
+"EmotionPanelNewViewCom.UEveryDayFunTips_Text",
+"EmotionPanelNewViewCom.UcloseBtn_Button",
+"EmotionPanelNewViewCom.UcloseBtn_Image",
+"EmotionPanelNewViewCom.URedTrigger_Image",
+"EmotionPanelNewViewCom.UYelloTrigger_Image",
+"EmotionPanelNewViewCom.UGrayTrigger_Image",
+"EmotionPanelNewViewCom.UGreenTrigger_Image"
+],
 "EmotionSystem.cs": [
 "EmotionSystem.InitEmotionSysstem",
 "EmotionSystem.GetCurEmotion"
 ],
+"EmployeeItemViewCom.cs": [
+"EmployeeItemViewCom.UHead_Image",
+"EmployeeItemViewCom.UName_Text",
+"EmployeeItemViewCom.Uwarning_Text",
+"EmployeeItemViewCom.UJobTitle_Text",
+"EmployeeItemViewCom.UMood_Image",
+"EmployeeItemViewCom.UEmotionSlider_Image",
+"EmployeeItemViewCom.UEmotionValue_Text"
+],
 "EmployeeMgrPanel.cs": [
 "EmployeeMgrPanel.Init"
+],
+"EmployeeMgrPanelViewCom.cs": [
+"EmployeeMgrPanelViewCom.UBar1_Toggle",
+"EmployeeMgrPanelViewCom.UBar1_Image",
+"EmployeeMgrPanelViewCom.UBar2_Toggle",
+"EmployeeMgrPanelViewCom.UBar2_Image",
+"EmployeeMgrPanelViewCom.UBar3_Toggle",
+"EmployeeMgrPanelViewCom.UBar3_Image",
+"EmployeeMgrPanelViewCom.UBar4_Toggle",
+"EmployeeMgrPanelViewCom.UBar4_Image",
+"EmployeeMgrPanelViewCom.UEmployeeExperience_Text",
+"EmployeeMgrPanelViewCom.UScrollView_ScrollRect",
+"EmployeeMgrPanelViewCom.UScrollView_Image",
+"EmployeeMgrPanelViewCom.UHead_Image",
+"EmployeeMgrPanelViewCom.UJobTitle_Text",
+"EmployeeMgrPanelViewCom.UName_Text",
+"EmployeeMgrPanelViewCom.UMood_Image",
+"EmployeeMgrPanelViewCom.UEmotionSlider_Image",
+"EmployeeMgrPanelViewCom.UEmotionValue_Text"
 ],
 "EndGamePanel.cs": [
 "EndGamePanel.SetEnoughTimeState"
@@ -844,6 +1027,7 @@
 "FMNumberCom.Show"
 ],
 "FMUIButtonCom.cs": [
+"FMUIButtonCom.Start",
 "FMUIButtonCom.AddPutFruitBtn",
 "FMUIButtonCom.EndAnimator"
 ],
@@ -881,6 +1065,29 @@
 "FriendPanel.cs": [
 "FriendPanel.HidePanel"
 ],
+"FriendPanelViewCom.cs": [
+"FriendPanelViewCom.UIcon_Image",
+"FriendPanelViewCom.UName_Text",
+"FriendPanelViewCom.UShip_Text",
+"FriendPanelViewCom.UDetail_Text",
+"FriendPanelViewCom.UReleation_Text",
+"FriendPanelViewCom.UTanBan_Text",
+"FriendPanelViewCom.UDCloseAct_Text",
+"FriendPanelViewCom.ULabelDesic_Text",
+"FriendPanelViewCom.UDays_Text",
+"FriendPanelViewCom.UQMHug_Image",
+"FriendPanelViewCom.UQMHug_CanvasGroup",
+"FriendPanelViewCom.UQMJgg_Image",
+"FriendPanelViewCom.UQMJgg_CanvasGroup",
+"FriendPanelViewCom.UQMKiss_Image",
+"FriendPanelViewCom.UQMKiss_CanvasGroup",
+"FriendPanelViewCom.UQMZJ_Image",
+"FriendPanelViewCom.UQMZJ_CanvasGroup",
+"FriendPanelViewCom.UFSButton_Button",
+"FriendPanelViewCom.UFSButton_Image",
+"FriendPanelViewCom.UDCloseBtn_Button",
+"FriendPanelViewCom.UDCloseBtn_Image"
+],
 "FruitMachineUIPanel.cs": [
 "FruitMachineUIPanel.ShowScore"
 ],
@@ -902,6 +1109,10 @@
 "GameAchievementInfo.cs": [
 "GameAchievementInfo.isAllowReceiveReward",
 "GameAchievementInfo.Config"
+],
+"GameAchievementUnlockedViewCom.cs": [
+"GameAchievementUnlockedViewCom.UPic_Image",
+"GameAchievementUnlockedViewCom.UName_Text"
 ],
 "GameFailPanel.cs": [
 "GameFailPanel.HidePanel"
@@ -990,6 +1201,14 @@
 "GasStationPanel.OnInit",
 "GasStationPanel.HidePanel"
 ],
+"GasStationPanelViewCom.cs": [
+"GasStationPanelViewCom.UMyMoney_Text",
+"GasStationPanelViewCom.UOilPrice_Text",
+"GasStationPanelViewCom.UDConsumeMoney_Text",
+"GasStationPanelViewCom.UOilQuantity_Text",
+"GasStationPanelViewCom.UDCloseBtn_Button",
+"GasStationPanelViewCom.UDCloseBtn_Image"
+],
 "GeneralUICanvasSize.cs": [
 "GeneralUICanvasSize.FixedUpdate",
 "GeneralUICanvasSize.Loading"
@@ -1063,11 +1282,42 @@
 "HouseDetailPanel.cs": [
 "HouseDetailPanel.HidePanel"
 ],
+"HouseDetailPanelViewCom.cs": [
+"HouseDetailPanelViewCom.UTitle_Text",
+"HouseDetailPanelViewCom.URentText_Text",
+"HouseDetailPanelViewCom.UDaysRemainText_Text",
+"HouseDetailPanelViewCom.URentHouseButton_Button",
+"HouseDetailPanelViewCom.URentHouseButton_Image",
+"HouseDetailPanelViewCom.UElectricalExpenses_Text",
+"HouseDetailPanelViewCom.UElectFeetsText_Text",
+"HouseDetailPanelViewCom.URechargeButton_Button",
+"HouseDetailPanelViewCom.URechargeButton_Image",
+"HouseDetailPanelViewCom.UAttValue_Text",
+"HouseDetailPanelViewCom.UEmotionValue_Text",
+"HouseDetailPanelViewCom.UDCleanValue_Text",
+"HouseDetailPanelViewCom.UHygieneValue_Text",
+"HouseDetailPanelViewCom.UDCloseButton_Button",
+"HouseDetailPanelViewCom.UDCloseButton_Image",
+"HouseDetailPanelViewCom.UDCharge100Btn_Button",
+"HouseDetailPanelViewCom.UDCharge100Btn_Image",
+"HouseDetailPanelViewCom.UDCharge200Btn_Button",
+"HouseDetailPanelViewCom.UDCharge200Btn_Image",
+"HouseDetailPanelViewCom.UDCharge300Btn_Button",
+"HouseDetailPanelViewCom.UDCharge300Btn_Image",
+"HouseDetailPanelViewCom.UDCloseChargeBtn_Button",
+"HouseDetailPanelViewCom.UDCloseChargeBtn_Image"
+],
 "IOHelper.cs": [
 "IOHelper.IsFileExists",
 "IOHelper.IsDirectoryExists",
 "IOHelper.CreateDirectory",
 "IOHelper.DeserializeObject"
+],
+"ImageAsyncLoad.cs": [
+"ImageAsyncLoad.Awake"
+],
+"ImageLanguage.cs": [
+"ImageLanguage.Awake"
 ],
 "InterludePanel.cs": [
 "InterludePanel.OnWillShowPanel",
@@ -1076,6 +1326,36 @@
 "ItemDiscardingPanel.cs": [
 "ItemDiscardingPanel.HidePanel",
 "ItemDiscardingPanel.isDrag"
+],
+"ItemDiscardingPanelViewCom.cs": [
+"ItemDiscardingPanelViewCom.UTrashCan_CanvasGroup",
+"ItemDiscardingPanelViewCom.UTrashCanImage_Image",
+"ItemDiscardingPanelViewCom.UMyBag_CanvasGroup",
+"ItemDiscardingPanelViewCom.UMyMoney_Text",
+"ItemDiscardingPanelViewCom.UWardrobeto_Toggle",
+"ItemDiscardingPanelViewCom.UWardrobeto_Image",
+"ItemDiscardingPanelViewCom.UGarbageto_Toggle",
+"ItemDiscardingPanelViewCom.UGarbageto_Image",
+"ItemDiscardingPanelViewCom.UBagto_Toggle",
+"ItemDiscardingPanelViewCom.UBagto_Image",
+"ItemDiscardingPanelViewCom.UToolto_Toggle",
+"ItemDiscardingPanelViewCom.UToolto_Image",
+"ItemDiscardingPanelViewCom.UTitle_Text",
+"ItemDiscardingPanelViewCom.UDesc_Text",
+"ItemDiscardingPanelViewCom.ULabel_Text",
+"ItemDiscardingPanelViewCom.UBag_ScrollRect",
+"ItemDiscardingPanelViewCom.UBag_Image",
+"ItemDiscardingPanelViewCom.UWardrobe_ScrollRect",
+"ItemDiscardingPanelViewCom.UWardrobe_Image",
+"ItemDiscardingPanelViewCom.UGarbage_ScrollRect",
+"ItemDiscardingPanelViewCom.UGarbage_Image",
+"ItemDiscardingPanelViewCom.UTool_ScrollRect",
+"ItemDiscardingPanelViewCom.UTool_Image",
+"ItemDiscardingPanelViewCom.UWeightBar_Image",
+"ItemDiscardingPanelViewCom.UNoticePanel_Image",
+"ItemDiscardingPanelViewCom.UNoticePanel_Canvas",
+"ItemDiscardingPanelViewCom.UDCloseBtn_Button",
+"ItemDiscardingPanelViewCom.UDCloseBtn_Image"
 ],
 "SimpleJSON\\JSON.cs": [
 "SimpleJSON.JSON.Parse"
@@ -1098,6 +1378,21 @@
 ],
 "JiaDianReplacePanel.cs": [
 "JiaDianReplacePanel.HidePanel"
+],
+"JiaDianReplacePanelViewCom.cs": [
+"JiaDianReplacePanelViewCom.UTypeText_Text",
+"JiaDianReplacePanelViewCom.UseNow_Image",
+"JiaDianReplacePanelViewCom.UUsePic_Image",
+"JiaDianReplacePanelViewCom.UUseButton_Button",
+"JiaDianReplacePanelViewCom.UUseButton_Image",
+"JiaDianReplacePanelViewCom.UElectricAppliance0_Toggle",
+"JiaDianReplacePanelViewCom.UElectricAppliance0_Image",
+"JiaDianReplacePanelViewCom.UElectricAppliance1_Toggle",
+"JiaDianReplacePanelViewCom.UElectricAppliance1_Image",
+"JiaDianReplacePanelViewCom.UElectricAppliance2_Toggle",
+"JiaDianReplacePanelViewCom.UElectricAppliance2_Image",
+"JiaDianReplacePanelViewCom.UDCloseBtn_Button",
+"JiaDianReplacePanelViewCom.UDCloseBtn_Image"
 ],
 "JiaJuBag.cs": [
 "JiaJuBag.OnWillShowPanel"
@@ -1158,6 +1453,7 @@
 "KITChurnCtrl.Val"
 ],
 "KITCleaningCloth.cs": [
+"KITCleaningCloth.Start",
 "KITCleaningCloth.Update"
 ],
 "KITDish.cs": [
@@ -1288,6 +1584,9 @@
 ],
 "LianAiDHPanel.cs": [
 "LianAiDHPanel.HidePanel"
+],
+"LimitRectSize.cs": [
+"LimitRectSize.Start"
 ],
 "LineCheckisActive.cs": [
 "LineCheckisActive.Start"
@@ -1441,6 +1740,25 @@
 "MuiscPlayPanel.cs": [
 "MuiscPlayPanel.HidePanel"
 ],
+"MuiscPlayPanelViewCom.cs": [
+"MuiscPlayPanelViewCom.UWarning_Text",
+"MuiscPlayPanelViewCom.UToggle4_Image",
+"MuiscPlayPanelViewCom.UToggle4_CustomEventTrigger",
+"MuiscPlayPanelViewCom.UText4_Text",
+"MuiscPlayPanelViewCom.UToggle2_Image",
+"MuiscPlayPanelViewCom.UToggle2_CustomEventTrigger",
+"MuiscPlayPanelViewCom.UText2_Text",
+"MuiscPlayPanelViewCom.UToggle1_Image",
+"MuiscPlayPanelViewCom.UToggle1_CustomEventTrigger",
+"MuiscPlayPanelViewCom.UText1_Text",
+"MuiscPlayPanelViewCom.UToggle3_Image",
+"MuiscPlayPanelViewCom.UToggle3_CustomEventTrigger",
+"MuiscPlayPanelViewCom.UText3_Text",
+"MuiscPlayPanelViewCom.Uphone1_Image",
+"MuiscPlayPanelViewCom.UcloseBtn_Button",
+"MuiscPlayPanelViewCom.UcloseBtn_Image",
+"MuiscPlayPanelViewCom.Umask_Image"
+],
 "Music.cs": [
 "Music.Awake",
 "Music.Stop"
@@ -1452,8 +1770,10 @@
 "NPCConf.ChangePrefab"
 ],
 "NPCConfigData.cs": [
+"NPCConfigData.Awake",
 "NPCConfigData.isGroupNPC",
-"NPCConfigData.GetGroupNPC"
+"NPCConfigData.GetGroupNPC",
+"NPCConfigData.SetAgentSpeed"
 ],
 "NPCContentSay.cs": [
 "NPCContentSay.Start"
@@ -1507,6 +1827,7 @@
 "NetBarPlayerAnimator.AnimatorAudioStop"
 ],
 "NetBarPlayerController.cs": [
+"NetBarPlayerController.Init",
 "NetBarPlayerController.MoveState",
 "NetBarPlayerController.OnContinue",
 "NetBarPlayerController.Update"
@@ -1535,8 +1856,18 @@
 "OffestBg.cs": [
 "OffestBg.Update"
 ],
+"OffestColor.cs": [
+"OffestColor.Awake"
+],
 "OnLineNoticePanel.cs": [
 "OnLineNoticePanel.HidePanel"
+],
+"OnLineNoticePanelViewCom.cs": [
+"OnLineNoticePanelViewCom.UTContent_Text",
+"OnLineNoticePanelViewCom.UNoButton_Button",
+"OnLineNoticePanelViewCom.UNoButton_Image",
+"OnLineNoticePanelViewCom.UYesButton_Button",
+"OnLineNoticePanelViewCom.UYesButton_Image"
 ],
 "OnLineOrderInfo.cs": [
 "OnLineOrderInfo.itemGoodsConfig",
@@ -1548,6 +1879,19 @@
 ],
 "OnLineSetPricePanel.cs": [
 "OnLineSetPricePanel.HidePanel"
+],
+"OnLineSetPricePanelViewCom.cs": [
+"OnLineSetPricePanelViewCom.UItemName_Text",
+"OnLineSetPricePanelViewCom.USlider_Slider",
+"OnLineSetPricePanelViewCom.USliderValue_Text",
+"OnLineSetPricePanelViewCom.UDConfirmBtn_Button",
+"OnLineSetPricePanelViewCom.UDConfirmBtn_Image",
+"OnLineSetPricePanelViewCom.UDCancelBtn_Button",
+"OnLineSetPricePanelViewCom.UDCancelBtn_Image",
+"OnLineSetPricePanelViewCom.UIcon_Image",
+"OnLineSetPricePanelViewCom.UTradePrice_Text",
+"OnLineSetPricePanelViewCom.UYuGuText_Text",
+"OnLineSetPricePanelViewCom.UGuidancePrice_Text"
 ],
 "OnLineShopItem.cs": [
 "OnLineShopItem.GetWareItemInfo",
@@ -1593,6 +1937,22 @@
 "OnLinegetMoney.ShowPanel",
 "OnLinegetMoney.HidePanel",
 "OnLinegetMoney.panelstate"
+],
+"OnLinegetMoneyViewCom.cs": [
+"OnLinegetMoneyViewCom.UTitleTips_Text",
+"OnLinegetMoneyViewCom.UDConfirmBtn_Button",
+"OnLinegetMoneyViewCom.UDConfirmBtn_Image",
+"OnLinegetMoneyViewCom.UDCancelBtn_Button",
+"OnLinegetMoneyViewCom.UDCancelBtn_Image",
+"OnLinegetMoneyViewCom.UYuEText_Text",
+"OnLinegetMoneyViewCom.UGetAllBtn_Button",
+"OnLinegetMoneyViewCom.UGetAllBtn_Text",
+"OnLinegetMoneyViewCom.UInputMoney_Text",
+"OnLinegetMoneyViewCom.UInputMoney_InputField",
+"OnLinegetMoneyViewCom.UDTiXianBtn_Button",
+"OnLinegetMoneyViewCom.UDTiXianBtn_Image",
+"OnLinegetMoneyViewCom.UDCunRuBtn_Button",
+"OnLinegetMoneyViewCom.UDCunRuBtn_Image"
 ],
 "OnceShow.cs": [
 "OnceShow.OnEnable"
@@ -1741,6 +2101,9 @@
 "PlayerTopUI.cs": [
 "PlayerTopUI.HidePanel"
 ],
+"PointerCityTrigger.cs": [
+"PointerCityTrigger.Awake"
+],
 "Pool8BallGameUIPanel.cs": [
 "Pool8BallGameUIPanel.HidePanel",
 "Pool8BallGameUIPanel.ShowTip",
@@ -1847,6 +2210,7 @@
 "RZCameraFollow.LateUpdate"
 ],
 "RZCarCom.cs": [
+"RZCarCom.Start",
 "RZCarCom.StartCarWash",
 "RZCarCom.StopCarWash"
 ],
@@ -1911,12 +2275,14 @@
 "RZGunGameManager.NowTime"
 ],
 "RZGunMainCamera.cs": [
+"RZGunMainCamera.Awake",
 "RZGunMainCamera.Update",
 "RZGunMainCamera.SetFollowTransform",
 "RZGunMainCamera.OnContinue"
 ],
 "RZGunUIPanel.cs": [
 "RZGunUIPanel.HidePanel",
+"RZGunUIPanel.HideNumberAnimator",
 "RZGunUIPanel.ReleaseSmallGame",
 "RZGunUIPanel.OnContinue",
 "RZGunUIPanel.HideBtn",
@@ -2017,6 +2383,7 @@
 "RZMTBPlayer.RotateTwoBox"
 ],
 "RZMTBPlayerController.cs": [
+"RZMTBPlayerController.Init",
 "RZMTBPlayerController.MoveState",
 "RZMTBPlayerController.OnContinue",
 "RZMTBPlayerController.IsOver",
@@ -2033,6 +2400,7 @@
 "RZMoveTheBoxPanel.GetUIManager"
 ],
 "RZNPCConfig.cs": [
+"RZNPCConfig.Init",
 "RZNPCConfig.DestroyThisNPC",
 "RZNPCConfig.ChangeSpeed"
 ],
@@ -2098,6 +2466,7 @@
 "RZUINPCTips.Init"
 ],
 "RZWeldCom.cs": [
+"RZWeldCom.Init",
 "RZWeldCom.SetScore",
 "RZWeldCom.OnClick",
 "RZWeldCom.isNotShow",
@@ -2133,6 +2502,9 @@
 "FrameWork.RankLabelModel.MaxworkDifficultLevel",
 "FrameWork.RankLabelModel.MajorWorkDifficultLevel"
 ],
+"Rb2DFollowTarget.cs": [
+"Rb2DFollowTarget.Start"
+],
 "RecruitEmployeInfo.cs": [
 "RecruitEmployeInfo.AddMood",
 "RecruitEmployeInfo.SetMoodValue",
@@ -2157,6 +2529,15 @@
 ],
 "ReorganizePanel.cs": [
 "ReorganizePanel.HidePanel"
+],
+"ReorganizePanelViewCom.cs": [
+"ReorganizePanelViewCom.UDConfirm_Button",
+"ReorganizePanelViewCom.UDConfirm_Image",
+"ReorganizePanelViewCom.UDCancel_Button",
+"ReorganizePanelViewCom.UDCancel_Image",
+"ReorganizePanelViewCom.UDIcon_Image",
+"ReorganizePanelViewCom.UDuring_Text",
+"ReorganizePanelViewCom.UGarbage_Text"
 ],
 "RepairCamera.cs": [
 "RepairCamera.Update",
@@ -2259,6 +2640,9 @@
 "RestaurantTableItem.AddMenu",
 "RestaurantTableItem.State"
 ],
+"RestaurantTextLanguageSpecial.cs": [
+"RestaurantTextLanguageSpecial.Awake"
+],
 "RestaurantUIPanel.cs": [
 "RestaurantUIPanel.HidePanel",
 "RestaurantUIPanel.OnClickBg",
@@ -2295,6 +2679,9 @@
 "SDOperatingUIAnimatorCom.cs": [
 "SDOperatingUIAnimatorCom.EndAnimator"
 ],
+"SDPlayerController.cs": [
+"SDPlayerController.Init"
+],
 "SDUIScoringCom.cs": [
 "SDUIScoringCom.EndAnimator"
 ],
@@ -2312,6 +2699,7 @@
 "SFGameUIPanel.NoticeGuideClose"
 ],
 "SFPlayerController.cs": [
+"SFPlayerController.Init",
 "SFPlayerController.Update"
 ],
 "SPCameraFollow.cs": [
@@ -2324,9 +2712,11 @@
 "SPGameManager.promotionSucessNum"
 ],
 "SPPlayerController.cs": [
+"SPPlayerController.Init",
 "SPPlayerController.Update"
 ],
 "SSPlayerController.cs": [
+"SSPlayerController.Init",
 "SSPlayerController.Update"
 ],
 "STEELAnimator.cs": [
@@ -2436,6 +2826,7 @@
 "ShotResultController.LowSpeedBallHit"
 ],
 "ShowFps.cs": [
+"ShowFps.Awake",
 "ShowFps.Start"
 ],
 "astar\\ShowPath.cs": [
@@ -2459,7 +2850,9 @@
 "SingAudioRecording.PlayRecord",
 "SingAudioRecording.StopRecord",
 "SingAudioRecording.Frep",
-"SingAudioRecording.Length"
+"SingAudioRecording.Length",
+"SingAudioRecording.volume",
+"SingAudioRecording.audioSource"
 ],
 "SingCamera.cs": [
 "SingCamera.Start",
@@ -2525,6 +2918,7 @@
 "SoundButtonTrigger.OnPointerEnter"
 ],
 "SoundController.cs": [
+"SoundController.Awake",
 "SoundController.PlayBallPlacedOnTable"
 ],
 "SoundIPonter.cs": [
@@ -2610,7 +3004,9 @@
 "SurfTheInternetNoticePanel.HidePanel"
 ],
 "TButton.cs": [
-"TButton.OnButtonClick"
+"TButton.OnButtonClick",
+"TButton.UpdateButtons",
+"TButton.IsOn"
 ],
 "TVPanel.cs": [
 "TVPanel.HidePanel"
@@ -2644,6 +3040,9 @@
 ],
 "TetrisMainUIPanel.cs": [
 "TetrisMainUIPanel.HidePanel"
+],
+"TextLanguageFontSize.cs": [
+"TextLanguageFontSize.Awake"
 ],
 "TextSizePlus.cs": [
 "TextSizePlus.Loading"
@@ -2719,11 +3118,70 @@
 "TriggerTips.OnDisable"
 ],
 "TypeTextComponent.cs": [
+"TypeTextComponent.Init",
 "TypeTextComponent.Awake",
 "TypeTextComponent.IsSkippable"
 ],
 "TypingEffect.cs": [
 "TypingEffect.Cancel"
+],
+"UCEmployeeDetailsViewCom.cs": [
+"UCEmployeeDetailsViewCom.UDCloseBtn_Button",
+"UCEmployeeDetailsViewCom.UName_Text",
+"UCEmployeeDetailsViewCom.UTitle_Text",
+"UCEmployeeDetailsViewCom.UHead_Image",
+"UCEmployeeDetailsViewCom.UDailyWage_Text",
+"UCEmployeeDetailsViewCom.UMood_Image",
+"UCEmployeeDetailsViewCom.UEmotionSlider_Image",
+"UCEmployeeDetailsViewCom.UEmotionValue_Text",
+"UCEmployeeDetailsViewCom.UEmployeeDetail_Text",
+"UCEmployeeDetailsViewCom.UTotalWorkDays_Text",
+"UCEmployeeDetailsViewCom.UTotalSalay_Text",
+"UCEmployeeDetailsViewCom.USalaryBtn_Button",
+"UCEmployeeDetailsViewCom.USalaryBtn_Image",
+"UCEmployeeDetailsViewCom.UPromotionBtn_Button",
+"UCEmployeeDetailsViewCom.UPromotionBtn_Image",
+"UCEmployeeDetailsViewCom.UFireBtn_Button",
+"UCEmployeeDetailsViewCom.UFireBtn_Image"
+],
+"UCEmployeeJiangjinViewCom.cs": [
+"UCEmployeeJiangjinViewCom.UEmotionChange_Text",
+"UCEmployeeJiangjinViewCom.UInputText_Text",
+"UCEmployeeJiangjinViewCom.UReduceBtn_Button",
+"UCEmployeeJiangjinViewCom.UReduceBtn_Image",
+"UCEmployeeJiangjinViewCom.UAddBtn_Button",
+"UCEmployeeJiangjinViewCom.UAddBtn_Image",
+"UCEmployeeJiangjinViewCom.UNoButton_Button",
+"UCEmployeeJiangjinViewCom.UNoButton_Image",
+"UCEmployeeJiangjinViewCom.UYesButton_Button",
+"UCEmployeeJiangjinViewCom.UYesButton_Image",
+"UCEmployeeJiangjinViewCom.UJiangJinChange_Text"
+],
+"UCEmployeeShenZhiViewCom.cs": [
+"UCEmployeeShenZhiViewCom.UTitle_Text",
+"UCEmployeeShenZhiViewCom.UAutobtn_Button",
+"UCEmployeeShenZhiViewCom.UAutobtn_Image",
+"UCEmployeeShenZhiViewCom.USalary_Text",
+"UCEmployeeShenZhiViewCom.Uwarning_Text",
+"UCEmployeeShenZhiViewCom.UYesBtn_Button",
+"UCEmployeeShenZhiViewCom.UYesBtn_Image",
+"UCEmployeeShenZhiViewCom.UNoBtn_Button",
+"UCEmployeeShenZhiViewCom.UNoBtn_Image"
+],
+"UCEmployeeTiaoXinViewCom.cs": [
+"UCEmployeeTiaoXinViewCom.UDaySalay_Text",
+"UCEmployeeTiaoXinViewCom.UEmotionChange_Text",
+"UCEmployeeTiaoXinViewCom.UInputText_Text",
+"UCEmployeeTiaoXinViewCom.UReduceBtn_Button",
+"UCEmployeeTiaoXinViewCom.UReduceBtn_Image",
+"UCEmployeeTiaoXinViewCom.UAddBtn_Button",
+"UCEmployeeTiaoXinViewCom.UAddBtn_Image",
+"UCEmployeeTiaoXinViewCom.UNoButton_Button",
+"UCEmployeeTiaoXinViewCom.UNoButton_Image",
+"UCEmployeeTiaoXinViewCom.UYesButton_Button",
+"UCEmployeeTiaoXinViewCom.UYesButton_Image",
+"UCEmployeeTiaoXinViewCom.UAutoBtn_Button",
+"UCEmployeeTiaoXinViewCom.UAutoBtn_Image"
 ],
 "UICalenderCtrl.cs": [
 "UICalenderCtrl.GetValuation"
@@ -2747,7 +3205,8 @@
 "UIShotController.cs": [
 "UIShotController.DisableTurnArrow",
 "UIShotController.SetShootFunction",
-"UIShotController.SetToggleViewFunction"
+"UIShotController.SetToggleViewFunction",
+"UIShotController.SetAimArrowFunctions"
 ],
 "UISpinController.cs": [
 "UISpinController.OnTurnEnded",
@@ -2796,6 +3255,20 @@
 ],
 "WareThrowPanel.cs": [
 "WareThrowPanel.HidePanel"
+],
+"WareThrowPanelViewCom.cs": [
+"WareThrowPanelViewCom.UButtonLeft_Button",
+"WareThrowPanelViewCom.UButtonLeft_Image",
+"WareThrowPanelViewCom.UButtonRight_Button",
+"WareThrowPanelViewCom.UButtonRight_Image",
+"WareThrowPanelViewCom.UNumber_Text",
+"WareThrowPanelViewCom.UNumber_InputField",
+"WareThrowPanelViewCom.UTips_Text",
+"WareThrowPanelViewCom.UDConfirm_Button",
+"WareThrowPanelViewCom.UDConfirm_Image",
+"WareThrowPanelViewCom.UDCancel_Button",
+"WareThrowPanelViewCom.UDCancel_Image",
+"WareThrowPanelViewCom.UDIcon_Image"
 ],
 "WarehouseModel.cs": [
 "WarehouseModel.shelfLevel",
@@ -2884,5 +3357,8 @@
 ],
 "tryeatsgpanel.cs": [
 "tryeatsgpanel.HidePanel"
+],
+"uvRectMove.cs": [
+"uvRectMove.Start"
 ]
 }

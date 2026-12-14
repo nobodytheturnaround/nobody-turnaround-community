@@ -30,6 +30,17 @@ public class RZCarCom : MonoBehaviour
 
 	internal void Start()
 	{
+		// AUTOGEN RZCarCom.Start
+		bool cVar1 = default;
+		UnityEngine.MeshRenderer pUVar2 = default;
+		pUVar2 = this.render;
+		cVar1 = Cv.B((pUVar2 == null));
+		if (cVar1) {
+			pUVar2 = this.GetComponent<UnityEngine.MeshRenderer>();
+			this.render = pUVar2;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Init(float _mashmatLoss)

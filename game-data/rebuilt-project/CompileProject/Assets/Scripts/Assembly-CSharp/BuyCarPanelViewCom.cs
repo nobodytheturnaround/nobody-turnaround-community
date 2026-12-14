@@ -61,7 +61,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCarIcon_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCarIcon_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UDCarIcon");
+				this.m_UDCarIcon_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDCarIcon_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -77,7 +99,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UBuyFlag_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UBuyFlag_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UDCarIcon/UBuyFlag");
+				this.m_UBuyFlag_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UBuyFlag_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -93,7 +137,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCarName_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCarName_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDCarName");
+				this.m_UDCarName_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDCarName_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -109,7 +175,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCarDesc_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCarDesc_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDCarDesc");
+				this.m_UDCarDesc_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDCarDesc_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -125,7 +213,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCarPrice_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCarPrice_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDCarPrice");
+				this.m_UDCarPrice_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDCarPrice_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -141,7 +251,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCarpurchase_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCarpurchase_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDCarpurchase");
+				this.m_UDCarpurchase_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDCarpurchase_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -157,7 +289,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCarInsureFees_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCarInsureFees_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UDCarInsureFees");
+				this.m_UDCarInsureFees_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UDCarInsureFees_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -173,7 +327,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UTotalPrice_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UTotalPrice_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Image/UTotalPrice");
+				this.m_UTotalPrice_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UTotalPrice_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -189,7 +365,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UBuyButton_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UBuyButton_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "Image/UBuyButton");
+				this.m_UBuyButton_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UBuyButton_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -197,7 +395,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UBuyButton_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UBuyButton_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Image/UBuyButton");
+				this.m_UBuyButton_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UBuyButton_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -213,7 +433,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCloseBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCloseBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UDCloseBtn");
+				this.m_UDCloseBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UDCloseBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -221,7 +463,29 @@ public class BuyCarPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN BuyCarPanelViewCom.get_UDCloseBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCloseBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UDCloseBtn");
+				this.m_UDCloseBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDCloseBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

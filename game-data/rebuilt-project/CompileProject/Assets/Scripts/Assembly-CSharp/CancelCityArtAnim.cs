@@ -7,6 +7,27 @@ public class CancelCityArtAnim : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN CancelCityArtAnim.Awake
+		GameObject lVar7 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.PlayerManager pFVar2 = default;
+		PlayerDataSystem pPVar3 = default;
+		PlayerDataModel pPVar4 = default;
+		UnityEngine.UI.Button pUVar5 = default;
+		pUVar5 = this.GetComponent<UnityEngine.UI.Button>();
+		this.btn = pUVar5;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 != null))) && (Comma.Seq(pPVar3 = pFVar2.GetPlayerDataSystem, pPVar3 != null))) && (Comma.Seq(pPVar4 = pPVar3.model, pPVar4 != null))) {
+			if (pPVar4.isJumpCityArtyAnim != false) {
+				return;
+			}
+			lVar7 = this.gameObject;
+			if (lVar7 != null) {
+				lVar7.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void Start()

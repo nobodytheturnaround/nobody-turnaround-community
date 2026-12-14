@@ -21,6 +21,33 @@ public class DoormanController
 
 	public void Init(GameObject prefab)
 	{
+		// AUTOGEN DoormanController.Init
+		RZDoorman pRVar5 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		UnityEngine.CharacterController pUVar3 = default;
+		this.PlayerPrefab = prefab;
+		if (prefab != null) {
+			pUVar2 = prefab.GetComponent<UnityEngine.Animator>();
+			this.animator = pUVar2;
+			pUVar1 = this.PlayerPrefab;
+			if (pUVar1 != null) {
+				pUVar3 = pUVar1.GetComponent<UnityEngine.CharacterController>();
+				this.character = pUVar3;
+				if (pUVar3 != null) {
+					pUVar3.enabled = true;
+					pUVar1 = this.PlayerPrefab;
+					if (pUVar1 != null) {
+						pRVar5 = pUVar1.GetComponent<RZDoorman>();
+						this.player = pRVar5;
+						this.tween = null;
+						this.isUpdate = true;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public bool MoveState()

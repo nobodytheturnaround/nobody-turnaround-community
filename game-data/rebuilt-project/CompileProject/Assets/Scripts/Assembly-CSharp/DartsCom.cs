@@ -27,7 +27,12 @@ public class DartsCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN DartsCom.get_m_collider
+			UnityEngine.Collider pUVar1 = default;
+			pUVar1 = this.GetComponent<UnityEngine.Collider>();
+			return pUVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

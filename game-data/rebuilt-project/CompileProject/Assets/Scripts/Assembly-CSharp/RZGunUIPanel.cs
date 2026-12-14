@@ -141,6 +141,16 @@ public class RZGunUIPanel : BasePanel
 
 	internal void HideNumberAnimator(GameObject obj)
 	{
+		// AUTOGEN RZGunUIPanel.HideNumberAnimator
+		UnityEngine.Animator lVar1 = default;
+		if (obj != null) {
+			lVar1 = obj.GetComponent<UnityEngine.Animator>();
+			if (lVar1 != null) {
+				lVar1.enabled = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void SetFollowTransform(Transform trans)

@@ -23,6 +23,12 @@ public class SoundController : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN SoundController.Awake
+		UnityEngine.AudioSource pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.AudioSource>();
+		this.audioSource = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void PlayRandomCueStrikeSound()

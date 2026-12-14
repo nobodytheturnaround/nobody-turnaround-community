@@ -13,6 +13,12 @@ public class BikeNode : MonoBehaviour
 
 	public void Awake()
 	{
+		// AUTOGEN BikeNode.Awake
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.UI.Button>();
+		this.btn = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnEnable()

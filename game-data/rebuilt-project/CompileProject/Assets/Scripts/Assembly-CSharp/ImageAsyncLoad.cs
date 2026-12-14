@@ -16,6 +16,12 @@ public class ImageAsyncLoad : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN ImageAsyncLoad.Awake
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.UI.Image>();
+		this.image = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnEnable()

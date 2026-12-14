@@ -14,6 +14,18 @@ public class FMUIButtonCom : MonoBehaviour
 
 	internal void Start()
 	{
+		// AUTOGEN FMUIButtonCom.Start
+		bool cVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pUVar2 = this.GetComponent<UnityEngine.Animator>();
+		this.animator = pUVar2;
+		cVar1 = Cv.B((pUVar2 != null));
+		if (cVar1) {
+			pUVar2 = this.animator;
+			pUVar2.enabled = false;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void AddPutFruitBtn()

@@ -11,6 +11,12 @@ public class ImageLanguage : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN ImageLanguage.Awake
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.UI.Image>();
+		this.im = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnEnable()

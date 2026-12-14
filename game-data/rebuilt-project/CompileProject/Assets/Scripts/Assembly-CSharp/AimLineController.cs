@@ -8,6 +8,19 @@ public class AimLineController : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN AimLineController.Awake
+		Transform lVar2 = default;
+		UnityEngine.LineRenderer pUVar3 = default;
+		lVar2 = this.transform;
+		if (lVar2 != null) {
+			lVar2 = lVar2.Find("LineCueBallToDirection");
+			if (lVar2 != null) {
+				pUVar3 = lVar2.GetComponent<UnityEngine.LineRenderer>();
+				this.lineRenderer = pUVar3;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void MakeAimLine(Ray rayInfo)

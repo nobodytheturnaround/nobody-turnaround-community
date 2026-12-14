@@ -28,7 +28,12 @@ public class ClawConnectRigid : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN ClawConnectRigid.get_rigidbodyRef
+			UnityEngine.Rigidbody pUVar1 = default;
+			pUVar1 = this.GetComponent<UnityEngine.Rigidbody>();
+			return pUVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

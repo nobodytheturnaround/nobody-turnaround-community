@@ -77,7 +77,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UWarning_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UWarning_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Bg/UWarning");
+				this.m_UWarning_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UWarning_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -101,7 +123,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle4_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UToggle4_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UToggleParent/UToggle4");
+				this.m_UToggle4_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UToggle4_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -109,7 +153,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle4_CustomEventTrigger
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			CustomEventTrigger pCVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pCVar1 = this.m_UToggle4_CustomEventTrigger;
+			cVar2 = Cv.B((pCVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<CustomEventTrigger>(_target, "UToggleParent/UToggle4");
+				this.m_UToggle4_CustomEventTrigger = ((CustomEventTrigger)pUVar5);
+			}
+			return this.m_UToggle4_CustomEventTrigger;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -125,7 +191,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UText4_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UText4_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UToggleParent/UToggle4/UText4");
+				this.m_UText4_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UText4_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -141,7 +229,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle2_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UToggle2_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UToggleParent/UToggle2");
+				this.m_UToggle2_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UToggle2_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -149,7 +259,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle2_CustomEventTrigger
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			CustomEventTrigger pCVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pCVar1 = this.m_UToggle2_CustomEventTrigger;
+			cVar2 = Cv.B((pCVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<CustomEventTrigger>(_target, "UToggleParent/UToggle2");
+				this.m_UToggle2_CustomEventTrigger = ((CustomEventTrigger)pUVar5);
+			}
+			return this.m_UToggle2_CustomEventTrigger;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -165,7 +297,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UText2_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UText2_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UToggleParent/UToggle2/UText2");
+				this.m_UText2_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UText2_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -181,7 +335,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle1_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UToggle1_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UToggleParent/UToggle1");
+				this.m_UToggle1_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UToggle1_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -189,7 +365,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle1_CustomEventTrigger
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			CustomEventTrigger pCVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pCVar1 = this.m_UToggle1_CustomEventTrigger;
+			cVar2 = Cv.B((pCVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<CustomEventTrigger>(_target, "UToggleParent/UToggle1");
+				this.m_UToggle1_CustomEventTrigger = ((CustomEventTrigger)pUVar5);
+			}
+			return this.m_UToggle1_CustomEventTrigger;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -205,7 +403,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UText1_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UText1_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UToggleParent/UToggle1/UText1");
+				this.m_UText1_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UText1_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -221,7 +441,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle3_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UToggle3_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UToggleParent/UToggle3");
+				this.m_UToggle3_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UToggle3_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -229,7 +471,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UToggle3_CustomEventTrigger
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			CustomEventTrigger pCVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pCVar1 = this.m_UToggle3_CustomEventTrigger;
+			cVar2 = Cv.B((pCVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<CustomEventTrigger>(_target, "UToggleParent/UToggle3");
+				this.m_UToggle3_CustomEventTrigger = ((CustomEventTrigger)pUVar5);
+			}
+			return this.m_UToggle3_CustomEventTrigger;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -245,7 +509,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UText3_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UText3_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UToggleParent/UToggle3/UText3");
+				this.m_UText3_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UText3_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -261,7 +547,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_Uphone1_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Uphone1_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UToggleParent/Uphone1");
+				this.m_Uphone1_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Uphone1_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -277,7 +585,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UcloseBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UcloseBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UcloseBtn");
+				this.m_UcloseBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UcloseBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -285,7 +615,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_UcloseBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UcloseBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UcloseBtn");
+				this.m_UcloseBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UcloseBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -301,7 +653,29 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN MuiscPlayPanelViewCom.get_Umask_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Umask_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Umask");
+				this.m_Umask_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Umask_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

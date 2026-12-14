@@ -17,6 +17,14 @@ public class DDOLCameraUI : MonoBehaviour
 
 	internal void SetCamera()
 	{
+		// AUTOGEN DDOLCameraUI.SetCamera
+		UnityEngine.Canvas lVar1 = default;
+		Camera uVar3 = default;
+		lVar1 = this.GetComponent<UnityEngine.Canvas>();
+		uVar3 = UnityEngine.Camera.main;
+		lVar1.worldCamera = uVar3;
+		return;
+		// END-AUTOGEN
 	}
 
 	public DDOLCameraUI()

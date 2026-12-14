@@ -63,6 +63,12 @@ public class BRICKPlayer : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN BRICKPlayer.Awake
+		UnityEngine.CharacterController lVar1 = default;
+		lVar1 = this.GetComponent<UnityEngine.CharacterController>();
+		lVar1.enabled = false;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void InitPlayerCtrl(float speed)

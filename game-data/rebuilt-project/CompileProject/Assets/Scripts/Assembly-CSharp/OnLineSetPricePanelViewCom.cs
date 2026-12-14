@@ -57,7 +57,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UItemName_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItemName_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "BG/UItemName");
+				this.m_UItemName_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UItemName_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -73,7 +95,28 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_USlider_Slider
+			UnityEngine.GameObject _target = default;
+			bool cVar1 = default;
+			UnityEngine.Transform pUVar3 = default;
+			UnityEngine.UI.Slider pUVar4 = default;
+			pUVar4 = this.m_USlider_Slider;
+			cVar1 = Cv.B((pUVar4 == null));
+			if (cVar1) {
+				pUVar3 = this.uiTransform;
+				cVar1 = Cv.B((pUVar3 == null));
+				if (cVar1) {
+					pUVar3 = this.transform;
+					this.uiTransform = pUVar3;
+				}
+				pUVar3 = this.uiTransform;
+				_target = pUVar3.gameObject;
+				pUVar4 = UIFindHelper.FindDeepChild<UnityEngine.UI.Slider>(_target, "BG/ProgressBar/USlider");
+				this.m_USlider_Slider = pUVar4;
+			}
+			return this.m_USlider_Slider;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -89,7 +132,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_USliderValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_USliderValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "BG/ProgressBar/USlider/Handle Slide Area/Handle/Tips/USliderValue");
+				this.m_USliderValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_USliderValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -105,7 +170,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UDConfirmBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDConfirmBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "BG/UDConfirmBtn");
+				this.m_UDConfirmBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UDConfirmBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -113,7 +200,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UDConfirmBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDConfirmBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "BG/UDConfirmBtn");
+				this.m_UDConfirmBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDConfirmBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -129,7 +238,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UDCancelBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCancelBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "BG/UDCancelBtn");
+				this.m_UDCancelBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UDCancelBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -137,7 +268,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UDCancelBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCancelBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "BG/UDCancelBtn");
+				this.m_UDCancelBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDCancelBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -153,7 +306,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UIcon_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UIcon_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "BG/UIcon");
+				this.m_UIcon_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UIcon_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -169,7 +344,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UTradePrice_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UTradePrice_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "BG/sellPrice (1)/UTradePrice");
+				this.m_UTradePrice_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UTradePrice_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -185,7 +382,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UYuGuText_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYuGuText_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "BG/UYuGuText");
+				this.m_UYuGuText_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UYuGuText_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -201,7 +420,29 @@ public class OnLineSetPricePanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN OnLineSetPricePanelViewCom.get_UGuidancePrice_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGuidancePrice_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "BG/sellPrice (3)/UGuidancePrice");
+				this.m_UGuidancePrice_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UGuidancePrice_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

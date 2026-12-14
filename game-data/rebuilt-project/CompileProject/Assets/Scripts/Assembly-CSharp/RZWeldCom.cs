@@ -52,6 +52,15 @@ public class RZWeldCom : MonoBehaviour
 
 	public void Init()
 	{
+		// AUTOGEN RZWeldCom.Init
+		UnityEngine.Collider pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Collider>();
+		this.m_collider = pUVar1;
+		this.GetScore = -1;
+		this.isShow = false;
+		this.isActive = false;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnActive(float time, float scale)

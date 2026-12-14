@@ -8,6 +8,12 @@ public class DialogOverlay : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN DialogOverlay.Awake
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.GetComponent<UnityEngine.UI.Image>();
+		this.overlay = pUVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Start()

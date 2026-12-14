@@ -108,7 +108,19 @@ public class DartsGameUIPanel : BasePanel
 	{
 		get
 		{
-			return null;
+			// AUTOGEN DartsGameUIPanel.get_UICanvas
+			Transform lVar2 = default;
+			UnityEngine.Canvas pUVar3 = default;
+			lVar2 = this.transform;
+			if (lVar2 != null) {
+				lVar2 = lVar2.parent;
+				if (lVar2 != null) {
+					pUVar3 = lVar2.GetComponent<UnityEngine.Canvas>();
+					return pUVar3;
+				}
+			}
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

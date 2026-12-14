@@ -61,6 +61,21 @@ public class NPCConfigData : SerializedMonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN NPCConfigData.Awake
+		NPCNormal pNVar5 = default;
+		UnityEngine.Animator pUVar1 = default;
+		UnityEngine.AI.NavMeshAgent pUVar2 = default;
+		UnityEngine.Transform pUVar4 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Animator>();
+		this.at = pUVar1;
+		pUVar2 = this.GetComponent<UnityEngine.AI.NavMeshAgent>();
+		this.ag = pUVar2;
+		pUVar4 = this.transform;
+		this.mtransform = pUVar4;
+		pNVar5 = this.GetComponent<NPCNormal>();
+		this.npcnoraml = pNVar5;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Start()
@@ -114,6 +129,19 @@ public class NPCConfigData : SerializedMonoBehaviour
 
 	public void SetAgentSpeed(float _speed)
 	{
+		// AUTOGEN NPCConfigData.SetAgentSpeed
+		bool cVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pUVar2 = this.at;
+		cVar1 = Cv.B((pUVar2 == null));
+		if (cVar1) {
+			pUVar2 = this.GetComponent<UnityEngine.Animator>();
+			this.at = pUVar2;
+		}
+		pUVar2 = this.at;
+		pUVar2.speed = _speed;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void RandomSpeed()

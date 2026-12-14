@@ -55,7 +55,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UButtonLeft_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UButtonLeft_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "Days/UButtonLeft");
+				this.m_UButtonLeft_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UButtonLeft_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -63,7 +85,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UButtonLeft_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UButtonLeft_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Days/UButtonLeft");
+				this.m_UButtonLeft_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UButtonLeft_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -79,7 +123,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UButtonRight_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UButtonRight_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "Days/UButtonRight");
+				this.m_UButtonRight_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UButtonRight_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -87,7 +153,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UButtonRight_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UButtonRight_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "Days/UButtonRight");
+				this.m_UButtonRight_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UButtonRight_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -103,7 +191,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UNumber_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UNumber_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "Days/UNumber");
+				this.m_UNumber_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UNumber_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -111,7 +221,28 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UNumber_InputField
+			UnityEngine.GameObject _target = default;
+			bool cVar1 = default;
+			UnityEngine.Transform pUVar3 = default;
+			UnityEngine.UI.InputField pUVar4 = default;
+			pUVar4 = this.m_UNumber_InputField;
+			cVar1 = Cv.B((pUVar4 == null));
+			if (cVar1) {
+				pUVar3 = this.uiTransform;
+				cVar1 = Cv.B((pUVar3 == null));
+				if (cVar1) {
+					pUVar3 = this.transform;
+					this.uiTransform = pUVar3;
+				}
+				pUVar3 = this.uiTransform;
+				_target = pUVar3.gameObject;
+				pUVar4 = UIFindHelper.FindDeepChild<UnityEngine.UI.InputField>(_target, "Days/UNumber");
+				this.m_UNumber_InputField = pUVar4;
+			}
+			return this.m_UNumber_InputField;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -127,7 +258,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UTips_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UTips_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "UTips");
+				this.m_UTips_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UTips_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -143,7 +296,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UDConfirm_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDConfirm_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UDConfirm");
+				this.m_UDConfirm_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UDConfirm_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -151,7 +326,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UDConfirm_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDConfirm_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UDConfirm");
+				this.m_UDConfirm_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDConfirm_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -167,7 +364,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UDCancel_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCancel_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "UDCancel");
+				this.m_UDCancel_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UDCancel_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -175,7 +394,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UDCancel_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDCancel_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "UDCancel");
+				this.m_UDCancel_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDCancel_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -191,7 +432,29 @@ public class WareThrowPanelViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN WareThrowPanelViewCom.get_UDIcon_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDIcon_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "wuping/UDIcon");
+				this.m_UDIcon_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDIcon_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

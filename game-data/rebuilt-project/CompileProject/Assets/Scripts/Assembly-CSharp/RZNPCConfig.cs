@@ -17,6 +17,22 @@ public class RZNPCConfig : SerializedMonoBehaviour
 
 	public void Init()
 	{
+		// AUTOGEN RZNPCConfig.Init
+		UnityEngine.Animator pUVar1 = default;
+		UnityEngine.AI.NavMeshAgent pUVar2 = default;
+		pUVar1 = this.GetComponent<UnityEngine.Animator>();
+		this.at = pUVar1;
+		pUVar2 = this.GetComponent<UnityEngine.AI.NavMeshAgent>();
+		this.ag = pUVar2;
+		if (pUVar2 != null) {
+			pUVar2.updatePosition = false;
+			pUVar2 = this.ag;
+			if (pUVar2 != null) {
+				pUVar2.autoRepath = true;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnAnimatorMove()

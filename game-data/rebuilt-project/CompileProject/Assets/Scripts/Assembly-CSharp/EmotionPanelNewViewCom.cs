@@ -271,7 +271,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UEmotionSlider_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UEmotionSlider_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/ProgressBar/UEmotionSlider");
+				this.m_UEmotionSlider_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UEmotionSlider_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -287,7 +309,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_URedEmotion_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_URedEmotion_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/URedEmotion");
+				this.m_URedEmotion_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_URedEmotion_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -295,7 +339,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_URedEmotion_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_URedEmotion_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/URedEmotion");
+				this.m_URedEmotion_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_URedEmotion_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -311,7 +377,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDRedColor_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDRedColor_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/URedEmotion/UDRedColor");
+				this.m_UDRedColor_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDRedColor_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -327,7 +415,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_URedMaxValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_URedMaxValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/URedEmotion/Image1 (1)/URedMaxValue");
+				this.m_URedMaxValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_URedMaxValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -343,7 +453,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_URedDesc_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_URedDesc_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/URedEmotion/Image1 (1)/Number (1)/URedDesc");
+				this.m_URedDesc_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_URedDesc_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -359,7 +491,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UYelloEmotion_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYelloEmotion_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UYelloEmotion");
+				this.m_UYelloEmotion_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UYelloEmotion_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -367,7 +521,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UYelloEmotion_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYelloEmotion_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UYelloEmotion");
+				this.m_UYelloEmotion_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UYelloEmotion_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -383,7 +559,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDYelloColor_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDYelloColor_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UYelloEmotion/UDYelloColor");
+				this.m_UDYelloColor_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDYelloColor_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -399,7 +597,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UYelloMaxValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYelloMaxValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UYelloEmotion/Image1 (2)/UYelloMaxValue");
+				this.m_UYelloMaxValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UYelloMaxValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -415,7 +635,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UYelloDesc_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYelloDesc_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UYelloEmotion/Image1 (2)/Number (1)/UYelloDesc");
+				this.m_UYelloDesc_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UYelloDesc_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -431,7 +673,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGaryEmotion_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGaryEmotion_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UGaryEmotion");
+				this.m_UGaryEmotion_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UGaryEmotion_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -439,7 +703,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGaryEmotion_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGaryEmotion_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UGaryEmotion");
+				this.m_UGaryEmotion_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UGaryEmotion_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -455,7 +741,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDGrayColor_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDGrayColor_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UGaryEmotion/UDGrayColor");
+				this.m_UDGrayColor_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDGrayColor_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -471,7 +779,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGrayMaxValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGrayMaxValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UGaryEmotion/Image1/UGrayMaxValue");
+				this.m_UGrayMaxValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UGrayMaxValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -487,7 +817,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGrayDesc_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGrayDesc_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UGaryEmotion/Image1/Number (1)/UGrayDesc");
+				this.m_UGrayDesc_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UGrayDesc_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -503,7 +855,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGreenEmotion_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGreenEmotion_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UGreenEmotion");
+				this.m_UGreenEmotion_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UGreenEmotion_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -511,7 +885,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGreenEmotion_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGreenEmotion_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UGreenEmotion");
+				this.m_UGreenEmotion_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UGreenEmotion_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -527,7 +923,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDGreenColor_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDGreenColor_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UGreenEmotion/UDGreenColor");
+				this.m_UDGreenColor_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDGreenColor_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -543,7 +961,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGreeMaxValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGreeMaxValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UGreenEmotion/Image1/UGreeMaxValue");
+				this.m_UGreeMaxValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UGreeMaxValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -559,7 +999,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGreenDesc_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGreenDesc_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UGreenEmotion/Image1/Number (1)/UGreenDesc");
+				this.m_UGreenDesc_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UGreenDesc_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -575,7 +1037,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ustate3_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ustate3_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/Ustate3");
+				this.m_Ustate3_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_Ustate3_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -591,7 +1075,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust3event1_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust3event1_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate3/Ust3event1");
+				this.m_Ust3event1_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust3event1_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -607,7 +1113,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust3event2_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust3event2_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate3/Ust3event2");
+				this.m_Ust3event2_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust3event2_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -623,7 +1151,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust3event3_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust3event3_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate3/Ust3event3");
+				this.m_Ust3event3_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust3event3_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -639,7 +1189,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust3event4_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust3event4_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate3/Ust3event4");
+				this.m_Ust3event4_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust3event4_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -655,7 +1227,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust3event5_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust3event5_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate3/Ust3event5");
+				this.m_Ust3event5_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust3event5_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -671,7 +1265,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust3event6_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust3event6_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate3/Ust3event6");
+				this.m_Ust3event6_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust3event6_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -687,7 +1303,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ustate2_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ustate2_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/Ustate2");
+				this.m_Ustate2_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_Ustate2_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -703,7 +1341,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust2event1_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust2event1_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate2/Ust2event1");
+				this.m_Ust2event1_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust2event1_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -719,7 +1379,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust2event2_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust2event2_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate2/Ust2event2");
+				this.m_Ust2event2_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust2event2_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -735,7 +1417,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust2event3_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust2event3_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate2/Ust2event3");
+				this.m_Ust2event3_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust2event3_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -751,7 +1455,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust2event4_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust2event4_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate2/Ust2event4");
+				this.m_Ust2event4_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust2event4_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -767,7 +1493,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust2event5_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust2event5_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate2/Ust2event5");
+				this.m_Ust2event5_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust2event5_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -783,7 +1531,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_Ust2event6_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_Ust2event6_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/Ustate2/Ust2event6");
+				this.m_Ust2event6_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_Ust2event6_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -799,7 +1569,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UEmotionValue_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UEmotionValue_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/PersonalEmotions/UEmotionValue");
+				this.m_UEmotionValue_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UEmotionValue_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -815,7 +1607,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UAttributeBuffTips_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UAttributeBuffTips_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/UAttributeBuffTips");
+				this.m_UAttributeBuffTips_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UAttributeBuffTips_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -839,7 +1653,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem1_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem1_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem1");
+				this.m_UItem1_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem1_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -847,7 +1683,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem1_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem1_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem1");
+				this.m_UItem1_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem1_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -863,7 +1721,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem2_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem2_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem2");
+				this.m_UItem2_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem2_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -871,7 +1751,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem2_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem2_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem2");
+				this.m_UItem2_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem2_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -887,7 +1789,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem3_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem3_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem3");
+				this.m_UItem3_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem3_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -895,7 +1819,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem3_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem3_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem3");
+				this.m_UItem3_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem3_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -911,7 +1857,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem4_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem4_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem4");
+				this.m_UItem4_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem4_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -919,7 +1887,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem4_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem4_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem4");
+				this.m_UItem4_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem4_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -935,7 +1925,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem5_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem5_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem5");
+				this.m_UItem5_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem5_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -943,7 +1955,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem5_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem5_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem5");
+				this.m_UItem5_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem5_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -959,7 +1993,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem6_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem6_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem6");
+				this.m_UItem6_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem6_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -967,7 +2023,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem6_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem6_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem6");
+				this.m_UItem6_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem6_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -983,7 +2061,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem7_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem7_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem7");
+				this.m_UItem7_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem7_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -991,7 +2091,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem7_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem7_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem7");
+				this.m_UItem7_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem7_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1007,7 +2129,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem8_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem8_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem8");
+				this.m_UItem8_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem8_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1015,7 +2159,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem8_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem8_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem8");
+				this.m_UItem8_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem8_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1031,7 +2197,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem9_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem9_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem9");
+				this.m_UItem9_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem9_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1039,7 +2227,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem9_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem9_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem9");
+				this.m_UItem9_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem9_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1055,7 +2265,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem10_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem10_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem10");
+				this.m_UItem10_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem10_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1063,7 +2295,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem10_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem10_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem10");
+				this.m_UItem10_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem10_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1079,7 +2333,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem11_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem11_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem11");
+				this.m_UItem11_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem11_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1087,7 +2363,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem11_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem11_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem11");
+				this.m_UItem11_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem11_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1103,7 +2401,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem12_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem12_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UAllItemParent/UItem12");
+				this.m_UItem12_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UItem12_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1111,7 +2431,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UItem12_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UItem12_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UAllItemParent/UItem12");
+				this.m_UItem12_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UItem12_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1135,7 +2477,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDayitem1_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDayitem1_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UDayItemParent/UDayitem1");
+				this.m_UDayitem1_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDayitem1_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1143,7 +2507,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDayitem1_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDayitem1_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UDayItemParent/UDayitem1");
+				this.m_UDayitem1_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UDayitem1_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1159,7 +2545,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDayitem2_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDayitem2_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UDayItemParent/UDayitem2");
+				this.m_UDayitem2_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UDayitem2_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1167,7 +2575,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UDayitem2_CanvasGroup
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.CanvasGroup pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UDayitem2_CanvasGroup;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.CanvasGroup>(_target, "bg/UDayItemParent/UDayitem2");
+				this.m_UDayitem2_CanvasGroup = ((UnityEngine.CanvasGroup)pUVar5);
+			}
+			return this.m_UDayitem2_CanvasGroup;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1183,7 +2613,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UEveryDayFunTips_Text
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Text pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UEveryDayFunTips_Text;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(_target, "bg/tips (1)/UEveryDayFunTips");
+				this.m_UEveryDayFunTips_Text = ((UnityEngine.UI.Text)pUVar5);
+			}
+			return this.m_UEveryDayFunTips_Text;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1199,7 +2651,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UcloseBtn_Button
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Button pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UcloseBtn_Button;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(_target, "bg/UcloseBtn");
+				this.m_UcloseBtn_Button = ((UnityEngine.UI.Button)pUVar5);
+			}
+			return this.m_UcloseBtn_Button;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1207,7 +2681,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UcloseBtn_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UcloseBtn_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UcloseBtn");
+				this.m_UcloseBtn_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UcloseBtn_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1223,7 +2719,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_URedTrigger_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_URedTrigger_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/URedTrigger");
+				this.m_URedTrigger_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_URedTrigger_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1239,7 +2757,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UYelloTrigger_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UYelloTrigger_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UYelloTrigger");
+				this.m_UYelloTrigger_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UYelloTrigger_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1255,7 +2795,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGrayTrigger_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGrayTrigger_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UGrayTrigger");
+				this.m_UGrayTrigger_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UGrayTrigger_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -1271,7 +2833,29 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN EmotionPanelNewViewCom.get_UGreenTrigger_Image
+			UnityEngine.GameObject _target = default;
+			bool cVar2 = default;
+			UnityEngine.UI.Image pUVar1 = default;
+			UnityEngine.Transform pUVar4 = default;
+			UnityEngine.Component pUVar5 = default;
+			pUVar1 = this.m_UGreenTrigger_Image;
+			cVar2 = Cv.B((pUVar1 == null));
+			if (cVar2) {
+				pUVar4 = this.uiTransform;
+				cVar2 = Cv.B((pUVar4 == null));
+				if (cVar2) {
+					pUVar4 = this.transform;
+					this.uiTransform = pUVar4;
+				}
+				pUVar4 = this.uiTransform;
+				_target = pUVar4.gameObject;
+				pUVar5 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(_target, "bg/UGreenTrigger");
+				this.m_UGreenTrigger_Image = ((UnityEngine.UI.Image)pUVar5);
+			}
+			return this.m_UGreenTrigger_Image;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

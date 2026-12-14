@@ -24,6 +24,19 @@ for _c, _i in FUNCS.items():
     BYNAME[(_i['cls'], _i['m'])].append(_i | {'c': _c})
 
 
+_SHORT = {}
+def resolve_short(n):
+    if n in CLASSES: return CLASSES[n]
+    if not _SHORT:
+        for k, v in CLASSES.items():
+            if '.' in v and '/' not in v:
+                sh = v.rsplit('.', 1)[1]
+                pri = 0 if v.startswith('UnityEngine.UI.') else 1 if v.startswith('UnityEngine.') else 2 if v.startswith('TMPro.') else 3
+                if sh not in _SHORT or pri < _SHORT[sh][0]: _SHORT[sh] = (pri, v)
+    r = _SHORT.get(n)
+    return r[1] if r else None
+
+
 def T(n):
     return n.text.decode('utf-8', 'replace').replace('_L_', '<').replace('_G_', '>')
 
@@ -44,6 +57,8 @@ class Ctx:
         self.throw_labels = set()
         self.override = {}
         self.last_ret = None
+        self.generic_t = None
+        self.gen_local = {}
 
 
 def strip_parens(n):
@@ -84,6 +99,7 @@ def E(n, cx):
         if s.startswith(('DAT_', 'PTR_', 'LAB_', 'FUN_', 'Method_')): raise Reject('sym:' + s[:4])
         if re.match(r'^(local_|uStack_|param_)', s) and s not in cx.locals: raise Reject('local')
         cx.used.add(s)
+        if s in cx.gen_local: return f'(({cx.gen_local[s]}){s})'
         return s
     if ty == 'number_literal':
         s = T(n)
@@ -140,9 +156,10 @@ def E(n, cx):
     if ty == 'assignment_expression':
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
         op = T(n.child_by_field_name('operator'))
-        cx.last_ret = None
+        cx.last_ret = None; cx.generic_t = None
         rs = E(r, cx)
         lt = strip_parens(l)
+        _gt = cx.generic_t; cx.generic_t = None
         if lt.type == 'identifier' and cx.locals.get(T(lt), '').replace('*', '').strip() in LONGT:
             rr = strip_parens(r)
             while rr.type == 'cast_expression': rr = strip_parens(rr.child_by_field_name('value'))
@@ -156,7 +173,10 @@ def E(n, cx):
                 rs = f'({PRIM[lc]})({rs})'
         if lt.type == 'identifier' and T(lt) in cx.boolvars and op == '=':
             rs = {'0': 'false', '1': 'true'}.get(rs) or f'Cv.B({rs})'
-        return f'{E(l, cx)} {op} {rs}'
+        _ls = E(l, cx)
+        if _gt and lt.type == 'identifier' and op == '=' and T(lt) in cx.locals and T(lt) not in cx.override:
+            if ctype_to_cs(cx.locals[T(lt)]) != _gt: cx.gen_local[T(lt)] = _gt
+        return f'{_ls} {op} {rs}'
     if ty == 'conditional_expression':
         return f"{E(n.child_by_field_name('condition'), cx)} ? {E(n.child_by_field_name('consequence'), cx)} : {E(n.child_by_field_name('alternative'), cx)}"
     if ty == 'field_expression':
@@ -265,13 +285,19 @@ def call(n, cx):
             _g = re.match(r'^Method_(\w+)<([\w]+)>__$', T(_la))
             if _g and _g.group(1) == _mm.group(1) + '_' + _mm.group(2) and len(argn) == 2:
                 _g = type('G', (), {'group': lambda self, i, _g=_g, _mm=_mm: _mm.group(2) if i == 1 else _g.group(2)})()
-                _t = CLASSES.get(_g.group(2))
+                _t = resolve_short(_g.group(2))
                 if not _t: raise Reject('gent:' + _g.group(2)[:16])
                 _t = _t.replace('/', '.')
                 _r = E(argn[0], cx)
                 if _mm.group(1) == 'UnityEngine_Component' or _mm.group(1) == 'UnityEngine_GameObject':
-                    cx.last_ret = _t
+                    cx.last_ret = _t; cx.generic_t = _t
                     return f'{_r}.{_g.group(1)}<{_t}>()'
+        if _mm and _la is not None and _la.type == 'identifier' and _mm.group(1) == 'UIFindHelper':
+            _g2 = re.match(r'^Method_UIFindHelper_(\w+)<([\w]+)>__$', T(_la))
+            if _g2 and _g2.group(1) == _mm.group(2) and len(argn) == 3 and resolve_short(_g2.group(2)):
+                _t = resolve_short(_g2.group(2)).replace('/', '.')
+                cx.last_ret = _t; cx.generic_t = _t
+                return f'UIFindHelper.{_g2.group(1)}<{_t}>({E(argn[0], cx)}, {E(argn[1], cx)})'
         if '<' in name: raise Reject('gen:' + name[-14:])
         if name not in FUNCS and re.sub(r'[<>,]', '_', name) in FUNCS:
             name = re.sub(r'[<>,]', '_', name)

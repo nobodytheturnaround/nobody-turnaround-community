@@ -25,6 +25,28 @@ public class RZMTBPlayerController
 
 	public void Init(GameObject prefab, float speed)
 	{
+		// AUTOGEN RZMTBPlayerController.Init
+		RZMTBPlayer pRVar3 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		this.PlayerPrefab = prefab;
+		if (prefab != null) {
+			pUVar2 = prefab.GetComponent<UnityEngine.Animator>();
+			this.animator = pUVar2;
+			pUVar1 = this.PlayerPrefab;
+			if (pUVar1 != null) {
+				pRVar3 = pUVar1.GetComponent<RZMTBPlayer>();
+				this.player = pRVar3;
+				this.tween = null;
+				this.isUpdate = true;
+				pUVar2 = this.animator;
+				if (pUVar2 != null) {
+					pUVar2.speed = speed;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public bool MoveState()

@@ -31,6 +31,14 @@ public class CARClickState : MonoBehaviour
 
 	public void Start()
 	{
+		// AUTOGEN CARClickState.Start
+		GameObject lVar2 = default;
+		UnityEngine.UI.Image pUVar3 = default;
+		lVar2 = this.gameObject;
+		pUVar3 = lVar2.GetComponent<UnityEngine.UI.Image>();
+		this.img = pUVar3;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Init()

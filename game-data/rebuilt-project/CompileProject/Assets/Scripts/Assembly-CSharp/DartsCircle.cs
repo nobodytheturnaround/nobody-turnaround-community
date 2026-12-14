@@ -71,7 +71,12 @@ public class DartsCircle : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN DartsCircle.get_m_rect
+			UnityEngine.RectTransform pUVar1 = default;
+			pUVar1 = this.GetComponent<UnityEngine.RectTransform>();
+			return pUVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -79,7 +84,12 @@ public class DartsCircle : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN DartsCircle.get_m_aim
+			UnityEngine.Animator pUVar1 = default;
+			pUVar1 = this.GetComponent<UnityEngine.Animator>();
+			return pUVar1;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -87,7 +97,14 @@ public class DartsCircle : MonoBehaviour
 	{
 		get
 		{
-			return null;
+			// AUTOGEN DartsCircle.get_posRect
+			UnityEngine.Transform pUVar1 = default;
+			UnityEngine.RectTransform pUVar2 = default;
+			pUVar1 = this.PosTrans;
+			pUVar2 = pUVar1.GetComponent<UnityEngine.RectTransform>();
+			return pUVar2;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
