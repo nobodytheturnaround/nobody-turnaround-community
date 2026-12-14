@@ -50,6 +50,26 @@ public class DialogPanel_D : BasePanel
 
 	public override void HidePanel()
 	{
+		// AUTOGEN DialogPanel_D.HidePanel
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.AudioManager pFVar2 = default;
+		UnityEngine.AudioSource pUVar3 = default;
+		this.HidePanel();
+		if (this.isCloseMusic != false) {
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_AudioManager, pFVar2 == null))) {
+				goto LAB_180de7a96;
+			}
+			pFVar2.CtrlToEnvir = Cv.B(true);
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		if (((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_AudioManager, pFVar2 != null))) && (Comma.Seq(pUVar3 = pFVar2.npccontentSource, pUVar3 != null))) {
+			pUVar3.Stop();
+			this.isCloseMusic = false;
+			return;
+		}
+		LAB_180de7a96: ;
+		// END-AUTOGEN
 	}
 
 	public DialogPanel_D()

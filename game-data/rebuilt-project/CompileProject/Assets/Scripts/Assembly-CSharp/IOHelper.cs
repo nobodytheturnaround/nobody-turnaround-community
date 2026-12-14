@@ -51,17 +51,38 @@ public static class IOHelper
 
 	public static string StrToEncrypt(string pString)
 	{
-		return null;
+		// FromDecompile: IOHelper$$StrToEncrypt (Rijndael with the file-name key, then URL/file-safe replacements)
+		string s = RijndaelEncrypt(pString, "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
+		return s.Replace('/', 'A').Replace('=', 'B').Replace('+', 'C');
 	}
 
 	public static string RijndaelEncrypt(string pString, string pKey)
 	{
-		return null;
+		// Rijndael (128-bit block), key = UTF8 bytes of pKey, ECB, PKCS7, Base64 output
+		byte[] key = System.Text.Encoding.UTF8.GetBytes(pKey);
+		byte[] data = System.Text.Encoding.UTF8.GetBytes(pString);
+		using (var r = new System.Security.Cryptography.RijndaelManaged())
+		{
+			r.Key = key;
+			r.Mode = System.Security.Cryptography.CipherMode.ECB;
+			r.Padding = System.Security.Cryptography.PaddingMode.PKCS7;
+			using (var enc = r.CreateEncryptor())
+				return Convert.ToBase64String(enc.TransformFinalBlock(data, 0, data.Length));
+		}
 	}
 
 	public static string RijndaelDecrypt(string pString, string pKey)
 	{
-		return null;
+		byte[] key = System.Text.Encoding.UTF8.GetBytes(pKey);
+		byte[] data = Convert.FromBase64String(pString);
+		using (var r = new System.Security.Cryptography.RijndaelManaged())
+		{
+			r.Key = key;
+			r.Mode = System.Security.Cryptography.CipherMode.ECB;
+			r.Padding = System.Security.Cryptography.PaddingMode.PKCS7;
+			using (var dec = r.CreateDecryptor())
+				return System.Text.Encoding.UTF8.GetString(dec.TransformFinalBlock(data, 0, data.Length));
+		}
 	}
 
 	internal static string SerializeObject(object pObject)

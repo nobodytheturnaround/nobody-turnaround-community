@@ -43,6 +43,9 @@
 "AfterSaleItemInfo.cs": [
 "AfterSaleItemInfo.DeleteItem"
 ],
+"AfterSalePage.cs": [
+"AfterSalePage.HidePanel"
+],
 "AimLineController.cs": [
 "AimLineController.Awake",
 "AimLineController.DeactivateLine"
@@ -89,6 +92,9 @@
 ],
 "AttenClass.cs": [
 "AttenClass.ShowPanel"
+],
+"AttitudeSystem.cs": [
+"AttitudeSystem.PlayerAttitudeType"
 ],
 "AttributeTriggerTips.cs": [
 "AttributeTriggerTips.OnDisable"
@@ -187,6 +193,7 @@
 "BearDecisionBox.cs": [
 "BearDecisionBox.Update",
 "BearDecisionBox.Loading",
+"BearDecisionBox.GetJudge",
 "BearDecisionBox.OnStop",
 "BearDecisionBox.OnContinue",
 "BearDecisionBox.OnAnimatorEnd",
@@ -442,6 +449,7 @@
 ],
 "LOLMini\\Camp.cs": [
 "LOLMini.Camp.SetEnemy",
+"LOLMini.Camp.SpawnSoldier",
 "LOLMini.Camp.EnemyWater"
 ],
 "CancelCityArtAnim.cs": [
@@ -528,6 +536,7 @@
 "CardSkillGameManager.DelNowEnterCardPanel",
 "CardSkillGameManager.HideCardDetail",
 "CardSkillGameManager.PlayerAttackEnd",
+"CardSkillGameManager.PreviewAttack",
 "CardSkillGameManager.CardDatum",
 "CardSkillGameManager.IsEnable",
 "CardSkillGameManager.NowRound",
@@ -603,6 +612,9 @@
 "ClawConnectRigid.cs": [
 "ClawConnectRigid.rigidbodyRef"
 ],
+"ClawCraneDoll.cs": [
+"ClawCraneDoll.SetRigidbody"
+],
 "ClawCraneGameManager.cs": [
 "ClawCraneGameManager.Awake",
 "ClawCraneGameManager.OnDestroy",
@@ -624,6 +636,7 @@
 "ClawCraneGameUIPanel.Update"
 ],
 "ClawCraneJointControl.cs": [
+"ClawCraneJointControl.TopTrigget",
 "ClawCraneJointControl.PauseBottom"
 ],
 "ClawCraneSmallEnter.cs": [
@@ -762,6 +775,7 @@
 "DartsGameManager.isScreen"
 ],
 "DartsGameUIPanel.cs": [
+"DartsGameUIPanel.SetCountdownImg",
 "DartsGameUIPanel.ReRoundUI",
 "DartsGameUIPanel.UICamera",
 "DartsGameUIPanel.UICanvas"
@@ -808,7 +822,8 @@
 "DialogPanel_B.HidePanel"
 ],
 "DialogPanel_D.cs": [
-"DialogPanel_D.OnInit"
+"DialogPanel_D.OnInit",
+"DialogPanel_D.HidePanel"
 ],
 "DialogPanel_DViewCom.cs": [
 "DialogPanel_DViewCom.UHead_Image",
@@ -847,6 +862,7 @@
 "DoormanGameManager.Update",
 "DoormanGameManager.HideCountdown",
 "DoormanGameManager.HideSleepNotice",
+"DoormanGameManager.ShowSleepNoticeUI",
 "DoormanGameManager.IsEnable",
 "DoormanGameManager.Data",
 "DoormanGameManager.CountDownTime",
@@ -1137,6 +1153,7 @@
 "GameFailPanel.HidePanel"
 ],
 "GameLast.cs": [
+"GameLast.CheckExit",
 "GameLast.HidePanel"
 ],
 "GameMainPanel.cs": [
@@ -1250,7 +1267,8 @@
 "GoBangUIPanel.OnEsc"
 ],
 "GoodsOrderPage.cs": [
-"GoodsOrderPage.ProcessOrderToInDelivery"
+"GoodsOrderPage.ProcessOrderToInDelivery",
+"GoodsOrderPage.HidePanel"
 ],
 "GoodsPage.cs": [
 "GoodsPage.OnWillShowPanel",
@@ -1331,6 +1349,8 @@
 "IOHelper.IsFileExists",
 "IOHelper.IsDirectoryExists",
 "IOHelper.CreateDirectory",
+"IOHelper.StrToEncrypt",
+"IOHelper.SerializeObject",
 "IOHelper.DeserializeObject"
 ],
 "ImageAsyncLoad.cs": [
@@ -1338,6 +1358,9 @@
 ],
 "ImageLanguage.cs": [
 "ImageLanguage.Awake"
+],
+"InDevilConfirmPanel.cs": [
+"InDevilConfirmPanel.Init"
 ],
 "InterludePanel.cs": [
 "InterludePanel.OnWillShowPanel",
@@ -1451,6 +1474,7 @@
 "KITChopGo.Loading"
 ],
 "KITChopPlayer.cs": [
+"KITChopPlayer.Update",
 "KITChopPlayer.Loading",
 "KITChopPlayer.PlayPutDownToCabinetAnimaEnd",
 "KITChopPlayer.OnUnActive",
@@ -1554,11 +1578,15 @@
 ],
 "KITUIProgressBar.cs": [
 "KITUIProgressBar.Init",
-"KITUIProgressBar.HintOverAnimator"
+"KITUIProgressBar.HintOverAnimator",
+"KITUIProgressBar.GetNumber"
 ],
 "KITVegeTable.cs": [
 "KITVegeTable.Awake",
 "KITVegeTable.Init"
+],
+"KITWorkCom.cs": [
+"KITWorkCom.StartWork"
 ],
 "LOLMini\\LJson.cs": [
 "LOLMini.LJson.SerializeContext.AddName"
@@ -1857,6 +1885,7 @@
 "NetBarPlayerController.Update"
 ],
 "NetBarUIGuestNeeds.cs": [
+"NetBarUIGuestNeeds.Update",
 "NetBarUIGuestNeeds.Active",
 "NetBarUIGuestNeeds.ContinueTime",
 "NetBarUIGuestNeeds.DestroyThis",
@@ -1944,6 +1973,7 @@
 "OnLineShopModel.ShopExp",
 "OnLineShopModel.AllCompleteOrderCount",
 "OnLineShopModel.AllCompleteOrderMoney",
+"OnLineShopModel.CreditLevel",
 "OnLineShopModel.ServerLevel",
 "OnLineShopModel.Advisitors",
 "OnLineShopModel.AdPriceDaily"
@@ -2069,6 +2099,7 @@
 "PlayerConf.cs": [
 "PlayerConf.ChangeMorality",
 "PlayerConf.stamina",
+"PlayerConf.agility",
 "PlayerConf.Healthy",
 "PlayerConf.Food",
 "PlayerConf.Clean",
@@ -2349,7 +2380,8 @@
 "RZKITPlayer.OnContinue",
 "RZKITPlayer.StartWork",
 "RZKITPlayer.Update",
-"RZKITPlayer.Loading"
+"RZKITPlayer.Loading",
+"RZKITPlayer.AddWorkCom"
 ],
 "RZKITPlayerCtrl.cs": [
 "RZKITPlayerCtrl.Update",
@@ -2441,6 +2473,7 @@
 "RZOperationTips.Init",
 "RZOperationTips.ShowPickTip",
 "RZOperationTips.HidePickTip",
+"RZOperationTips.ShowPutTip",
 "RZOperationTips.HidePutTip",
 "RZOperationTips.ShowRotateTip",
 "RZOperationTips.HideRotateTip"
@@ -2688,7 +2721,8 @@
 "RestaurantUIPanel.OnClickBuy",
 "RestaurantUIPanel.OnClickSell",
 "RestaurantUIPanel.OnClickBuildTable",
-"RestaurantUIPanel.UpdateBottomBtnActive"
+"RestaurantUIPanel.UpdateBottomBtnActive",
+"RestaurantUIPanel.OnEsc"
 ],
 "RestaurantWareHouse.cs": [
 "RestaurantWareHouse.Hide",
@@ -2790,6 +2824,7 @@
 "SecurityStaffGameManager.NoGuideNPCNum"
 ],
 "SecurityStaffUIPanel.cs": [
+"SecurityStaffUIPanel.ShowHaopingEffect",
 "SecurityStaffUIPanel.NoticeGuideClose"
 ],
 "SelectLevelController.cs": [
@@ -3052,6 +3087,7 @@
 "Mahjong.Table.CardCount"
 ],
 "TakeOutGamePanel.cs": [
+"TakeOutGamePanel.ShowHaopingEffect",
 "TakeOutGamePanel.coundTime",
 "TakeOutGamePanel.PauseTime"
 ],
@@ -3318,6 +3354,7 @@
 "WarehousePanel.HidePanel"
 ],
 "WarehouseSystem.cs": [
+"WarehouseSystem.InitData",
 "WarehouseSystem.Release",
 "WarehouseSystem.isLock"
 ],

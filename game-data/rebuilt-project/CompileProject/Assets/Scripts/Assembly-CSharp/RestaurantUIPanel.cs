@@ -639,6 +639,85 @@ public class RestaurantUIPanel : BasePanel
 
 	public void OnEsc()
 	{
+		// AUTOGEN RestaurantUIPanel.OnEsc
+		RestaurantUIPanel __this_00 = default;
+		bool cVar6 = default;
+		GameObject lVar8 = default;
+		RestaurantMenu pRVar1 = default;
+		RestaurantWareHouse pRVar2 = default;
+		RestaurantEmploye pRVar3 = default;
+		RestaurantResult pRVar4 = default;
+		RestaurantGameManager pRVar5 = default;
+		pRVar1 = this.restaurantMenu;
+		if (pRVar1 != null) {
+			lVar8 = pRVar1.gameObject;
+			if (lVar8 != null) {
+				cVar6 = Cv.B(lVar8.activeSelf);
+				if (cVar6) {
+					pRVar1 = this.restaurantMenu;
+					if (pRVar1 == null) {
+						goto LAB_181dcd725;
+					}
+					pRVar1.Hide();
+				}
+				pRVar2 = this.restaurantWareHouse;
+				if (pRVar2 != null) {
+					lVar8 = pRVar2.gameObject;
+					if (lVar8 != null) {
+						cVar6 = Cv.B(lVar8.activeSelf);
+						if (cVar6) {
+							pRVar2 = this.restaurantWareHouse;
+							if (pRVar2 == null) {
+								goto LAB_181dcd725;
+							}
+							pRVar2.Hide();
+						}
+						pRVar3 = this.restaurantEmploye;
+						if (pRVar3 != null) {
+							lVar8 = pRVar3.gameObject;
+							if (lVar8 != null) {
+								cVar6 = Cv.B(lVar8.activeSelf);
+								if (cVar6) {
+									pRVar3 = this.restaurantEmploye;
+									if (pRVar3 == null) {
+										goto LAB_181dcd725;
+									}
+									pRVar3.Hide();
+								}
+								pRVar4 = this.restaurantResult;
+								if (pRVar4 != null) {
+									lVar8 = pRVar4.gameObject;
+									if (lVar8 != null) {
+										cVar6 = Cv.B(lVar8.activeSelf);
+										if (!cVar6) {
+											return;
+										}
+										pRVar4 = this.restaurantResult;
+										if (pRVar4 != null) {
+											lVar8 = pRVar4.gameObject;
+											if (lVar8 != null) {
+												lVar8.SetActive(false);
+												pRVar5 = RestaurantGameManager.SP;
+												if (pRVar5 != null) {
+													pRVar5.SetCameraFollowEnable(Cv.B(true));
+													pRVar5 = RestaurantGameManager.SP;
+													if ((pRVar5 != null) && (Comma.Seq(__this_00 = pRVar5._ui, __this_00 != null))) {
+														__this_00.CheckBadMood();
+														return;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		LAB_181dcd725: ;
+		// END-AUTOGEN
 	}
 
 	public RestaurantUIPanel()

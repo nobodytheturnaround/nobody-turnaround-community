@@ -29,7 +29,9 @@
 "this.FoulCommitted = 4;": "EightBallRuleSet.Fouls",
 "this.FoulCommitted = 2;": "EightBallRuleSet.Fouls",
 "pPVar1.myType = (uVar2 ^ 1) + 1;": "GlobalEnums.BallType",
-"pPVar1.myType = uVar2 + 1;": "GlobalEnums.BallType"
+"pPVar1.myType = uVar2 + 1;": "GlobalEnums.BallType",
+"this.FoulCommitted = 5;": "EightBallRuleSet.Fouls",
+"this.FoulCommitted = 6;": "EightBallRuleSet.Fouls"
 },
 "FMColor.cs": {
 "pFVar1.Saturation = -1.0;": "float"
@@ -75,5 +77,11 @@
 },
 "UpGradePanel.cs": {
 "this.panelType = 2;": "FrameWork.PanelType"
+},
+"BasketballGameManager.cs": {
+"this.endCount = ((uint)OptionValue.AddEmotion) + iVar1;": "int"
+},
+"NetBarUIGuestNeeds.cs": {
+"pNVar3.state = state;": "SmallGame.NetBarNpcState"
 }
 }

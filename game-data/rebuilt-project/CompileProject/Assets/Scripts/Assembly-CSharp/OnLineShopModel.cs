@@ -337,7 +337,35 @@ public class OnLineShopModel
 	{
 		get
 		{
-			return default;
+			// AUTOGEN OnLineShopModel.get_CreditLevel
+			FrameWork.DataManager __this_00 = default;
+			int iVar1 = default;
+			int iVar2 = default;
+			DailyNoticeInfo pDVar4 = default;
+			FrameWork.GameManager pFVar3 = default;
+			OnlineShopCreditScoreConfig pOVar5 = default;
+			pFVar3 = FrameWork.GameManager.Instance;
+			if ((pFVar3 != null) && (Comma.Seq(__this_00 = pFVar3.m_DataManager, __this_00 != null))) {
+				pOVar5 = __this_00.GetOnLineCreditLevelByScore(this._creditscore);
+				if (pOVar5 != null) {
+					iVar1 = (int)(pOVar5.creditLv);
+					iVar2 = (int)(this._creditLevel);
+					if (iVar1 != iVar2) {
+						if (iVar2 != 0) {
+							pDVar4 = this.dailyNoticeInfo;
+							if (pDVar4 == null) {
+								goto LAB_180915d70;
+							}
+							pDVar4.LastCreditLevel = iVar2;
+						}
+						this._creditLevel = iVar1;
+					}
+					return iVar1;
+				}
+			}
+			LAB_180915d70: ;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

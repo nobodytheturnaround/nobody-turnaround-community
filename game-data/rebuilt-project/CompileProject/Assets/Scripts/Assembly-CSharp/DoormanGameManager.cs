@@ -413,6 +413,24 @@ public class DoormanGameManager : SmallBaseManager
 
 	public void ShowSleepNoticeUI()
 	{
+		// AUTOGEN DoormanGameManager.ShowSleepNoticeUI
+		RZDoormanUIPanel pRVar1 = default;
+		if (this.isSleep != false) {
+			this.isSleep = false;
+			pRVar1 = this.UIPanel;
+			if (pRVar1 == null) {
+				goto LAB_181d860fc;
+			}
+			pRVar1.HideTipFollow();
+		}
+		this.SceneStop();
+		pRVar1 = this.UIPanel;
+		if (pRVar1 != null) {
+			pRVar1.ShowSleepNotice(4);
+			return;
+		}
+		LAB_181d860fc: ;
+		// END-AUTOGEN
 	}
 
 	public override void GameOver(bool isWin)

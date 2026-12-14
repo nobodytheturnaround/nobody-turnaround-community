@@ -102,6 +102,43 @@ namespace LOLMini
 
 		public void SpawnSoldier()
 		{
+			// AUTOGEN LOLMini.Camp.SpawnSoldier
+		LOLMini.SolderLine pLVar1 = default;
+		LOLMini.ActTower pLVar2 = default;
+		pLVar1 = this.top;
+		if (pLVar1 != null) {
+			pLVar1.SpawnSoldier();
+			pLVar1 = this.mid;
+			if (pLVar1 != null) {
+				pLVar1.SpawnSoldier();
+				pLVar1 = this.down;
+				if (pLVar1 != null) {
+					pLVar1.SpawnSoldier();
+					pLVar1 = this.top;
+					if ((pLVar1 != null) && (Comma.Seq(pLVar2 = pLVar1.gaodiTower, pLVar2 != null))) {
+						if (pLVar2.isDead == false) {
+							pLVar1 = this.mid;
+							if ((pLVar1 == null) || (Comma.Seq(pLVar2 = pLVar1.gaodiTower, pLVar2 == null))) {
+								goto LAB_180ebb77c;
+							}
+							if (pLVar2.isDead == false) {
+								pLVar1 = this.down;
+								if ((pLVar1 == null) || (Comma.Seq(pLVar2 = pLVar1.gaodiTower, pLVar2 == null))) {
+									goto LAB_180ebb77c;
+								}
+								if (pLVar2.isDead == false) {
+									return;
+								}
+							}
+						}
+						LOLMini.GamePlay.teamBattleTime = true;
+						return;
+					}
+				}
+			}
+		}
+		LAB_180ebb77c: ;
+			// END-AUTOGEN
 		}
 
 		internal void _003CInitTower_003Eb__14_0(Actor act)

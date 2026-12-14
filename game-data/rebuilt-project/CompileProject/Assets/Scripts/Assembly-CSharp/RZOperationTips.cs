@@ -78,6 +78,33 @@ public class RZOperationTips : MonoBehaviour
 
 	public void ShowPutTip()
 	{
+		// AUTOGEN RZOperationTips.ShowPutTip
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.Transform target = default;
+		if (this.isPut != false) {
+			return;
+		}
+		pUVar1 = this.PutObj;
+		this.isPut = true;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(true);
+			pUVar1 = this.PutObj;
+			if (pUVar1 != null) {
+				target = pUVar1.transform;
+				this.ShowTargetAnimator(target);
+				if (this.isRotate != false) {
+					this.isRotate = false;
+					pUVar1 = this.RotateObj;
+					if (pUVar1 == null) {
+						goto LAB_180a29e99;
+					}
+					pUVar1.SetActive(false);
+				}
+				return;
+			}
+		}
+		LAB_180a29e99: ;
+		// END-AUTOGEN
 	}
 
 	public void HidePutTip()

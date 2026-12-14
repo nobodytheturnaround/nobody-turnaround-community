@@ -120,7 +120,43 @@ public class BearDecisionBox : MonoBehaviour
 
 	public int GetJudge()
 	{
-		return default;
+		// AUTOGEN BearDecisionBox.GetJudge
+		float fVar1 = default;
+		float fVar3 = default;
+		BearTime pBVar2 = default;
+		fVar1 = (float)(this.nowTime);
+		pBVar2 = this.timeCom;
+		if (pBVar2 != null) {
+			fVar3 = (float)(pBVar2.GetTime("\u5b8c\u7f8e\u65f6\u95f4\u5f00\u59cb"));
+			if (fVar3 <= fVar1) {
+				pBVar2 = this.timeCom;
+				if (pBVar2 == null) {
+					goto LAB_1806dd259;
+				}
+				fVar3 = (float)(pBVar2.GetTime("\u5b8c\u7f8e\u65f6\u95f4\u7ed3\u675f"));
+				if (fVar1 <= fVar3) {
+					return 3;
+				}
+			}
+			pBVar2 = this.timeCom;
+			if (pBVar2 != null) {
+				fVar3 = (float)(pBVar2.GetTime("\u826f\u597d\u65f6\u95f4\u5f00\u59cb"));
+				if (fVar3 <= fVar1) {
+					pBVar2 = this.timeCom;
+					if (pBVar2 == null) {
+						goto LAB_1806dd259;
+					}
+					fVar3 = (float)(pBVar2.GetTime("\u826f\u597d\u65f6\u95f4\u7ed3\u675f"));
+					if (fVar1 <= fVar3) {
+						return 2;
+					}
+				}
+				return 1;
+			}
+		}
+		LAB_1806dd259: ;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public void OnStop()

@@ -59,6 +59,29 @@ public class ClawCraneJointControl : MonoBehaviour
 
 	internal void TopTrigget(Collider collider)
 	{
+		// AUTOGEN ClawCraneJointControl.TopTrigget
+		bool cVar1 = default;
+		Transform lVar3 = default;
+		if (collider != null) {
+			lVar3 = collider.transform;
+			if (lVar3 != null) {
+				cVar1 = Cv.B(lVar3.CompareTag("Ball"));
+				if (!cVar1) {
+					lVar3 = collider.transform;
+					if (lVar3 == null) {
+						goto LAB_1806bc67f;
+					}
+					cVar1 = Cv.B(lVar3.CompareTag("Finish"));
+					if (!cVar1) {
+						return;
+					}
+				}
+				this.LowestAim();
+				return;
+			}
+		}
+		LAB_1806bc67f: ;
+		// END-AUTOGEN
 	}
 
 	internal void PauseBottom(Collider collider)

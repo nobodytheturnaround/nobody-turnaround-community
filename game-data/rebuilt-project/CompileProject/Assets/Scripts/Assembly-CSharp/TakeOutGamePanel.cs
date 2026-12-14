@@ -113,6 +113,27 @@ public class TakeOutGamePanel : BasePanel
 
 	public void ShowHaopingEffect()
 	{
+		// AUTOGEN TakeOutGamePanel.ShowHaopingEffect
+		bool cVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.haopingEffect;
+		if (pUVar1 != null) {
+			cVar2 = Cv.B(pUVar1.activeSelf);
+			if (cVar2) {
+				pUVar1 = this.haopingEffect;
+				if (pUVar1 == null) {
+					goto LAB_1807f71a7;
+				}
+				pUVar1.SetActive(false);
+			}
+			pUVar1 = this.haopingEffect;
+			if (pUVar1 != null) {
+				pUVar1.SetActive(true);
+				return;
+			}
+		}
+		LAB_1807f71a7: ;
+		// END-AUTOGEN
 	}
 
 	public override void HidePanel()

@@ -47,6 +47,43 @@ public class WarehouseSystem
 
 	public void InitData()
 	{
+		// AUTOGEN WarehouseSystem.InitData
+		bool bVar1 = default;
+		FrameWork.GameManager pFVar2 = default;
+		FrameWork.SaveManager pFVar3 = default;
+		FrameWork.PlayerBaseData pFVar4 = default;
+		WarehouseModel pWVar5 = default;
+		pWVar5 = new WarehouseModel();
+		this.warehouseModel = pWVar5;
+		this.isHave = Cv.B(false);
+		this._isLock = false;
+		pWVar5 = this.warehouseModel;
+		if (pWVar5 != null) {
+			pWVar5.isLock = false;
+			pWVar5 = this.warehouseModel;
+			if (pWVar5 != null) {
+				pWVar5._rentTime = 0;
+				this.maintenanceCost = 0;
+				pFVar2 = FrameWork.GameManager.Instance;
+				if ((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_SaveManager, pFVar3 != null))) {
+					pFVar4 = pFVar3.basedata;
+					if ((pFVar4 != null) && (Comma.Seq(pWVar5 = pFVar4.wareHouseData, pWVar5 != null))) {
+						this.warehouseModel = pWVar5;
+						this.isHave = Cv.B(pWVar5.isHave);
+						pWVar5 = this.warehouseModel;
+						if (pWVar5 == null) {
+							goto LAB_181cc74a5;
+						}
+						bVar1 = Cv.B(pWVar5.isLock);
+						this._isLock = bVar1;
+						pWVar5.isLock = bVar1;
+					}
+					return;
+				}
+			}
+		}
+		LAB_181cc74a5: ;
+		// END-AUTOGEN
 	}
 
 	public void OpenWardHouse(int _rentTime)

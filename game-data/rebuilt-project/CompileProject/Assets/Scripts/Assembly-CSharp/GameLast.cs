@@ -42,6 +42,50 @@ public class GameLast : BasePanel
 
 	internal void CheckExit()
 	{
+		// AUTOGEN GameLast.CheckExit
+		bool bVar6 = default;
+		bool bVar7 = default;
+		int iVar1 = default;
+		System.Collections.Generic.List<int> pSVar2 = default;
+		UnityEngine.GameObject pUVar3 = default;
+		bVar7 = Cv.B(false);
+		iVar1 = (int)(this._negaMaxNum);
+		pSVar2 = this._negaList;
+		if (iVar1 < 2) {
+			if (pSVar2 == null) {
+				goto LAB_18078bc49;
+			}
+			bVar6 = Cv.B(pSVar2.Count == iVar1);
+		} else {
+			if (pSVar2 == null) {
+				goto LAB_18078bc49;
+			}
+			bVar6 = Cv.B((long)pSVar2.Count == 2);
+		}
+		iVar1 = (int)(this._positiveMaxNum);
+		if (iVar1 < 2) {
+			if (bVar6) {
+				pSVar2 = this._positiveList;
+				if (pSVar2 == null) {
+					goto LAB_18078bc49;
+				}
+				bVar7 = Cv.B(pSVar2.Count == iVar1);
+			}
+		} else
+		if (bVar6) {
+			pSVar2 = this._positiveList;
+			if (pSVar2 == null) {
+				goto LAB_18078bc49;
+			}
+			bVar7 = Cv.B((long)pSVar2.Count == 2);
+		}
+		pUVar3 = this.exitbtn;
+		if (pUVar3 != null) {
+			pUVar3.SetActive(Cv.B(bVar7));
+			return;
+		}
+		LAB_18078bc49: ;
+		// END-AUTOGEN
 	}
 
 	protected override void OnWillShowPanel()

@@ -905,6 +905,50 @@ public class CardSkillGameManager : BasePanel
 
 	public void PreviewAttack(CardSkillCard card, bool isPlayer)
 	{
+		// AUTOGEN CardSkillGameManager.PreviewAttack
+		bool bVar3 = default;
+		bool cVar2 = default;
+		int iVar4 = default;
+		SmallGame.CSCard pSVar1 = default;
+		int range = default;
+		int rangeMin = default;
+		cVar2 = Cv.B((card != null));
+		if (cVar2) {
+			bVar3 = Cv.B(this.TargetInRange(card));
+			if (!Cv.B(bVar3)) {
+				if (card != null) {
+					if ((long)card.rank != 6) {
+						this.UIShowAttackRangeTip();
+					}
+					return;
+				}
+				goto LAB_1804bf89a;
+			}
+		}
+		if ((card != null) && (Comma.Seq(pSVar1 = card.nowcard, pSVar1 != null))) {
+			iVar4 = (int)(card.rank);
+			range = (int)(pSVar1.cardRange - iVar4);
+			if (range < 10) {
+				if (range < 1) {
+					range = 1;
+				}
+			} else {
+				range = 9;
+			}
+			iVar4 = (int)(pSVar1.cardRangMin - iVar4);
+			rangeMin = 1;
+			if (0 < iVar4) {
+				rangeMin = (int)(iVar4);
+			}
+			if (Cv.Z(pSVar1.cardType)) {
+				this.PreviewLeaderTo(card);
+				return;
+			}
+			this.PreviewAttackTo(rangeMin, range, card);
+			return;
+		}
+		LAB_1804bf89a: ;
+		// END-AUTOGEN
 	}
 
 	internal void PreviewLeaderTo(CardSkillCard card)

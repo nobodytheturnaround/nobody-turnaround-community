@@ -185,6 +185,15 @@ def main():
         if rel not in manifest:
             t = open(os.path.join(BASE, rel), encoding='utf-8-sig').read()
             open(os.path.join(CP, rel), 'w', encoding='utf-8-sig', newline='\n').write(relax(t))
+    HW = os.path.join(ROOT, 'handwritten', 'Assembly-CSharp')
+    nhw = 0
+    for dp, _, fs in os.walk(HW):
+        for fn in fs:
+            if not fn.endswith('.cs'): continue
+            sp = os.path.join(dp, fn); rel = os.path.relpath(sp, HW)
+            os.makedirs(os.path.dirname(os.path.join(CP, rel)), exist_ok=True)
+            open(os.path.join(CP, rel), 'w', encoding='utf-8-sig', newline='\n').write(open(sp, encoding='utf-8-sig').read()); nhw += 1
+    stats['handwritten'] = nhw
     json.dump(cache, open(CACHE, 'w', encoding='utf-8'))
     json.dump(manifest, open(MAN, 'w', encoding='utf-8'), indent=0)
     print(dict(stats))

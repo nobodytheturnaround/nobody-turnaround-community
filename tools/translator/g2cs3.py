@@ -492,9 +492,15 @@ def S(n, cx, out, ind):
     if ty == 'declaration':
         return
     if ty == 'labeled_statement':
-        raise Reject('label')
+        lab = n.child_by_field_name('label')
+        out.append(p + T(lab) + ': ;')
+        for c in n.named_children:
+            if c.type not in ('statement_identifier', 'comment'): S(c, cx, out, ind)
+        return
     if ty == 'goto_statement':
-        raise Reject('goto')
+        lab = n.child_by_field_name('label')
+        out.append(p + 'goto ' + T(lab) + ';')
+        return
     if ty == 'expression_statement':
         if not n.named_children: return
         e = n.named_children[0]

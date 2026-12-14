@@ -199,6 +199,35 @@ public class PlayerConf
 		}
 		set
 		{
+			// AUTOGEN PlayerConf.set_agility
+			PlayerDataSystem __this_00 = default;
+			int iVar4 = default;
+			FrameWork.GameManager pFVar1 = default;
+			FrameWork.DataManager pFVar2 = default;
+			FrameWork.PlayerManager pFVar3 = default;
+			this._agility = value;
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 != null))) {
+				iVar4 = (int)(pFVar2.GetAttributeExpByLevel(10));
+				if (iVar4 < value) {
+					pFVar1 = FrameWork.GameManager.Instance;
+					if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+						goto LAB_1803770d7;
+					}
+					iVar4 = (int)(pFVar2.GetAttributeExpByLevel(10));
+					this._agility = iVar4;
+				}
+				pFVar1 = FrameWork.GameManager.Instance;
+				if (pFVar1 != null) {
+					pFVar3 = pFVar1.m_PlayerManager;
+					if ((pFVar3 != null) && (Comma.Seq(__this_00 = pFVar3.GetPlayerDataSystem, __this_00 != null))) {
+						__this_00.UpdateEndurance();
+					}
+					return;
+				}
+			}
+			LAB_1803770d7: ;
+			// END-AUTOGEN
 		}
 	}
 

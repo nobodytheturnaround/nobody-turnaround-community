@@ -46,6 +46,28 @@ public class AfterSalePage : MonoBehaviour
 
 	public void HidePanel()
 	{
+		// AUTOGEN AfterSalePage.HidePanel
+		bool cVar2 = default;
+		GameObject lVar4 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		lVar4 = this.gameObject;
+		if (lVar4 != null) {
+			lVar4.SetActive(false);
+			pUVar1 = this.triggerTipsObj;
+			if (pUVar1 != null) {
+				cVar2 = Cv.B(pUVar1.activeSelf);
+				if (cVar2) {
+					pUVar1 = this.triggerTipsObj;
+					if (pUVar1 == null) {
+						goto LAB_18055082f;
+					}
+					pUVar1.SetActive(false);
+				}
+				return;
+			}
+		}
+		LAB_18055082f: ;
+		// END-AUTOGEN
 	}
 
 	public void DeleteOrderItem(int index)

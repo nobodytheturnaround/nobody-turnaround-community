@@ -166,6 +166,35 @@ public class DartsGameUIPanel : BasePanel
 
 	public void SetCountdownImg(float number)
 	{
+		// AUTOGEN DartsGameUIPanel.SetCountdownImg
+		bool cVar2 = default;
+		GameObject lVar4 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.countdownImg;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (lVar4 != null) {
+				cVar2 = Cv.B(lVar4.activeSelf);
+				if (!cVar2) {
+					pUVar1 = this.countdownImg;
+					if (pUVar1 == null) {
+						goto LAB_1803cb4ac;
+					}
+					lVar4 = pUVar1.gameObject;
+					if (lVar4 == null) {
+						goto LAB_1803cb4ac;
+					}
+					lVar4.SetActive(true);
+				}
+				pUVar1 = this.countdownImg;
+				if (pUVar1 != null) {
+					pUVar1.fillAmount = number;
+					return;
+				}
+			}
+		}
+		LAB_1803cb4ac: ;
+		// END-AUTOGEN
 	}
 
 	public void ShowSettlementPanel(string[] word, string[] cnt, string obf3_2)

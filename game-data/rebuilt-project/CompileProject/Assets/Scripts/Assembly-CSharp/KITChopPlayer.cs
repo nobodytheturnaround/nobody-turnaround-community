@@ -90,6 +90,39 @@ public class KITChopPlayer : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN KITChopPlayer.Update
+		KITChopGameManager pKVar1 = default;
+		RZKITPlayerCtrl pRVar2 = default;
+		if (this.isUpdate != false) {
+			pKVar1 = KITChopGameManager.SP;
+			if (pKVar1 == null) {
+				goto LAB_18095bffb;
+			}
+			if (pKVar1.enable != false) {
+				this.OnCtrl();
+				pRVar2 = this.playerCtrl;
+				if (pRVar2 == null) {
+					goto LAB_18095bffb;
+				}
+				pRVar2.HandleCharacterMovement();
+			}
+		}
+		if (this.isAnimator == false) {
+			return;
+		}
+		pKVar1 = KITChopGameManager.SP;
+		if (pKVar1 != null) {
+			if (pKVar1.enable == false) {
+				return;
+			}
+			pRVar2 = this.playerCtrl;
+			if (pRVar2 != null) {
+				pRVar2.AnimatorCtrl();
+				return;
+			}
+		}
+		LAB_18095bffb: ;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()

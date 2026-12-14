@@ -156,6 +156,28 @@ public class RZKITPlayer : MonoBehaviour
 
 	public void AddWorkCom(KITWorkCom com)
 	{
+		// AUTOGEN RZKITPlayer.AddWorkCom
+		bool cVar2 = default;
+		System.Collections.Generic.List<KITWorkCom> pSVar1 = default;
+		UnityEngine.GameObject pUVar4 = default;
+		if (com != null) {
+			pUVar4 = com.gameObject;
+			this.tgrOther = pUVar4;
+			pSVar1 = this.tgrWorkCom;
+			if (pSVar1 != null) {
+				cVar2 = Cv.B(pSVar1.Contains(com));
+				if (!cVar2) {
+					pSVar1 = this.tgrWorkCom;
+					if (pSVar1 == null) {
+						goto LAB_180a0b776;
+					}
+					pSVar1.Add(com);
+				}
+				return;
+			}
+		}
+		LAB_180a0b776: ;
+		// END-AUTOGEN
 	}
 
 	public void DelWorkCom(KITWorkCom com)

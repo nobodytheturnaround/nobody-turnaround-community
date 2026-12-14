@@ -67,6 +67,44 @@ public class NetBarUIGuestNeeds : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN NetBarUIGuestNeeds.Update
+		NetBarNpcTable __this_00 = default;
+		NetBarGameUIPanel __this_01 = default;
+		float fVar1 = default;
+		float fVar5 = default;
+		NetBarGameManager pNVar2 = default;
+		pNVar2 = NetBarGameManager.SP;
+		if (pNVar2 != null) {
+			if ((pNVar2.enable != false) && (this.isUpdate != false)) {
+				this.Loading();
+			}
+			pNVar2 = NetBarGameManager.SP;
+			if (pNVar2 != null) {
+				if ((pNVar2.enable != false) && (this.isActive != false)) {
+					fVar1 = (float)(this.desTime);
+					fVar5 = (float)(((float)UnityEngine.Time.time));
+					if ((fVar1 - fVar5) + this.startTime <= 0.0f) {
+						this.isActive = false;
+						if ((NetBarGameManager.SP != null) && (Comma.Seq(__this_00 = this.npc, __this_00 != null))) {
+							__this_00.ChangeStateToIdle();
+							pNVar2 = NetBarGameManager.SP;
+							if (pNVar2 != null) {
+								pNVar2.TaskDisappear(this.npc);
+								__this_01 = this.uiPanel;
+								if (__this_01 != null) {
+									__this_01.RemoveUINeeds(this, 0);
+									return;
+								}
+							}
+						}
+						goto LAB_1805101c6;
+					}
+				}
+				return;
+			}
+		}
+		LAB_1805101c6: ;
+		// END-AUTOGEN
 	}
 
 	internal void Active()

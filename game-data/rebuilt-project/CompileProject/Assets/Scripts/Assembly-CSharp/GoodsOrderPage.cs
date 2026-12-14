@@ -100,6 +100,28 @@ public class GoodsOrderPage : MonoBehaviour
 
 	public void HidePanel()
 	{
+		// AUTOGEN GoodsOrderPage.HidePanel
+		bool cVar2 = default;
+		GameObject lVar4 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		lVar4 = this.gameObject;
+		if (lVar4 != null) {
+			lVar4.SetActive(false);
+			pUVar1 = this.triggerTipsObj;
+			if (pUVar1 != null) {
+				cVar2 = Cv.B(pUVar1.activeSelf);
+				if (cVar2) {
+					pUVar1 = this.triggerTipsObj;
+					if (pUVar1 == null) {
+						goto LAB_1805f3bef;
+					}
+					pUVar1.SetActive(false);
+				}
+				return;
+			}
+		}
+		LAB_1805f3bef: ;
+		// END-AUTOGEN
 	}
 
 	internal void ShowWaitOrder()
