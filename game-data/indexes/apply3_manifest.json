@@ -68,6 +68,7 @@
 ],
 "AirPlaneGameManager.cs": [
 "AirPlaneGameManager.GetLevelScore",
+"AirPlaneGameManager.Pause",
 "AirPlaneGameManager.Exit"
 ],
 "AirPlaneGameOver.cs": [
@@ -208,6 +209,9 @@
 "BearGameManager.CountDownTime",
 "BearGameManager.IsEnable"
 ],
+"BearNpcCtrl.cs": [
+"BearNpcCtrl.Init"
+],
 "BikeNode.cs": [
 "BikeNode.Awake"
 ],
@@ -340,6 +344,7 @@
 "CARGameManager.HideTipFollow",
 "CARGameManager.ClickClose",
 "CARGameManager.Update",
+"CARGameManager.CurrentSprayPaint",
 "CARGameManager.EffStop",
 "CARGameManager.EffContinue",
 "CARGameManager.ShowWater",
@@ -416,6 +421,11 @@
 "CalculatorGameManager.GameContinue",
 "CalculatorGameManager.GetBitSound",
 "CalculatorGameManager.OnDot",
+"CalculatorGameManager.OnAdd",
+"CalculatorGameManager.OnSub",
+"CalculatorGameManager.OnMul",
+"CalculatorGameManager.OnDiv",
+"CalculatorGameManager.OnEqual",
 "CalculatorGameManager.IsError",
 "CalculatorGameManager.NowTime"
 ],
@@ -761,7 +771,8 @@
 ],
 "DaysIncreaseTipsPanel.cs": [
 "DaysIncreaseTipsPanel.OnWillShowPanel",
-"DaysIncreaseTipsPanel.HidePanel"
+"DaysIncreaseTipsPanel.HidePanel",
+"DaysIncreaseTipsPanel.OnInit"
 ],
 "DelayAciton.cs": [
 "DelayAciton.SetEvent",
@@ -843,7 +854,10 @@
 "DoormanGameManager.NowTime"
 ],
 "EightBallRuleSet.cs": [
-"EightBallRuleSet.ParseShotResults"
+"EightBallRuleSet.ParseShotResults",
+"EightBallRuleSet.CheckForFirstBallHitFoul",
+"EightBallRuleSet.TestIfCueBallPotted",
+"EightBallRuleSet.CheckIfPottedWrongBall"
 ],
 "ElectricWeldingGameManager.cs": [
 "ElectricWeldingGameManager.Start",
@@ -1001,6 +1015,7 @@
 "FMColor.OnDestroy",
 "FMColor.Action_TemplateMinimum",
 "FMColor.Action_TemplateToon",
+"FMColor.Action_TemplateMono",
 "FMColor.Action_TemplateContrast",
 "FMColor.Action_TemplateScanline",
 "FMColor.Action_TemplatePixelate",
@@ -1014,6 +1029,7 @@
 "FMColorFast.OnDestroy",
 "FMColorFast.Action_TemplateMinimum",
 "FMColorFast.Action_TemplateToon",
+"FMColorFast.Action_TemplateMono",
 "FMColorFast.Action_TemplateContrast",
 "FMColorFast.Action_TemplateScanline",
 "FMColorFast.Action_TemplatePixelate"
@@ -1110,6 +1126,9 @@
 "GameAchievementInfo.isAllowReceiveReward",
 "GameAchievementInfo.Config"
 ],
+"GameAchievementUnlocked.cs": [
+"GameAchievementUnlocked.OnInit"
+],
 "GameAchievementUnlockedViewCom.cs": [
 "GameAchievementUnlockedViewCom.UPic_Image",
 "GameAchievementUnlockedViewCom.UName_Text"
@@ -1168,6 +1187,7 @@
 "LOLMini\\GamePlay.cs": [
 "LOLMini.GamePlay.Awake",
 "LOLMini.GamePlay.ShowWin",
+"LOLMini.GamePlay.TeamBattle",
 "LOLMini.GamePlay.AddActor",
 "LOLMini.GamePlay.GameTime"
 ],
@@ -1679,6 +1699,7 @@
 "MainController.OnDownPressUp",
 "MainController.OnRotatePress",
 "MainController.OnMoveFlashPress",
+"MainController.OnEscClick",
 "MainController.UpdatePanels",
 "MainController.IsPlaying",
 "MainController.IsPaused",
@@ -1817,9 +1838,12 @@
 "NetBarMainPlayer.NewNeed",
 "NetBarMainPlayer.WorkEnd",
 "NetBarMainPlayer.GetRepair",
+"NetBarMainPlayer.Finish",
+"NetBarMainPlayer.End",
 "NetBarMainPlayer.NoodlesEnd"
 ],
 "NetBarNeedTable.cs": [
+"NetBarNeedTable.ResetNPC",
 "NetBarNeedTable.GetFlow"
 ],
 "NetBarPlayerAnimator.cs": [
@@ -1860,6 +1884,7 @@
 "OffestColor.Awake"
 ],
 "OnLineNoticePanel.cs": [
+"OnLineNoticePanel.OnInit",
 "OnLineNoticePanel.HidePanel"
 ],
 "OnLineNoticePanelViewCom.cs": [
@@ -2017,6 +2042,10 @@
 "PhoneNoticePanel.cs": [
 "PhoneNoticePanel.HidePanel"
 ],
+"PhonePanel.cs": [
+"PhonePanel.OpenCommmunictionPanel",
+"PhonePanel.OpenRandomChatCommunictionPanel"
+],
 "Photo.cs": [
 "Photo.SetSize",
 "Photo.SetRealSize"
@@ -2111,6 +2140,7 @@
 "Pool8BallGameUIPanel.UIOver"
 ],
 "PoolGameManager.cs": [
+"PoolGameManager.Awake",
 "PoolGameManager.OnDestroy",
 "PoolGameManager.ShowHelp",
 "PoolGameManager.OnPointerEnter",
@@ -2743,6 +2773,9 @@
 "FrameWork.SceneManager.OnInitialize",
 "FrameWork.SceneManager.ProcessStall"
 ],
+"ScratchCardAsset\\Demo\\ScratchDemoUI.cs": [
+"ScratchCardAsset.Demo.ScratchDemoUI.OnDropdown"
+],
 "ScreenFader.cs": [
 "ScreenFader.Awake"
 ],
@@ -3055,6 +3088,9 @@
 "TimerText.cs": [
 "TimerText.SetTime"
 ],
+"TipsPanel.cs": [
+"TipsPanel.OnAwake"
+],
 "Toast.cs": [
 "Toast.Awake",
 "Toast.CompleteHiding",
@@ -3088,6 +3124,7 @@
 "TransitionPanel.OnWillShowPanel"
 ],
 "TransitionShotPanel.cs": [
+"TransitionShotPanel.OnInit",
 "TransitionShotPanel.HidePanel",
 "TransitionShotPanel.OnWillShowPanel"
 ],
@@ -3221,6 +3258,7 @@
 "FrameWork.UnityWebRequestAsync.ByteDownloaded"
 ],
 "UpGradePanel.cs": [
+"UpGradePanel.Start",
 "UpGradePanel.OnWillShowPanel",
 "UpGradePanel.HidePanel"
 ],

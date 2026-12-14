@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class AirPlaneGameManager : MonoBehaviour
@@ -73,6 +73,13 @@ public class AirPlaneGameManager : MonoBehaviour
 
 	public void Pause()
 	{
+		// AUTOGEN AirPlaneGameManager.Pause
+		AirPlaneGameManager pAVar1 = default;
+		UnityEngine.Time.timeScale = 0;
+		pAVar1 = AirPlaneGameManager.Instance;
+		pAVar1.gameState = (AirPlaneGameState)(1);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Continue()

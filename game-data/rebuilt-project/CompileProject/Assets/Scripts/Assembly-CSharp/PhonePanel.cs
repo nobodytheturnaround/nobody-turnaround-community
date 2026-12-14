@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Runtime.InteropServices;
 using FrameWork;
 using UnityEngine;
@@ -119,10 +119,24 @@ public class PhonePanel : BasePanel
 
 	public void OpenCommmunictionPanel(npcBriefConfig _npc)
 	{
+		// AUTOGEN PhonePanel.OpenCommmunictionPanel
+		PhoneCommunicationPanel __this_00 = default;
+		__this_00 = this.CommunicationPanel;
+		this.current = (PhonePanel.PhoneType)(8);
+		__this_00.ShowPanel(_npc, this);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OpenRandomChatCommunictionPanel(RandomPhoneFriend _rpf)
 	{
+		// AUTOGEN PhonePanel.OpenRandomChatCommunictionPanel
+		PhoneCommunicationPanel __this_00 = default;
+		__this_00 = this.CommunicationPanel;
+		this.current = (PhonePanel.PhoneType)(8);
+		__this_00.ShowPanel(_rpf, this);
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void NoticeShowTakeOutDisPlay(params object[] pars)

@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using FrameWork;
@@ -11,6 +11,14 @@ public class GameAchievementUnlocked : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN GameAchievementUnlocked.OnInit
+		GameAchievementUnlockedViewCom pGVar1 = default;
+		this.OnInit();
+		this.panelType = (FrameWork.PanelType)(2);
+		pGVar1 = this.GetComponent<GameAchievementUnlockedViewCom>();
+		this.viewCom = pGVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	protected override void OnWillShowPanel()

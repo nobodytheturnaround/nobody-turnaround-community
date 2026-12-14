@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -174,6 +174,25 @@ public class FMColor : MonoBehaviour
 
 	public void Action_TemplateMono()
 	{
+		// AUTOGEN FMColor.Action_TemplateMono
+		FMFilterBasic pFVar1 = default;
+		FMFilterGrain pFVar2 = default;
+		this.ResetAllSettings();
+		pFVar1 = this.BasicSettings;
+		if (pFVar1 != null) {
+			pFVar1.Saturation = (float)(-1.0);
+			pFVar2 = this.GrainSettings;
+			if (pFVar2 != null) {
+				pFVar2.Contribution = 0.5f;
+				pFVar2 = this.GrainSettings;
+				if (pFVar2 != null) {
+					pFVar2.Size = 2.0f;
+					this.UpdateMaterialSettings();
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void Action_TemplateContrast()

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -206,6 +206,12 @@ public class PoolGameManager : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN PoolGameManager.Awake
+		TurnController.gameMode = (GlobalEnums.GameMode)(2);
+		TurnController.gameType = 0;
+		PoolGameManager.SP = this;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnDestroy()

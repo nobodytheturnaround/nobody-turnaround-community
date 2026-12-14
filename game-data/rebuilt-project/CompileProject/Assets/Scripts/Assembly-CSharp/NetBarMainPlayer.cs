@@ -1,4 +1,4 @@
-﻿using SmallGame;
+using SmallGame;
 using UnityEngine;
 
 public class NetBarMainPlayer : MonoBehaviour
@@ -216,10 +216,37 @@ public class NetBarMainPlayer : MonoBehaviour
 
 	internal void Finish()
 	{
+		// AUTOGEN NetBarMainPlayer.Finish
+		NetBarGameUIPanel __this_00 = default;
+		NetBarUIGuestNeeds __this_01 = default;
+		NetBarGameManager pNVar1 = default;
+		pNVar1 = NetBarGameManager.SP;
+		if ((pNVar1 != null) && (Comma.Seq(__this_00 = pNVar1.UIPanel, __this_00 != null))) {
+			__this_00.PlayTaskTips((NetBarNpcState)this.state, Cv.B(false));
+			__this_01 = this.nowNeed;
+			if (__this_01 != null) {
+				__this_01.Finish();
+				this.state = (SmallGame.NetBarNpcState)(-1);
+				this.nowNeed = null;
+				this.isGet = false;
+				this.flowNumber = -1;
+				if (NetBarGameManager.SP != null) {
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void End()
 	{
+		// AUTOGEN NetBarMainPlayer.End
+		this.state = (SmallGame.NetBarNpcState)(-1);
+		this.nowNeed = null;
+		this.isGet = false;
+		this.flowNumber = -1;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void NoodlesEnd()

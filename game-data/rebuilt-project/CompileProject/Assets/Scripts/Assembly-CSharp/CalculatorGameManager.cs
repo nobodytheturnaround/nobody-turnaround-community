@@ -1,4 +1,4 @@
-﻿using SmallGame;
+using SmallGame;
 using UnityEngine;
 
 public class CalculatorGameManager : SmallBaseManager
@@ -311,22 +311,131 @@ public class CalculatorGameManager : SmallBaseManager
 
 	internal void OnAdd()
 	{
+		// AUTOGEN CalculatorGameManager.OnAdd
+		FrameWork.AudioManager __this_00 = default;
+		CalculatorUIPanel __this_01 = default;
+		bool bVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		bVar2 = Cv.B(this.IsError());
+		if (bVar2) {
+			return;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("CalculatorJia");
+			this.BufferZoneState = (SmallGame.CalculatorKey)(10);
+			__this_01 = this.UIPanel;
+			if (__this_01 != null) {
+				__this_01.ShowJJCC(0);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnSub()
 	{
+		// AUTOGEN CalculatorGameManager.OnSub
+		FrameWork.AudioManager __this_00 = default;
+		CalculatorUIPanel __this_01 = default;
+		bool bVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		bVar2 = Cv.B(this.IsError());
+		if (bVar2) {
+			return;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("CalculatorJian");
+			this.BufferZoneState = (SmallGame.CalculatorKey)(0xb);
+			__this_01 = this.UIPanel;
+			if (__this_01 != null) {
+				__this_01.ShowJJCC(1);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnMul()
 	{
+		// AUTOGEN CalculatorGameManager.OnMul
+		FrameWork.AudioManager __this_00 = default;
+		CalculatorUIPanel __this_01 = default;
+		bool bVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		bVar2 = Cv.B(this.IsError());
+		if (bVar2) {
+			return;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("CalculatorChengYi");
+			this.BufferZoneState = (SmallGame.CalculatorKey)(0xc);
+			__this_01 = this.UIPanel;
+			if (__this_01 != null) {
+				__this_01.ShowJJCC(2);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnDiv()
 	{
+		// AUTOGEN CalculatorGameManager.OnDiv
+		FrameWork.AudioManager __this_00 = default;
+		CalculatorUIPanel __this_01 = default;
+		bool bVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		bVar2 = Cv.B(this.IsError());
+		if (bVar2) {
+			return;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("CalculatorChuYi");
+			this.BufferZoneState = (SmallGame.CalculatorKey)(0xd);
+			__this_01 = this.UIPanel;
+			if (__this_01 != null) {
+				__this_01.ShowJJCC(3);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnEqual()
 	{
+		// AUTOGEN CalculatorGameManager.OnEqual
+		FrameWork.AudioManager __this_00 = default;
+		CalculatorUIPanel __this_01 = default;
+		bool bVar3 = default;
+		GameObject lVar5 = default;
+		FrameWork.GameManager pFVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		bVar3 = Cv.B(this.IsError());
+		if (bVar3) {
+			return;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("CalculatorDengYu");
+			this.JudgeBufferZone(true);
+			if ((long)this.BufferZoneState != 999) {
+				this.BufferZoneState = (SmallGame.CalculatorKey)(0xf);
+			}
+			__this_01 = this.UIPanel;
+			if ((__this_01 != null) && (Comma.Seq(pUVar2 = __this_01.DengYu, pUVar2 != null))) {
+				lVar5 = pUVar2.gameObject;
+				if (lVar5 != null) {
+					lVar5.SetActive(true);
+					__this_01.ShowJJCC(-1);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal bool IsError()

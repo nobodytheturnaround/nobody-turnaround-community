@@ -1,4 +1,4 @@
-﻿using SmallGame;
+using SmallGame;
 using UnityEngine;
 
 public class NetBarNeedTable : MonoBehaviour
@@ -25,6 +25,11 @@ public class NetBarNeedTable : MonoBehaviour
 
 	public void ResetNPC()
 	{
+		// AUTOGEN NetBarNeedTable.ResetNPC
+		this.nowFlow = 0;
+		this.nowState = (SmallGame.NetBarNpcState)(-1);
+		return;
+		// END-AUTOGEN
 	}
 
 	public NetBarNeedTable()

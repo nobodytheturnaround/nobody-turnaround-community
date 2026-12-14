@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -44,6 +44,14 @@ public class DaysIncreaseTipsPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN DaysIncreaseTipsPanel.OnInit
+		IPointerHandler pIVar1 = default;
+		this.OnInit();
+		pIVar1 = this.handler;
+		pIVar1.ClickAction = null;
+		this.panelType = (FrameWork.PanelType)(2);
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void ShowPanel(params object[] objs)

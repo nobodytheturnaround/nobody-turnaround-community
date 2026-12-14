@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -108,7 +108,7 @@ public static class RZInsert
 		uint uVar1 = default;
 		uint uVar3 = default;
 		uVar1 = (uint)(((uint)floatArr.Length));
-		fVar4 = (float)(floatArr[0]);
+		fVar4 = (int)((float)(floatArr[0]));
 		uVar3 = 0;
 		while (true) {
 			if (((int)uVar1) <= ((int)uVar3)) {

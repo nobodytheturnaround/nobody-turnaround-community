@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using FrameWork;
 using UnityEngine;
 
@@ -31,6 +31,11 @@ public class TipsPanel : BasePanel
 
 	protected override void OnAwake()
 	{
+		// AUTOGEN TipsPanel.OnAwake
+		this.OnAwake();
+		this.panelType = (FrameWork.PanelType)(2);
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void OnInit()

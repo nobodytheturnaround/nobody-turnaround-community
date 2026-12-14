@@ -1,0 +1,79 @@
+{
+"MainController.cs": {
+"this.gameState = 1;": "MainController.GAMESTATE"
+},
+"RZInsert.cs": {
+"fVar4 = (float)(floatArr[0]);": "int"
+},
+"AirPlaneGameManager.cs": {
+"pAVar1.gameState = 1;": "AirPlaneGameState"
+},
+"BearNpcCtrl.cs": {
+"this.m_ActionState = 1;": "SmallGame.BearNPCActionState"
+},
+"CARGameManager.cs": {
+"this.State = 2;": "CARSTATE"
+},
+"CalculatorGameManager.cs": {
+"this.BufferZoneState = 10;": "SmallGame.CalculatorKey",
+"this.BufferZoneState = 0xb;": "SmallGame.CalculatorKey",
+"this.BufferZoneState = 0xc;": "SmallGame.CalculatorKey",
+"this.BufferZoneState = 0xd;": "SmallGame.CalculatorKey",
+"this.BufferZoneState = 0xf;": "SmallGame.CalculatorKey"
+},
+"DaysIncreaseTipsPanel.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
+},
+"EightBallRuleSet.cs": {
+"this.FoulCommitted = 3;": "EightBallRuleSet.Fouls",
+"this.FoulCommitted = 4;": "EightBallRuleSet.Fouls",
+"this.FoulCommitted = 2;": "EightBallRuleSet.Fouls",
+"pPVar1.myType = (uVar2 ^ 1) + 1;": "GlobalEnums.BallType",
+"pPVar1.myType = uVar2 + 1;": "GlobalEnums.BallType"
+},
+"FMColor.cs": {
+"pFVar1.Saturation = -1.0;": "float"
+},
+"FMColorFast.cs": {
+"pFVar1.Saturation = -1.0;": "float"
+},
+"GameAchievementUnlocked.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
+},
+"Mahjong/Character.cs": {
+"this._lack = iVar3;": "Mahjong.Color"
+},
+"NetBarNeedTable.cs": {
+"this.nowState = -1;": "SmallGame.NetBarNpcState"
+},
+"OnLineNoticePanel.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
+},
+"NetBarMainPlayer.cs": {
+"this.state = -1;": "SmallGame.NetBarNpcState"
+},
+"PhoneCommunicationPanel.cs": {
+"this.CurConmmunication = 2;": "PhoneCommunicationPanel.CommunicationEnum"
+},
+"PhonePanel.cs": {
+"this.current = 8;": "PhonePanel.PhoneType"
+},
+"PoolGameManager.cs": {
+"TurnController.gameMode = 2;": "GlobalEnums.GameMode"
+},
+"LOLMini/GamePlay.cs": {
+"LOLMini.GamePlay.teamPosion = iVar1;": "LOLMini.Position"
+},
+"ScratchCardAsset/Demo/ScratchDemoUI.cs": {
+"pSVar2.Mode = id;": "ScratchCardAsset.ScratchCard.ScratchMode"
+},
+"TipsPanel.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
+},
+"TransitionShotPanel.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
+},
+"UpGradePanel.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
+}
+}

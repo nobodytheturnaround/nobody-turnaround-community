@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -106,6 +106,11 @@ public class PhoneCommunicationPanel : MonoBehaviour
 		}
 		set
 		{
+			// AUTOGEN PhoneCommunicationPanel.set_CurChatEnum
+			this._curChatEnum = value;
+			this.CurConmmunication = (PhoneCommunicationPanel.CommunicationEnum)(2);
+			return;
+			// END-AUTOGEN
 		}
 	}
 

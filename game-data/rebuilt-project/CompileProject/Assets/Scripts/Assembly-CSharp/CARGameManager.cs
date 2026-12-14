@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using MemoryCheck;
 using UnityEngine;
 
@@ -498,6 +498,41 @@ public class CARGameManager : SmallBaseManager
 
 	internal void CurrentSprayPaint()
 	{
+		// AUTOGEN CARGameManager.CurrentSprayPaint
+		RZCarCtrl __this_00 = default;
+		CARMainCamera pCVar1 = default;
+		CarSpraypaintCom pCVar2 = default;
+		this.ShowTool(this.toolIndex);
+		pCVar1 = this.carCamera;
+		this.isNext = false;
+		if (pCVar1 != null) {
+			pCVar1.isSpray = true;
+			__this_00 = this.carCtrl;
+			this.State = (CARSTATE)(2);
+			if (__this_00 != null) {
+				__this_00.ShowCollider(__this_00.SprayComs);
+				__this_00.HideCollider(__this_00.CarComs);
+				__this_00.HideCollider(__this_00.StickerComs);
+				__this_00.ShowTipsFollow(__this_00.TipsParentBQ);
+				pCVar2 = this.PenQiCom;
+				if (pCVar2 != null) {
+					pCVar2.d_value = this.FixedTimeStep;
+					pCVar2.carcom = null;
+					pCVar2.sum_value = 0.0f;
+					pCVar2.isUpdate = true;
+					pCVar2.isCtrl = false;
+					this.CreateSPEff();
+					pCVar1 = this.carCamera;
+					if (pCVar1 != null) {
+						pCVar1.isSticker = false;
+						pCVar1.isPaint = true;
+						pCVar1.isWash = false;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void CurrentSticker()

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace ScratchCardAsset.Demo
@@ -39,6 +39,13 @@ namespace ScratchCardAsset.Demo
 
 		internal void OnDropdown(int id)
 		{
+			// AUTOGEN ScratchCardAsset.Demo.ScratchDemoUI.OnDropdown
+		ScratchCardAsset.ScratchCardManager pSVar1 = default;
+		ScratchCardAsset.ScratchCard pSVar2 = default;
+		pSVar1 = this.CardManager;
+		pSVar2.Mode = (ScratchCardAsset.ScratchCard.ScratchMode)(id);
+		return;
+			// END-AUTOGEN
 		}
 
 		internal void OnSlider(float val)

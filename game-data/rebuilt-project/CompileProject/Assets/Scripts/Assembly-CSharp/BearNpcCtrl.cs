@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -26,6 +26,19 @@ public class BearNpcCtrl : MonoBehaviour
 
 	public void Init(int _id, float time, Vector3 pos)
 	{
+		// AUTOGEN BearNpcCtrl.Init
+		float fVar1 = default;
+		float fVar2 = default;
+		fVar2 = (float)(pos.y);
+		fVar1 = (float)(pos.z);
+		this.endPos.x = pos.x;
+		this.endPos.y = fVar2;
+		this.endPos.z = fVar1;
+		this.stagnaTime = time;
+		this.NPCID = _id;
+		this.m_ActionState = (SmallGame.BearNPCActionState)(1);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void GetProp(Transform player)

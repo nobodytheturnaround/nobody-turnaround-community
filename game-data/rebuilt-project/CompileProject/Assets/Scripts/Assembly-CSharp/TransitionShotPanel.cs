@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using FrameWork;
 using UnityEngine;
 using UnityEngine.Events;
@@ -29,6 +29,11 @@ public class TransitionShotPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN TransitionShotPanel.OnInit
+		this.OnInit();
+		this.panelType = (FrameWork.PanelType)(2);
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void ShowPanel(params object[] objs)

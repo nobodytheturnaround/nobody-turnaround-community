@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using FrameWork;
 using UnityEngine.Events;
 
@@ -14,6 +14,14 @@ public class OnLineNoticePanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN OnLineNoticePanel.OnInit
+		OnLineNoticePanelViewCom pOVar1 = default;
+		this.OnInit();
+		this.panelType = (FrameWork.PanelType)(2);
+		pOVar1 = this.GetComponent<OnLineNoticePanelViewCom>();
+		this.vieCom = pOVar1;
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void HidePanel()

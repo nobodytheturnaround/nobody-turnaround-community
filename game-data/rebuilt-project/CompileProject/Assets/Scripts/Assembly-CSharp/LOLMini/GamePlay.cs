@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -144,6 +144,12 @@ namespace LOLMini
 
 		internal void TeamBattle()
 		{
+			// AUTOGEN LOLMini.GamePlay.TeamBattle
+		int iVar1 = default;
+		iVar1 = (int)(UnityEngine.Random.Range(0, 3));
+		LOLMini.GamePlay.teamPosion = (LOLMini.Position)(iVar1);
+		return;
+			// END-AUTOGEN
 		}
 
 		internal void Update()

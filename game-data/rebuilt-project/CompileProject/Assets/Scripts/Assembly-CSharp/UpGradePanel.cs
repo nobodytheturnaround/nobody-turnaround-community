@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -54,6 +54,10 @@ public class UpGradePanel : BasePanel
 
 	protected override void Start()
 	{
+		// AUTOGEN UpGradePanel.Start
+		this.panelType = (FrameWork.PanelType)(2);
+		return;
+		// END-AUTOGEN
 	}
 
 	public override void HidePanel()

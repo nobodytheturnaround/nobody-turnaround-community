@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -295,6 +295,12 @@ public class MainController : BaseController
 
 	public void OnEscClick()
 	{
+		// AUTOGEN MainController.OnEscClick
+		if (Cv.Z(this.gameState)) {
+			this.gameState = (MainController.GAMESTATE)(1);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void onEscCancle()
