@@ -11,6 +11,11 @@
 "AbilityImprovePanel.HidePanel",
 "AbilityImprovePanel.ShowPanel"
 ],
+"ClosureGen\\AbilityImprovePanel_closures.cs": [
+"AbilityImprovePanel__c__DisplayClass20_0._InitUiNodeList_b__2",
+"AbilityImprovePanel__c__DisplayClass20_0._InitUiNodeList_b__3",
+"AbilityImprovePanel__c__DisplayClass20_0._InitUiNodeList_b__1"
+],
 "AbilityNode.cs": [
 "AbilityNode.isActiveMax",
 "AbilityNode.Config"
@@ -24,6 +29,10 @@
 "AchievementPanel.cs": [
 "AchievementPanel.ShowPanel",
 "AchievementPanel.SetToggleValue"
+],
+"Achievements.cs": [
+"Achievements.GetAchievementFromPref",
+"Achievements.LoadFile"
 ],
 "LOLMini\\ActHero.cs": [
 "LOLMini.ActHero.GetLine"
@@ -42,6 +51,10 @@
 ],
 "AfterSaleItemInfo.cs": [
 "AfterSaleItemInfo.DeleteItem"
+],
+"ClosureGen\\AfterSaleItemInfo_closures.cs": [
+"AfterSaleItemInfo__c__DisplayClass12_0._SetInfo_b__2",
+"AfterSaleItemInfo__c__DisplayClass12_0._SetInfo_b__3"
 ],
 "AfterSalePage.cs": [
 "AfterSalePage.HidePanel"
@@ -187,6 +200,9 @@
 "BathePanel.cs": [
 "BathePanel.HidePanel"
 ],
+"ClosureGen\\BathePanel_closures.cs": [
+"BathePanel__c__DisplayClass14_0._ShowPanel_b__1"
+],
 "LOLMini\\BattleMap.cs": [
 "LOLMini.BattleMap.Awake"
 ],
@@ -236,6 +252,10 @@
 "BingXiangPanelNew.HidePanel",
 "BingXiangPanelNew.OnEsc"
 ],
+"ClosureGen\\BodybuildingPanel_closures.cs": [
+"BodybuildingPanel__c__DisplayClass23_0._OnInit_b__2",
+"BodybuildingPanel__c__DisplayClass23_0._OnInit_b__3"
+],
 "Brick.cs": [
 "Brick.Start",
 "Brick.StopMoveFast",
@@ -264,6 +284,9 @@
 "BrickGameManager.End",
 "BrickGameManager.Data",
 "BrickGameManager.NowTime"
+],
+"ClosureGen\\BrickGameManager_closures.cs": [
+"BrickGameManager__c__DisplayClass38_0._ResetBrickOK_b__0"
 ],
 "BuffSystem.cs": [
 "BuffSystem.isCureLiji",
@@ -329,6 +352,9 @@
 "BuyHousePanel.cs": [
 "BuyHousePanel.HidePanel",
 "BuyHousePanel.OnEsc"
+],
+"ClosureGen\\BuyHousePanel_closures.cs": [
+"BuyHousePanel__c__DisplayClass20_0._ShowPanel_b__0"
 ],
 "BuyHouseShowPanel.cs": [
 "BuyHouseShowPanel.HidePanel"
@@ -440,11 +466,13 @@
 "CalculatorUIPanel.Update",
 "CalculatorUIPanel.ShowPanel",
 "CalculatorUIPanel.ResetMinus",
+"CalculatorUIPanel.SetDisplayText",
 "CalculatorUIPanel.ResetDot",
 "CalculatorUIPanel.ResetPermil",
 "CalculatorUIPanel.Init",
 "CalculatorUIPanel.ResetDengYu",
 "CalculatorUIPanel.ShowDengYu",
+"CalculatorUIPanel.ResetDisplayText",
 "CalculatorUIPanel.ResetJiaJianChengChu"
 ],
 "LOLMini\\Camp.cs": [
@@ -478,9 +506,17 @@
 "CarRepairEmploye.cs": [
 "CarRepairEmploye.Show"
 ],
+"ClosureGen\\CarRepairEmploye_closures.cs": [
+"CarRepairEmploye__c__DisplayClass24_0._EmployeItemUpdate_b__1",
+"CarRepairEmploye__c__DisplayClass32_0._OnSalaryAdd_b__3"
+],
 "CarRepairStation.cs": [
 "CarRepairStation.Reset",
 "CarRepairStation.IsWorking"
+],
+"ClosureGen\\CarRepairUIPanel_closures.cs": [
+"CarRepairUIPanel__c__DisplayClass30_0._UpdateLeftWaitCars_b__1",
+"CarRepairUIPanel__c__DisplayClass31_0._AddCarUi_b__0"
 ],
 "CarRepairUIPanel.cs": [
 "CarRepairUIPanel.Awake"
@@ -603,6 +639,9 @@
 "ChuYuPanel.cs": [
 "ChuYuPanel.HidePanel"
 ],
+"CircleHollowedOut.cs": [
+"CircleHollowedOut.Update"
+],
 "CityTrafficMap.cs": [
 "CityTrafficMap.OnWillShowPanel"
 ],
@@ -638,6 +677,9 @@
 "ClawCraneJointControl.cs": [
 "ClawCraneJointControl.TopTrigget",
 "ClawCraneJointControl.PauseBottom"
+],
+"ClosureGen\\ClawCraneJointControl_closures.cs": [
+"ClawCraneJointControl__c__DisplayClass21_0._LowestAim_b__1"
 ],
 "ClawCraneSmallEnter.cs": [
 "ClawCraneSmallEnter.Over"
@@ -677,6 +719,9 @@
 "CookPanel.HidePanel",
 "CookPanel.IsChief"
 ],
+"ClosureGen\\CookPanel_closures.cs": [
+"CookPanel__c__DisplayClass32_0._OnCook_b__0"
+],
 "CookVegetables.cs": [
 "CookVegetables.Awake",
 "CookVegetables.Refresh"
@@ -695,6 +740,9 @@
 "CreateRole.cs": [
 "CreateRole.HidePanel",
 "CreateRole.Update"
+],
+"ClosureGen\\CreateRole_closures.cs": [
+"CreateRole__c__DisplayClass82_0._OnInit_b__6"
 ],
 "CrimeToiletPanel.cs": [
 "CrimeToiletPanel.HidePanel"
@@ -775,6 +823,7 @@
 "DartsGameManager.isScreen"
 ],
 "DartsGameUIPanel.cs": [
+"DartsGameUIPanel.ShowGuiZePanel",
 "DartsGameUIPanel.SetCountdownImg",
 "DartsGameUIPanel.ReRoundUI",
 "DartsGameUIPanel.UICamera",
@@ -806,17 +855,25 @@
 ],
 "Dialog.cs": [
 "Dialog.Awake",
+"Dialog.Update",
 "Dialog.Hide",
 "Dialog.IsShowing"
 ],
 "DialogController.cs": [
-"DialogController.Awake"
+"DialogController.Awake",
+"DialogController.CloseCurrentDialog",
+"DialogController.CloseDialog"
 ],
 "DialogOverlay.cs": [
 "DialogOverlay.Awake"
 ],
 "DialogPanel.cs": [
 "DialogPanel.OnDispose"
+],
+"ClosureGen\\DialogPanel_closures.cs": [
+"DialogPanel__c._OnInit_b__40_2",
+"DialogPanel__c._SetPlayerSelectFunction_b__63_1",
+"DialogPanel__c__DisplayClass68_0._ParseDialogEvent_b__5"
 ],
 "DialogPanel_B.cs": [
 "DialogPanel_B.HidePanel"
@@ -836,6 +893,9 @@
 "DialogPanel_DViewCom.UBtn3_Image",
 "DialogPanel_DViewCom.UBtn4_Button",
 "DialogPanel_DViewCom.UBtn4_Image"
+],
+"DialogShowTexture.cs": [
+"DialogShowTexture.OnWillShowPanel"
 ],
 "DiceComUI.cs": [
 "DiceComUI.HideTipsPanel",
@@ -1027,6 +1087,9 @@
 "Extension.SetSprite",
 "Extension.SetAnimatorSpeed"
 ],
+"UI\\Extension\\TextVerticalGradientThreeColor.cs": [
+"UI.Extension.TextVerticalGradientThreeColor.ModifyMesh"
+],
 "FMColor.cs": [
 "FMColor.OnDestroy",
 "FMColor.Action_TemplateMinimum",
@@ -1054,6 +1117,9 @@
 "FMGameManager.Awake",
 "FMGameManager.Update",
 "FMGameManager.FixedUpdate"
+],
+"ClosureGen\\FMGameManager_closures.cs": [
+"FMGameManager__c__DisplayClass44_0._DelayHide_b__2"
 ],
 "FMNumberCom.cs": [
 "FMNumberCom.Show"
@@ -1155,6 +1221,13 @@
 "GameLast.cs": [
 "GameLast.CheckExit",
 "GameLast.HidePanel"
+],
+"ClosureGen\\GameLast_closures.cs": [
+"GameLast__c__DisplayClass9_0._OnInit_b__11"
+],
+"ClosureGen\\GameMainPanel_closures.cs": [
+"GameMainPanel__c__DisplayClass85_0._SetBuffTips_b__1",
+"GameMainPanel__c._EndDayFunction_b__54_0"
 ],
 "GameMainPanel.cs": [
 "GameMainPanel.CheckSomeWarning",
@@ -1266,14 +1339,28 @@
 "GoBangUIPanel.cs": [
 "GoBangUIPanel.OnEsc"
 ],
+"ClosureGen\\GoBangUIPanel_closures.cs": [
+"GoBangUIPanel__c__DisplayClass39_0._OnInit_b__6"
+],
+"GoodItemInfo.cs": [
+"GoodItemInfo.UpdateGoodItem"
+],
 "GoodsOrderPage.cs": [
 "GoodsOrderPage.ProcessOrderToInDelivery",
 "GoodsOrderPage.HidePanel"
+],
+"ClosureGen\\GoodsOrderPage_closures.cs": [
+"GoodsOrderPage__c__DisplayClass23_0._UpdateChildGameObject_b__0"
 ],
 "GoodsPage.cs": [
 "GoodsPage.OnWillShowPanel",
 "GoodsPage.PriceSortType",
 "GoodsPage.priceChangeSortType"
+],
+"ClosureGen\\GoodsPage_closures.cs": [
+"GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__4",
+"GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__1",
+"GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__6"
 ],
 "GotoScene.cs": [
 "GotoScene.LoadScene"
@@ -1288,6 +1375,9 @@
 "GunControl.cs": [
 "GunControl.OnHit"
 ],
+"ClosureGen\\HealthSlider_closures.cs": [
+"HealthSlider__c__DisplayClass13_0._SetBuffTips_b__1"
+],
 "HelperFunctions.cs": [
 "HelperFunctions.EditorLogMessage",
 "HelperFunctions.IsTouchPlatform",
@@ -1300,16 +1390,28 @@
 "HomeController.Awake",
 "HomeController.OnRemoveAdsClick"
 ],
+"ClosureGen\\HomeLockerPanel_closures.cs": [
+"HomeLockerPanel__c__DisplayClass58_0._ShowItemMoreOpertionPanel_b__0",
+"HomeLockerPanel__c__DisplayClass58_0._ShowItemMoreOpertionPanel_b__2"
+],
 "HomeLockerPanel.cs": [
 "HomeLockerPanel.HidePanel",
 "HomeLockerPanel.OnWillShowPanel",
 "HomeLockerPanel.RefreshLoadItem",
+"HomeLockerPanel.ResetItem",
 "HomeLockerPanel.itemCount"
 ],
 "HomeSystem.cs": [
+"HomeSystem.UpdateDay",
 "HomeSystem.CheckHomeIsDeadTime",
 "HomeSystem.isHaveRentHouse",
 "HomeSystem.GetLoanHouseInfo"
+],
+"ClosureGen\\HomeSystem_closures.cs": [
+"HomeSystem__c__DisplayClass13_0._VagueCameraEffect_b__8",
+"HomeSystem__c__DisplayClass13_0._VagueCameraEffect_b__10",
+"HomeSystem__c__DisplayClass13_0._VagueCameraEffect_b__12",
+"HomeSystem__c__DisplayClass13_0._VagueCameraEffect_b__14"
 ],
 "FrameWork\\HotUpdateManager.cs": [
 "FrameWork.HotUpdateManager.MessageManager"
@@ -1317,8 +1419,17 @@
 "HotelSleepPanel.cs": [
 "HotelSleepPanel.HidePanel"
 ],
+"ClosureGen\\HotelSleepPanel_closures.cs": [
+"HotelSleepPanel__c._ShowPanel_b__23_5",
+"HotelSleepPanel__c__DisplayClass23_0._ShowPanel_b__1",
+"HotelSleepPanel__c__DisplayClass23_0._ShowPanel_b__2"
+],
 "HouseDetailPanel.cs": [
 "HouseDetailPanel.HidePanel"
+],
+"ClosureGen\\HouseDetailPanel_closures.cs": [
+"HouseDetailPanel__c__DisplayClass2_0._OnWillShowPanel_b__0",
+"HouseDetailPanel__c__DisplayClass2_0._OnWillShowPanel_b__1"
 ],
 "HouseDetailPanelViewCom.cs": [
 "HouseDetailPanelViewCom.UTitle_Text",
@@ -1361,6 +1472,9 @@
 ],
 "InDevilConfirmPanel.cs": [
 "InDevilConfirmPanel.Init"
+],
+"ClosureGen\\FrameWork.InputManager_closures.cs": [
+"FrameWork.InputManager__c__DisplayClass2_0._CheckQuitDialogPanel_b__0"
 ],
 "InterludePanel.cs": [
 "InterludePanel.OnWillShowPanel",
@@ -1411,6 +1525,7 @@
 "SimpleJSON.JSONData.Value"
 ],
 "SimpleJSON\\JSONLazyCreator.cs": [
+"SimpleJSON.JSONLazyCreator.Set",
 "SimpleJSON.JSONLazyCreator.Equals",
 "SimpleJSON.JSONLazyCreator.AsArray",
 "SimpleJSON.JSONLazyCreator.AsObject"
@@ -1486,6 +1601,9 @@
 "KITChopPlayer.KnifeOver",
 "KITChopPlayer.IsGetVeges"
 ],
+"KITChopUITipsFoodText.cs": [
+"KITChopUITipsFoodText.Init"
+],
 "KITChopWork.cs": [
 "KITChopWork.StartWork",
 "KITChopWork.OnOccupied",
@@ -1532,6 +1650,10 @@
 "KITMainCamera.cs": [
 "KITMainCamera.Update",
 "KITMainCamera.OnStop"
+],
+"ClosureGen\\KITMainCamera_closures.cs": [
+"KITMainCamera__c__DisplayClass18_0._StopMove_b__0",
+"KITMainCamera__c__DisplayClass19_0._EndMove_b__0"
 ],
 "KITNpcControl.cs": [
 "KITNpcControl.ResetNPC"
@@ -1581,6 +1703,9 @@
 "KITUIProgressBar.HintOverAnimator",
 "KITUIProgressBar.GetNumber"
 ],
+"KITUISettlement.cs": [
+"KITUISettlement.DisplayWordAnimator"
+],
 "KITVegeTable.cs": [
 "KITVegeTable.Awake",
 "KITVegeTable.Init"
@@ -1602,6 +1727,8 @@
 "LOLMini.LJsonObject.GetULong",
 "LOLMini.LJsonObject.GetFloat",
 "LOLMini.LJsonObject.GetDouble",
+"LOLMini.LJsonObject.GetString",
+"LOLMini.LJsonObject.GetSafeString",
 "LOLMini.LJsonObject.GetObject",
 "LOLMini.LJsonObject.GetArray",
 "LOLMini.LJsonObject.RemoveAt",
@@ -1687,6 +1814,9 @@
 "LyricCheck.cs": [
 "LyricCheck.Start"
 ],
+"LyricPanel.cs": [
+"LyricPanel.OnEnable"
+],
 "MTBCollision.cs": [
 "MTBCollision.OnTriggerEnter",
 "MTBCollision.OnTriggerExit"
@@ -1735,6 +1865,9 @@
 "MainController.GetLevelGoal",
 "MainController.CurDiff"
 ],
+"ClosureGen\\MainMenuPanel_closures.cs": [
+"MainMenuPanel__c._ShowPanel_b__11_0"
+],
 "MainMovingShowDetail.cs": [
 "MainMovingShowDetail.Release"
 ],
@@ -1746,6 +1879,10 @@
 ],
 "MainlineSelectPlane.cs": [
 "MainlineSelectPlane.HidePanel"
+],
+"ClosureGen\\MainlyOperatingItems_closures.cs": [
+"MainlyOperatingItems__c__DisplayClass9_0._Init_b__0",
+"MainlyOperatingItems__c__DisplayClass9_0._Init_b__1"
 ],
 "MallClose.cs": [
 "MallClose.HidePanel"
@@ -1772,6 +1909,17 @@
 "MenuPanel.cs": [
 "MenuPanel.HidePanel"
 ],
+"ClosureGen\\MenuPanel_closures.cs": [
+"MenuPanel__c._OnInit_b__14_1",
+"MenuPanel__c._ShowPanel_b__16_6",
+"MenuPanel__c._ShowPanel_b__16_7",
+"MenuPanel__c._ShowPanel_b__16_8",
+"MenuPanel__c._ShowPanel_b__16_9",
+"MenuPanel__c._ShowPanel_b__16_4"
+],
+"ClosureGen\\MinesweeperGameManager_closures.cs": [
+"MinesweeperGameManager__c__DisplayClass1_0._ShowPanel_b__0"
+],
 "MobaUIPanel.cs": [
 "MobaUIPanel.HidePanel",
 "MobaUIPanel.OnEsc"
@@ -1785,6 +1933,9 @@
 ],
 "MovingFurniturePanel.cs": [
 "MovingFurniturePanel.PauseTime"
+],
+"ClosureGen\\MovingFurniturePanel_closures.cs": [
+"MovingFurniturePanel__c__DisplayClass41_0._GameOver_b__0"
 ],
 "MuiscPlayPanel.cs": [
 "MuiscPlayPanel.HidePanel"
@@ -1893,6 +2044,10 @@
 ],
 "NetTimeComponent.cs": [
 "NetTimeComponent.Awake"
+],
+"ClosureGen\\NightEventSystem_closures.cs": [
+"NightEventSystem__c._SaveData_b__10_0",
+"NightEventSystem__c__DisplayClass31_0._AddNightStroyPrefab_b__0"
 ],
 "NightMonitoringPanel.cs": [
 "NightMonitoringPanel.HidePanel"
@@ -2015,6 +2170,7 @@
 "OnlineShopPanel.cs": [
 "OnlineShopPanel.OnWillShowPanel",
 "OnlineShopPanel.HidePanel",
+"OnlineShopPanel.StartSelfOperate",
 "OnlineShopPanel.OpenHomePage"
 ],
 "OpenShop.cs": [
@@ -2024,7 +2180,8 @@
 "OpeningAnimPanel.HidePanel"
 ],
 "OperateInpersonPage.cs": [
-"OperateInpersonPage.GetStemp"
+"OperateInpersonPage.GetStemp",
+"OperateInpersonPage.StartSelfOperate"
 ],
 "OptionPanel.cs": [
 "OptionPanel.ChangeVsyncState",
@@ -2066,8 +2223,14 @@
 "PhoneFriendCheckTriggerPanel.cs": [
 "PhoneFriendCheckTriggerPanel.HidePanel"
 ],
+"ClosureGen\\PhoneFriendCheckTriggerPanel_closures.cs": [
+"PhoneFriendCheckTriggerPanel__c._ShowPanel_b__9_0"
+],
 "PhoneFriendsPanel.cs": [
 "PhoneFriendsPanel.ShowPanel"
+],
+"ClosureGen\\PhoneFriendsPanel_closures.cs": [
+"PhoneFriendsPanel__c__DisplayClass5_0._OnWillShowPanel_b__1"
 ],
 "PhoneNoticePanel.cs": [
 "PhoneNoticePanel.HidePanel"
@@ -2161,6 +2324,9 @@
 "PlayerTopUI.cs": [
 "PlayerTopUI.HidePanel"
 ],
+"ClosureGen\\PlayerTopUI_closures.cs": [
+"PlayerTopUI__c._ShowUIPanel_b__20_1"
+],
 "PointerCityTrigger.cs": [
 "PointerCityTrigger.Awake"
 ],
@@ -2198,6 +2364,9 @@
 ],
 "PourWaterPanel.cs": [
 "PourWaterPanel.HidePanel"
+],
+"ClosureGen\\ProcessReturnGoodResultPanel_closures.cs": [
+"ProcessReturnGoodResultPanel__c__DisplayClass8_0._Init_b__0"
 ],
 "ProductionItem.cs": [
 "ProductionItem.OnDisable"
@@ -2456,6 +2625,7 @@
 "RZMTBPutRay.OnInit"
 ],
 "RZMTBUIDailyWork.cs": [
+"RZMTBUIDailyWork.ShowText",
 "RZMTBUIDailyWork.ResetGround"
 ],
 "RZMoveTheBoxPanel.cs": [
@@ -2510,7 +2680,8 @@
 "RZSteelUIPanel.cs": [
 "RZSteelUIPanel.ShowPanel",
 "RZSteelUIPanel.Update",
-"RZSteelUIPanel.SetCountDownAnimaCom"
+"RZSteelUIPanel.SetCountDownAnimaCom",
+"RZSteelUIPanel.EndUI"
 ],
 "RZUIAnimator.cs": [
 "RZUIAnimator.AnimatorAudioCountdown"
@@ -2568,6 +2739,9 @@
 "Rb2DFollowTarget.cs": [
 "Rb2DFollowTarget.Start"
 ],
+"ClosureGen\\RecordLineChartPanel_closures.cs": [
+"RecordLineChartPanel__c__DisplayClass3_0._Init_b__0"
+],
 "RecruitEmployeInfo.cs": [
 "RecruitEmployeInfo.AddMood",
 "RecruitEmployeInfo.SetMoodValue",
@@ -2578,6 +2752,9 @@
 "RecruitEmployees.OnInit",
 "RecruitEmployees.OnClose"
 ],
+"ClosureGen\\RecruitEmployees_closures.cs": [
+"RecruitEmployees__c__DisplayClass27_0._EmployeItemUpdate_b__1"
+],
 "RecruitEmployeesSystem.cs": [
 "RecruitEmployeesSystem.AddEmploye"
 ],
@@ -2585,6 +2762,14 @@
 "RecruitmentTestUIPanel.OnAwake",
 "RecruitmentTestUIPanel.Start",
 "RecruitmentTestUIPanel.OnClickExitBtn"
+],
+"RectHollowedOut.cs": [
+"RectHollowedOut.Update"
+],
+"ClosureGen\\RentinghousePanel_closures.cs": [
+"RentinghousePanel__c__DisplayClass26_0._ShowPanel_b__3",
+"RentinghousePanel__c__DisplayClass26_0._ShowPanel_b__4",
+"RentinghousePanel__c__DisplayClass26_0._ShowPanel_b__5"
 ],
 "RentinghousePanel.cs": [
 "RentinghousePanel.OnWillShowPanel",
@@ -2650,6 +2835,12 @@
 "RestaurantDayInfo.Reset",
 "RestaurantDayInfo.Profit"
 ],
+"ClosureGen\\RestaurantEmploye_closures.cs": [
+"RestaurantEmploye__c__DisplayClass34_0._OnPromotion_b__2",
+"RestaurantEmploye__c__DisplayClass35_0._OnSalaryAdd_b__5",
+"RestaurantEmploye__c__DisplayClass35_0._OnSalaryAdd_b__3",
+"RestaurantEmploye__c__DisplayClass37_0._OnBonus_b__4"
+],
 "RestaurantEmploye.cs": [
 "RestaurantEmploye.Awake",
 "RestaurantEmploye.OnEnable"
@@ -2668,9 +2859,15 @@
 "RestaurantGuestPlayer.cs": [
 "RestaurantGuestPlayer.IsMoveEnd"
 ],
+"ClosureGen\\RestaurantIceBox_closures.cs": [
+"RestaurantIceBox__c__DisplayClass5_0._UpdateMeg_b__0"
+],
 "RestaurantMenu.cs": [
 "RestaurantMenu.OnEnable",
 "RestaurantMenu.Next"
+],
+"ClosureGen\\RestaurantMenu_closures.cs": [
+"RestaurantMenu__c__DisplayClass16_0._Awake_b__0"
 ],
 "RestaurantOpenGuide.cs": [
 "RestaurantOpenGuide.Awake",
@@ -2686,6 +2883,10 @@
 "RestaurantResult.cs": [
 "RestaurantResult.Hide",
 "RestaurantResult.Awake"
+],
+"ClosureGen\\RestaurantResult_closures.cs": [
+"RestaurantResult__c__DisplayClass26_0._InitTab_b__0",
+"RestaurantResult__c__DisplayClass28_3._InitDataTog1_b__18"
 ],
 "RestaurantSceneLoading.cs": [
 "RestaurantSceneLoading.HidePanel"
@@ -2703,8 +2904,14 @@
 "RestaurantTableItem.AddMenu",
 "RestaurantTableItem.State"
 ],
+"ClosureGen\\RestaurantTableOderDetail_closures.cs": [
+"RestaurantTableOderDetail__c__DisplayClass6_0._Show_b__3"
+],
 "RestaurantTextLanguageSpecial.cs": [
 "RestaurantTextLanguageSpecial.Awake"
+],
+"ClosureGen\\RestaurantUIPanel_closures.cs": [
+"RestaurantUIPanel__c__DisplayClass123_0._TableMenuFly_b__0"
 ],
 "RestaurantUIPanel.cs": [
 "RestaurantUIPanel.HidePanel",
@@ -2724,9 +2931,17 @@
 "RestaurantUIPanel.UpdateBottomBtnActive",
 "RestaurantUIPanel.OnEsc"
 ],
+"ClosureGen\\RestaurantWaitOrderList_closures.cs": [
+"RestaurantWaitOrderList__c__DisplayClass8_0._RemoveTipShow_b__0"
+],
 "RestaurantWareHouse.cs": [
 "RestaurantWareHouse.Hide",
 "RestaurantWareHouse.Next"
+],
+"ClosureGen\\RestaurantWareHouse_closures.cs": [
+"RestaurantWareHouse__c__DisplayClass13_0._Awake_b__0",
+"RestaurantWareHouse__c__DisplayClass17_0._OnDiscard_b__4",
+"RestaurantWareHouse__c__DisplayClass17_0._OnDiscard_b__6"
 ],
 "RiverRubbish.cs": [
 "RiverRubbish.Awake",
@@ -2762,6 +2977,11 @@
 "SFGameUIPanel.cs": [
 "SFGameUIPanel.NoticeGuideClose"
 ],
+"ClosureGen\\SFGameUIPanel_closures.cs": [
+"SFGameUIPanel__c._Update_b__40_0",
+"SFGameUIPanel__c._ShowPanel_b__45_1",
+"SFGameUIPanel__c._ShowPanel_b__45_2"
+],
 "SFPlayerController.cs": [
 "SFPlayerController.Init",
 "SFPlayerController.Update"
@@ -2774,6 +2994,9 @@
 "SPGameManager.OnDestroy",
 "SPGameManager.StartGameo",
 "SPGameManager.promotionSucessNum"
+],
+"ClosureGen\\SPGameUIPanel_closures.cs": [
+"SPGameUIPanel__c._ShowPanel_b__52_2"
 ],
 "SPPlayerController.cs": [
 "SPPlayerController.Init",
@@ -2803,6 +3026,9 @@
 "FrameWork.SaveManager.LoadPlayerData",
 "FrameWork.SaveManager.ReadGameBase"
 ],
+"ClosureGen\\FrameWork.SaveManager_closures.cs": [
+"FrameWork.SaveManager__c__DisplayClass18_0._CreateSavePathData_b__0"
+],
 "FrameWork\\SceneManager.cs": [
 "FrameWork.SceneManager.OnInitialize",
 "FrameWork.SceneManager.ProcessStall"
@@ -2812,6 +3038,9 @@
 ],
 "ScreenFader.cs": [
 "ScreenFader.Awake"
+],
+"ClosureGen\\ScreenFader_closures.cs": [
+"ScreenFader__c__DisplayClass5_0._GotoScene_b__0"
 ],
 "SearchEngine.cs": [
 "SearchEngine.AspirationSearch"
@@ -2826,6 +3055,11 @@
 "SecurityStaffUIPanel.cs": [
 "SecurityStaffUIPanel.ShowHaopingEffect",
 "SecurityStaffUIPanel.NoticeGuideClose"
+],
+"ClosureGen\\SecurityStaffUIPanel_closures.cs": [
+"SecurityStaffUIPanel__c._Update_b__42_0",
+"SecurityStaffUIPanel__c._ShowPanel_b__46_1",
+"SecurityStaffUIPanel__c._ShowPanel_b__46_2"
 ],
 "SelectLevelController.cs": [
 "SelectLevelController.Start"
@@ -2850,6 +3084,9 @@
 "ShakeDiceGameManager.PersonSeats.CameraAim",
 "ShakeDiceGameManager.PersonSeats.ChangeHP",
 "ShakeDiceGameManager.IsEnable"
+],
+"ClosureGen\\ShakeDiceGameManager_closures.cs": [
+"ShakeDiceGameManager__c._RollDice_b__40_0"
 ],
 "ShakeDiceGameUIPanel.cs": [
 "ShakeDiceGameUIPanel.HideTip",
@@ -2877,6 +3114,9 @@
 "ShoppongPanel.cs": [
 "ShoppongPanel.InitShopList"
 ],
+"ClosureGen\\ShoppongPanel_closures.cs": [
+"ShoppongPanel__c__DisplayClass14_0._Show_b__1"
+],
 "ShotInputController.cs": [
 "ShotInputController.PassDependencies",
 "ShotInputController.ToggleRotationSpeed",
@@ -2900,10 +3140,17 @@
 "astar\\ShowPath.cs": [
 "astar.ShowPath.StartFind",
 "astar.ShowPath.ResetMap",
+"astar.ShowPath.GetFCost",
+"astar.ShowPath.GetHCost",
 "astar.ShowPath.Update"
 ],
 "SiChuanMahjongCatch.cs": [
 "SiChuanMahjongCatch.HidePanel"
+],
+"ClosureGen\\SiChuanMahjongPanel_closures.cs": [
+"SiChuanMahjongPanel__c__DisplayClass105_0._DaCard_b__0",
+"SiChuanMahjongPanel__c__DisplayClass93_0._Turn_b__3",
+"SiChuanMahjongPanel__c__DisplayClass96_0._AddTotalScore_b__0"
 ],
 "SiChuanMahjongPanel.cs": [
 "SiChuanMahjongPanel.QuitGame",
@@ -2934,6 +3181,9 @@
 "SingGameManager.ResetEsc",
 "SingGameManager.sasData",
 "SingGameManager.NowTime"
+],
+"ClosureGen\\SingGameManager_closures.cs": [
+"SingGameManager__c__DisplayClass52_0._StartSingASong_b__0"
 ],
 "SingGameUIPanel.cs": [
 "SingGameUIPanel.HidePanel",
@@ -2967,6 +3217,11 @@
 ],
 "SmallGameMouseFollow.cs": [
 "SmallGameMouseFollow.Update"
+],
+"ClosureGen\\SmallGameStartPanel_closures.cs": [
+"SmallGameStartPanel__c__DisplayClass54_0._ShowPanel_b__0",
+"SmallGameStartPanel__c__DisplayClass54_0._ShowPanel_b__5",
+"SmallGameStartPanel__c__DisplayClass54_0._ShowPanel_b__7"
 ],
 "Small_Splash.cs": [
 "Small_Splash.Start"
@@ -3008,6 +3263,9 @@
 "SquareDanceUIPanel.OnStop",
 "SquareDanceUIPanel.OnContinue"
 ],
+"ClosureGen\\SquareDanceUIPanel_closures.cs": [
+"SquareDanceUIPanel__c._FirstCountdown_b__47_3"
+],
 "StallNode.cs": [
 "StallNode.Disable",
 "StallNode.CheckDialogTriggerCondition"
@@ -3042,6 +3300,12 @@
 ],
 "LOLMini\\StateStandBy.cs": [
 "LOLMini.StateStandBy.DoBeforeEnter"
+],
+"LOLMini\\StateTowerAttack.cs": [
+"LOLMini.StateTowerAttack.Reason"
+],
+"LOLMini\\StateTowerStandBy.cs": [
+"LOLMini.StateTowerStandBy.Reason"
 ],
 "SteamManager.cs": [
 "SteamManager.SteamAPIDebugTextHook",
@@ -3109,6 +3373,9 @@
 ],
 "TetrisMainUIPanel.cs": [
 "TetrisMainUIPanel.HidePanel"
+],
+"TextLanguage.cs": [
+"TextLanguage.Awake"
 ],
 "TextLanguageFontSize.cs": [
 "TextLanguageFontSize.Awake"
@@ -3198,6 +3465,9 @@
 "TypingEffect.cs": [
 "TypingEffect.Cancel"
 ],
+"ClosureGen\\UCEmployeeDetails_closures.cs": [
+"UCEmployeeDetails__c__DisplayClass4_0._OpenPanel_b__4"
+],
 "UCEmployeeDetailsViewCom.cs": [
 "UCEmployeeDetailsViewCom.UDCloseBtn_Button",
 "UCEmployeeDetailsViewCom.UName_Text",
@@ -3216,6 +3486,10 @@
 "UCEmployeeDetailsViewCom.UPromotionBtn_Image",
 "UCEmployeeDetailsViewCom.UFireBtn_Button",
 "UCEmployeeDetailsViewCom.UFireBtn_Image"
+],
+"ClosureGen\\UCEmployeeJiangjin_closures.cs": [
+"UCEmployeeJiangjin__c__DisplayClass10_0._OpenPanel_b__0",
+"UCEmployeeJiangjin__c__DisplayClass10_0._OpenPanel_b__1"
 ],
 "UCEmployeeJiangjinViewCom.cs": [
 "UCEmployeeJiangjinViewCom.UEmotionChange_Text",
@@ -3259,6 +3533,10 @@
 "UICalenderCtrl.cs": [
 "UICalenderCtrl.GetValuation"
 ],
+"UICalenderDay.cs": [
+"UICalenderDay.DisplayGetValAnimator",
+"UICalenderDay.SetScoreText"
+],
 "UICamera.cs": [
 "UICamera.Awake"
 ],
@@ -3275,7 +3553,12 @@
 "UIMatchOptions.cs": [
 "UIMatchOptions.ShowLoadingMessage"
 ],
+"UIPnlMatchResult.cs": [
+"UIPnlMatchResult.Activate"
+],
 "UIShotController.cs": [
+"UIShotController.Awake",
+"UIShotController.SetPlayerTexts",
 "UIShotController.DisableTurnArrow",
 "UIShotController.SetShootFunction",
 "UIShotController.SetToggleViewFunction",
@@ -3288,6 +3571,9 @@
 ],
 "ScrollView\\UIUtils.cs": [
 "ScrollView.UIUtils.SetActive"
+],
+"ClosureGen\\UNoticePanel_closures.cs": [
+"UNoticePanel__c__DisplayClass14_0._OnInit_b__0"
 ],
 "FrameWork\\UnityWebRequestAsync.cs": [
 "FrameWork.UnityWebRequestAsync.Dispose",
@@ -3324,6 +3610,9 @@
 "VolunteerShowDetail.cs": [
 "VolunteerShowDetail.OnDisable"
 ],
+"ClosureGen\\VolunteerShowDetail_closures.cs": [
+"VolunteerShowDetail__c._NoticeVolunteerisShow_b__8_0"
+],
 "WareItemInfo.cs": [
 "WareItemInfo.config"
 ],
@@ -3349,6 +3638,9 @@
 "WarehouseModel.VentilatecuringLevel",
 "WarehouseModel.InsectcuringLevel",
 "WarehouseModel.ThermostatcuringLevel"
+],
+"ClosureGen\\WarehousePanel_closures.cs": [
+"WarehousePanel__c__DisplayClass50_0._UpdateChildObject_b__4"
 ],
 "WarehousePanel.cs": [
 "WarehousePanel.HidePanel"
@@ -3378,12 +3670,18 @@
 "WorkOverTimeClock.cs": [
 "WorkOverTimeClock.HidePanel"
 ],
+"ClosureGen\\WorkPanel_closures.cs": [
+"WorkPanel__c__DisplayClass10_0._ShowPanel_b__0"
+],
 "WorkResultPanel.cs": [
 "WorkResultPanel.OnInit",
 "WorkResultPanel.OnWillShowPanel"
 ],
 "WorkScreenPanel.cs": [
 "WorkScreenPanel.OnWillShowPanel"
+],
+"ClosureGen\\WorkScreenPanel_closures.cs": [
+"WorkScreenPanel__c__DisplayClass8_0._ShowPanel_b__0"
 ],
 "YaoyaoPanel.cs": [
 "YaoyaoPanel.OnWillShowPanel",
@@ -3421,8 +3719,15 @@
 "setStallTime.cs": [
 "setStallTime.HidePanel"
 ],
+"ClosureGen\\setStallTime_closures.cs": [
+"setStallTime__c__DisplayClass10_0._ShowPanel_b__0",
+"setStallTime__c__DisplayClass10_0._ShowPanel_b__1"
+],
 "smallRainCheck.cs": [
 "smallRainCheck.Awake"
+],
+"ClosureGen\\staminaSlider_closures.cs": [
+"staminaSlider__c__DisplayClass12_0._SetBuffTips_b__1"
 ],
 "storySelectTrigger.cs": [
 "storySelectTrigger.isLock"

@@ -30,6 +30,22 @@ public class OperateInpersonPage : MonoBehaviour
 
 	internal void StartSelfOperate()
 	{
+		// AUTOGEN OperateInpersonPage.StartSelfOperate
+		SelfOperateAnimPage __this_00 = default;
+		OnlineShopPanel _onlineShopPanel = default;
+		int jumpHour = default;
+		this.HidePanel();
+		_onlineShopPanel = this.onlineShopPanel;
+		jumpHour = (int)(this.JumpHourTime);
+		if (_onlineShopPanel != null) {
+			_onlineShopPanel.OnFrozen();
+			__this_00 = _onlineShopPanel._SelfOperateAnimPage;
+			if (__this_00 != null) {
+				__this_00.ShowPanel(_onlineShopPanel, jumpHour);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal int GetStemp(float onestemp, float value, int totalnum)

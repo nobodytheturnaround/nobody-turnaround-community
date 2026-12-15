@@ -27,6 +27,32 @@ public class DialogShowTexture : MonoBehaviour
 
 	protected void OnWillShowPanel()
 	{
+		// AUTOGEN DialogShowTexture.OnWillShowPanel
+		bool cVar3 = default;
+		GameObject lVar5 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Text pUVar2 = default;
+		lVar5 = this.gameObject;
+		if (lVar5 != null) {
+			cVar3 = Cv.B(lVar5.activeSelf);
+			if (!cVar3) {
+				pUVar2 = this.tx;
+				if (pUVar2 != null) {
+					pUVar2.text = "";
+					return;
+				}
+			} else {
+				pUVar1 = this.btn;
+				if (pUVar1 != null) {
+					lVar5 = pUVar1.gameObject;
+					if (lVar5 != null) {
+						lVar5.SetActive(false);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void HidePanel()

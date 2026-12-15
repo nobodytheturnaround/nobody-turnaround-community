@@ -72,6 +72,60 @@ public class HomeSystem
 
 	public void UpdateDay()
 	{
+		// AUTOGEN HomeSystem.UpdateDay
+		FriendInfo __this_00 = default;
+		CookInfo __this_01 = default;
+		FrameWork.GameManager pFVar2 = default;
+		FrameWork.PlayerManager pFVar3 = default;
+		HomeModel pHVar1 = default;
+		PlayerDataSystem pPVar4 = default;
+		PlayerDataModel pPVar5 = default;
+		string pSVar6 = default;
+		npcBriefConfig pnVar7 = default;
+		this._houseconfig = null;
+		this.ReleaseJiaJuHandler();
+		pHVar1 = this.model;
+		if (pHVar1 != null) {
+			pHVar1.isfriendcooking = false;
+			pHVar1 = this.model;
+			if (pHVar1 != null) {
+				if (pHVar1.isfriendCook == false) {
+					pFVar2 = FrameWork.GameManager.Instance;
+					if ((((pFVar2 == null) || (Comma.Seq(pFVar3 = pFVar2.m_PlayerManager, pFVar3 == null))) || (Comma.Seq(pPVar4 = pFVar3.GetPlayerDataSystem, pPVar4 == null))) || (Comma.Seq(pPVar5 = pPVar4.model, pPVar5 == null))) {
+						goto LAB_180673368;
+					}
+					__this_00 = pPVar5.curFriend;
+					if (__this_00 != null) {
+						pnVar7 = __this_00.config;
+						if (pnVar7 == null) {
+							goto LAB_180673368;
+						}
+						pSVar6 = pnVar7.GfCook;
+						if ((pSVar6 != null) && (!Cv.Z(pSVar6.Length))) {
+							pHVar1 = this.model;
+							if (pHVar1 == null) {
+								goto LAB_180673368;
+							}
+							if (0 < pHVar1.ElectFeets) {
+								CookPanel.AutoCookByGirl();
+							}
+						}
+					}
+				}
+				pHVar1 = this.model;
+				if ((pHVar1 != null) && (Comma.Seq(__this_01 = pHVar1.cookInfo, __this_01 != null))) {
+					__this_01.UpdateFoodEveryDay();
+					pHVar1 = this.model;
+					if (pHVar1 != null) {
+						pHVar1.isfriendCook = false;
+						this.CheckLoanTask();
+						return;
+					}
+				}
+			}
+		}
+		LAB_180673368: ;
+		// END-AUTOGEN
 	}
 
 	public void Release()

@@ -113,6 +113,24 @@ namespace SimpleJSON
 
 		internal void Set(JSONNode aVal)
 		{
+			// AUTOGEN SimpleJSON.JSONLazyCreator.Set
+		string pSVar1 = default;
+		SimpleJSON.JSONNode pSVar2 = default;
+		pSVar1 = this.m_Key;
+		pSVar2 = this.m_Node;
+		if (pSVar1 == null) {
+			if (pSVar2 != null) {
+				pSVar2.Add(aVal);
+				this.m_Node = null;
+				return;
+			}
+		} else
+		if (pSVar2 != null) {
+			pSVar2.Add(pSVar1, aVal);
+			this.m_Node = null;
+			return;
+		}
+			// END-AUTOGEN
 		}
 
 		public override void Add(JSONNode aItem)

@@ -58,7 +58,51 @@ namespace astar
 
 		public int GetFCost(Node _node)
 		{
-			return default;
+			// AUTOGEN astar.ShowPath.GetFCost
+		int iVar3 = default;
+		int iVar4 = default;
+		int iVar5 = default;
+		astar.Node paVar1 = default;
+		astar.Map paVar2 = default;
+		if (_node == null) {
+			goto LAB_1802ef6ac;
+		}
+		paVar1 = _node.parent;
+		if (paVar1 == null) {
+			paVar2 = this.map;
+			if (paVar2 == null) {
+				goto LAB_1802ef6ac;
+			}
+			iVar4 = (int)(paVar2.startPoint.x);
+			iVar3 = (int)(_node.position.x);
+			iVar3 = (int)(UnityEngine.Mathf.Abs(iVar4 - iVar3));
+			paVar2 = this.map;
+			if (paVar2 == null) {
+				goto LAB_1802ef6ac;
+			}
+			iVar4 = (int)(UnityEngine.Mathf.Abs(paVar2.startPoint.y - _node.position.y));
+			iVar4 = (int)(iVar4 + iVar3);
+		} else {
+			iVar4 = (int)(paVar1.g + 1);
+		}
+		_node.g = iVar4;
+		paVar2 = this.map;
+		if (paVar2 != null) {
+			iVar3 = (int)(paVar2.endPoint.x);
+			iVar5 = (int)(_node.position.x);
+			iVar3 = (int)(UnityEngine.Mathf.Abs(iVar3 - iVar5));
+			paVar2 = this.map;
+			if (paVar2 != null) {
+				iVar5 = (int)(UnityEngine.Mathf.Abs(paVar2.endPoint.y - _node.position.y));
+				_node.h = iVar5 + iVar3;
+				iVar4 = (int)(iVar5 + iVar3 + iVar4);
+				_node.f = iVar4;
+				return iVar4;
+			}
+		}
+		LAB_1802ef6ac: ;
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
 		}
 
 		public int GetGCost(Node _node)
@@ -68,7 +112,23 @@ namespace astar
 
 		public int GetHCost(Node _node)
 		{
-			return default;
+			// AUTOGEN astar.ShowPath.GetHCost
+		int iVar2 = default;
+		int iVar3 = default;
+		astar.Map paVar1 = default;
+		paVar1 = this.map;
+		if ((paVar1 != null) && (Comma.Seq(iVar2 = (int)(paVar1.endPoint.x), _node != null))) {
+			iVar3 = (int)(_node.position.x);
+			iVar2 = (int)(UnityEngine.Mathf.Abs(iVar2 - iVar3));
+			paVar1 = this.map;
+			if (paVar1 != null) {
+				iVar3 = (int)(UnityEngine.Mathf.Abs(paVar1.endPoint.y - _node.position.y));
+				_node.h = iVar3 + iVar2;
+				return iVar3 + iVar2;
+			}
+		}
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
 		}
 
 		internal void Update()

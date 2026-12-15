@@ -93,6 +93,12 @@ public class RZMTBUIDailyWork : MonoBehaviour
 
 	public void ShowText(string word)
 	{
+		// AUTOGEN RZMTBUIDailyWork.ShowText
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.TipText;
+		pUVar1.text = word;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void GuideInit()

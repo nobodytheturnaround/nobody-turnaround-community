@@ -19,7 +19,8 @@
 "this.BufferZoneState = 0xb;": "SmallGame.CalculatorKey",
 "this.BufferZoneState = 0xc;": "SmallGame.CalculatorKey",
 "this.BufferZoneState = 0xd;": "SmallGame.CalculatorKey",
-"this.BufferZoneState = 0xf;": "SmallGame.CalculatorKey"
+"this.BufferZoneState = 0xf;": "SmallGame.CalculatorKey",
+"this.BufferZoneState = 0x10;": "SmallGame.CalculatorKey"
 },
 "DaysIncreaseTipsPanel.cs": {
 "this.panelType = 2;": "FrameWork.PanelType"
@@ -83,5 +84,11 @@
 },
 "NetBarUIGuestNeeds.cs": {
 "pNVar3.state = state;": "SmallGame.NetBarNpcState"
+},
+"ClosureGen/GoodsPage_closures.cs": {
+"pGVar3.PriceSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte",
+"pGVar3.StoreSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte",
+"pGVar3.SellSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte",
+"pGVar3.priceChangeSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte"
 }
 }

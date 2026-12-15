@@ -232,12 +232,31 @@ namespace LOLMini
 
 		public string GetString(string name)
 		{
+			// AUTOGEN LOLMini.LJsonObject.GetString
+		LOLMini.LJsonValue pLVar1 = default;
+		string pSVar2 = default;
+		pLVar1 = this.GetValue(name);
+		if (pLVar1 == null) {
 			return null;
+		}
+		pSVar2 = pLVar1.ToString();
+		return pSVar2;
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
 		}
 
 		public string GetSafeString(string name)
 		{
-			return null;
+			// AUTOGEN LOLMini.LJsonObject.GetSafeString
+		LOLMini.LJsonValue pLVar1 = default;
+		string pSVar2 = default;
+		pLVar1 = this.GetValue(name);
+		if ((pLVar1 == null) || (Comma.Seq(pSVar2 = pLVar1.ToString(), pSVar2 == null))) {
+			return "";
+		}
+		return pSVar2;
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
 		}
 
 		public LJsonObject GetObject(string name)

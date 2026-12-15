@@ -231,6 +231,38 @@ public class HomeLockerPanel : BasePanel
 
 	internal void ResetItem(ToolItem item)
 	{
+		// AUTOGEN HomeLockerPanel.ResetItem
+		UnityEngine.UI.Text pUVar1 = default;
+		UnityEngine.GameObject pUVar2 = default;
+		pUVar1 = this.title;
+		if (pUVar1 != null) {
+			pUVar1.text = "";
+			pUVar1 = this.desc;
+			if (pUVar1 != null) {
+				pUVar1.text = "";
+				pUVar1 = this.additionalTitle;
+				if (pUVar1 != null) {
+					pUVar1.text = "";
+					if (item != null) {
+						if (item.parameter <= 0.0f) {
+							pUVar2 = item.go;
+							if (pUVar2 == null) {
+								goto LAB_1807c6449;
+							}
+							pUVar2.SetActive(false);
+						}
+						item.itemid = 0;
+						item.id = 0;
+						item.weight = 0.0f;
+						item.parameter = 0.0f;
+						item.isDrag = false;
+						return;
+					}
+				}
+			}
+		}
+		LAB_1807c6449: ;
+		// END-AUTOGEN
 	}
 
 	internal bool BagAllowAddItem(ToolItemState state, int itemID)

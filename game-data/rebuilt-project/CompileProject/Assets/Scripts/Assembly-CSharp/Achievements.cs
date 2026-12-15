@@ -38,7 +38,20 @@ public class Achievements
 
 	public Achievement GetAchievementFromPref(string id)
 	{
-		return null;
+		// AUTOGEN Achievements.GetAchievementFromPref
+		SimpleJSON.JSONNode N = default;
+		string pSVar1 = default;
+		Superpow.Achievement pSVar2 = default;
+		pSVar1 = System.String.Concat("achievement_");
+		pSVar1 = CPlayerPrefs.GetString(pSVar1);
+		if ((pSVar1 == null) || (Cv.Z(pSVar1.Length))) {
+			return null;
+		}
+		N = SimpleJSON.JSONNode.Parse(pSVar1);
+		pSVar2 = this.ParseAchievement(N);
+		return pSVar2;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public Achievement ParseAchievement(string json)
@@ -70,6 +83,12 @@ public class Achievements
 
 	public void LoadFile(string filePath)
 	{
+		// AUTOGEN Achievements.LoadFile
+		string pSVar1 = default;
+		pSVar1 = CUtils.ReadFileContent(filePath);
+		this.Load(pSVar1);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void UpdateData()

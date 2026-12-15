@@ -48,6 +48,15 @@ public class Dialog : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN Dialog.Update
+		bool cVar1 = default;
+		cVar1 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b));
+		if (!cVar1) {
+			return;
+		}
+		this.Close();
+		return;
+		// END-AUTOGEN
 	}
 
 	public virtual void Show()

@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ██░░░░░░░░░░░░░░░░░░   8%  ~1,250 of ~15,200 compile
+Machine-translated methods      ██░░░░░░░░░░░░░░░░░░  11%  1,599 of ~15,200 compile (+683 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -30,7 +30,7 @@ flowchart LR
     P --> OK["Playable and fixed today"]
     G --> D["Dumps + decompile"]
     D --> S["1,440 stub classes"]
-    S --> T["Translator<br/>8% of methods"]
+    S --> T["Translator<br/>11% of methods"]
     H["Hand-written core"] --> R["Rebuilt Unity project<br/>(not running yet)"]
     T --> R
     R --> F["Updates, multiplayer,<br/>new features"]
@@ -45,8 +45,16 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (~1,250)" : 8
+    "Translated (1,599)" : 11
     "Not yet (~13,950)" : 92
 ```
 
 Legend: green = done, yellow = in progress, grey = not started. Details and blockers: [STATUS.md](STATUS.md).
+
+
+## Changelog
+- 1,599 methods + 683 property accessors compile with 0 errors (was ~1,250 / 330).
+- Translator: generic component calls, value-boxing, virtual-table calls, goto/labels, enum cast post-fix.
+- Closure/lambda classes (`<>c`, `DisplayClass`) now generated as stubs (`tools/translator/gen_closures.py`); stub errors self-heal in the repair step.
+- Hand-written: save-file encryption (`IOHelper`) and `SaveManager` core (`tools/translator/handwritten_overrides/`).
+- Compile script no longer waits ~9 minutes for the leftover Roslyn server.

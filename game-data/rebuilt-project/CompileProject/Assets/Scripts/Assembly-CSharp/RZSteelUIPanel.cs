@@ -106,6 +106,20 @@ public class RZSteelUIPanel : BasePanel
 
 	public void EndUI()
 	{
+		// AUTOGEN RZSteelUIPanel.EndUI
+		UnityEngine.UI.Text pUVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pUVar1 = this.countdownText;
+		if (pUVar1 != null) {
+			pUVar1.text = "0";
+			this.isOverTime = false;
+			pUVar2 = this.countdownAnima;
+			if (pUVar2 != null) {
+				pUVar2.enabled = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowStartTrans(bool isShow)

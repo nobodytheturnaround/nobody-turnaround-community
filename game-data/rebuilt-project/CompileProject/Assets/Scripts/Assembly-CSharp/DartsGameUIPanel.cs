@@ -142,6 +142,18 @@ public class DartsGameUIPanel : BasePanel
 
 	public void ShowGuiZePanel(string title, string words)
 	{
+		// AUTOGEN DartsGameUIPanel.ShowGuiZePanel
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.GuizeTitle;
+		if (pUVar1 != null) {
+			pUVar1.text = title;
+			pUVar1 = this.GuizeText;
+			if (pUVar1 != null) {
+				pUVar1.text = words;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void showScoreText()

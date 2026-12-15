@@ -49,6 +49,134 @@ public class UIShotController : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN UIShotController.Awake
+		Transform lVar2 = default;
+		Transform lVar3 = default;
+		UnityEngine.UI.Button pUVar4 = default;
+		UnityEngine.UI.Slider pUVar5 = default;
+		UnityEngine.UI.Text pUVar6 = default;
+		UnityEngine.UI.Image pUVar7 = default;
+		lVar2 = this.transform;
+		if (lVar2 != null) {
+			lVar2 = lVar2.Find("imgInputBlocker");
+			if (lVar2 != null) {
+				lVar3 = lVar2.Find("btnShoot");
+				if (lVar3 != null) {
+					pUVar4 = lVar3.GetComponent<UnityEngine.UI.Button>();
+					this.btnShoot = pUVar4;
+					lVar3 = lVar2.Find("btnAimLeft");
+					if (lVar3 != null) {
+						pUVar4 = lVar3.GetComponent<UnityEngine.UI.Button>();
+						this.btnAimArrowLeft = pUVar4;
+						lVar3 = lVar2.Find("btnAimRight");
+						if (lVar3 != null) {
+							pUVar4 = lVar3.GetComponent<UnityEngine.UI.Button>();
+							this.btnAimArrowRight = pUVar4;
+							lVar3 = lVar2.Find("sliderPower");
+							if (lVar3 != null) {
+								pUVar5 = lVar3.GetComponent<UnityEngine.UI.Slider>();
+								this.powerSlider = pUVar5;
+								lVar3 = lVar2.Find("imgTypeTextBackground");
+								if (lVar3 != null) {
+									lVar3 = lVar3.Find("txtYourType");
+									if (lVar3 != null) {
+										pUVar6 = lVar3.GetComponent<UnityEngine.UI.Text>();
+										this.txtLowerRightMessage = pUVar6;
+										lVar2 = lVar2.Find("imgType");
+										if (lVar2 != null) {
+											pUVar7 = lVar2.GetComponent<UnityEngine.UI.Image>();
+											this.imgType = pUVar7;
+											lVar2 = this.transform;
+											if (lVar2 != null) {
+												lVar2 = lVar2.Find("btnToggleView");
+												if (lVar2 != null) {
+													pUVar4 = lVar2.GetComponent<UnityEngine.UI.Button>();
+													this.btnToggleView = pUVar4;
+													lVar2 = this.transform;
+													if (lVar2 != null) {
+														lVar2 = lVar2.Find("txtTurnMessage");
+														if (lVar2 != null) {
+															pUVar6 = lVar2.GetComponent<UnityEngine.UI.Text>();
+															this.txtTurnMessage = pUVar6;
+															lVar2 = this.transform;
+															if (lVar2 != null) {
+																lVar2 = lVar2.Find("txtCenterMessage");
+																if (lVar2 != null) {
+																	pUVar6 = lVar2.GetComponent<UnityEngine.UI.Text>();
+																	this.txtCenterMessage = pUVar6;
+																	lVar2 = this.transform;
+																	if (lVar2 != null) {
+																		lVar2 = lVar2.Find("txtCenterLowerMessage");
+																		if (lVar2 != null) {
+																			pUVar6 = lVar2.GetComponent<UnityEngine.UI.Text>();
+																			this.txtCenterLowerMessage = pUVar6;
+																			lVar2 = this.transform;
+																			if (lVar2 != null) {
+																				lVar2 = lVar2.Find("txtPlayerOneScore");
+																				if (lVar2 != null) {
+																					pUVar6 = lVar2.GetComponent<UnityEngine.UI.Text>();
+																					this.txtPlayerOne = pUVar6;
+																					lVar2 = this.transform;
+																					if (lVar2 != null) {
+																						lVar2 = lVar2.Find("txtPlayerTwoScore");
+																						if (lVar2 != null) {
+																							pUVar6 = lVar2.GetComponent<UnityEngine.UI.Text>();
+																							this.txtPlayerTwo = pUVar6;
+																							lVar2 = this.transform;
+																							if (lVar2 != null) {
+																								lVar2 = lVar2.Find("imgTurnArrow");
+																								if (lVar2 != null) {
+																									pUVar7 = lVar2.GetComponent<UnityEngine.UI.Image>();
+																									this.imgTurnArrow = pUVar7;
+																									pUVar6 = this.txtTurnMessage;
+																									if (pUVar6 != null) {
+																										pUVar6.text = "";
+																										pUVar6 = this.txtLowerRightMessage;
+																										if (pUVar6 != null) {
+																											pUVar6.text = "";
+																											pUVar6 = this.txtCenterMessage;
+																											if (pUVar6 != null) {
+																												pUVar6.text = "";
+																												pUVar6 = this.txtCenterLowerMessage;
+																												if (pUVar6 != null) {
+																													pUVar6.text = "";
+																													pUVar6 = this.txtPlayerOne;
+																													if (pUVar6 != null) {
+																														pUVar6.text = "";
+																														pUVar6 = this.txtPlayerTwo;
+																														if (pUVar6 != null) {
+																															pUVar6.text = "";
+																															return;
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void SetLowerLeftMessage(GlobalEnums.BallType ballType)
@@ -57,6 +185,18 @@ public class UIShotController : MonoBehaviour
 
 	public void SetPlayerTexts(string scorePlayerOneText, string scorePlayerTwoText)
 	{
+		// AUTOGEN UIShotController.SetPlayerTexts
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.txtPlayerOne;
+		if (pUVar1 != null) {
+			pUVar1.text = scorePlayerOneText;
+			pUVar1 = this.txtPlayerTwo;
+			if (pUVar1 != null) {
+				pUVar1.text = scorePlayerTwoText;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void SetPlayerTypeImage(GlobalEnums.BallType ballType)

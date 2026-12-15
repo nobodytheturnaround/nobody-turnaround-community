@@ -10,6 +10,9 @@ PARSER = _ts.Parser(LANG)
 ROOT = base.ROOT
 SRC = os.path.join(ROOT, 'out', 'decomp2', 'classes')
 FUNCS, CLASSES, STRINGS, PRIM = base.FUNCS, base.CLASSES, base.STRINGS, base.PRIM
+_cm = os.path.join(ROOT, 'out', 'closures.json')
+if os.path.exists(_cm):
+    CLASSES.update(json.load(open(_cm, encoding='utf-8')))
 Reject = base.Reject
 
 _SG = json.load(open(os.path.join(ROOT, 'out', 'sigs.json')))
@@ -196,6 +199,10 @@ def E(n, cx):
             return E(a, cx)
         if fld == 'max_length':
             return E(a, cx) + '.Length'
+        if fld == 'm_stringLength':
+            return E(a, cx) + '.Length'
+        if fld in ('m_X', 'm_Y'):
+            return f'{E(a, cx)}.{fld[2].lower()}'
         # static field:  X_TypeInfo->static_fields->name
         if a.type == 'field_expression' and T(a.child_by_field_name('field')) == 'static_fields':
             ti = strip_parens(a.child_by_field_name('argument'))
@@ -208,6 +215,8 @@ def E(n, cx):
         return f'{E(a, cx)}.{fld}'
     if ty == 'subscript_expression':
         a = n.child_by_field_name('argument')
+        if a.type == 'identifier' and T(a) in getattr(cx, 'arrs', ()) and T(n.named_children[1]) == '0':
+            cx.used.add(T(a)); return T(a)
         idx = n.child_by_field_name('index') if n.child_by_field_name('index') else n.named_children[1]
         return f'{E(a, cx)}[{E(idx, cx)}]'
     if ty == 'call_expression':
@@ -261,6 +270,30 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    _vm = re.match(r'^\(\*\(?(\w+)->klass->vtable\)?\._\d+_(\w+)\.methodPtr\)$', re.sub(r'\s+', '', T(f)))
+    if _vm and _vm.group(2) != 'unknown' and len(argn) >= 2:
+        _recv = E(argn[0], cx)
+        _vals = [E(a, cx) for a in argn[1:-1]]
+        cx.last_ret = None
+        _mn = _vm.group(2)
+        if _mn.startswith('op_'): raise Reject('vop')
+        return emit_instance_call(_mn, _recv, _vals)
+    if f.type == 'identifier' and T(f) == 'FUN_18011de60' and len(argn) == 2:
+        tm = re.match(r'^(\w+)_TypeInfo$', T(argn[0]))
+        v = strip_parens(argn[1])
+        if v.type == 'pointer_expression' and T(v).startswith('&'): v = v.child_by_field_name('argument')
+        if not tm or v.type != 'identifier': raise Reject('box')
+        nm = T(v); lt = cx.locals.get(nm, '').replace('*', '').strip()
+        kind = tm.group(1)
+        INTS = {'int', 'int32_t', 'uint', 'undefined4', 'uint32_t', 'long'}
+        if kind == 'int' and lt in INTS: expr = f'(object)(int)({E(v, cx)})'
+        elif kind == 'float' and lt == 'float': expr = f'(object)({E(v, cx)})'
+        elif kind == 'bool' and lt in ('char', 'bool', 'byte'): expr = f'(object)Cv.B({E(v, cx)})'
+        elif kind == 'long' and lt in ('longlong', 'int64_t', 'ulonglong', 'undefined8'): expr = f'(object)(long)({E(v, cx)})'
+        elif CLASSES.get(kind) and CLASSES[kind].replace('/', '.') in ENUMS and lt in INTS: expr = f'(object)({CLASSES[kind].replace(chr(47), chr(46))})({E(v, cx)})'
+        else: raise Reject('box:' + kind[:10] + ':' + lt[:8])
+        cx.last_ret = None
+        return '(' + expr + ')'
     infos = None
     if f.type == 'identifier':
         name = T(f)
@@ -595,16 +628,21 @@ def translate(head, body, icalls):
     decl = fn.child_by_field_name('declarator')
     cbody = fn.child_by_field_name('body')
     locals_ = {}
+    arrs = set()
     for c in cbody.named_children:
         if c.type == 'declaration':
             t = T(c.child_by_field_name('type'))
             d = c.child_by_field_name('declarator')
-            ptr = ''
+            ptr = ''; isarr = False
             while d is not None and d.type in ('pointer_declarator', 'array_declarator', 'init_declarator'):
                 if d.type == 'pointer_declarator': ptr += '*'
+                if d.type == 'array_declarator': isarr = True
                 d = d.child_by_field_name('declarator')
-            if d is not None: locals_[T(d)] = t + ptr
+            if d is not None:
+                locals_[T(d)] = t + ptr
+                if isarr: arrs.add(T(d))
     cx = Ctx(icalls, locals_)
+    cx.arrs = arrs
     out = []
     S(cbody, cx, out, 2)
     return '\n'.join(out), cx

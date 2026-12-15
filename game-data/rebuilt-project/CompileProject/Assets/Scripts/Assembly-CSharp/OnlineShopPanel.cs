@@ -168,6 +168,13 @@ public class OnlineShopPanel : BasePanel
 
 	public void StartSelfOperate(int JumpHourTime)
 	{
+		// AUTOGEN OnlineShopPanel.StartSelfOperate
+		SelfOperateAnimPage __this_00 = default;
+		this.OnFrozen();
+		__this_00 = this._SelfOperateAnimPage;
+		__this_00.ShowPanel(this, JumpHourTime);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void RefreshCurPage()

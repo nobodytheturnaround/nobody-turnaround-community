@@ -1,0 +1,122 @@
+"""gen_closures: create stub classes for compiler-generated closure classes (<>c, <>c__DisplayClassN_M) from dump.cs.
+Flattened name: <Outer><sanitized inner>, e.g. FrameWork.SaveManager.<>c__DisplayClass18_0 -> FrameWork.SaveManager_c__DisplayClass18_0
+Writes base_stubs/ClosureGen/*.cs and out/closures.json (mangled TypeInfo key -> C# full name)."""
+import re, os, sys, json, collections
+ROOT = 'd:/Games/Nobody The turn around/work'
+BASE = os.path.join(ROOT, 'base_stubs')
+t = open(os.path.join(ROOT, 'out/il2cpp/dump.cs'), encoding='utf-8', errors='replace').read()
+
+def san(s):
+    return s.replace('<', '_').replace('>', '_').replace('$', '_').replace('|', '_')
+
+# classes known to the stub index (full names) -> to resolve outer namespaces
+known = set()
+for dp, _, fns in os.walk(BASE):
+    if 'ClosureGen' in dp: continue
+    for fn in fns:
+        if fn.endswith('.cs'):
+            txt = open(os.path.join(dp, fn), encoding='utf-8-sig').read()
+            ns = re.search(r'^namespace ([\w\.]+)', txt, re.M)
+            nsp = (ns.group(1) + '.') if ns else ''
+            for m in re.finditer(r'^\t?(?:\[[^\]]*\] )*(?:public |internal |private )?(?:static |abstract |sealed |partial )*(?:class|struct) (\w+)', txt, re.M):
+                known.add(nsp + m.group(1))
+bysimple = collections.defaultdict(list)
+for k in known: bysimple[k.rsplit('.', 1)[-1]].append(k)
+
+KW = set('ref out in params this int uint long ulong short ushort byte sbyte float double bool char string object void decimal var static readonly dynamic IntPtr UIntPtr'.split())
+TYPES = collections.defaultdict(set)
+for _m in re.finditer(r'(?:// Namespace: ([^\n]*)\n)(?:\[[^\n]*\]\n)*(?:public |private |internal |protected )?(?:sealed |static |abstract )*(?:class|struct|enum|interface|delegate) ([\w]+)', t):
+    TYPES[_m.group(2)].add(_m.group(1).strip())
+
+def pick_ns(cands):
+    c = sorted(cands)
+    if '' in c: return ''
+    for pre in ('System.Collections.Generic', 'System', 'UnityEngine', 'UnityEngine.UI', 'UnityEngine.Events'):
+        if pre in c: return pre
+    return c[0]
+
+def need_usings(ty, own, usings):
+    # returns False if some type token is unknown
+    for tok in re.findall(r'(?<![\w\.])[A-Za-z_]\w*', ty):
+        if tok in KW or tok in own: continue
+        if tok in TYPES:
+            ns = pick_ns(TYPES[tok])
+            if ns: usings.add(ns)
+        else:
+            return False
+    return True
+
+HDR = re.compile(r'^((?:public |private |internal |protected )?(?:sealed |static |abstract )*(?:class|struct) ([^\n]+?)) // TypeDefIndex: \d+\n\{\n', re.M)
+heads = list(HDR.finditer(t))
+out = collections.defaultdict(list); cmap = {}; USE = collections.defaultdict(set)
+OWN = set(k.rsplit('.', 1)[-1] for k in known)
+nm = 0
+for i, m in enumerate(heads):
+    name = m.group(2).split(' : ')[0].strip()
+    if not re.search(r'\.<>c(__DisplayClass\d+_\d+)?$', name): continue
+    if name.count('<') != 1 and not name.endswith('<>c'): continue
+    outer, inner = name.rsplit('.<', 1); inner = '<' + inner
+    cand = bysimple.get(outer.rsplit('.', 1)[-1], [])
+    cand = [c for c in cand if c.endswith(outer)]
+    if len(cand) != 1: continue
+    O = cand[0]
+    end = t.find('\n}\n', m.end())
+    body = t[m.end():end]
+    ns, osimple = (O.rsplit('.', 1) + [''])[:2] if '.' in O else ('', O)
+    if '.' not in O: ns, osimple = '', O
+    cname = osimple + san(inner)
+    fn = (ns + '.' if ns else '') + cname
+    key = re.sub(r'[^0-9A-Za-z_]', '_', O + '.' + inner)
+    cmap[key] = fn
+    def tyfix(ty):
+        ty = ty.replace('System.Void', 'void')
+        return re.sub(r'[\w\.]+\.<>c(?:__DisplayClass\d+_\d+)?', lambda mm: san(mm.group(0)).replace('.', '', 0), ty)
+    L = []
+    for fm in re.finditer(r'^\t((?:public|private|internal|protected)(?: static)?(?: readonly)?) ([^;\n]+?) ([^\s;]+); // 0x[0-9A-F]+', body, re.M):
+        mod, ty, nme = fm.groups()
+        mod = 'internal' + (' static' if 'static' in mod else '') + (' readonly' if 'readonly' in mod else '')
+        init = ''
+        if nme == '<>9' and 'static' in mod: init = f' = new {cname}()'
+        ty2 = ty
+        # flatten references to sibling closure classes: Outer.<>c... -> Outer_c...
+        ty2 = re.sub(r'([\w\.]*?)(\w+)\.(<>c(?:__DisplayClass\d+_\d+)?)', lambda mm: mm.group(1) + mm.group(2) + san(mm.group(3)), ty2)
+        if not need_usings(ty2, OWN | {cname}, USE[(ns, osimple)]): continue
+        L.append(f'\t\t{mod} {ty2} {san(nme)}{init};')
+    for mm in re.finditer(r'^\t((?:public|private|internal|protected)(?: static)?(?: override| virtual)?) ([^\n(]+?) ([^\s(]+)\(([^)]*)\) \{ \}', body, re.M):
+        mod, ret, nme, prm = mm.groups()
+        if nme in ('.ctor', '.cctor'): continue
+        mod = 'internal' + (' static' if 'static' in mod else '')
+        ret2 = re.sub(r'([\w\.]*?)(\w+)\.(<>c(?:__DisplayClass\d+_\d+)?)', lambda x: x.group(1) + x.group(2) + san(x.group(3)), ret)
+        ps = []
+        parts = []; depth = 0; cur = ''
+        for ch in prm:
+            if ch == '<': depth += 1
+            if ch == '>': depth -= 1
+            if ch == ',' and depth == 0: parts.append(cur); cur = ''
+            else: cur += ch
+        if cur.strip(): parts.append(cur)
+        fl = lambda x: re.sub(r'([\w\.]*?)(\w+)\.(<>c(?:__DisplayClass\d+_\d+)?)', lambda y: y.group(1) + y.group(2) + san(y.group(3)), x)
+        for p in [x.strip() for x in parts if x.strip()]:
+            p = fl(p)
+            tyname = p.rsplit(' ', 1)
+            ps.append(tyname[0] + ' ' + san(tyname[1]) if len(tyname) == 2 else p)
+        if not need_usings(ret2 + ' ' + ' '.join(ps), OWN | {cname}, USE[(ns, osimple)]): continue
+        retbody = '' if ret2.strip() == 'void' else '\t\t\treturn default;\n'
+        L.append(f'\t\tXX{mod} {ret2} {san(nme)}({", ".join(ps)})\n\t\t{{\n{retbody}\t\t}}\n')
+    out[(ns, osimple)].append((cname, '\n'.join(L)))
+    nm += 1
+shutil_dir = os.path.join(BASE, 'ClosureGen')
+os.makedirs(shutil_dir, exist_ok=True)
+for fn in os.listdir(shutil_dir): os.remove(os.path.join(shutil_dir, fn))
+for (ns, osimple), lst in out.items():
+    us = {'System', 'System.Collections.Generic', 'UnityEngine'} | {u for u in USE[(ns, osimple)] if u}
+    s = ''.join(f'using {u};\n' for u in sorted(us)) + '\n'
+    ind = ''
+    if ns: s += f'namespace {ns}\n{{\n'
+    for cname, body in lst:
+        body = body.replace('XX', '')
+        s += f'\tinternal sealed class {cname}\n\t{{\n{body}\n\t}}\n\n'
+    if ns: s += '}\n'
+    open(os.path.join(shutil_dir, (ns + '.' if ns else '') + osimple + '_closures.cs'), 'w', encoding='utf-8-sig', newline='\n').write(s)
+json.dump(cmap, open(os.path.join(ROOT, 'out/closures.json'), 'w', encoding='utf-8'), indent=0)
+print('classes', nm, 'files', len(out))

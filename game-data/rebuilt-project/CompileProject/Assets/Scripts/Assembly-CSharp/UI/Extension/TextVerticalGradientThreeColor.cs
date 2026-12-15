@@ -38,6 +38,14 @@ namespace UI.Extension
 
 		public override void ModifyMesh(VertexHelper vh)
 		{
+			// AUTOGEN UI.Extension.TextVerticalGradientThreeColor.ModifyMesh
+		bool cVar1 = default;
+		cVar1 = Cv.B(this.IsActive());
+		if (cVar1) {
+			this.ModifyVertices(vh);
+		}
+		return;
+			// END-AUTOGEN
 		}
 	}
 }

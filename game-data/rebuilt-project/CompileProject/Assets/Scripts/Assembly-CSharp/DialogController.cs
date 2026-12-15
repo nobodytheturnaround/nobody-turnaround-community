@@ -53,10 +53,34 @@ public class DialogController : MonoBehaviour
 
 	public void CloseCurrentDialog()
 	{
+		// AUTOGEN DialogController.CloseCurrentDialog
+		bool cVar2 = default;
+		Dialog pDVar1 = default;
+		pDVar1 = this.current;
+		cVar2 = Cv.B((pDVar1 != null));
+		if (cVar2) {
+			pDVar1 = this.current;
+			pDVar1.Close();
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void CloseDialog(DialogType type)
 	{
+		// AUTOGEN DialogController.CloseDialog
+		bool cVar2 = default;
+		Dialog pDVar1 = default;
+		pDVar1 = this.current;
+		cVar2 = Cv.B((pDVar1 == null));
+		if (!cVar2) {
+			pDVar1 = this.current;
+			if (pDVar1.dialogType == type) {
+				pDVar1.Close();
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public bool IsDialogShowing()

@@ -235,10 +235,22 @@ public class CalculatorUIPanel : BasePanel
 
 	public void ResetDisplayText()
 	{
+		// AUTOGEN CalculatorUIPanel.ResetDisplayText
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.DisplayText;
+		pUVar1.text = "0";
+		return;
+		// END-AUTOGEN
 	}
 
 	public void SetDisplayText(string word)
 	{
+		// AUTOGEN CalculatorUIPanel.SetDisplayText
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.DisplayText;
+		pUVar1.text = word;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ResetJiaJianChengChu()

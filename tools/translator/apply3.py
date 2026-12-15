@@ -98,6 +98,9 @@ def main():
             if 'MoveNext' in h or '$$' not in h: continue
             cls_full, rest = h.split('$$', 1)
             meth = rest.split(' @')[0]
+            if '.<' in cls_full:
+                _hd, _in = cls_full.split('.<', 1); cls_full = _hd + ('<' + _in).replace('<', '_').replace('>', '_')
+                meth = meth.replace('<', '_').replace('>', '_')
             stats['total'] += 1
             ent = files.get(cls_full)
             if not ent: stats['nofile'] += 1; continue
@@ -179,11 +182,13 @@ def main():
         if edits:
             for st, en, new, key in sorted(edits, reverse=True):
                 text = text[:st] + new + text[en:]
+            os.makedirs(os.path.dirname(os.path.join(CP, rel)), exist_ok=True)
             open(os.path.join(CP, rel), 'w', encoding='utf-8-sig', newline='\n').write(relax(text))
             manifest[rel] = [k for *_, k in edits]
     for rel in set(v[0] for v in files.values()):
         if rel not in manifest:
             t = open(os.path.join(BASE, rel), encoding='utf-8-sig').read()
+            os.makedirs(os.path.dirname(os.path.join(CP, rel)), exist_ok=True)
             open(os.path.join(CP, rel), 'w', encoding='utf-8-sig', newline='\n').write(relax(t))
     HW = os.path.join(ROOT, 'handwritten', 'Assembly-CSharp')
     nhw = 0

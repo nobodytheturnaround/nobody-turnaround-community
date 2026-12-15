@@ -51,6 +51,17 @@ public class KITUISettlement : MonoBehaviour
 
 	internal void DisplayWordAnimator(string word)
 	{
+		// AUTOGEN KITUISettlement.DisplayWordAnimator
+		string pSVar2 = default;
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.tipsText;
+		pSVar2 = "";
+		if (word != null) {
+			pSVar2 = word;
+		}
+		pUVar1.text = pSVar2;
+		return;
+		// END-AUTOGEN
 	}
 
 	public KITUISettlement()
