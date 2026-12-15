@@ -10,7 +10,7 @@ public class uvRectMove : MonoBehaviour
 	internal void Start()
 	{
 		// AUTOGEN uvRectMove.Start
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		UnityEngine.UI.RawImage pUVar3 = default;
 		lVar2 = this.gameObject;
 		pUVar3 = lVar2.GetComponent<UnityEngine.UI.RawImage>();

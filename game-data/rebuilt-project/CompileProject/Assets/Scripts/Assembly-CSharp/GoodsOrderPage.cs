@@ -102,7 +102,7 @@ public class GoodsOrderPage : MonoBehaviour
 	{
 		// AUTOGEN GoodsOrderPage.HidePanel
 		bool cVar2 = default;
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.GameObject pUVar1 = default;
 		lVar4 = this.gameObject;
 		if (lVar4 != null) {

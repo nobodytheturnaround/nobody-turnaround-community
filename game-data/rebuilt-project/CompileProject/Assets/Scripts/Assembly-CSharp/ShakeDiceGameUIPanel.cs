@@ -217,7 +217,7 @@ public class ShakeDiceGameUIPanel : BasePanel
 		FrameWork.AudioManager __this_00 = default;
 		ShakeDiceGameManager __this_01 = default;
 		bool cVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar2 = default;
 		UnityEngine.UI.Button pUVar1 = default;
 		pUVar1 = this.jumpOpenBtn;
@@ -276,7 +276,7 @@ public class ShakeDiceGameUIPanel : BasePanel
 		FrameWork.AudioManager __this_00 = default;
 		ShakeDiceGameManager __this_01 = default;
 		bool cVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar2 = default;
 		UnityEngine.UI.Button pUVar1 = default;
 		pUVar1 = this.cpOpenBtn;
@@ -417,7 +417,7 @@ public class ShakeDiceGameUIPanel : BasePanel
 	internal void HideTip()
 	{
 		// AUTOGEN ShakeDiceGameUIPanel.HideTip
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.StartTipTrans;
 		if (pUVar1 != null) {
@@ -442,7 +442,7 @@ public class ShakeDiceGameUIPanel : BasePanel
 	public void HideChoicePointPanel()
 	{
 		// AUTOGEN ShakeDiceGameUIPanel.HideChoicePointPanel
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.ChoicePointTrans;
 		this.isDelay = false;
@@ -506,7 +506,7 @@ public class ShakeDiceGameUIPanel : BasePanel
 	public void HideCallTheNumber()
 	{
 		// AUTOGEN ShakeDiceGameUIPanel.HideCallTheNumber
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		DelayAciton pDVar2 = default;
 		UnityEngine.RectTransform pUVar1 = default;
 		pUVar1 = this.callTheNumberRect;
@@ -534,7 +534,7 @@ public class ShakeDiceGameUIPanel : BasePanel
 	public void HideOpenTrans()
 	{
 		// AUTOGEN ShakeDiceGameUIPanel.HideOpenTrans
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.OpenTrans;
 		if (pUVar1 != null) {

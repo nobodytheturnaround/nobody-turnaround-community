@@ -48,6 +48,7 @@ def need_usings(ty, own, usings):
 
 HDR = re.compile(r'^((?:public |private |internal |protected )?(?:sealed |static |abstract )*(?:class|struct) ([^\n]+?)) // TypeDefIndex: \d+\n\{\n', re.M)
 heads = list(HDR.finditer(t))
+COFF = {}
 out = collections.defaultdict(list); cmap = {}; USE = collections.defaultdict(set)
 OWN = set(k.rsplit('.', 1)[-1] for k in known)
 nm = 0
@@ -68,6 +69,7 @@ for i, m in enumerate(heads):
     fn = (ns + '.' if ns else '') + cname
     key = re.sub(r'[^0-9A-Za-z_]', '_', O + '.' + inner)
     cmap[key] = fn
+    COFF[fn] = {int(o, 16): san(n2) for n2, o in re.findall(r'^\t(?:public|private|internal|protected)(?: static)?(?: readonly)? [^;\n]+? ([^\s;]+); // (0x[0-9A-F]+)', body, re.M) if True}
     def tyfix(ty):
         ty = ty.replace('System.Void', 'void')
         return re.sub(r'[\w\.]+\.<>c(?:__DisplayClass\d+_\d+)?', lambda mm: san(mm.group(0)).replace('.', '', 0), ty)
@@ -119,4 +121,10 @@ for (ns, osimple), lst in out.items():
     if ns: s += '}\n'
     open(os.path.join(shutil_dir, (ns + '.' if ns else '') + osimple + '_closures.cs'), 'w', encoding='utf-8-sig', newline='\n').write(s)
 json.dump(cmap, open(os.path.join(ROOT, 'out/closures.json'), 'w', encoding='utf-8'), indent=0)
+json.dump(COFF, open(os.path.join(ROOT, 'out/closure_fields.json'), 'w', encoding='utf-8'), indent=0)
+del_names = set()
+for _m in re.finditer(r'(?:// Namespace: ([^\n]*)\n)(?:\[[^\n]*\]\n)*(?:public |private |internal |protected )?(?:sealed )?class ([\w`]+) : (?:System\.)?MulticastDelegate', t):
+    del_names.add((_m.group(1).strip() + '.' if _m.group(1).strip() else '') + _m.group(2).split('`')[0])
+del_names = sorted(del_names)
+json.dump(del_names, open(os.path.join(ROOT, 'out/delegates.json'), 'w', encoding='utf-8'))
 print('classes', nm, 'files', len(out))

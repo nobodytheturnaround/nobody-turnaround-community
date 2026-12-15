@@ -34,10 +34,6 @@ using UnityEngine;
 		{
 		}
 
-		internal void _OnDiscard_b__5()
-		{
-		}
-
 		internal void _OnDiscard_b__6()
 		{
 		}

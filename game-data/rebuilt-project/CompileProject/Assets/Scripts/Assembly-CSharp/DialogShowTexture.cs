@@ -29,7 +29,7 @@ public class DialogShowTexture : MonoBehaviour
 	{
 		// AUTOGEN DialogShowTexture.OnWillShowPanel
 		bool cVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		UnityEngine.UI.Button pUVar1 = default;
 		UnityEngine.UI.Text pUVar2 = default;
 		lVar5 = this.gameObject;
@@ -57,6 +57,31 @@ public class DialogShowTexture : MonoBehaviour
 
 	public void HidePanel()
 	{
+		// AUTOGEN DialogShowTexture.HidePanel
+		object lVar2 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		this.isShow = false;
+		pUVar1 = this.im1;
+		if (pUVar1 != null) {
+			lVar2 = pUVar1.GetComponent<UnityEngine.CanvasGroup>();
+			if (!Cv.Z(((UnityEngine.CanvasGroup)lVar2))) {
+				((UnityEngine.CanvasGroup)lVar2).alpha = 0;
+				pUVar1 = this.im2;
+				if (pUVar1 != null) {
+					lVar2 = pUVar1.GetComponent<UnityEngine.CanvasGroup>();
+					if (!Cv.Z(((UnityEngine.CanvasGroup)lVar2))) {
+						((UnityEngine.CanvasGroup)lVar2).alpha = 0;
+						this.showim = null;
+						lVar2 = this.gameObject;
+						if (!Cv.Z(((UnityEngine.GameObject)lVar2))) {
+							((UnityEngine.GameObject)lVar2).SetActive(false);
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowPanel(string spriteName, string content, UnityAction action, bool isDiban = true)

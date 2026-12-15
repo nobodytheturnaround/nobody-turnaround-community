@@ -6,7 +6,7 @@ public class CMonoBehaviour : MonoBehaviour
 	{
 		// AUTOGEN CMonoBehaviour.DestroyIfExist
 		bool cVar1 = default;
-		GameObject uVar3 = default;
+		UnityEngine.GameObject uVar3 = default;
 		cVar1 = Cv.B((objTransform != null));
 		if (!cVar1) {
 			return;

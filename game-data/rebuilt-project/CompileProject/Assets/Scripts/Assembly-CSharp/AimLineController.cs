@@ -9,7 +9,7 @@ public class AimLineController : MonoBehaviour
 	internal void Awake()
 	{
 		// AUTOGEN AimLineController.Awake
-		Transform lVar2 = default;
+		UnityEngine.Transform lVar2 = default;
 		UnityEngine.LineRenderer pUVar3 = default;
 		lVar2 = this.transform;
 		if (lVar2 != null) {

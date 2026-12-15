@@ -54,7 +54,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UHead_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -92,7 +92,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UName_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -130,7 +130,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Uwarning_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -176,7 +176,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UJobTitle_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -222,7 +222,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UMood_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -260,7 +260,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionSlider_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -298,7 +298,7 @@ public class EmployeeItemViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

@@ -46,7 +46,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDConfirm_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -76,7 +76,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDConfirm_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -114,7 +114,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCancel_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -144,7 +144,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCancel_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -182,7 +182,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDIcon_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -220,7 +220,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDuring_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -258,7 +258,7 @@ public class ReorganizePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGarbage_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -281,6 +281,117 @@ public class ReorganizePanelViewCom : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN ReorganizePanelViewCom.Awake
+		object lVar4 = default;
+		string pSVar1 = default;
+		UnityEngine.Transform pUVar3 = default;
+		UnityEngine.GameObject pUVar5 = default;
+		object pUVar6 = default;
+		pUVar3 = this.transform;
+		this.uiTransform = pUVar3;
+		if (pUVar3 != null) {
+			lVar4 = pUVar3.gameObject;
+			pSVar1 = "UDConfirm";
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+					this.m_UDConfirm_Transform = pUVar3;
+					pUVar3 = this.uiTransform;
+					if (pUVar3 != null) {
+						pUVar5 = pUVar3.gameObject;
+						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "UDConfirm");
+						this.m_UDConfirm_Button = ((UnityEngine.UI.Button)pUVar6);
+						pUVar3 = this.uiTransform;
+						if (pUVar3 != null) {
+							pUVar5 = pUVar3.gameObject;
+							pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "UDConfirm");
+							this.m_UDConfirm_Image = ((UnityEngine.UI.Image)pUVar6);
+							pUVar3 = this.uiTransform;
+							if (pUVar3 != null) {
+								lVar4 = pUVar3.gameObject;
+								pSVar1 = "UDCancel";
+								if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+									lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+									if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+										pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+										this.m_UDCancel_Transform = pUVar3;
+										pUVar3 = this.uiTransform;
+										if (pUVar3 != null) {
+											pUVar5 = pUVar3.gameObject;
+											pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "UDCancel");
+											this.m_UDCancel_Button = ((UnityEngine.UI.Button)pUVar6);
+											pUVar3 = this.uiTransform;
+											if (pUVar3 != null) {
+												pUVar5 = pUVar3.gameObject;
+												pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "UDCancel");
+												this.m_UDCancel_Image = ((UnityEngine.UI.Image)pUVar6);
+												pUVar3 = this.uiTransform;
+												if (pUVar3 != null) {
+													lVar4 = pUVar3.gameObject;
+													pSVar1 = "wuping/UDIcon";
+													if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+														lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+														if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+															pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+															this.m_UDIcon_Transform = pUVar3;
+															pUVar3 = this.uiTransform;
+															if (pUVar3 != null) {
+																pUVar5 = pUVar3.gameObject;
+																pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "wuping/UDIcon");
+																this.m_UDIcon_Image = ((UnityEngine.UI.Image)pUVar6);
+																pUVar3 = this.uiTransform;
+																if (pUVar3 != null) {
+																	lVar4 = pUVar3.gameObject;
+																	pSVar1 = "UDuring";
+																	if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																		lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																		if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																			pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																			this.m_UDuring_Transform = pUVar3;
+																			pUVar3 = this.uiTransform;
+																			if (pUVar3 != null) {
+																				pUVar5 = pUVar3.gameObject;
+																				pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "UDuring");
+																				this.m_UDuring_Text = ((UnityEngine.UI.Text)pUVar6);
+																				pUVar3 = this.uiTransform;
+																				if (pUVar3 != null) {
+																					lVar4 = pUVar3.gameObject;
+																					pSVar1 = "UGarbage";
+																					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																						lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																						if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																							pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																							this.m_UGarbage_Transform = pUVar3;
+																							pUVar3 = this.uiTransform;
+																							if (pUVar3 != null) {
+																								pUVar5 = pUVar3.gameObject;
+																								pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "UGarbage");
+																								this.m_UGarbage_Text = ((UnityEngine.UI.Text)pUVar6);
+																								return;
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public ReorganizePanelViewCom()

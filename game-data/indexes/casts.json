@@ -90,5 +90,8 @@
 "pGVar3.StoreSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte",
 "pGVar3.SellSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte",
 "pGVar3.priceChangeSortType = ((char)uVar4) + ((char)(uVar4 / 3)) * -3;": "byte"
+},
+"PlayerTopUI.cs": {
+"this.panelType = 2;": "FrameWork.PanelType"
 }
 }

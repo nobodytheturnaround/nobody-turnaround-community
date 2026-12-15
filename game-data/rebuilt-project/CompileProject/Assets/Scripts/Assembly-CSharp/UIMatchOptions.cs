@@ -28,7 +28,7 @@ public class UIMatchOptions : MonoBehaviour
 	internal void ShowLoadingMessage()
 	{
 		// AUTOGEN UIMatchOptions.ShowLoadingMessage
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.UI.Button pUVar1 = default;
 		UnityEngine.UI.Text pUVar2 = default;
 		pUVar1 = this.btnBackToMainMenu;

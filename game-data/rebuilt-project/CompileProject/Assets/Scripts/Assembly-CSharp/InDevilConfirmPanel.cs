@@ -26,7 +26,7 @@ public class InDevilConfirmPanel : MonoBehaviour
 	{
 		// AUTOGEN InDevilConfirmPanel.Init
 		bool cVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.PlayerManager pFVar2 = default;
 		this.shopPanel = _panel;

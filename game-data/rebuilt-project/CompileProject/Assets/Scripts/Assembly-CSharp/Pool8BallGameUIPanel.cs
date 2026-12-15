@@ -102,7 +102,7 @@ public class Pool8BallGameUIPanel : BasePanel
 	public void ShowTip(bool isKeyboard)
 	{
 		// AUTOGEN Pool8BallGameUIPanel.ShowTip
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.KeyboardTipText;
 		if (pUVar1 != null) {
@@ -185,6 +185,21 @@ public class Pool8BallGameUIPanel : BasePanel
 
 	public void HideNumberAnimator()
 	{
+		// AUTOGEN Pool8BallGameUIPanel.HideNumberAnimator
+		object lVar3 = default;
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.CountinueDownText;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+				lVar3 = ((UnityEngine.GameObject)lVar3).GetComponent<UnityEngine.Animator>();
+				if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+					((UnityEngine.Animator)lVar3).enabled = false;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowSettlementPanel(int hitnum, int missnum, int emotionnum, int hitnumber)

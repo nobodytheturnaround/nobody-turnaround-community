@@ -102,6 +102,40 @@ public class KITKnifeCtrl : MonoBehaviour
 
 	public void Init()
 	{
+		// AUTOGEN KITKnifeCtrl.Init
+		object lVar3 = default;
+		KITKnifeRay pKVar1 = default;
+		UnityEngine.Animator pUVar4 = default;
+		lVar3 = this.gameObject;
+		if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+			((UnityEngine.GameObject)lVar3).SetActive(true);
+			lVar3 = this.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).GetChild(0);
+				if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+					pUVar4 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+					this.anim = pUVar4;
+					if (pUVar4 != null) {
+						pUVar4.enabled = false;
+						this.isUpdate = true;
+						this.isLeft = false;
+						this.speed = 5.0f;
+						this.speedValue = 10;
+						this.speedConst = 10;
+						this.isCtrl = true;
+						pKVar1 = this.knifeRay;
+						if (pKVar1 != null) {
+							pKVar1.isUpdate = true;
+							pKVar1.isLoading = true;
+							pKVar1.length = 0x28;
+							pKVar1.rayObj = null;
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnStart()

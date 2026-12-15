@@ -41,7 +41,7 @@ public class RepairClickCom : MonoBehaviour
 	{
 		// AUTOGEN RepairClickCom.SetTaskTip
 		bool cVar2 = default;
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.TaskTip;
 		cVar2 = Cv.B((pUVar1 != null));
@@ -61,6 +61,33 @@ public class RepairClickCom : MonoBehaviour
 
 	public void ShowOutline()
 	{
+		// AUTOGEN RepairClickCom.ShowOutline
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.OutlineObj;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				cVar2 = Cv.B(((UnityEngine.GameObject)lVar4).activeSelf);
+				if (cVar2) {
+					return;
+				}
+				pUVar1 = this.OutlineObj;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+						((UnityEngine.GameObject)lVar4).SetActive(true);
+						lVar4 = this.gameObject;
+						if ((!Cv.Z(((UnityEngine.GameObject)lVar4))) && (Comma.Seq(lVar4 = ((UnityEngine.GameObject)lVar4).GetComponent<UnityEngine.MeshRenderer>(), !Cv.Z(((UnityEngine.MeshRenderer)lVar4))))) {
+							((UnityEngine.MeshRenderer)lVar4).enabled = false;
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ChangeEnd()
@@ -69,6 +96,33 @@ public class RepairClickCom : MonoBehaviour
 
 	public void HideOutline()
 	{
+		// AUTOGEN RepairClickCom.HideOutline
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.OutlineObj;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				cVar2 = Cv.B(((UnityEngine.GameObject)lVar4).activeSelf);
+				if (!cVar2) {
+					return;
+				}
+				lVar4 = this.gameObject;
+				if ((!Cv.Z(((UnityEngine.GameObject)lVar4))) && (Comma.Seq(lVar4 = ((UnityEngine.GameObject)lVar4).GetComponent<UnityEngine.MeshRenderer>(), !Cv.Z(((UnityEngine.MeshRenderer)lVar4))))) {
+					((UnityEngine.MeshRenderer)lVar4).enabled = true;
+					pUVar1 = this.OutlineObj;
+					if (pUVar1 != null) {
+						lVar4 = pUVar1.gameObject;
+						if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+							((UnityEngine.GameObject)lVar4).SetActive(false);
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void PlayAnimator(UnityAction action)

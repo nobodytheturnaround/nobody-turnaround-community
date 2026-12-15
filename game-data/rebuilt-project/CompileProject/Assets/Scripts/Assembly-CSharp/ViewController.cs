@@ -36,7 +36,7 @@ public class ViewController : MonoBehaviour
 		{
 			// AUTOGEN ViewController.set_ShowingTopDown
 			bool bVar1 = default;
-			GameObject lVar5 = default;
+			UnityEngine.GameObject lVar5 = default;
 			System.Action<bool> pSVar3 = default;
 			UnityEngine.Camera pUVar2 = default;
 			pUVar2 = this.cameraTopDown;

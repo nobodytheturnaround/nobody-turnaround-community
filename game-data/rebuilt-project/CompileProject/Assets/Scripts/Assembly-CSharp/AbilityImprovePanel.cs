@@ -54,7 +54,7 @@ public class AbilityImprovePanel : BasePanel
 	internal void TriggerExit(AbilitySkillUINode uinode)
 	{
 		// AUTOGEN AbilityImprovePanel.TriggerExit
-		GameObject lVar6 = default;
+		UnityEngine.GameObject lVar6 = default;
 		AbilityNode pAVar1 = default;
 		AbilityWorkNodeTips pAVar2 = default;
 		AbilityNodeTips pAVar3 = default;

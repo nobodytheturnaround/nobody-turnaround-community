@@ -155,7 +155,7 @@ public class NetBarUIGuestNeeds : MonoBehaviour
 	public void DestroyThis()
 	{
 		// AUTOGEN NetBarUIGuestNeeds.DestroyThis
-		GameObject uVar2 = default;
+		UnityEngine.GameObject uVar2 = default;
 		uVar2 = this.gameObject;
 		UnityEngine.Object.Destroy(uVar2);
 		return;

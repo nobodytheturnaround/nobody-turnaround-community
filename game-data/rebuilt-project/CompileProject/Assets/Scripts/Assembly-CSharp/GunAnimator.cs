@@ -40,7 +40,7 @@ public class GunAnimator : MonoBehaviour
 	{
 		// AUTOGEN GunAnimator.UIChangeScoreAnimatorEnd
 		UnityEngine.Animator pUVar1 = default;
-		GameObject uVar3 = default;
+		UnityEngine.GameObject uVar3 = default;
 		pUVar1 = this.animator;
 		uVar3 = pUVar1.gameObject;
 		UnityEngine.Object.Destroy(uVar3);

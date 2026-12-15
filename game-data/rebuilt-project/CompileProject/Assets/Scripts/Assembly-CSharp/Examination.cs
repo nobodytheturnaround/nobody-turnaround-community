@@ -41,7 +41,7 @@ public class Examination : MonoBehaviour
 	public void HidePanel()
 	{
 		// AUTOGEN Examination.HidePanel
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		lVar2 = this.gameObject;
 		lVar2.SetActive(false);
 		return;

@@ -65,6 +65,37 @@ public class RZCarCom : MonoBehaviour
 
 	public void ChangeTipFollow()
 	{
+		// AUTOGEN RZCarCom.ChangeTipFollow
+		object lVar3 = default;
+		CarUIFollow pCVar1 = default;
+		pCVar1 = this.follow;
+		if (pCVar1 != null) {
+			lVar3 = pCVar1.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).GetChild(2);
+				if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+					lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+						((UnityEngine.GameObject)lVar3).SetActive(true);
+						pCVar1 = this.follow;
+						if (pCVar1 != null) {
+							lVar3 = pCVar1.transform;
+							if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+								lVar3 = ((UnityEngine.Transform)lVar3).GetChild(0);
+								if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+									lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+									if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+										((UnityEngine.GameObject)lVar3).SetActive(true);
+										return;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void PondageLoss()

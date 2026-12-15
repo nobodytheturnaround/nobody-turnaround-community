@@ -50,8 +50,8 @@ public class UIShotController : MonoBehaviour
 	internal void Awake()
 	{
 		// AUTOGEN UIShotController.Awake
-		Transform lVar2 = default;
-		Transform lVar3 = default;
+		UnityEngine.Transform lVar2 = default;
+		UnityEngine.Transform lVar3 = default;
 		UnityEngine.UI.Button pUVar4 = default;
 		UnityEngine.UI.Slider pUVar5 = default;
 		UnityEngine.UI.Text pUVar6 = default;

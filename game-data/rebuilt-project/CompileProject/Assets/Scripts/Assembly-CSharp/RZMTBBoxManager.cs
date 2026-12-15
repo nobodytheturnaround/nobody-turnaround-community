@@ -117,6 +117,23 @@ public class RZMTBBoxManager : MonoBehaviour
 
 	internal void BoxOnEnd(MeshRenderer box)
 	{
+		// AUTOGEN RZMTBBoxManager.BoxOnEnd
+		object lVar2 = default;
+		if (box != null) {
+			box.enabled = false;
+			lVar2 = box.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar2))) {
+				lVar2 = ((UnityEngine.Transform)lVar2).GetChild(0);
+				if (!Cv.Z(((UnityEngine.Transform)lVar2))) {
+					lVar2 = ((UnityEngine.Transform)lVar2).GetComponent<UnityEngine.MeshRenderer>();
+					if (!Cv.Z(((UnityEngine.MeshRenderer)lVar2))) {
+						((UnityEngine.MeshRenderer)lVar2).enabled = false;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ClearUp()
@@ -133,6 +150,27 @@ public class RZMTBBoxManager : MonoBehaviour
 
 	public void OnAnimatorEnd()
 	{
+		// AUTOGEN RZMTBBoxManager.OnAnimatorEnd
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		this.ResetBoxManager();
+		pUVar1 = this.Tugger;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).GetComponent<UnityEngine.Animator>();
+				cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+				if (!cVar2) {
+					return;
+				}
+				if (!Cv.Z(((UnityEngine.Animator)lVar4))) {
+					((UnityEngine.Animator)lVar4).enabled = false;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public RZMTBBoxManager()

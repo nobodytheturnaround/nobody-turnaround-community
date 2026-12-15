@@ -27,7 +27,7 @@ public class LyricPanel : MonoBehaviour
 	{
 		// AUTOGEN LyricPanel.OnEnable
 		bool cVar4 = default;
-		GameObject lVar6 = default;
+		UnityEngine.GameObject lVar6 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.PlayerManager pFVar2 = default;
 		UnityEngine.UI.Text pUVar3 = default;

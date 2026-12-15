@@ -276,7 +276,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionSlider_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -314,7 +314,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_URedEmotion_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -344,7 +344,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_URedEmotion_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -382,7 +382,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDRedColor_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -420,7 +420,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_URedMaxValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -458,7 +458,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_URedDesc_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -496,7 +496,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYelloEmotion_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -526,7 +526,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYelloEmotion_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -564,7 +564,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDYelloColor_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -602,7 +602,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYelloMaxValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -640,7 +640,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYelloDesc_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -678,7 +678,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGaryEmotion_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -708,7 +708,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGaryEmotion_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -746,7 +746,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDGrayColor_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -784,7 +784,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGrayMaxValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -822,7 +822,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGrayDesc_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -860,7 +860,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGreenEmotion_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -890,7 +890,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGreenEmotion_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -928,7 +928,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDGreenColor_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -966,7 +966,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGreeMaxValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1004,7 +1004,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGreenDesc_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1042,7 +1042,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ustate3_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1080,7 +1080,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust3event1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1118,7 +1118,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust3event2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1156,7 +1156,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust3event3_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1194,7 +1194,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust3event4_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1232,7 +1232,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust3event5_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1270,7 +1270,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust3event6_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1308,7 +1308,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ustate2_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1346,7 +1346,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust2event1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1384,7 +1384,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust2event2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1422,7 +1422,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust2event3_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1460,7 +1460,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust2event4_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1498,7 +1498,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust2event5_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1536,7 +1536,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Ust2event6_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1574,7 +1574,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1612,7 +1612,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UAttributeBuffTips_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1658,7 +1658,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1688,7 +1688,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem1_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1726,7 +1726,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1756,7 +1756,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem2_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1794,7 +1794,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem3_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1824,7 +1824,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem3_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1862,7 +1862,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem4_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1892,7 +1892,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem4_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1930,7 +1930,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem5_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1960,7 +1960,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem5_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1998,7 +1998,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem6_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2028,7 +2028,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem6_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2066,7 +2066,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem7_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2096,7 +2096,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem7_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2134,7 +2134,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem8_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2164,7 +2164,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem8_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2202,7 +2202,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem9_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2232,7 +2232,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem9_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2270,7 +2270,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem10_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2300,7 +2300,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem10_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2338,7 +2338,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem11_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2368,7 +2368,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem11_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2406,7 +2406,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem12_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2436,7 +2436,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UItem12_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2482,7 +2482,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDayitem1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2512,7 +2512,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDayitem1_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2550,7 +2550,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDayitem2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2580,7 +2580,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDayitem2_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2618,7 +2618,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEveryDayFunTips_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2656,7 +2656,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UcloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2686,7 +2686,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UcloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2724,7 +2724,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_URedTrigger_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2762,7 +2762,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYelloTrigger_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2800,7 +2800,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGrayTrigger_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -2838,7 +2838,7 @@ public class EmotionPanelNewViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGreenTrigger_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

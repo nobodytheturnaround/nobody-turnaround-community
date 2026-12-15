@@ -199,6 +199,36 @@ public class RZSteelManager : SmallBaseManager
 
 	internal void GameStart()
 	{
+		// AUTOGEN RZSteelManager.GameStart
+		object lVar4 = default;
+		RZSteelUIPanel pRVar1 = default;
+		UnityEngine.UI.Button pUVar2 = default;
+		pRVar1 = this.UIPanel;
+		if ((pRVar1 != null) && (Comma.Seq(pUVar2 = pRVar1.HelpBtn, pUVar2 != null))) {
+			lVar4 = pUVar2.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+				lVar4 = ((UnityEngine.Transform)lVar4).parent;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					lVar4 = ((UnityEngine.Transform)lVar4).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+						((UnityEngine.GameObject)lVar4).SetActive(true);
+						pRVar1 = this.UIPanel;
+						if ((pRVar1 != null) && (Comma.Seq(pUVar2 = pRVar1.CloseBtn, pUVar2 != null))) {
+							lVar4 = pUVar2.gameObject;
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								((UnityEngine.GameObject)lVar4).SetActive(true);
+								this.enable = true;
+								this.startTime = 0.0f;
+								this.nowtime = 0.0f;
+								this.isCtrl = true;
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ClickCloseButton()

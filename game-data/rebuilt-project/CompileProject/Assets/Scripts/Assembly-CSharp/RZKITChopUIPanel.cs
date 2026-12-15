@@ -111,6 +111,60 @@ public class RZKITChopUIPanel : BasePanel
 
 	public void ResetUI()
 	{
+		// AUTOGEN RZKITChopUIPanel.ResetUI
+		object lVar4 = default;
+		UnityEngine.RectTransform pUVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pUVar1 = this.smallGameGuideContent;
+		UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(pUVar1);
+		pUVar2 = this.delTipTrans;
+		if (pUVar2 != null) {
+			lVar4 = pUVar2.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(false);
+				pUVar2 = this.nextTipTrans;
+				if (pUVar2 != null) {
+					lVar4 = pUVar2.parent;
+					if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+						lVar4 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.Animator>();
+						if (!Cv.Z(((UnityEngine.Animator)lVar4))) {
+							((UnityEngine.Animator)lVar4).enabled = false;
+							pUVar2 = this.nowTipTrans;
+							if (pUVar2 != null) {
+								lVar4 = pUVar2.parent;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									lVar4 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.Animator>();
+									if (!Cv.Z(((UnityEngine.Animator)lVar4))) {
+										((UnityEngine.Animator)lVar4).enabled = false;
+										pUVar2 = this.FoodCount_OperationTips;
+										if (pUVar2 != null) {
+											lVar4 = pUVar2.gameObject;
+											if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+												((UnityEngine.GameObject)lVar4).SetActive(false);
+												pUVar2 = this.CutUpTwo_OperationTips;
+												if (pUVar2 != null) {
+													lVar4 = pUVar2.gameObject;
+													if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+														((UnityEngine.GameObject)lVar4).SetActive(false);
+														this.isPickUp = false;
+														this.isPutDown = false;
+														this.isDelDiscard = false;
+														this.isCutUp = false;
+														this.isOverTime = false;
+														return;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void Update()
@@ -164,7 +218,7 @@ public class RZKITChopUIPanel : BasePanel
 	public void HideCloseBtn()
 	{
 		// AUTOGEN RZKITChopUIPanel.HideCloseBtn
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		KITChopGameManager pKVar1 = default;
 		UnityEngine.UI.Button pUVar2 = default;
 		pKVar1 = KITChopGameManager.SP;
@@ -185,7 +239,7 @@ public class RZKITChopUIPanel : BasePanel
 	public void ShowCloseBtn()
 	{
 		// AUTOGEN RZKITChopUIPanel.ShowCloseBtn
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		KITChopGameManager pKVar1 = default;
 		UnityEngine.UI.Button pUVar2 = default;
 		pKVar1 = KITChopGameManager.SP;
@@ -206,7 +260,7 @@ public class RZKITChopUIPanel : BasePanel
 	public void HideTips()
 	{
 		// AUTOGEN RZKITChopUIPanel.HideTips
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.TipParentTrans;
 		if (pUVar1 != null) {
@@ -222,7 +276,7 @@ public class RZKITChopUIPanel : BasePanel
 	public void ShowTips()
 	{
 		// AUTOGEN RZKITChopUIPanel.ShowTips
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.TipParentTrans;
 		if (pUVar1 != null) {

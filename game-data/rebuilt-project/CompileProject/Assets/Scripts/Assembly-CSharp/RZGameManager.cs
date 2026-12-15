@@ -149,10 +149,10 @@ public class RZGameManager : MonoBehaviour
 	public void PushCanMoveUI(GameObject itemGo)
 	{
 		// AUTOGEN RZGameManager.PushCanMoveUI
-		Transform lVar4 = default;
+		UnityEngine.Transform lVar4 = default;
 		System.Collections.Generic.Stack<GameObject> pSVar1 = default;
 		UnityEngine.GameObject pUVar2 = default;
-		Transform uVar5 = default;
+		UnityEngine.Transform uVar5 = default;
 		pSVar1 = this.canMoveUIStack;
 		if (pSVar1 != null) {
 			pSVar1.Push(itemGo);

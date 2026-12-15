@@ -74,7 +74,7 @@ public class Dialog : MonoBehaviour
 	public void Hide()
 	{
 		// AUTOGEN Dialog.Hide
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		lVar2 = this.gameObject;
 		lVar2.SetActive(false);
 		this.isShowing = false;

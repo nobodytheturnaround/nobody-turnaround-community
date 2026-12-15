@@ -30,7 +30,7 @@ using UnityEngine.Events;
 		internal void _InitUiNodeList_b__3()
 		{
 			// AUTOGEN AbilityImprovePanel__c__DisplayClass20_0._InitUiNodeList_b__3
-		GameObject lVar8 = default;
+		UnityEngine.GameObject lVar8 = default;
 		AbilityImprovePanel pAVar1 = default;
 		AbilitySkillUINode pAVar2 = default;
 		AbilityNode pAVar3 = default;

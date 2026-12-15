@@ -72,7 +72,7 @@ public class RestaurantWareHouse : MonoBehaviour
 		// AUTOGEN RestaurantWareHouse.Hide
 		RestaurantUIPanel __this_00 = default;
 		bool cVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		RestaurantGameManager pRVar2 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.discardTran;

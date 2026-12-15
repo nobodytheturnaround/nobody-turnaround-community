@@ -21,7 +21,7 @@ public class KITWorkCom : MonoBehaviour
 		KITSpicesCtrl __this_01 = default;
 		bool cVar7 = default;
 		int iVar1 = default;
-		GameObject lVar9 = default;
+		UnityEngine.GameObject lVar9 = default;
 		KITChurnCtrl pKVar3 = default;
 		KITSauteCtrl pKVar4 = default;
 		KITUIProgressBar pKVar6 = default;

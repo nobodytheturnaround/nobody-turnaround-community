@@ -255,7 +255,7 @@ public class RZMTBGameMgr : MonoBehaviour
 	public void PlayAudio()
 	{
 		// AUTOGEN RZMTBGameMgr.PlayAudio
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.m_AudioCtrl;
 		if (pUVar1 != null) {

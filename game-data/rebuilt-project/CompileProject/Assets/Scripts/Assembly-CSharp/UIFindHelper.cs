@@ -5,7 +5,7 @@ public class UIFindHelper
 	public static Transform FindDeepChild(GameObject _target, string _childName)
 	{
 		// AUTOGEN UIFindHelper.FindDeepChild
-		Transform lVar2 = default;
+		UnityEngine.Transform lVar2 = default;
 		UnityEngine.Transform pUVar3 = default;
 		if (_target != null) {
 			lVar2 = _target.transform;

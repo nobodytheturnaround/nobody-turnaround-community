@@ -66,7 +66,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCarIcon_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -104,7 +104,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBuyFlag_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -142,7 +142,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCarName_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -180,7 +180,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCarDesc_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -218,7 +218,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCarPrice_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -256,7 +256,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCarpurchase_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -294,7 +294,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCarInsureFees_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -332,7 +332,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTotalPrice_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -370,7 +370,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBuyButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -400,7 +400,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBuyButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -438,7 +438,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -468,7 +468,7 @@ public class BuyCarPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -491,6 +491,207 @@ public class BuyCarPanelViewCom : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN BuyCarPanelViewCom.Awake
+		object lVar4 = default;
+		string pSVar1 = default;
+		UnityEngine.Transform pUVar3 = default;
+		UnityEngine.GameObject pUVar5 = default;
+		object pUVar6 = default;
+		pUVar3 = this.transform;
+		this.uiTransform = pUVar3;
+		if (pUVar3 != null) {
+			lVar4 = pUVar3.gameObject;
+			pSVar1 = "Image/UDCarIcon";
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+					this.m_UDCarIcon_Transform = pUVar3;
+					pUVar3 = this.uiTransform;
+					if (pUVar3 != null) {
+						pUVar5 = pUVar3.gameObject;
+						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Image/UDCarIcon");
+						this.m_UDCarIcon_Image = ((UnityEngine.UI.Image)pUVar6);
+						pUVar3 = this.uiTransform;
+						if (pUVar3 != null) {
+							lVar4 = pUVar3.gameObject;
+							pSVar1 = "Image/UDCarIcon/UBuyFlag";
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+									this.m_UBuyFlag_Transform = pUVar3;
+									pUVar3 = this.uiTransform;
+									if (pUVar3 != null) {
+										pUVar5 = pUVar3.gameObject;
+										pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Image/UDCarIcon/UBuyFlag");
+										this.m_UBuyFlag_Image = ((UnityEngine.UI.Image)pUVar6);
+										pUVar3 = this.uiTransform;
+										if (pUVar3 != null) {
+											lVar4 = pUVar3.gameObject;
+											pSVar1 = "Image/UDCarName";
+											if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+												lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+												if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+													pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+													this.m_UDCarName_Transform = pUVar3;
+													pUVar3 = this.uiTransform;
+													if (pUVar3 != null) {
+														pUVar5 = pUVar3.gameObject;
+														pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UDCarName");
+														this.m_UDCarName_Text = ((UnityEngine.UI.Text)pUVar6);
+														pUVar3 = this.uiTransform;
+														if (pUVar3 != null) {
+															lVar4 = pUVar3.gameObject;
+															pSVar1 = "Image/UDCarDesc";
+															if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																	pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																	this.m_UDCarDesc_Transform = pUVar3;
+																	pUVar3 = this.uiTransform;
+																	if (pUVar3 != null) {
+																		pUVar5 = pUVar3.gameObject;
+																		pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UDCarDesc");
+																		this.m_UDCarDesc_Text = ((UnityEngine.UI.Text)pUVar6);
+																		pUVar3 = this.uiTransform;
+																		if (pUVar3 != null) {
+																			lVar4 = pUVar3.gameObject;
+																			pSVar1 = "Image/UDCarPrice";
+																			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																					this.m_UDCarPrice_Transform = pUVar3;
+																					pUVar3 = this.uiTransform;
+																					if (pUVar3 != null) {
+																						pUVar5 = pUVar3.gameObject;
+																						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UDCarPrice");
+																						this.m_UDCarPrice_Text = ((UnityEngine.UI.Text)pUVar6);
+																						pUVar3 = this.uiTransform;
+																						if (pUVar3 != null) {
+																							lVar4 = pUVar3.gameObject;
+																							pSVar1 = "Image/UDCarpurchase";
+																							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																								lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																									pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																									this.m_UDCarpurchase_Transform = pUVar3;
+																									pUVar3 = this.uiTransform;
+																									if (pUVar3 != null) {
+																										pUVar5 = pUVar3.gameObject;
+																										pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UDCarpurchase");
+																										this.m_UDCarpurchase_Text = ((UnityEngine.UI.Text)pUVar6);
+																										pUVar3 = this.uiTransform;
+																										if (pUVar3 != null) {
+																											lVar4 = pUVar3.gameObject;
+																											pSVar1 = "Image/UDCarInsureFees";
+																											if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																												lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																												if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																													pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																													this.m_UDCarInsureFees_Transform = pUVar3;
+																													pUVar3 = this.uiTransform;
+																													if (pUVar3 != null) {
+																														pUVar5 = pUVar3.gameObject;
+																														pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UDCarInsureFees");
+																														this.m_UDCarInsureFees_Text = ((UnityEngine.UI.Text)pUVar6);
+																														pUVar3 = this.uiTransform;
+																														if (pUVar3 != null) {
+																															lVar4 = pUVar3.gameObject;
+																															pSVar1 = "Image/UTotalPrice";
+																															if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																																lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																																if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																																	pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																																	this.m_UTotalPrice_Transform = pUVar3;
+																																	pUVar3 = this.uiTransform;
+																																	if (pUVar3 != null) {
+																																		pUVar5 = pUVar3.gameObject;
+																																		pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UTotalPrice");
+																																		this.m_UTotalPrice_Text = ((UnityEngine.UI.Text)pUVar6);
+																																		pUVar3 = this.uiTransform;
+																																		if (pUVar3 != null) {
+																																			lVar4 = pUVar3.gameObject;
+																																			pSVar1 = "Image/UBuyButton";
+																																			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																																				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																																				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																																					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																																					this.m_UBuyButton_Transform = pUVar3;
+																																					pUVar3 = this.uiTransform;
+																																					if (pUVar3 != null) {
+																																						pUVar5 = pUVar3.gameObject;
+																																						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "Image/UBuyButton");
+																																						this.m_UBuyButton_Button = ((UnityEngine.UI.Button)pUVar6);
+																																						pUVar3 = this.uiTransform;
+																																						if (pUVar3 != null) {
+																																							pUVar5 = pUVar3.gameObject;
+																																							pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Image/UBuyButton");
+																																							this.m_UBuyButton_Image = ((UnityEngine.UI.Image)pUVar6);
+																																							pUVar3 = this.uiTransform;
+																																							if (pUVar3 != null) {
+																																								lVar4 = pUVar3.gameObject;
+																																								pSVar1 = "UDCloseBtn";
+																																								if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																																									lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																																									if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																																										pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																																										this.m_UDCloseBtn_Transform = pUVar3;
+																																										pUVar3 = this.uiTransform;
+																																										if (pUVar3 != null) {
+																																											pUVar5 = pUVar3.gameObject;
+																																											pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "UDCloseBtn");
+																																											this.m_UDCloseBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+																																											pUVar3 = this.uiTransform;
+																																											if (pUVar3 != null) {
+																																												pUVar5 = pUVar3.gameObject;
+																																												pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "UDCloseBtn");
+																																												this.m_UDCloseBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+																																												return;
+																																											}
+																																										}
+																																									}
+																																								}
+																																							}
+																																						}
+																																					}
+																																				}
+																																			}
+																																		}
+																																	}
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public BuyCarPanelViewCom()

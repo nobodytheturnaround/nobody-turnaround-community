@@ -90,7 +90,7 @@ public class CreateBallCtrl : MonoBehaviour
 	public void ResetBasket()
 	{
 		// AUTOGEN CreateBallCtrl.ResetBasket
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.basketStatic;
 		this.BasketBall = null;

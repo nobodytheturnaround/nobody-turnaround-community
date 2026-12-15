@@ -62,7 +62,7 @@ public class DiceComUI : MonoBehaviour
 	public void HideTipsPanel()
 	{
 		// AUTOGEN DiceComUI.HideTipsPanel
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.TipsShield;
 		if (pUVar1 != null) {

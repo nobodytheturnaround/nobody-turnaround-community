@@ -10,7 +10,7 @@ using UnityEngine;
 		{
 			// AUTOGEN ProcessReturnGoodResultPanel__c__DisplayClass8_0._Init_b__0
 		FrameWork.AudioManager __this_00 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		OnlineShopPanel pOVar2 = default;
 		ProcessReturnGoodResultPanel pPVar3 = default;

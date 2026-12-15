@@ -77,7 +77,7 @@ public class KITSauteCtrl : MonoBehaviour
 	public void Init()
 	{
 		// AUTOGEN KITSauteCtrl.Init
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		this.LoadData();
 		lVar2 = this.gameObject;
 		lVar2.SetActive(true);

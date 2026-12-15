@@ -46,7 +46,7 @@ public class RZNPCConfig : SerializedMonoBehaviour
 	public void DestroyThisNPC()
 	{
 		// AUTOGEN RZNPCConfig.DestroyThisNPC
-		GameObject uVar2 = default;
+		UnityEngine.GameObject uVar2 = default;
 		uVar2 = this.gameObject;
 		UnityEngine.Object.Destroy(uVar2);
 		return;

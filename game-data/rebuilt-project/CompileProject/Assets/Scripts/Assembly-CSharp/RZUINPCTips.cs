@@ -22,7 +22,7 @@ public class RZUINPCTips : MonoBehaviour
 	public void Init()
 	{
 		// AUTOGEN RZUINPCTips.Init
-		Transform lVar4 = default;
+		UnityEngine.Transform lVar4 = default;
 		RZMoveTheBoxPanel pRVar1 = default;
 		RZUIFollow pRVar2 = default;
 		UnityEngine.Transform pUVar5 = default;

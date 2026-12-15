@@ -51,7 +51,7 @@ public class PhoneFriendsPanel : MonoBehaviour
 	public void ShowPanel()
 	{
 		// AUTOGEN PhoneFriendsPanel.ShowPanel
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		this.OnWillShowPanel();
 		lVar2 = this.gameObject;
 		lVar2.SetActive(true);

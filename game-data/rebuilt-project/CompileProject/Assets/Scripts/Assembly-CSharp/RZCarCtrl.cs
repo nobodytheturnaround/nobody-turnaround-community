@@ -144,7 +144,7 @@ public class RZCarCtrl : MonoBehaviour
 	public void ShowTipsFollow(Transform ParentTrans)
 	{
 		// AUTOGEN RZCarCtrl.ShowTipsFollow
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		if (ParentTrans != null) {
 			lVar2 = ParentTrans.gameObject;
 			if (lVar2 != null) {

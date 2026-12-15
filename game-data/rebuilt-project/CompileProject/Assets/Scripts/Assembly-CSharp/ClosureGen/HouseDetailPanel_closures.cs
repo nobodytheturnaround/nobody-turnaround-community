@@ -12,7 +12,7 @@ using UnityEngine.Events;
 			// AUTOGEN HouseDetailPanel__c__DisplayClass2_0._OnWillShowPanel_b__0
 		FrameWork.AudioManager __this_00 = default;
 		HouseDetailPanelViewCom __this_01 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		HouseDetailPanel pHVar2 = default;
 		UnityEngine.Transform pUVar3 = default;
@@ -39,7 +39,7 @@ using UnityEngine.Events;
 			// AUTOGEN HouseDetailPanel__c__DisplayClass2_0._OnWillShowPanel_b__1
 		FrameWork.AudioManager __this_00 = default;
 		HouseDetailPanelViewCom __this_01 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		HouseDetailPanel pHVar2 = default;
 		UnityEngine.Transform pUVar3 = default;

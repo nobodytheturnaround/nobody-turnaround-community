@@ -116,7 +116,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTrashCan_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -154,7 +154,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTrashCanImage_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -192,7 +192,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UMyBag_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -230,7 +230,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UMyMoney_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -297,7 +297,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UWardrobeto_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -364,7 +364,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGarbageto_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -431,7 +431,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBagto_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -498,7 +498,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UToolto_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -536,7 +536,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTitle_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -574,7 +574,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDesc_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -612,7 +612,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_ULabel_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -679,7 +679,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBag_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -746,7 +746,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UWardrobe_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -813,7 +813,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGarbage_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -880,7 +880,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTool_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -918,7 +918,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UWeightBar_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -956,7 +956,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UNoticePanel_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -986,7 +986,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.Canvas pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UNoticePanel_Canvas;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1024,7 +1024,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -1054,7 +1054,7 @@ public class ItemDiscardingPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

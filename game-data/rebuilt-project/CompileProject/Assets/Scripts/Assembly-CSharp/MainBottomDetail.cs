@@ -61,7 +61,7 @@ public class MainBottomDetail : MonoBehaviour
 	internal void CheckCondition(params object[] parms)
 	{
 		// AUTOGEN MainBottomDetail.CheckCondition
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		lVar2 = this.gameObject;
 		_ = lVar2.activeSelf;
 		return;

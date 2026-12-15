@@ -26,7 +26,7 @@ public class GeneralUIGuide : MonoBehaviour
 		// AUTOGEN GeneralUIGuide.Jugde
 		int iVar1 = default;
 		int iVar2 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		UnityEngine.UI.Button pUVar3 = default;
 		pUVar3 = this.Lbtn;
 		if (pUVar3 != null) {

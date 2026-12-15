@@ -261,12 +261,7 @@ namespace Mahjong
 		{
 			get
 			{
-				// AUTOGEN Mahjong.Character.get_HaveLackCard
-			System.Collections.Generic.List<byte> pSVar1 = default;
-			pSVar1 = this.SelectCards((Color)this._lack);
-			return 0 < pSVar1.Count;
-					throw new System.InvalidOperationException();
-				// END-AUTOGEN
+				return default;
 			}
 		}
 
@@ -323,6 +318,26 @@ namespace Mahjong
 
 		public void RefreshLayout()
 		{
+			// AUTOGEN Mahjong.Character.RefreshLayout
+		object lVar3 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.RectTransform uVar4 = default;
+		pUVar1 = this._gameObj;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).Find("Cards");
+				if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+					lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+						uVar4 = ((UnityEngine.GameObject)lVar3).GetComponent<UnityEngine.RectTransform>();
+						UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(uVar4);
+						return;
+					}
+				}
+			}
+		}
+			// END-AUTOGEN
 		}
 
 		public void AddCardObj(Card card, CardPos cardPos = CardPos.Hand)

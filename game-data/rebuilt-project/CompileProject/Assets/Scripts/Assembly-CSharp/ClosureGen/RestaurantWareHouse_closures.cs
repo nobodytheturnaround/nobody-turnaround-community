@@ -55,14 +55,10 @@ using UnityEngine;
 			// END-AUTOGEN
 		}
 
-		internal void _OnDiscard_b__5()
-		{
-		}
-
 		internal void _OnDiscard_b__6()
 		{
 			// AUTOGEN RestaurantWareHouse__c__DisplayClass17_0._OnDiscard_b__6
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		RestaurantWareHouse pRVar1 = default;
 		UnityEngine.Transform pUVar2 = default;
 		pRVar1 = this.__4__this;

@@ -185,6 +185,46 @@ public class KITChopGameManager : SmallBaseManager
 
 	internal void GameStart()
 	{
+		// AUTOGEN KITChopGameManager.GameStart
+		object lVar5 = default;
+		RZKITChopUIPanel pRVar2 = default;
+		UnityEngine.AudioSource pUVar1 = default;
+		UnityEngine.UI.Button pUVar3 = default;
+		pUVar1 = this.m_bgm;
+		if (pUVar1 != null) {
+			lVar5 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+				((UnityEngine.GameObject)lVar5).SetActive(true);
+				pUVar1 = this.m_bgm;
+				if (pUVar1 != null) {
+					pUVar1.enabled = true;
+					pRVar2 = this.UIPanel;
+					if ((pRVar2 != null) && (Comma.Seq(pUVar3 = pRVar2.CloseBtn, pUVar3 != null))) {
+						lVar5 = pUVar3.gameObject;
+						if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+							((UnityEngine.GameObject)lVar5).SetActive(true);
+							pRVar2 = this.UIPanel;
+							this.unStop = true;
+							if ((pRVar2 != null) && (Comma.Seq(pUVar3 = pRVar2.HelpBtn, pUVar3 != null))) {
+								lVar5 = pUVar3.transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+									lVar5 = ((UnityEngine.Transform)lVar5).parent;
+									if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+										lVar5 = ((UnityEngine.Transform)lVar5).gameObject;
+										if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+											((UnityEngine.GameObject)lVar5).SetActive(true);
+											this.enable = true;
+											return;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void GameStop()

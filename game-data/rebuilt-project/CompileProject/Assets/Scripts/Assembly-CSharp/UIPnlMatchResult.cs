@@ -9,7 +9,7 @@ public class UIPnlMatchResult : MonoBehaviour
 	public void Activate(string message)
 	{
 		// AUTOGEN UIPnlMatchResult.Activate
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.UI.Text pUVar1 = default;
 		pUVar1 = this.txtResult;
 		if (pUVar1 != null) {

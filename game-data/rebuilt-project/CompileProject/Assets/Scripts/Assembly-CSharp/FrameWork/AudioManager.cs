@@ -149,7 +149,7 @@ namespace FrameWork
 		public void SetEnvirAudio()
 		{
 			// AUTOGEN FrameWork.AudioManager.SetEnvirAudio
-		Transform lVar4 = default;
+		UnityEngine.Transform lVar4 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.SceneManager pFVar2 = default;
 		UnityEngine.GameObject pUVar5 = default;

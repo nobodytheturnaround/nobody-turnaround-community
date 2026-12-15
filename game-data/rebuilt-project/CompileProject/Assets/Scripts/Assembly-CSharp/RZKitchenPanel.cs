@@ -42,7 +42,7 @@ public class RZKitchenPanel : BasePanel
 	public void ShowWorkUI()
 	{
 		// AUTOGEN RZKitchenPanel.ShowWorkUI
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		KITUIProgressBar pKVar1 = default;
 		pKVar1 = this.progress;
 		if (pKVar1 != null) {

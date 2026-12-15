@@ -9,7 +9,7 @@ public class GameMaster : MonoBehaviour
 		// AUTOGEN GameMaster.Awake
 		bool cVar2 = default;
 		GameMaster pGVar1 = default;
-		GameObject uVar4 = default;
+		UnityEngine.GameObject uVar4 = default;
 		pGVar1 = GameMaster.instance;
 		cVar2 = Cv.B((pGVar1 == null));
 		if (!cVar2) {

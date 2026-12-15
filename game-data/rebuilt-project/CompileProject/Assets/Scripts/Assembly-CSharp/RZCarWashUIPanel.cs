@@ -185,7 +185,7 @@ public class RZCarWashUIPanel : BasePanel
 	public void HideUIMouse()
 	{
 		// AUTOGEN RZCarWashUIPanel.HideUIMouse
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		GeneralUIFollow pGVar1 = default;
 		UnityEngine.Cursor.visible = true;
 		pGVar1 = this.Mouse;
@@ -204,7 +204,7 @@ public class RZCarWashUIPanel : BasePanel
 		// AUTOGEN RZCarWashUIPanel.ChangeNowStartPos
 		GeneralUIFollow __this_00 = default;
 		UnityEngine.Transform _canvas = default;
-		Transform lVar3 = default;
+		UnityEngine.Transform lVar3 = default;
 		CARGameManager pCVar1 = default;
 		__this_00 = this.Mouse;
 		lVar3 = this.transform;
@@ -222,7 +222,7 @@ public class RZCarWashUIPanel : BasePanel
 	public void ShowLRBtn()
 	{
 		// AUTOGEN RZCarWashUIPanel.ShowLRBtn
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		pUVar1 = this.ABtnLeft;
 		if (pUVar1 != null) {
@@ -245,7 +245,7 @@ public class RZCarWashUIPanel : BasePanel
 	public void HideLRBtn()
 	{
 		// AUTOGEN RZCarWashUIPanel.HideLRBtn
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		pUVar1 = this.ABtnLeft;
 		if (pUVar1 != null) {

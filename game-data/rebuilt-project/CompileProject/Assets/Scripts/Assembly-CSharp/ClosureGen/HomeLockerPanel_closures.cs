@@ -54,7 +54,7 @@ using UnityEngine.Events;
 		internal void _ShowItemMoreOpertionPanel_b__0()
 		{
 			// AUTOGEN HomeLockerPanel__c__DisplayClass58_0._ShowItemMoreOpertionPanel_b__0
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		HomeLockerPanel pHVar1 = default;
 		UnityEngine.Transform pUVar2 = default;
 		pHVar1 = this.__4__this;
@@ -75,7 +75,7 @@ using UnityEngine.Events;
 		internal void _ShowItemMoreOpertionPanel_b__2()
 		{
 			// AUTOGEN HomeLockerPanel__c__DisplayClass58_0._ShowItemMoreOpertionPanel_b__2
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		HomeLockerPanel pHVar1 = default;
 		UnityEngine.Transform pUVar2 = default;
 		pHVar1 = this.__4__this;

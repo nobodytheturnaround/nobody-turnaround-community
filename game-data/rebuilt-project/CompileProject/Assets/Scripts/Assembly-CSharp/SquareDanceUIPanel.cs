@@ -135,7 +135,7 @@ public class SquareDanceUIPanel : BasePanel
 	public void StartTipTrans()
 	{
 		// AUTOGEN SquareDanceUIPanel.StartTipTrans
-		Transform lVar5 = default;
+		UnityEngine.Transform lVar5 = default;
 		DANCEGameManager pDVar3 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.CameraManager pFVar2 = default;
@@ -164,7 +164,7 @@ public class SquareDanceUIPanel : BasePanel
 	public void Init()
 	{
 		// AUTOGEN SquareDanceUIPanel.Init
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.COMBO;
 		this.isUpdate = true;
@@ -195,7 +195,7 @@ public class SquareDanceUIPanel : BasePanel
 	public void HideComboUIPanel()
 	{
 		// AUTOGEN SquareDanceUIPanel.HideComboUIPanel
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.Transform pUVar1 = default;
 		UnityEngine.Animator pUVar2 = default;
 		pUVar1 = this.COMBO;

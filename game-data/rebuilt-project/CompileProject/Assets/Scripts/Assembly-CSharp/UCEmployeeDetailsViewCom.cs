@@ -86,7 +86,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -124,7 +124,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UName_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -162,7 +162,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTitle_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -200,7 +200,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UHead_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -246,7 +246,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDailyWage_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -284,7 +284,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UMood_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -322,7 +322,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionSlider_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -360,7 +360,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionValue_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -398,7 +398,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmployeeDetail_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -436,7 +436,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTotalWorkDays_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -474,7 +474,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTotalSalay_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -512,7 +512,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_USalaryBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -542,7 +542,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_USalaryBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -580,7 +580,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UPromotionBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -610,7 +610,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UPromotionBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -648,7 +648,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UFireBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -678,7 +678,7 @@ public class UCEmployeeDetailsViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UFireBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

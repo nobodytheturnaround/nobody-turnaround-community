@@ -24,10 +24,43 @@ using UnityEngine;
 		internal RecruitEmployeInfo info;
 		internal void _ShowDetail_b__1()
 		{
+			// AUTOGEN RestaurantEmploye__c__DisplayClass29_0._ShowDetail_b__1
+		bool bVar1 = default;
+		object lVar4 = default;
+		RecruitEmployeInfo pRVar3 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pUVar2 = this.tran;
+		if (pUVar2 != null) {
+			lVar4 = pUVar2.Find("JobButton/Tips");
+			if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+				lVar4 = ((UnityEngine.Transform)lVar4).gameObject;
+				pRVar3 = this.info;
+				if ((pRVar3 != null) && (Comma.Seq(bVar1 = Cv.B(pRVar3.isWorking), !Cv.Z(((UnityEngine.GameObject)lVar4))))) {
+					((UnityEngine.GameObject)lVar4).SetActive(Cv.B(bVar1));
+					return;
+				}
+			}
+		}
+			// END-AUTOGEN
 		}
 
 		internal void _ShowDetail_b__2()
 		{
+			// AUTOGEN RestaurantEmploye__c__DisplayClass29_0._ShowDetail_b__2
+		object lVar2 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.tran;
+		if (pUVar1 != null) {
+			lVar2 = pUVar1.Find("JobButton/Tips");
+			if (!Cv.Z(((UnityEngine.Transform)lVar2))) {
+				lVar2 = ((UnityEngine.Transform)lVar2).gameObject;
+				if (!Cv.Z(((UnityEngine.GameObject)lVar2))) {
+					((UnityEngine.GameObject)lVar2).SetActive(false);
+					return;
+				}
+			}
+		}
+			// END-AUTOGEN
 		}
 
 	}

@@ -62,7 +62,7 @@ namespace LOLMini
 		{
 			// AUTOGEN LOLMini.GamePlay.Awake
 		string config = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		LOLMini.GameReusltUI pLVar2 = default;
 		System.Collections.Generic.List<Actor> pSVar4 = default;
 		UnityEngine.TextAsset pUVar1 = default;

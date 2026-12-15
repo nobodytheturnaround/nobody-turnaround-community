@@ -15,7 +15,7 @@ public class KITChopUITipsFoodText : MonoBehaviour
 	public void Init(Sprite _bg, string name, int _id)
 	{
 		// AUTOGEN KITChopUITipsFoodText.Init
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		UnityEngine.UI.Text pUVar2 = default;
 		UnityEngine.GameObject pUVar3 = default;

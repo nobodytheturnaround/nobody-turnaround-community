@@ -21,7 +21,7 @@ public class RestaurantOrderList : MonoBehaviour
 	{
 		// AUTOGEN RestaurantOrderList.Hide
 		FrameWork.TimerManager __this_00 = default;
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		FrameWork.GameManager pFVar1 = default;
 		pFVar1 = FrameWork.GameManager.Instance;
 		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_TimerManager, __this_00 != null))) {

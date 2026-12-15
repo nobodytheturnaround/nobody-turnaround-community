@@ -79,7 +79,7 @@ def translate_full(head, body, icalls, stub_params, ret):
         if n in pnames or n == 'this': continue
         t = cx.locals.get(n)
         if t is None: raise Reject('undeclared:' + n)
-        cs = 'bool' if n in cx.boolvars else ('UnityEngine.Component' if n in cx.gen_local else (cx.override.get(n) or g.ctype_to_cs(t)))
+        cs = 'bool' if n in cx.boolvars else ('object' if n in cx.gen_local else (cx.override.get(n) or g.ctype_to_cs(t)))
         if not cs: raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
     return decls, s
@@ -91,6 +91,7 @@ def main():
     old_manifest = json.load(open(MAN, encoding='utf-8')) if os.path.exists(MAN) else {}
     stats = collections.Counter(); why = collections.Counter()
     classes = sorted(f[:-2] for f in os.listdir(g.SRC) if f.endswith('.c') and not f.endswith('.async.c'))[:mx]
+    SEEN = set()
     byrel = collections.defaultdict(list)   # rel -> [(cls_full, meth, head, body, icalls)]
     for c in classes:
         chunks, ic = g.method_chunks(c)
@@ -137,6 +138,7 @@ def main():
             tail = [] if m.group(3).strip() == 'void' else [f'{ind}\tthrow new System.InvalidOperationException(); // translated method fell through (original threw)']
             body = '\n'.join(dl + s.split('\n') + tail)
             new = f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})\n{ind}{{\n{ind}\t// AUTOGEN {key}\n{body}\n{ind}\t// END-AUTOGEN\n{ind}}}\n"
+            if any(e[0] == m.start() for e in edits): why['dupstub'] += 1; continue
             edits.append((m.start(), m.end(), new, key))
             stats['ok'] += 1
         # properties (accessor bodies)

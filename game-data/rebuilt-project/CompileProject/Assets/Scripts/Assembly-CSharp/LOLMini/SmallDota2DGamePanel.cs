@@ -33,7 +33,7 @@ namespace LOLMini
 		public void StartSelect()
 		{
 			// AUTOGEN LOLMini.SmallDota2DGamePanel.StartSelect
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		HeroSelect pHVar2 = default;
 		LOLMini.GamePlay pLVar1 = default;
 		pLVar1 = this.gamePlay;

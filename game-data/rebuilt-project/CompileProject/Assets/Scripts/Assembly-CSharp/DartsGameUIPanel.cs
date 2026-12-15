@@ -109,7 +109,7 @@ public class DartsGameUIPanel : BasePanel
 		get
 		{
 			// AUTOGEN DartsGameUIPanel.get_UICanvas
-			Transform lVar2 = default;
+			UnityEngine.Transform lVar2 = default;
 			UnityEngine.Canvas pUVar3 = default;
 			lVar2 = this.transform;
 			if (lVar2 != null) {
@@ -180,7 +180,7 @@ public class DartsGameUIPanel : BasePanel
 	{
 		// AUTOGEN DartsGameUIPanel.SetCountdownImg
 		bool cVar2 = default;
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		pUVar1 = this.countdownImg;
 		if (pUVar1 != null) {

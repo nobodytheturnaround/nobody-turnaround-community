@@ -58,7 +58,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UEmotionChange_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -96,7 +96,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UInputText_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -134,7 +134,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UReduceBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -164,7 +164,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UReduceBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -202,7 +202,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UAddBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -232,7 +232,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UAddBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -270,7 +270,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UNoButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -300,7 +300,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UNoButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -338,7 +338,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYesButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -368,7 +368,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYesButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -406,7 +406,7 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UJiangJinChange_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -429,6 +429,165 @@ public class UCEmployeeJiangjinViewCom : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN UCEmployeeJiangjinViewCom.Awake
+		object lVar4 = default;
+		string pSVar1 = default;
+		UnityEngine.Transform pUVar3 = default;
+		UnityEngine.GameObject pUVar5 = default;
+		object pUVar6 = default;
+		pUVar3 = this.transform;
+		this.uiTransform = pUVar3;
+		if (pUVar3 != null) {
+			lVar4 = pUVar3.gameObject;
+			pSVar1 = "UEmotionChange";
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+					this.m_UEmotionChange_Transform = pUVar3;
+					pUVar3 = this.uiTransform;
+					if (pUVar3 != null) {
+						pUVar5 = pUVar3.gameObject;
+						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "UEmotionChange");
+						this.m_UEmotionChange_Text = ((UnityEngine.UI.Text)pUVar6);
+						pUVar3 = this.uiTransform;
+						if (pUVar3 != null) {
+							lVar4 = pUVar3.gameObject;
+							pSVar1 = "Image/UInputText";
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+									this.m_UInputText_Transform = pUVar3;
+									pUVar3 = this.uiTransform;
+									if (pUVar3 != null) {
+										pUVar5 = pUVar3.gameObject;
+										pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Image/UInputText");
+										this.m_UInputText_Text = ((UnityEngine.UI.Text)pUVar6);
+										pUVar3 = this.uiTransform;
+										if (pUVar3 != null) {
+											lVar4 = pUVar3.gameObject;
+											pSVar1 = "Image/UReduceBtn";
+											if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+												lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+												if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+													pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+													this.m_UReduceBtn_Transform = pUVar3;
+													pUVar3 = this.uiTransform;
+													if (pUVar3 != null) {
+														pUVar5 = pUVar3.gameObject;
+														pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "Image/UReduceBtn");
+														this.m_UReduceBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+														pUVar3 = this.uiTransform;
+														if (pUVar3 != null) {
+															pUVar5 = pUVar3.gameObject;
+															pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Image/UReduceBtn");
+															this.m_UReduceBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+															pUVar3 = this.uiTransform;
+															if (pUVar3 != null) {
+																lVar4 = pUVar3.gameObject;
+																pSVar1 = "Image/UAddBtn";
+																if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																	lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																	if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																		pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																		this.m_UAddBtn_Transform = pUVar3;
+																		pUVar3 = this.uiTransform;
+																		if (pUVar3 != null) {
+																			pUVar5 = pUVar3.gameObject;
+																			pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "Image/UAddBtn");
+																			this.m_UAddBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+																			pUVar3 = this.uiTransform;
+																			if (pUVar3 != null) {
+																				pUVar5 = pUVar3.gameObject;
+																				pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Image/UAddBtn");
+																				this.m_UAddBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+																				pUVar3 = this.uiTransform;
+																				if (pUVar3 != null) {
+																					lVar4 = pUVar3.gameObject;
+																					pSVar1 = "UNoButton";
+																					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																						lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																						if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																							pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																							this.m_UNoButton_Transform = pUVar3;
+																							pUVar3 = this.uiTransform;
+																							if (pUVar3 != null) {
+																								pUVar5 = pUVar3.gameObject;
+																								pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "UNoButton");
+																								this.m_UNoButton_Button = ((UnityEngine.UI.Button)pUVar6);
+																								pUVar3 = this.uiTransform;
+																								if (pUVar3 != null) {
+																									pUVar5 = pUVar3.gameObject;
+																									pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "UNoButton");
+																									this.m_UNoButton_Image = ((UnityEngine.UI.Image)pUVar6);
+																									pUVar3 = this.uiTransform;
+																									if (pUVar3 != null) {
+																										lVar4 = pUVar3.gameObject;
+																										pSVar1 = "UYesButton";
+																										if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																											lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																											if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																												pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																												this.m_UYesButton_Transform = pUVar3;
+																												pUVar3 = this.uiTransform;
+																												if (pUVar3 != null) {
+																													pUVar5 = pUVar3.gameObject;
+																													pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "UYesButton");
+																													this.m_UYesButton_Button = ((UnityEngine.UI.Button)pUVar6);
+																													pUVar3 = this.uiTransform;
+																													if (pUVar3 != null) {
+																														pUVar5 = pUVar3.gameObject;
+																														pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "UYesButton");
+																														this.m_UYesButton_Image = ((UnityEngine.UI.Image)pUVar6);
+																														pUVar3 = this.uiTransform;
+																														if (pUVar3 != null) {
+																															lVar4 = pUVar3.gameObject;
+																															pSVar1 = "UJiangJinChange";
+																															if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																																lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																																if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																																	pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																																	this.m_UJiangJinChange_Transform = pUVar3;
+																																	pUVar3 = this.uiTransform;
+																																	if (pUVar3 != null) {
+																																		pUVar5 = pUVar3.gameObject;
+																																		pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "UJiangJinChange");
+																																		this.m_UJiangJinChange_Text = ((UnityEngine.UI.Text)pUVar6);
+																																		return;
+																																	}
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public UCEmployeeJiangjinViewCom()

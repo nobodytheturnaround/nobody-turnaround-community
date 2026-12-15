@@ -127,6 +127,31 @@ public class MinesweeperGameManager : MonoBehaviour
 
 	public void ShowPanel(SurfTheInternet surf)
 	{
+		// AUTOGEN MinesweeperGameManager.ShowPanel
+		MinesweeperGameManager__c__DisplayClass1_0 lVar4 = default;
+		UnityEngine.Events.UnityAction lVar5 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		lVar4 = new MinesweeperGameManager__c__DisplayClass1_0();
+		if (lVar4 != null) {
+			lVar4.surf = surf;
+			lVar4.__4__this = this;
+			pUVar1 = this.closeBtn;
+			if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+				pUVar2.RemoveAllListeners();
+				pUVar1 = this.closeBtn;
+				if (pUVar1 != null) {
+					pUVar2 = pUVar1.onClick;
+					lVar5 = new UnityEngine.Events.UnityAction(lVar4._ShowPanel_b__0);
+					if (pUVar2 != null) {
+						pUVar2.AddListener(lVar5);
+						this.ResetUI();
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ResetUI()

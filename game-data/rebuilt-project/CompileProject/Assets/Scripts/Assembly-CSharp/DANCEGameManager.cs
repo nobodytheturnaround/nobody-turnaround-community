@@ -239,7 +239,7 @@ public class DANCEGameManager : MonoBehaviour
 	internal void ShowFirstCountdown()
 	{
 		// AUTOGEN DANCEGameManager.ShowFirstCountdown
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		SquareDanceUIPanel pSVar1 = default;
 		SquareDacneOperatingUI pSVar2 = default;
 		UnityEngine.Transform pUVar3 = default;

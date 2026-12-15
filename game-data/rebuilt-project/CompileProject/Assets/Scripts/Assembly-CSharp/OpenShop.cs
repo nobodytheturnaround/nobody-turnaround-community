@@ -22,7 +22,7 @@ public class OpenShop : MonoBehaviour
 	public void ShowPanel(OnlineShopPanel _shopPanel)
 	{
 		// AUTOGEN OpenShop.ShowPanel
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		this.shopPanel = _shopPanel;
 		this.OnWillShowPanel();
 		lVar2 = this.gameObject;

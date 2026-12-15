@@ -340,7 +340,7 @@ public class SingGameUIPanel : BasePanel
 	{
 		// AUTOGEN SingGameUIPanel.OnClickOriginal
 		bool bVar1 = default;
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.Transform pUVar2 = default;
 		pUVar2 = this.OriginalTrueTrans;
 		if (pUVar2 != null) {
@@ -358,7 +358,7 @@ public class SingGameUIPanel : BasePanel
 	internal void ResetClickOriginal()
 	{
 		// AUTOGEN SingGameUIPanel.ResetClickOriginal
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.OriginalTrueTrans;
 		if (pUVar1 != null) {
@@ -420,7 +420,7 @@ public class SingGameUIPanel : BasePanel
 	public void BreakOff()
 	{
 		// AUTOGEN SingGameUIPanel.BreakOff
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.KTVScreenTrans;
 		if (pUVar1 != null) {

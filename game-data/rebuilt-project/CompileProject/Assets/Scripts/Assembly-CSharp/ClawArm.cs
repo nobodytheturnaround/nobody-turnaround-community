@@ -47,7 +47,7 @@ public class ClawArm : MonoBehaviour
 	{
 		// AUTOGEN ClawArm.TriggerExtine
 		bool cVar1 = default;
-		Transform lVar3 = default;
+		UnityEngine.Transform lVar3 = default;
 		if (collider != null) {
 			lVar3 = collider.transform;
 			if (lVar3 != null) {

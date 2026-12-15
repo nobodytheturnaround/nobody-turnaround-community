@@ -34,7 +34,7 @@ using UnityEngine;
 		internal void _OnInit_b__6()
 		{
 			// AUTOGEN GoBangUIPanel__c__DisplayClass39_0._OnInit_b__6
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		GoBangUIPanel pGVar1 = default;
 		UnityEngine.Transform pUVar2 = default;
 		pGVar1 = this.__4__this;

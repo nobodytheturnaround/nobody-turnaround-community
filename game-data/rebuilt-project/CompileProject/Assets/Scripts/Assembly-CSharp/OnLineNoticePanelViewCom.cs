@@ -38,7 +38,7 @@ public class OnLineNoticePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTContent_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -76,7 +76,7 @@ public class OnLineNoticePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UNoButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -106,7 +106,7 @@ public class OnLineNoticePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UNoButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -144,7 +144,7 @@ public class OnLineNoticePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYesButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -174,7 +174,7 @@ public class OnLineNoticePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYesButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -197,6 +197,81 @@ public class OnLineNoticePanelViewCom : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN OnLineNoticePanelViewCom.Awake
+		object lVar4 = default;
+		string pSVar1 = default;
+		UnityEngine.Transform pUVar3 = default;
+		UnityEngine.GameObject pUVar5 = default;
+		object pUVar6 = default;
+		pUVar3 = this.transform;
+		this.uiTransform = pUVar3;
+		if (pUVar3 != null) {
+			lVar4 = pUVar3.gameObject;
+			pSVar1 = "Bg01/UTContent";
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+					this.m_UTContent_Transform = pUVar3;
+					pUVar3 = this.uiTransform;
+					if (pUVar3 != null) {
+						pUVar5 = pUVar3.gameObject;
+						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Bg01/UTContent");
+						this.m_UTContent_Text = ((UnityEngine.UI.Text)pUVar6);
+						pUVar3 = this.uiTransform;
+						if (pUVar3 != null) {
+							lVar4 = pUVar3.gameObject;
+							pSVar1 = "Bg01/Layout/UNoButton";
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+									this.m_UNoButton_Transform = pUVar3;
+									pUVar3 = this.uiTransform;
+									if (pUVar3 != null) {
+										pUVar5 = pUVar3.gameObject;
+										pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "Bg01/Layout/UNoButton");
+										this.m_UNoButton_Button = ((UnityEngine.UI.Button)pUVar6);
+										pUVar3 = this.uiTransform;
+										if (pUVar3 != null) {
+											pUVar5 = pUVar3.gameObject;
+											pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Bg01/Layout/UNoButton");
+											this.m_UNoButton_Image = ((UnityEngine.UI.Image)pUVar6);
+											pUVar3 = this.uiTransform;
+											if (pUVar3 != null) {
+												lVar4 = pUVar3.gameObject;
+												pSVar1 = "Bg01/Layout/UYesButton";
+												if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+													lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+													if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+														pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+														this.m_UYesButton_Transform = pUVar3;
+														pUVar3 = this.uiTransform;
+														if (pUVar3 != null) {
+															pUVar5 = pUVar3.gameObject;
+															pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "Bg01/Layout/UYesButton");
+															this.m_UYesButton_Button = ((UnityEngine.UI.Button)pUVar6);
+															pUVar3 = this.uiTransform;
+															if (pUVar3 != null) {
+																pUVar5 = pUVar3.gameObject;
+																pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Bg01/Layout/UYesButton");
+																this.m_UYesButton_Image = ((UnityEngine.UI.Image)pUVar6);
+																return;
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public OnLineNoticePanelViewCom()

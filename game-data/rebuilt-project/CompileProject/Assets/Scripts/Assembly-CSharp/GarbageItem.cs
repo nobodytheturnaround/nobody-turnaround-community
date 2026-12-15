@@ -51,7 +51,7 @@ public class GarbageItem : MonoBehaviour
 	internal void OnEnable()
 	{
 		// AUTOGEN GarbageItem.OnEnable
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.UI.InputField pUVar1 = default;
 		UnityEngine.UI.Button pUVar2 = default;
 		pUVar1 = this.Field;
@@ -98,7 +98,7 @@ public class GarbageItem : MonoBehaviour
 	internal void NoticeCloseItemInput(params object[] objs)
 	{
 		// AUTOGEN GarbageItem.NoticeCloseItemInput
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.UI.InputField pUVar1 = default;
 		UnityEngine.UI.Button pUVar2 = default;
 		pUVar1 = this.Field;

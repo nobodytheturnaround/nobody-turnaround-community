@@ -8,7 +8,7 @@ public class CancelCityArtAnim : MonoBehaviour
 	internal void Awake()
 	{
 		// AUTOGEN CancelCityArtAnim.Awake
-		GameObject lVar7 = default;
+		UnityEngine.GameObject lVar7 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.PlayerManager pFVar2 = default;
 		PlayerDataSystem pPVar3 = default;
@@ -38,7 +38,7 @@ public class CancelCityArtAnim : MonoBehaviour
 	{
 		// AUTOGEN CancelCityArtAnim.Cancel
 		CCancellationToken __this_00 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.PlayerManager pFVar2 = default;
 		NightEventSystem pNVar3 = default;

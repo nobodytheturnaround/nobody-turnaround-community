@@ -92,6 +92,25 @@ using UnityEngine.Events;
 		internal Transform b;
 		internal void _ShowPanel_b__5()
 		{
+			// AUTOGEN MenuPanel__c__DisplayClass16_0._ShowPanel_b__5
+		object lVar2 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.b;
+		if (pUVar1 != null) {
+			lVar2 = pUVar1.GetComponent<UnityEngine.UI.Button>();
+			if (!Cv.Z(((UnityEngine.UI.Button)lVar2))) {
+				((UnityEngine.UI.Button)lVar2).enabled = true;
+				pUVar1 = this.b;
+				if (pUVar1 != null) {
+					lVar2 = pUVar1.GetComponent<UnityEngine.Animator>();
+					if (!Cv.Z(((UnityEngine.Animator)lVar2))) {
+						((UnityEngine.Animator)lVar2).enabled = true;
+						return;
+					}
+				}
+			}
+		}
+			// END-AUTOGEN
 		}
 
 	}

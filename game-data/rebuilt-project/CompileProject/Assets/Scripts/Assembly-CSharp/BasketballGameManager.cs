@@ -297,7 +297,7 @@ public class BasketballGameManager : MonoBehaviour
 	public void ResetCamera()
 	{
 		// AUTOGEN BasketballGameManager.ResetCamera
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		FMColor pFVar2 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.texieCamera;
@@ -344,7 +344,7 @@ public class BasketballGameManager : MonoBehaviour
 	{
 		// AUTOGEN BasketballGameManager.BlankEnd
 		bool bVar1 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		RZBasketballUIPanel pRVar2 = default;
 		UnityEngine.UI.Button pUVar3 = default;
 		pRVar2 = this.UIPanel;

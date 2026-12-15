@@ -10,7 +10,7 @@ using UnityEngine;
 		{
 			// AUTOGEN RecordLineChartPanel__c__DisplayClass3_0._Init_b__0
 		FrameWork.AudioManager __this_00 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		OnlineShopPanel pOVar2 = default;
 		RecordLineChartPanel pRVar3 = default;

@@ -10,6 +10,11 @@ PARSER = _ts.Parser(LANG)
 ROOT = base.ROOT
 SRC = os.path.join(ROOT, 'out', 'decomp2', 'classes')
 FUNCS, CLASSES, STRINGS, PRIM = base.FUNCS, base.CLASSES, base.STRINGS, base.PRIM
+def _jl(n, d):
+    fp = os.path.join(ROOT, 'out', n)
+    return json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else d
+CFIELDS = {k: {int(o): f for o, f in v.items()} for k, v in _jl('closure_fields.json', {}).items()}
+DELEGS = set(_jl('delegates.json', [])) | {'System.Action', 'System.Func', 'System.Predicate', 'System.Comparison', 'System.EventHandler', 'System.Converter', 'System.Threading.ThreadStart', 'System.Threading.WaitCallback', 'System.Threading.TimerCallback'}
 _cm = os.path.join(ROOT, 'out', 'closures.json')
 if os.path.exists(_cm):
     CLASSES.update(json.load(open(_cm, encoding='utf-8')))
@@ -51,6 +56,22 @@ def sanitize(src):
     return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_'), src)
 
 
+class Conflict(Exception):
+    def __init__(self, name): self.name = name
+
+
+def settype(cx, name, t):
+    t = t if '.' in t else (resolve_short(t) or t)
+    if name in cx.multi:
+        cx.gen_local[name] = t
+        return
+    cur = cx.override.get(name)
+    if cur is None or cur == t:
+        cx.override[name] = t
+        return
+    raise Conflict(name)
+
+
 class Ctx:
     def __init__(self, icalls, locals_):
         self.icalls = icalls
@@ -61,6 +82,8 @@ class Ctx:
         self.override = {}
         self.last_ret = None
         self.generic_t = None
+        self.objcls = {}
+        self.multi = set()
         self.gen_local = {}
 
 
@@ -130,6 +153,13 @@ def E(n, cx):
             return f'!Cv.B({E(arg, cx)})'
         return f'{op}{E(arg, cx)}'
     if ty == 'pointer_expression':
+        _do = decode_off(n)
+        if _do and _do[0] in cx.objcls:
+            _flds = CFIELDS.get(cx.objcls[_do[0]])
+            if _flds and _do[1] in _flds:
+                cx.used.add(_do[0])
+                _base = f'(({cx.gen_local[_do[0]]}){_do[0]})' if _do[0] in cx.gen_local else _do[0]
+                return f'{_base}.{_flds[_do[1]]}'
         if os.environ.get('PTRLOG'):
             open(os.environ['PTRLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n.parent)) [:160] + '\n')
         raise Reject('ptr')
@@ -168,17 +198,28 @@ def E(n, cx):
             while rr.type == 'cast_expression': rr = strip_parens(rr.child_by_field_name('value'))
             if rr.type == 'call_expression' and cx.last_ret:
                 nm = T(lt)
-                if cx.override.get(nm, cx.last_ret) != cx.last_ret: raise Reject('longconflict')
-                cx.override[nm] = cx.last_ret
-        if lt.type == 'identifier' and op == '=' and T(lt) not in cx.boolvars and T(lt) not in cx.override:
+                settype(cx, nm, cx.last_ret)
+        if lt.type == 'identifier' and op == '=' and T(lt) not in cx.boolvars and T(lt) not in cx.override and T(lt) not in cx.multi and T(lt) not in cx.gen_local:
             lc = cx.locals.get(T(lt), '').strip()
             if lc in PRIM and '*' not in lc and PRIM[lc] in ('int', 'uint', 'long', 'ulong', 'float', 'double', 'short', 'ushort', 'byte', 'sbyte') and not re.fullmatch(r'-?\d+f?', rs):
                 rs = f'({PRIM[lc]})({rs})'
         if lt.type == 'identifier' and T(lt) in cx.boolvars and op == '=':
             rs = {'0': 'false', '1': 'true'}.get(rs) or f'Cv.B({rs})'
-        _ls = E(l, cx)
+        if lt.type == 'identifier':
+            _ls = T(lt); cx.used.add(_ls)
+        else:
+            _ls = E(l, cx)
         if _gt and lt.type == 'identifier' and op == '=' and T(lt) in cx.locals and T(lt) not in cx.override:
             if ctype_to_cs(cx.locals[T(lt)]) != _gt: cx.gen_local[T(lt)] = _gt
+        elif (not _gt) and cx.last_ret and lt.type == 'identifier' and op == '=' and T(lt) in cx.locals and T(lt) not in cx.override and T(lt) not in cx.boolvars:
+            _lc = cx.locals[T(lt)].strip()
+            _rr = strip_parens(r)
+            while _rr.type == 'cast_expression': _rr = strip_parens(_rr.child_by_field_name('value'))
+            if _rr.type == 'call_expression' and _lc.endswith('*') and not _lc.startswith(('undefined', 'longlong', 'char', 'int', 'uint', 'float', 'byte')):
+                _rt = resolve_short(cx.last_ret) or (cx.last_ret if '.' in cx.last_ret else None)
+                _dc = ctype_to_cs(_lc)
+                if _rt and _dc and _dc != _rt and _rt not in ('string', 'object') and not _rt.endswith(']'):
+                    cx.gen_local[T(lt)] = _rt
         return f'{_ls} {op} {rs}'
     if ty == 'conditional_expression':
         return f"{E(n.child_by_field_name('condition'), cx)} ? {E(n.child_by_field_name('consequence'), cx)} : {E(n.child_by_field_name('alternative'), cx)}"
@@ -270,6 +311,33 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    if f.type == 'identifier' and T(f).startswith('System_Number__'):
+        _nm = T(f)[len('System_Number__'):]
+        _ps = [x for x in argn]
+        # trailing MethodInfo argument (0) is optional
+        if _nm in ('FormatInt32', 'FormatInt64', 'FormatSingle', 'FormatDouble') and len(_ps) >= 3:
+            _ty = {'FormatInt32': 'int', 'FormatInt64': 'long', 'FormatSingle': 'float', 'FormatDouble': 'double'}[_nm]
+            _fm = strip_parens(_ps[1])
+            _v = E(_ps[0], cx); cx.last_ret = None
+            if is_null(_fm) or T(_fm) == '0': return f'(({_ty})({_v})).ToString()'
+            return f'(({_ty})({_v})).ToString({E(_ps[1], cx)})'
+        if _nm in ('ParseInt32', 'ParseSingle', 'ParseInt64') and len(_ps) >= 2:
+            _ty = {'ParseInt32': 'int', 'ParseSingle': 'float', 'ParseInt64': 'long'}[_nm]
+            cx.last_ret = None
+            return f'{_ty}.Parse({E(_ps[0], cx)})'
+        if _nm in ('TryParseInt32', 'TryParseInt64') and len(_ps) >= 4:
+            _ty = 'int' if _nm == 'TryParseInt32' else 'long'
+            _o = strip_parens(_ps[3])
+            if _o.type == 'pointer_expression' and T(_o).startswith('&'): _o = strip_parens(_o.child_by_field_name('argument'))
+            if _o.type == 'identifier' and T(_o) not in cx.locals: raise Reject('tryparse')
+            _on = T(_o) if _o.type == 'identifier' else E(_o, cx)
+            if _o.type == 'identifier':
+                _lt = cx.locals.get(T(_o), '').replace('*', '').strip()
+                if _lt not in ('int', 'int32_t', 'long', 'longlong', 'int64_t', 'undefined4', 'uint'): raise Reject('tryparse')
+                cx.used.add(T(_o))
+            cx.last_ret = None
+            return f'{_ty}.TryParse({E(_ps[0], cx)}, out {_on})'
+        raise Reject('number:' + _nm[:10])
     _vm = re.match(r'^\(\*\(?(\w+)->klass->vtable\)?\._\d+_(\w+)\.methodPtr\)$', re.sub(r'\s+', '', T(f)))
     if _vm and _vm.group(2) != 'unknown' and len(argn) >= 2:
         _recv = E(argn[0], cx)
@@ -366,10 +434,17 @@ def call(n, cx):
                 if t == 'bool':
                     vals[j] = {'0': 'false', '1': 'true'}.get(v) or f'Cv.B({v})'
                 elif t in ENUMS and v not in ('null',):
-                    vals[j] = f'({t}){v}'
+                    vals[j] = f'({resolve_short(t) or t}){v}'
                 elif v == '0' and t not in PRIMS_CS and t not in ENUMS and not t.endswith('[]') and t[0].isupper() and t not in ('Vector2', 'Vector3', 'Quaternion', 'Color', 'Rect', 'Matrix4x4', 'Vector4', 'Bounds', 'IntPtr', 'Int32', 'Single'):
                     vals[j] = 'null'
     cx.last_ret = None
+    if not sg and inf.get('ret'):
+        try:
+            _irt = ctype_to_cs(inf['ret'])
+        except Exception:
+            _irt = None
+        if _irt and _irt not in PRIMS_CS and '<' not in _irt and not _irt.endswith('[]') and ('.' in _irt or len(_irt) > 1):
+            cx.last_ret = _irt
     if sg:
         r = sg['r']
         if r not in PRIMS_CS and '<' not in r and len(r) > 1 and not r.endswith('[]'):
@@ -426,6 +501,30 @@ def is_methodinfo_arg(a):
     if is_null(a): return True
     t = T(a)
     return t in ('0', '0x0') or t.startswith('Method_') or t.startswith('PTR_')
+
+
+def decode_off(n):
+    """pointer_expression `*(T *)(var + 0xNN)` -> (var_identifier, offset) or None"""
+    if n.type != 'pointer_expression': return None
+    a = strip_parens(n.child_by_field_name('argument'))
+    while a.type == 'cast_expression': a = strip_parens(a.child_by_field_name('value'))
+    if a.type != 'binary_expression' or T(a.child_by_field_name('operator')) != '+': return None
+    l, r = strip_parens(a.child_by_field_name('left')), strip_parens(a.child_by_field_name('right'))
+    while l.type == 'cast_expression': l = strip_parens(l.child_by_field_name('value'))
+    if l.type == 'identifier' and r.type == 'number_literal':
+        try: return T(l), int(T(r), 0)
+        except ValueError: return None
+    return None
+
+
+def is_delegate_type(cs):
+    return cs.split('<')[0].replace('/', '.') in DELEGS
+
+
+def method_of_sym(sym):
+    m = re.match(r'^Method_(.*)_(<\w+>\w*)__$', sym)
+    if not m: return None
+    return m.group(2).replace('<', '_').replace('>', '_')
 
 
 def alloc_target(e):
@@ -512,9 +611,42 @@ def S(n, cx, out, ind):
             c = kids[i]
             at = alloc_target(c)
             if at is not None:
+                _cs = typeinfo_cs(at[1]).replace('/', '.')
+                if is_delegate_type(_cs):
+                    j = i + 1; syms = {}; meth = None; target = None; used_idx = []
+                    while j < len(kids) and j < i + 8:
+                        k = kids[j]
+                        if k.type == 'expression_statement' and k.named_children and k.named_children[0].type == 'assignment_expression':
+                            a_ = k.named_children[0]; l_, r_ = strip_parens(a_.child_by_field_name('left')), strip_parens(a_.child_by_field_name('right'))
+                            while r_.type == 'cast_expression': r_ = strip_parens(r_.child_by_field_name('value'))
+                            if l_.type == 'identifier' and r_.type == 'identifier' and T(r_).startswith('Method_'):
+                                syms[T(l_)] = T(r_); used_idx.append(j); j += 1; continue
+                            d_ = decode_off(l_)
+                            if d_ and d_[0] == at[0]:
+                                rr = r_
+                                if rr.type == 'pointer_expression' and T(rr).startswith('*'): rr = strip_parens(rr.child_by_field_name('argument'))
+                                if d_[1] == 0x28 and rr.type == 'identifier':
+                                    meth = syms.get(T(rr)) or (T(rr) if T(rr).startswith('Method_') else None)
+                                elif d_[1] == 0x20: target = strip_parens(a_.child_by_field_name('right'))
+                                used_idx.append(j); j += 1; continue
+                        break
+                    mn = method_of_sym(meth) if meth else None
+                    if not mn or target is None:
+                        if os.environ.get('DLOG'): print('DELEG', at, meth, mn, target is None, syms, used_idx, j)
+                        raise Reject('delegate')
+                    tg = E(target, cx)
+                    out.append(p + f'{at[0]} = new {_cs}({tg}.{mn});')
+                    settype(cx, at[0], _cs)
+                    skip = set(used_idx); i += 1
+                    while i < len(kids) and i in skip: i += 1
+                    continue
+                if i + 1 < len(kids) and ctor_call(kids[i + 1], at[0]) is None and _cs in CFIELDS:
+                    out.append(p + f'{at[0]} = new {_cs}();'); settype(cx, at[0], _cs); cx.objcls[at[0]] = _cs
+                    i += 1; continue
                 if i + 1 >= len(kids): raise Reject('alloc')
                 cc = ctor_call(kids[i + 1], at[0])
                 if cc is None: raise Reject('alloc')
+                if _cs in CFIELDS: cx.objcls[at[0]] = _cs; settype(cx, at[0], _cs)
                 fname, al = cc
                 if fname in FUNCS: al = al[:FUNCS[fname]['n']]
                 elif al and is_methodinfo_arg(al[-1]): al = al[:-1]
@@ -614,6 +746,16 @@ def method_chunks(cls):
 
 
 def translate(head, body, icalls):
+    multi = set()
+    for _try in range(5):
+        try:
+            return _translate(head, body, icalls, multi)
+        except Conflict as c:
+            multi.add(c.name)
+    raise Reject('longconflict')
+
+
+def _translate(head, body, icalls, multi):
     src = body.replace('\r', '')
     src = re.sub(r'/\* WARNING[^*]*\*/', '', src)
     icalls = dict(icalls)
@@ -643,6 +785,8 @@ def translate(head, body, icalls):
                 if isarr: arrs.add(T(d))
     cx = Ctx(icalls, locals_)
     cx.arrs = arrs
+    cx.multi = set(multi)
+    for _n in multi: cx.gen_local[_n] = 'object'
     out = []
     S(cbody, cx, out, 2)
     return '\n'.join(out), cx

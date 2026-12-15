@@ -74,6 +74,49 @@ public class RZElectricWeldingUIPanel : BasePanel
 
 	protected override void Start()
 	{
+		// AUTOGEN RZElectricWeldingUIPanel.Start
+		object lVar6 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.PlayerManager pFVar2 = default;
+		PlayerDataSystem pPVar3 = default;
+		PlayerDataModel pPVar4 = default;
+		this.ResetUI();
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 != null))) && (Comma.Seq(pPVar3 = pFVar2.GetPlayerDataSystem, pPVar3 != null))) && (Comma.Seq(pPVar4 = pPVar3.model, pPVar4 != null))) {
+			if (pPVar4.isisAssessmentMode == false) {
+				return;
+			}
+			lVar6 = this.transform;
+			if ((!Cv.Z(((UnityEngine.Transform)lVar6))) && (Comma.Seq(lVar6 = ((UnityEngine.Transform)lVar6).Find("JiXiao"), !Cv.Z(((UnityEngine.Transform)lVar6))))) {
+				lVar6 = ((UnityEngine.Transform)lVar6).gameObject;
+				if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+					((UnityEngine.GameObject)lVar6).SetActive(false);
+					lVar6 = this.transform;
+					if ((!Cv.Z(((UnityEngine.Transform)lVar6))) && (Comma.Seq(lVar6 = ((UnityEngine.Transform)lVar6).Find("JiChuGongZi"), !Cv.Z(((UnityEngine.Transform)lVar6))))) {
+						lVar6 = ((UnityEngine.Transform)lVar6).gameObject;
+						if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+							((UnityEngine.GameObject)lVar6).SetActive(false);
+							lVar6 = this.transform;
+							if ((!Cv.Z(((UnityEngine.Transform)lVar6))) && (Comma.Seq(lVar6 = ((UnityEngine.Transform)lVar6).Find("ExplainTexts0"), !Cv.Z(((UnityEngine.Transform)lVar6))))) {
+								lVar6 = ((UnityEngine.Transform)lVar6).gameObject;
+								if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+									((UnityEngine.GameObject)lVar6).SetActive(false);
+									lVar6 = this.transform;
+									if ((!Cv.Z(((UnityEngine.Transform)lVar6))) && (Comma.Seq(lVar6 = ((UnityEngine.Transform)lVar6).Find("ExplainTexts1"), !Cv.Z(((UnityEngine.Transform)lVar6))))) {
+										lVar6 = ((UnityEngine.Transform)lVar6).gameObject;
+										if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+											((UnityEngine.GameObject)lVar6).SetActive(false);
+											return;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public override void ShowPanel(params object[] objs)
@@ -87,7 +130,7 @@ public class RZElectricWeldingUIPanel : BasePanel
 	internal void ResetUI()
 	{
 		// AUTOGEN RZElectricWeldingUIPanel.ResetUI
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.RectTransform pUVar1 = default;
 		UnityEngine.UI.Image pUVar2 = default;
 		pUVar1 = this.smallGameGuideContent;
@@ -134,7 +177,7 @@ public class RZElectricWeldingUIPanel : BasePanel
 	public void ShowMouseCentre(bool isLight)
 	{
 		// AUTOGEN RZElectricWeldingUIPanel.ShowMouseCentre
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		pUVar1 = this.lCircleImg;
 		if (pUVar1 != null) {

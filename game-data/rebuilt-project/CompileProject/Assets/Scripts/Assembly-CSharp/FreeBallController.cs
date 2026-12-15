@@ -69,6 +69,28 @@ public class FreeBallController : MonoBehaviour
 
 	public void ActivateFreeBall()
 	{
+		// AUTOGEN FreeBallController.ActivateFreeBall
+		object lVar4 = default;
+		TurnController pTVar2 = default;
+		UnityEngine.MeshRenderer pUVar1 = default;
+		this.FreeBallIsActive = true;
+		pUVar1 = this.cueBallMeshRenderer;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pTVar2 = this.turnController;
+			if (pTVar2 != null) {
+				lVar4 = pTVar2.GetComponent<UnityEngine.Rigidbody>();
+				if (!Cv.Z(((UnityEngine.Rigidbody)lVar4))) {
+					((UnityEngine.Rigidbody)lVar4).constraints = (RigidbodyConstraints)0x7e;
+					lVar4 = this.gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+						((UnityEngine.GameObject)lVar4).SetActive(true);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void DeActivateFreeBall()

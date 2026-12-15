@@ -199,7 +199,7 @@ public class CalculatorUIPanel : BasePanel
 	public void ResetDengYu()
 	{
 		// AUTOGEN CalculatorUIPanel.ResetDengYu
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.DengYu;
 		if (pUVar1 != null) {
@@ -215,7 +215,7 @@ public class CalculatorUIPanel : BasePanel
 	public void ShowDengYu()
 	{
 		// AUTOGEN CalculatorUIPanel.ShowDengYu
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.DengYu;
 		if (pUVar1 != null) {

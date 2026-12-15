@@ -42,7 +42,7 @@ public class RZUIManager : MonoBehaviour
 	public void ShowZD()
 	{
 		// AUTOGEN RZUIManager.ShowZD
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.zdTrans;
 		if (pUVar1 != null) {
@@ -58,7 +58,7 @@ public class RZUIManager : MonoBehaviour
 	public void HideZD()
 	{
 		// AUTOGEN RZUIManager.HideZD
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.zdTrans;
 		if (pUVar1 != null) {

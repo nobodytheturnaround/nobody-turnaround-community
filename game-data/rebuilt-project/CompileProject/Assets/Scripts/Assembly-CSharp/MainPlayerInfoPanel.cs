@@ -108,6 +108,27 @@ public class MainPlayerInfoPanel : BasePanel
 
 	internal void ShowHotelMask(params object[] pars)
 	{
+		// AUTOGEN MainPlayerInfoPanel.ShowHotelMask
+		object lVar3 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.SleepVoucher;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).parent;
+				if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+					lVar3 = ((UnityEngine.Transform)lVar3).Find("mark");
+					if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+						lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+						if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+							((UnityEngine.GameObject)lVar3).SetActive(true);
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void obf11_2(params object[] pars)

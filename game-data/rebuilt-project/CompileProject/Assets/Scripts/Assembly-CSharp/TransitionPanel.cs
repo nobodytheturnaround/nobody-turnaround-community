@@ -27,7 +27,7 @@ public class TransitionPanel : BasePanel
 	protected override void OnWillShowPanel()
 	{
 		// AUTOGEN TransitionPanel.OnWillShowPanel
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.GameObject pUVar1 = default;
 		UnityEngine.UI.Text pUVar2 = default;
 		pUVar1 = this.BlackObj;

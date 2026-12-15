@@ -33,6 +33,38 @@ public class BaccaraSelectPosTrigger : MonoBehaviour, IPointerEnterHandler, IEve
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
+		// AUTOGEN BaccaraSelectPosTrigger.OnPointerExit
+		bool cVar3 = default;
+		object lVar5 = default;
+		BaccaratPanel pBVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.TipsObj;
+		if (pUVar1 != null) {
+			cVar3 = Cv.B(pUVar1.activeSelf);
+			if (cVar3) {
+				pUVar1 = this.TipsObj;
+				if (pUVar1 == null) {
+					goto LAB_180a6073d;
+				}
+				pUVar1.SetActive(false);
+			}
+			pBVar2 = this.baccara;
+			if (pBVar2 != null) {
+				if (!Cv.Z(pBVar2._curstate)) {
+					return;
+				}
+				lVar5 = this.transform;
+				if ((!Cv.Z(((UnityEngine.Transform)lVar5))) && (Comma.Seq(lVar5 = ((UnityEngine.Transform)lVar5).Find("get"), !Cv.Z(((UnityEngine.Transform)lVar5))))) {
+					lVar5 = ((UnityEngine.Transform)lVar5).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+						((UnityEngine.GameObject)lVar5).SetActive(false);
+						return;
+					}
+				}
+			}
+		}
+		LAB_180a6073d: ;
+		// END-AUTOGEN
 	}
 
 	public BaccaraSelectPosTrigger()

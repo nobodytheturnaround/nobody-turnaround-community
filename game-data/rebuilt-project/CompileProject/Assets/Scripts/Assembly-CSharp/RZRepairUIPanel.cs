@@ -121,7 +121,7 @@ public class RZRepairUIPanel : BasePanel
 	internal void ResetUI()
 	{
 		// AUTOGEN RZRepairUIPanel.ResetUI
-		GameObject lVar6 = default;
+		UnityEngine.GameObject lVar6 = default;
 		SmallGameMouseFollow pSVar4 = default;
 		UnityEngine.RectTransform pUVar1 = default;
 		UnityEngine.UI.Image pUVar2 = default;
@@ -225,7 +225,7 @@ public class RZRepairUIPanel : BasePanel
 	public void ProgressDelayDisappear()
 	{
 		// AUTOGEN RZRepairUIPanel.ProgressDelayDisappear
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.ProgressTrans;
 		if (pUVar1 != null) {

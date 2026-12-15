@@ -159,7 +159,7 @@ public class RZBrickUIPanel : BasePanel
 	public void HideAllPanel()
 	{
 		// AUTOGEN RZBrickUIPanel.HideAllPanel
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.tipTrans;
 		if (pUVar1 != null) {
@@ -175,7 +175,7 @@ public class RZBrickUIPanel : BasePanel
 	public void HideCloseButton()
 	{
 		// AUTOGEN RZBrickUIPanel.HideCloseButton
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.UI.Button pUVar1 = default;
 		pUVar1 = this.CloseBtn;
 		if (pUVar1 != null) {
@@ -191,7 +191,7 @@ public class RZBrickUIPanel : BasePanel
 	public void ShowPlayerUIFollowInit(Transform playerTrans)
 	{
 		// AUTOGEN RZBrickUIPanel.ShowPlayerUIFollowInit
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		BIKUIFollow pBVar1 = default;
 		pBVar1 = this.PickUpTip;
 		if (pBVar1 != null) {
@@ -236,6 +236,31 @@ public class RZBrickUIPanel : BasePanel
 
 	public void HidePlayerUI()
 	{
+		// AUTOGEN RZBrickUIPanel.HidePlayerUI
+		object lVar3 = default;
+		BIKUIFollow pBVar1 = default;
+		pBVar1 = this.PlayerUItrans;
+		if (pBVar1 != null) {
+			lVar3 = pBVar1.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).GetChild(0);
+				if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+					lVar3 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+					if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+						((UnityEngine.Animator)lVar3).enabled = false;
+						pBVar1 = this.PlayerUItrans;
+						if (pBVar1 != null) {
+							lVar3 = pBVar1.gameObject;
+							if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+								((UnityEngine.GameObject)lVar3).SetActive(false);
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void Update()

@@ -56,7 +56,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UHead_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -94,7 +94,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UText_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -140,7 +140,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn1_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -170,7 +170,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -208,7 +208,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn2_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -238,7 +238,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -276,7 +276,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn3_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -306,7 +306,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn3_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -344,7 +344,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn4_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -374,7 +374,7 @@ public class DialogPanel_DViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UBtn4_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

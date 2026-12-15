@@ -8,10 +8,6 @@ using UnityEngine.Events;
 		internal int index;
 		internal CreateRole.wordinfo winfo;
 		internal CreateRole __4__this;
-		internal void _OnInit_b__3()
-		{
-		}
-
 		internal void _OnInit_b__6()
 		{
 			// AUTOGEN CreateRole__c__DisplayClass82_0._OnInit_b__6

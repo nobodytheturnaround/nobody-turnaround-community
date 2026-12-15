@@ -59,7 +59,7 @@ public class AttenClass : MonoBehaviour
 	public void ShowPanel()
 	{
 		// AUTOGEN AttenClass.ShowPanel
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		this.OnWillShowPanel();
 		lVar2 = this.gameObject;
 		lVar2.SetActive(true);

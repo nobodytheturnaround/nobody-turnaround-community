@@ -20,7 +20,7 @@ public class AirPlane : MonoBehaviour
 	{
 		// AUTOGEN AirPlane.Start
 		FrameWork.PlayerManager __this_00 = default;
-		GameObject lVar7 = default;
+		UnityEngine.GameObject lVar7 = default;
 		FrameWork.GameManager pFVar1 = default;
 		FrameWork.SceneManager pFVar2 = default;
 		FrameWork.CameraManager pFVar3 = default;

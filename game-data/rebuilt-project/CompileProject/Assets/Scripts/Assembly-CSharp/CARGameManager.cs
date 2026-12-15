@@ -418,7 +418,7 @@ public class CARGameManager : SmallBaseManager
 		// AUTOGEN CARGameManager.HideTipFollow
 		FrameWork.AudioManager __this_00 = default;
 		bool cVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		CarUIFollow pCVar1 = default;
 		FrameWork.GameManager pFVar2 = default;
 		if (carcom != null) {
@@ -542,7 +542,7 @@ public class CARGameManager : SmallBaseManager
 	internal void EffStop()
 	{
 		// AUTOGEN CARGameManager.EffStop
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.EffPointTrans;
 		if (pUVar1 != null) {
@@ -572,7 +572,7 @@ public class CARGameManager : SmallBaseManager
 	internal void EffContinue()
 	{
 		// AUTOGEN CARGameManager.EffContinue
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.EffPointTrans;
 		if (pUVar1 != null) {

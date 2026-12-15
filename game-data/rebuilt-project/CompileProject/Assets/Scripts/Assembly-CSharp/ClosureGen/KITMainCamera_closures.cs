@@ -11,7 +11,7 @@ using UnityEngine.Events;
 		{
 			// AUTOGEN KITMainCamera__c__DisplayClass18_0._StopMove_b__0
 		float fVar5 = default;
-		GameObject lVar7 = default;
+		UnityEngine.GameObject lVar7 = default;
 		KITChopGameManager pKVar1 = default;
 		KITChopPlayer pKVar2 = default;
 		KITMainCamera pKVar3 = default;
@@ -63,7 +63,7 @@ using UnityEngine.Events;
 		{
 			// AUTOGEN KITMainCamera__c__DisplayClass19_0._EndMove_b__0
 		float fVar5 = default;
-		GameObject lVar7 = default;
+		UnityEngine.GameObject lVar7 = default;
 		KITChopGameManager pKVar1 = default;
 		KITChopPlayer pKVar2 = default;
 		KITMainCamera pKVar3 = default;

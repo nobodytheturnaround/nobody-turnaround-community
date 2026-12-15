@@ -29,7 +29,7 @@ public class DialogPanel_B : BasePanel
 	{
 		// AUTOGEN DialogPanel_B.HidePanel
 		FrameWork.AudioManager __this_00 = default;
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		FrameWork.GameManager pFVar1 = default;
 		PlayerTopUI pPVar2 = default;
 		this.HidePanel();

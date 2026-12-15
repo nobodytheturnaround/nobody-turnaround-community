@@ -82,7 +82,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UWarning_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -128,7 +128,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UToggle4_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -158,7 +158,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			CustomEventTrigger pCVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pCVar1 = this.m_UToggle4_CustomEventTrigger;
 			cVar2 = Cv.B((pCVar1 == null));
 			if (cVar2) {
@@ -196,7 +196,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UText4_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -234,7 +234,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UToggle2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -264,7 +264,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			CustomEventTrigger pCVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pCVar1 = this.m_UToggle2_CustomEventTrigger;
 			cVar2 = Cv.B((pCVar1 == null));
 			if (cVar2) {
@@ -302,7 +302,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UText2_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -340,7 +340,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UToggle1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -370,7 +370,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			CustomEventTrigger pCVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pCVar1 = this.m_UToggle1_CustomEventTrigger;
 			cVar2 = Cv.B((pCVar1 == null));
 			if (cVar2) {
@@ -408,7 +408,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UText1_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -446,7 +446,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UToggle3_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -476,7 +476,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			CustomEventTrigger pCVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pCVar1 = this.m_UToggle3_CustomEventTrigger;
 			cVar2 = Cv.B((pCVar1 == null));
 			if (cVar2) {
@@ -514,7 +514,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UText3_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -552,7 +552,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Uphone1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -590,7 +590,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UcloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -620,7 +620,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UcloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -658,7 +658,7 @@ public class MuiscPlayPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_Umask_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

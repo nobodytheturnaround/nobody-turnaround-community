@@ -44,7 +44,7 @@ public class GasStationPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UMyMoney_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -82,7 +82,7 @@ public class GasStationPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UOilPrice_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -120,7 +120,7 @@ public class GasStationPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDConsumeMoney_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -158,7 +158,7 @@ public class GasStationPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UOilQuantity_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -196,7 +196,7 @@ public class GasStationPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -226,7 +226,7 @@ public class GasStationPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -249,6 +249,111 @@ public class GasStationPanelViewCom : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN GasStationPanelViewCom.Awake
+		object lVar4 = default;
+		string pSVar1 = default;
+		UnityEngine.Transform pUVar3 = default;
+		UnityEngine.GameObject pUVar5 = default;
+		object pUVar6 = default;
+		pUVar3 = this.transform;
+		this.uiTransform = pUVar3;
+		if (pUVar3 != null) {
+			lVar4 = pUVar3.gameObject;
+			pSVar1 = "Bg/PersonalMoney/UMyMoney";
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+					this.m_UMyMoney_Transform = pUVar3;
+					pUVar3 = this.uiTransform;
+					if (pUVar3 != null) {
+						pUVar5 = pUVar3.gameObject;
+						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Bg/PersonalMoney/UMyMoney");
+						this.m_UMyMoney_Text = ((UnityEngine.UI.Text)pUVar6);
+						pUVar3 = this.uiTransform;
+						if (pUVar3 != null) {
+							lVar4 = pUVar3.gameObject;
+							pSVar1 = "Bg/OilPrice/UOilPrice";
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+									this.m_UOilPrice_Transform = pUVar3;
+									pUVar3 = this.uiTransform;
+									if (pUVar3 != null) {
+										pUVar5 = pUVar3.gameObject;
+										pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Bg/OilPrice/UOilPrice");
+										this.m_UOilPrice_Text = ((UnityEngine.UI.Text)pUVar6);
+										pUVar3 = this.uiTransform;
+										if (pUVar3 != null) {
+											lVar4 = pUVar3.gameObject;
+											pSVar1 = "Bg/Money/UDConsumeMoney";
+											if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+												lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+												if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+													pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+													this.m_UDConsumeMoney_Transform = pUVar3;
+													pUVar3 = this.uiTransform;
+													if (pUVar3 != null) {
+														pUVar5 = pUVar3.gameObject;
+														pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Bg/Money/UDConsumeMoney");
+														this.m_UDConsumeMoney_Text = ((UnityEngine.UI.Text)pUVar6);
+														pUVar3 = this.uiTransform;
+														if (pUVar3 != null) {
+															lVar4 = pUVar3.gameObject;
+															pSVar1 = "Bg/Oil/UOilQuantity";
+															if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																	pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																	this.m_UOilQuantity_Transform = pUVar3;
+																	pUVar3 = this.uiTransform;
+																	if (pUVar3 != null) {
+																		pUVar5 = pUVar3.gameObject;
+																		pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "Bg/Oil/UOilQuantity");
+																		this.m_UOilQuantity_Text = ((UnityEngine.UI.Text)pUVar6);
+																		pUVar3 = this.uiTransform;
+																		if (pUVar3 != null) {
+																			lVar4 = pUVar3.gameObject;
+																			pSVar1 = "Bg/UDCloseBtn";
+																			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																					this.m_UDCloseBtn_Transform = pUVar3;
+																					pUVar3 = this.uiTransform;
+																					if (pUVar3 != null) {
+																						pUVar5 = pUVar3.gameObject;
+																						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "Bg/UDCloseBtn");
+																						this.m_UDCloseBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+																						pUVar3 = this.uiTransform;
+																						if (pUVar3 != null) {
+																							pUVar5 = pUVar3.gameObject;
+																							pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "Bg/UDCloseBtn");
+																							this.m_UDCloseBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+																							return;
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public GasStationPanelViewCom()

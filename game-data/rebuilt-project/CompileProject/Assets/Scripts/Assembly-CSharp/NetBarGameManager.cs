@@ -253,6 +253,63 @@ public class NetBarGameManager : SmallBaseManager
 
 	public void StopPlayerAnimation()
 	{
+		// AUTOGEN NetBarGameManager.StopPlayerAnimation
+		object lVar5 = default;
+		NetBarMainPlayer pNVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		UnityEngine.Animation pUVar3 = default;
+		pNVar1 = this.player;
+		if (pNVar1 != null) {
+			lVar5 = pNVar1.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+				lVar5 = ((UnityEngine.Transform)lVar5).GetChild(0);
+				if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+					lVar5 = ((UnityEngine.Transform)lVar5).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+						((UnityEngine.GameObject)lVar5).SetActive(true);
+						pNVar1 = this.player;
+						if (pNVar1 != null) {
+							lVar5 = pNVar1.transform;
+							if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+								lVar5 = ((UnityEngine.Transform)lVar5).GetChild(1);
+								if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+									lVar5 = ((UnityEngine.Transform)lVar5).gameObject;
+									if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+										((UnityEngine.GameObject)lVar5).SetActive(true);
+										pNVar1 = this.player;
+										if (pNVar1 != null) {
+											lVar5 = pNVar1.transform;
+											if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+												lVar5 = ((UnityEngine.Transform)lVar5).GetChild(2);
+												if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+													lVar5 = ((UnityEngine.Transform)lVar5).gameObject;
+													if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+														((UnityEngine.GameObject)lVar5).SetActive(true);
+														pUVar2 = this.workRepairTrans;
+														if (pUVar2 != null) {
+															lVar5 = pUVar2.gameObject;
+															if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+																((UnityEngine.GameObject)lVar5).SetActive(false);
+																pUVar3 = this.workRepairAnima;
+																if (pUVar3 != null) {
+																	pUVar3.enabled = false;
+																	return;
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnStop()

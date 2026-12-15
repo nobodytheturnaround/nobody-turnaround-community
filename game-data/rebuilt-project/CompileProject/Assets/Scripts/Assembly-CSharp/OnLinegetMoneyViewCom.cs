@@ -66,7 +66,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTitleTips_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -104,7 +104,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDConfirmBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -134,7 +134,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDConfirmBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -172,7 +172,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCancelBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -202,7 +202,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCancelBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -240,7 +240,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UYuEText_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -278,7 +278,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGetAllBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -308,7 +308,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UGetAllBtn_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -346,7 +346,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UInputMoney_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -413,7 +413,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDTiXianBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -443,7 +443,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDTiXianBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -481,7 +481,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCunRuBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -511,7 +511,7 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCunRuBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -534,6 +534,196 @@ public class OnLinegetMoneyViewCom : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN OnLinegetMoneyViewCom.Awake
+		object lVar4 = default;
+		string pSVar1 = default;
+		UnityEngine.Transform pUVar3 = default;
+		UnityEngine.GameObject pUVar5 = default;
+		object pUVar6 = default;
+		UnityEngine.UI.InputField pUVar7 = default;
+		pUVar3 = this.transform;
+		this.uiTransform = pUVar3;
+		if (pUVar3 != null) {
+			lVar4 = pUVar3.gameObject;
+			pSVar1 = "BG/UTitleTips";
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+					this.m_UTitleTips_Transform = pUVar3;
+					pUVar3 = this.uiTransform;
+					if (pUVar3 != null) {
+						pUVar5 = pUVar3.gameObject;
+						pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "BG/UTitleTips");
+						this.m_UTitleTips_Text = ((UnityEngine.UI.Text)pUVar6);
+						pUVar3 = this.uiTransform;
+						if (pUVar3 != null) {
+							lVar4 = pUVar3.gameObject;
+							pSVar1 = "BG/UDConfirmBtn";
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+									this.m_UDConfirmBtn_Transform = pUVar3;
+									pUVar3 = this.uiTransform;
+									if (pUVar3 != null) {
+										pUVar5 = pUVar3.gameObject;
+										pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "BG/UDConfirmBtn");
+										this.m_UDConfirmBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+										pUVar3 = this.uiTransform;
+										if (pUVar3 != null) {
+											pUVar5 = pUVar3.gameObject;
+											pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "BG/UDConfirmBtn");
+											this.m_UDConfirmBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+											pUVar3 = this.uiTransform;
+											if (pUVar3 != null) {
+												lVar4 = pUVar3.gameObject;
+												pSVar1 = "BG/UDCancelBtn";
+												if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+													lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+													if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+														pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+														this.m_UDCancelBtn_Transform = pUVar3;
+														pUVar3 = this.uiTransform;
+														if (pUVar3 != null) {
+															pUVar5 = pUVar3.gameObject;
+															pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "BG/UDCancelBtn");
+															this.m_UDCancelBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+															pUVar3 = this.uiTransform;
+															if (pUVar3 != null) {
+																pUVar5 = pUVar3.gameObject;
+																pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "BG/UDCancelBtn");
+																this.m_UDCancelBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+																pUVar3 = this.uiTransform;
+																if (pUVar3 != null) {
+																	lVar4 = pUVar3.gameObject;
+																	pSVar1 = "BG/UYuEText";
+																	if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																		lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																		if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																			pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																			this.m_UYuEText_Transform = pUVar3;
+																			pUVar3 = this.uiTransform;
+																			if (pUVar3 != null) {
+																				pUVar5 = pUVar3.gameObject;
+																				pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "BG/UYuEText");
+																				this.m_UYuEText_Text = ((UnityEngine.UI.Text)pUVar6);
+																				pUVar3 = this.uiTransform;
+																				if (pUVar3 != null) {
+																					lVar4 = pUVar3.gameObject;
+																					pSVar1 = "BG/UYuEText/UGetAllBtn";
+																					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																						lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																						if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																							pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																							this.m_UGetAllBtn_Transform = pUVar3;
+																							pUVar3 = this.uiTransform;
+																							if (pUVar3 != null) {
+																								pUVar5 = pUVar3.gameObject;
+																								pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "BG/UYuEText/UGetAllBtn");
+																								this.m_UGetAllBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+																								pUVar3 = this.uiTransform;
+																								if (pUVar3 != null) {
+																									pUVar5 = pUVar3.gameObject;
+																									pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "BG/UYuEText/UGetAllBtn");
+																									this.m_UGetAllBtn_Text = ((UnityEngine.UI.Text)pUVar6);
+																									pUVar3 = this.uiTransform;
+																									if (pUVar3 != null) {
+																										lVar4 = pUVar3.gameObject;
+																										pSVar1 = "BG/UInputMoney";
+																										if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																											lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																											if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																												pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																												this.m_UInputMoney_Transform = pUVar3;
+																												pUVar3 = this.uiTransform;
+																												if (pUVar3 != null) {
+																													pUVar5 = pUVar3.gameObject;
+																													pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Text>(pUVar5, "BG/UInputMoney");
+																													this.m_UInputMoney_Text = ((UnityEngine.UI.Text)pUVar6);
+																													pUVar3 = this.uiTransform;
+																													if (pUVar3 != null) {
+																														pUVar5 = pUVar3.gameObject;
+																														pUVar7 = UIFindHelper.FindDeepChild<UnityEngine.UI.InputField>(pUVar5, "BG/UInputMoney");
+																														this.m_UInputMoney_InputField = pUVar7;
+																														pUVar3 = this.uiTransform;
+																														if (pUVar3 != null) {
+																															lVar4 = pUVar3.gameObject;
+																															pSVar1 = "BG/UDTiXianBtn";
+																															if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																																lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																																if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																																	pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																																	this.m_UDTiXianBtn_Transform = pUVar3;
+																																	pUVar3 = this.uiTransform;
+																																	if (pUVar3 != null) {
+																																		pUVar5 = pUVar3.gameObject;
+																																		pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "BG/UDTiXianBtn");
+																																		this.m_UDTiXianBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+																																		pUVar3 = this.uiTransform;
+																																		if (pUVar3 != null) {
+																																			pUVar5 = pUVar3.gameObject;
+																																			pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "BG/UDTiXianBtn");
+																																			this.m_UDTiXianBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+																																			pUVar3 = this.uiTransform;
+																																			if (pUVar3 != null) {
+																																				lVar4 = pUVar3.gameObject;
+																																				pSVar1 = "BG/UDCunRuBtn";
+																																				if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+																																					lVar4 = ((UnityEngine.GameObject)lVar4).transform;
+																																					if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																																						pUVar3 = ((UnityEngine.Transform)lVar4).Find(pSVar1);
+																																						this.m_UDCunRuBtn_Transform = pUVar3;
+																																						pUVar3 = this.uiTransform;
+																																						if (pUVar3 != null) {
+																																							pUVar5 = pUVar3.gameObject;
+																																							pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Button>(pUVar5, "BG/UDCunRuBtn");
+																																							this.m_UDCunRuBtn_Button = ((UnityEngine.UI.Button)pUVar6);
+																																							pUVar3 = this.uiTransform;
+																																							if (pUVar3 != null) {
+																																								pUVar5 = pUVar3.gameObject;
+																																								pUVar6 = UIFindHelper.FindDeepChild<UnityEngine.UI.Image>(pUVar5, "BG/UDCunRuBtn");
+																																								this.m_UDCunRuBtn_Image = ((UnityEngine.UI.Image)pUVar6);
+																																								return;
+																																							}
+																																						}
+																																					}
+																																				}
+																																			}
+																																		}
+																																	}
+																																}
+																															}
+																														}
+																													}
+																												}
+																											}
+																										}
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public OnLinegetMoneyViewCom()

@@ -7,7 +7,7 @@ public class BasketballAnimator : MonoBehaviour
 	public void OnTipEnd()
 	{
 		// AUTOGEN BasketballAnimator.OnTipEnd
-		GameObject lVar6 = default;
+		UnityEngine.GameObject lVar6 = default;
 		BasketballGameManager pBVar1 = default;
 		RZBasketballUIPanel pRVar2 = default;
 		UnityEngine.Transform pUVar3 = default;

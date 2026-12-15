@@ -66,7 +66,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTypeText_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -104,7 +104,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UseNow_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -142,7 +142,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UUsePic_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -180,7 +180,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UUseButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -210,7 +210,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UUseButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -285,7 +285,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UElectricAppliance0_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -352,7 +352,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UElectricAppliance1_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -419,7 +419,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UElectricAppliance2_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -457,7 +457,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -487,7 +487,7 @@ public class JiaDianReplacePanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

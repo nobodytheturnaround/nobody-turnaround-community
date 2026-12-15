@@ -233,6 +233,26 @@ public class ChefGameManager : SmallBaseManager
 
 	internal void ClickHelpGuideCloseButtn()
 	{
+		// AUTOGEN ChefGameManager.ClickHelpGuideCloseButtn
+		object lVar4 = default;
+		RZChefUIPanel pRVar1 = default;
+		UnityEngine.UI.Button pUVar2 = default;
+		this.OnContinue();
+		pRVar1 = this.UIPanel;
+		if ((pRVar1 != null) && (Comma.Seq(pUVar2 = pRVar1.GuideCloseBtn, pUVar2 != null))) {
+			lVar4 = pUVar2.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+				lVar4 = ((UnityEngine.Transform)lVar4).parent;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					lVar4 = ((UnityEngine.Transform)lVar4).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+						((UnityEngine.GameObject)lVar4).SetActive(false);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ClickQuitHideBall()

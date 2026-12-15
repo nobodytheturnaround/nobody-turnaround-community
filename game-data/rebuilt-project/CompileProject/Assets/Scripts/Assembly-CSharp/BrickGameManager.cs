@@ -213,6 +213,67 @@ public class BrickGameManager : MonoBehaviour
 
 	internal void GameStart()
 	{
+		// AUTOGEN BrickGameManager.GameStart
+		bool cVar7 = default;
+		float fVar11 = default;
+		object lVar9 = default;
+		FrameWork.GameManager pFVar2 = default;
+		FrameWork.TaskManager pFVar3 = default;
+		RZBrickUIPanel pRVar5 = default;
+		System.Collections.Generic.List<string> pSVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		UnityEngine.UI.Button pUVar6 = default;
+		pUVar1 = this.audioCtrl;
+		if (pUVar1 != null) {
+			lVar9 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar9))) {
+				((UnityEngine.GameObject)lVar9).SetActive(true);
+				pFVar2 = FrameWork.GameManager.Instance;
+				if (((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_TaskManager, pFVar3 != null))) && (Comma.Seq(pSVar4 = pFVar3.holdtasklist, pSVar4 != null))) {
+					cVar7 = Cv.B(pSVar4.Contains("100"));
+					pRVar5 = this.UIPanel;
+					if (!cVar7) {
+						if ((pRVar5 == null) || (Comma.Seq(pUVar6 = pRVar5.CloseBtn, pUVar6 == null))) {
+							goto LAB_180868a40;
+						}
+						lVar9 = pUVar6.gameObject;
+						if (Cv.Z(((UnityEngine.GameObject)lVar9))) {
+							goto LAB_180868a40;
+						}
+						((UnityEngine.GameObject)lVar9).SetActive(true);
+						this.isEsc = false;
+					} else {
+						if ((pRVar5 == null) || (Comma.Seq(pUVar6 = pRVar5.CloseBtn, pUVar6 == null))) {
+							goto LAB_180868a40;
+						}
+						lVar9 = pUVar6.gameObject;
+						if (Cv.Z(((UnityEngine.GameObject)lVar9))) {
+							goto LAB_180868a40;
+						}
+						((UnityEngine.GameObject)lVar9).SetActive(false);
+					}
+					pRVar5 = this.UIPanel;
+					if ((pRVar5 != null) && (Comma.Seq(pUVar6 = pRVar5.HelpBtn, pUVar6 != null))) {
+						lVar9 = pUVar6.transform;
+						if (!Cv.Z(((UnityEngine.Transform)lVar9))) {
+							lVar9 = ((UnityEngine.Transform)lVar9).parent;
+							if (!Cv.Z(((UnityEngine.Transform)lVar9))) {
+								lVar9 = ((UnityEngine.Transform)lVar9).gameObject;
+								if (!Cv.Z(((UnityEngine.GameObject)lVar9))) {
+									((UnityEngine.GameObject)lVar9).SetActive(true);
+									fVar11 = (float)(((float)UnityEngine.Time.time));
+									this.startTime = fVar11;
+									this.enable = true;
+									return;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		LAB_180868a40: ;
+		// END-AUTOGEN
 	}
 
 	public void ClickQuitButton()

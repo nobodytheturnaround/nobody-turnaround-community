@@ -93,7 +93,7 @@ public class RestaurantResult : MonoBehaviour
 	{
 		// AUTOGEN RestaurantResult.Hide
 		RestaurantUIPanel __this_00 = default;
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		RestaurantGameManager pRVar1 = default;
 		lVar3 = this.gameObject;
 		if (lVar3 != null) {

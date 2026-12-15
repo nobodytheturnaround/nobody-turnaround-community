@@ -57,6 +57,7 @@
 "AfterSaleItemInfo__c__DisplayClass12_0._SetInfo_b__3"
 ],
 "AfterSalePage.cs": [
+"AfterSalePage.Init",
 "AfterSalePage.HidePanel"
 ],
 "AimLineController.cs": [
@@ -160,7 +161,8 @@
 "BRICKTakeCtrl.Start"
 ],
 "BaccaraSelectPosTrigger.cs": [
-"BaccaraSelectPosTrigger.OnDisable"
+"BaccaraSelectPosTrigger.OnDisable",
+"BaccaraSelectPosTrigger.OnPointerExit"
 ],
 "BaccaratPanel.cs": [
 "BaccaratPanel.Update",
@@ -223,6 +225,7 @@
 "BearGameManager.SetCombo",
 "BearGameManager.SetEnable",
 "BearGameManager.Start",
+"BearGameManager.SettingNpc",
 "BearGameManager.Update",
 "BearGameManager.AudioStop",
 "BearGameManager.AudioContinue",
@@ -252,6 +255,12 @@
 "BingXiangPanelNew.HidePanel",
 "BingXiangPanelNew.OnEsc"
 ],
+"BlankPanel.cs": [
+"BlankPanel.HidePanel"
+],
+"BlankTopPanel.cs": [
+"BlankTopPanel.HidePanel"
+],
 "ClosureGen\\BodybuildingPanel_closures.cs": [
 "BodybuildingPanel__c__DisplayClass23_0._OnInit_b__2",
 "BodybuildingPanel__c__DisplayClass23_0._OnInit_b__3"
@@ -275,6 +284,7 @@
 "BrickGameManager.SetEnable",
 "BrickGameManager.Awake",
 "BrickGameManager.GetBrickPoolCfg",
+"BrickGameManager.GameStart",
 "BrickGameManager.AudioStop",
 "BrickGameManager.AudioContinue",
 "BrickGameManager.ClickQuitBtn",
@@ -322,6 +332,7 @@
 "BuyCarPanel.HidePanel"
 ],
 "BuyCarPanelViewCom.cs": [
+"BuyCarPanelViewCom.Awake",
 "BuyCarPanelViewCom.UDCarIcon_Image",
 "BuyCarPanelViewCom.UBuyFlag_Image",
 "BuyCarPanelViewCom.UDCarName_Text",
@@ -451,6 +462,8 @@
 "CalculatorGameManager.OnDestroy",
 "CalculatorGameManager.AudioStop",
 "CalculatorGameManager.AudioContinue",
+"CalculatorGameManager.ClickHelpGuideCloseButtn",
+"CalculatorGameManager.GameStart",
 "CalculatorGameManager.GameContinue",
 "CalculatorGameManager.GetBitSound",
 "CalculatorGameManager.OnDot",
@@ -542,6 +555,7 @@
 "CardSkillCard.cs": [
 "CardSkillCard.SetSkillCD",
 "CardSkillCard.AllowSkill",
+"CardSkillCard.ShowArea",
 "CardSkillCard.AllowAttack",
 "CardSkillCard.gameManager",
 "CardSkillCard.curImg"
@@ -590,6 +604,7 @@
 "ChangeMainPlayerMateril.Awake"
 ],
 "Mahjong\\Character.cs": [
+"Mahjong.Character.RefreshLayout",
 "Mahjong.Character.DaCardAction",
 "Mahjong.Character.IsSelf",
 "Mahjong.Character.ResultCard",
@@ -599,7 +614,6 @@
 "Mahjong.Character.ResultGen",
 "Mahjong.Character.ResultFalgs",
 "Mahjong.Character.Lack",
-"Mahjong.Character.HaveLackCard",
 "Mahjong.Character.IsZimo"
 ],
 "CharacterPanel.cs": [
@@ -615,6 +629,7 @@
 "ChefGameManager.cs": [
 "ChefGameManager.Awake",
 "ChefGameManager.OnDestroy",
+"ChefGameManager.ClickHelpGuideCloseButtn",
 "ChefGameManager.Update",
 "ChefGameManager.TossSpoonComplete",
 "ChefGameManager.AudioStop",
@@ -672,7 +687,8 @@
 "ClawCraneGameUIPanel.cs": [
 "ClawCraneGameUIPanel.ShowPanel",
 "ClawCraneGameUIPanel.HidePanel",
-"ClawCraneGameUIPanel.Update"
+"ClawCraneGameUIPanel.Update",
+"ClawCraneGameUIPanel.HideNumberAnimator"
 ],
 "ClawCraneJointControl.cs": [
 "ClawCraneJointControl.TopTrigget",
@@ -895,7 +911,8 @@
 "DialogPanel_DViewCom.UBtn4_Image"
 ],
 "DialogShowTexture.cs": [
-"DialogShowTexture.OnWillShowPanel"
+"DialogShowTexture.OnWillShowPanel",
+"DialogShowTexture.HidePanel"
 ],
 "DiceComUI.cs": [
 "DiceComUI.HideTipsPanel",
@@ -1150,7 +1167,8 @@
 "FrameRateCap.Start"
 ],
 "FreeBallController.cs": [
-"FreeBallController.FixedUpdate"
+"FreeBallController.FixedUpdate",
+"FreeBallController.ActivateFreeBall"
 ],
 "FriendInfo.cs": [
 "FriendInfo.GetFriendShip",
@@ -1312,6 +1330,7 @@
 "GasStationPanel.HidePanel"
 ],
 "GasStationPanelViewCom.cs": [
+"GasStationPanelViewCom.Awake",
 "GasStationPanelViewCom.UMyMoney_Text",
 "GasStationPanelViewCom.UOilPrice_Text",
 "GasStationPanelViewCom.UDConsumeMoney_Text",
@@ -1358,6 +1377,10 @@
 "GoodsPage.priceChangeSortType"
 ],
 "ClosureGen\\GoodsPage_closures.cs": [
+"GoodsPage__c__DisplayClass31_0._Init_b__2",
+"GoodsPage__c__DisplayClass31_0._Init_b__3",
+"GoodsPage__c__DisplayClass31_0._Init_b__4",
+"GoodsPage__c__DisplayClass31_0._Init_b__5",
 "GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__4",
 "GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__1",
 "GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__6"
@@ -1425,6 +1448,7 @@
 "HotelSleepPanel__c__DisplayClass23_0._ShowPanel_b__2"
 ],
 "HouseDetailPanel.cs": [
+"HouseDetailPanel.ChargeFunction",
 "HouseDetailPanel.HidePanel"
 ],
 "ClosureGen\\HouseDetailPanel_closures.cs": [
@@ -1575,6 +1599,7 @@
 "KITChopGameManager.cs": [
 "KITChopGameManager.Awake",
 "KITChopGameManager.OnDestroy",
+"KITChopGameManager.GameStart",
 "KITChopGameManager.AudioStop",
 "KITChopGameManager.AudioContinue",
 "KITChopGameManager.InitVegetable",
@@ -1637,6 +1662,7 @@
 "KITKnifeCtrl.Awake",
 "KITKnifeCtrl.GameStop",
 "KITKnifeCtrl.GameContinue",
+"KITKnifeCtrl.Init",
 "KITKnifeCtrl.Update",
 "KITKnifeCtrl.Loading",
 "KITKnifeCtrl.OnContinue"
@@ -1872,6 +1898,7 @@
 "MainMovingShowDetail.Release"
 ],
 "MainPlayerInfoPanel.cs": [
+"MainPlayerInfoPanel.ShowHotelMask",
 "MainPlayerInfoPanel.isDrag"
 ],
 "MainTaskShowDetail.cs": [
@@ -1879,6 +1906,9 @@
 ],
 "MainlineSelectPlane.cs": [
 "MainlineSelectPlane.HidePanel"
+],
+"MainlyOperatingItems.cs": [
+"MainlyOperatingItems.Init"
 ],
 "ClosureGen\\MainlyOperatingItems_closures.cs": [
 "MainlyOperatingItems__c__DisplayClass9_0._Init_b__0",
@@ -1915,7 +1945,11 @@
 "MenuPanel__c._ShowPanel_b__16_7",
 "MenuPanel__c._ShowPanel_b__16_8",
 "MenuPanel__c._ShowPanel_b__16_9",
-"MenuPanel__c._ShowPanel_b__16_4"
+"MenuPanel__c._ShowPanel_b__16_4",
+"MenuPanel__c__DisplayClass16_0._ShowPanel_b__5"
+],
+"MinesweeperGameManager.cs": [
+"MinesweeperGameManager.ShowPanel"
 ],
 "ClosureGen\\MinesweeperGameManager_closures.cs": [
 "MinesweeperGameManager__c__DisplayClass1_0._ShowPanel_b__0"
@@ -1994,6 +2028,7 @@
 "NetBarGameManager.Init",
 "NetBarGameManager.AddScore",
 "NetBarGameManager.SubScore",
+"NetBarGameManager.StopPlayerAnimation",
 "NetBarGameManager.AudioStop",
 "NetBarGameManager.AudioContinue",
 "NetBarGameManager.PlayGetTaskAnimator",
@@ -2072,6 +2107,7 @@
 "OnLineNoticePanel.HidePanel"
 ],
 "OnLineNoticePanelViewCom.cs": [
+"OnLineNoticePanelViewCom.Awake",
 "OnLineNoticePanelViewCom.UTContent_Text",
 "OnLineNoticePanelViewCom.UNoButton_Button",
 "OnLineNoticePanelViewCom.UNoButton_Image",
@@ -2090,6 +2126,7 @@
 "OnLineSetPricePanel.HidePanel"
 ],
 "OnLineSetPricePanelViewCom.cs": [
+"OnLineSetPricePanelViewCom.Awake",
 "OnLineSetPricePanelViewCom.UItemName_Text",
 "OnLineSetPricePanelViewCom.USlider_Slider",
 "OnLineSetPricePanelViewCom.USliderValue_Text",
@@ -2149,6 +2186,7 @@
 "OnLinegetMoney.panelstate"
 ],
 "OnLinegetMoneyViewCom.cs": [
+"OnLinegetMoneyViewCom.Awake",
 "OnLinegetMoneyViewCom.UTitleTips_Text",
 "OnLinegetMoneyViewCom.UDConfirmBtn_Button",
 "OnLinegetMoneyViewCom.UDConfirmBtn_Image",
@@ -2166,6 +2204,20 @@
 ],
 "OnceShow.cs": [
 "OnceShow.OnEnable"
+],
+"ClosureGen\\OnlineShopPanel_closures.cs": [
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__6",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__7",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__8",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__9",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__10",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__11",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__12",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__13",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__14",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__15",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__16",
+"OnlineShopPanel__c__DisplayClass43_0._InitAllToggleInfo_b__17"
 ],
 "OnlineShopPanel.cs": [
 "OnlineShopPanel.OnWillShowPanel",
@@ -2194,7 +2246,8 @@
 "OrderInfo.config"
 ],
 "OverviewInterfacePanel.cs": [
-"OverviewInterfacePanel.HidePanel"
+"OverviewInterfacePanel.HidePanel",
+"OverviewInterfacePanel.RefreshAchievementToggleMask"
 ],
 "FrameWork\\PathHelper.cs": [
 "FrameWork.PathHelper.AppResPath4Web"
@@ -2236,6 +2289,7 @@
 "PhoneNoticePanel.HidePanel"
 ],
 "PhonePanel.cs": [
+"PhonePanel.CloseWorkPosShow",
 "PhonePanel.OpenCommmunictionPanel",
 "PhonePanel.OpenRandomChatCommunictionPanel"
 ],
@@ -2322,6 +2376,7 @@
 "PlayerTargetShowDetail.Start"
 ],
 "PlayerTopUI.cs": [
+"PlayerTopUI.OnInit",
 "PlayerTopUI.HidePanel"
 ],
 "ClosureGen\\PlayerTopUI_closures.cs": [
@@ -2334,6 +2389,7 @@
 "Pool8BallGameUIPanel.HidePanel",
 "Pool8BallGameUIPanel.ShowTip",
 "Pool8BallGameUIPanel.Update",
+"Pool8BallGameUIPanel.HideNumberAnimator",
 "Pool8BallGameUIPanel.UIOver"
 ],
 "PoolGameManager.cs": [
@@ -2365,6 +2421,9 @@
 "PourWaterPanel.cs": [
 "PourWaterPanel.HidePanel"
 ],
+"ProcessReturnGoodResultPanel.cs": [
+"ProcessReturnGoodResultPanel.Init"
+],
 "ClosureGen\\ProcessReturnGoodResultPanel_closures.cs": [
 "ProcessReturnGoodResultPanel__c__DisplayClass8_0._Init_b__0"
 ],
@@ -2383,6 +2442,9 @@
 "PromoteController.OnApplicationPause",
 "PromoteController.IsRewarded",
 "PromoteController.KeyPref"
+],
+"PromoteDialog.cs": [
+"PromoteDialog.HideText"
 ],
 "PurchaseGoodItem.cs": [
 "PurchaseGoodItem.itemGoodsConfig",
@@ -2418,6 +2480,7 @@
 "RZBasketballUIPanel.ShowPanel",
 "RZBasketballUIPanel.HidePanel",
 "RZBasketballUIPanel.Update",
+"RZBasketballUIPanel.HideNumberAnimator",
 "RZBasketballUIPanel.PlayTipEndAction",
 "RZBasketballUIPanel.BlankEndAction",
 "RZBasketballUIPanel.ReleaseSmallGame",
@@ -2432,6 +2495,7 @@
 "RZBrickUIPanel.ShowPanel",
 "RZBrickUIPanel.HideAllPanel",
 "RZBrickUIPanel.ShowPlayerUIFollowInit",
+"RZBrickUIPanel.HidePlayerUI",
 "RZBrickUIPanel.Update",
 "RZBrickUIPanel.OnContinue",
 "RZBrickUIPanel.ReleaseSmallGame"
@@ -2441,6 +2505,7 @@
 ],
 "RZCarCom.cs": [
 "RZCarCom.Start",
+"RZCarCom.ChangeTipFollow",
 "RZCarCom.StartCarWash",
 "RZCarCom.StopCarWash"
 ],
@@ -2488,6 +2553,7 @@
 "RZDoormanUIPanel.HideTipFollow"
 ],
 "RZElectricWeldingUIPanel.cs": [
+"RZElectricWeldingUIPanel.Start",
 "RZElectricWeldingUIPanel.ResetUI",
 "RZElectricWeldingUIPanel.ShowMouseCentre",
 "RZElectricWeldingUIPanel.Update"
@@ -2514,6 +2580,7 @@
 "RZGunUIPanel.HidePanel",
 "RZGunUIPanel.HideNumberAnimator",
 "RZGunUIPanel.ReleaseSmallGame",
+"RZGunUIPanel.OnStop",
 "RZGunUIPanel.OnContinue",
 "RZGunUIPanel.HideBtn",
 "RZGunUIPanel.HideSettlementUI"
@@ -2527,6 +2594,7 @@
 "RZKITChopUIPanel.cs": [
 "RZKITChopUIPanel.ShowTips",
 "RZKITChopUIPanel.Start",
+"RZKITChopUIPanel.ResetUI",
 "RZKITChopUIPanel.Update",
 "RZKITChopUIPanel.SetCountDownAnimaCom",
 "RZKITChopUIPanel.OnContinue",
@@ -2569,7 +2637,9 @@
 ],
 "RZMTBBoxManager.cs": [
 "RZMTBBoxManager.PutDownCubeToBox",
-"RZMTBBoxManager.ResetDisplayContainer"
+"RZMTBBoxManager.ResetDisplayContainer",
+"RZMTBBoxManager.BoxOnEnd",
+"RZMTBBoxManager.OnAnimatorEnd"
 ],
 "RZMTBBoxVo.cs": [
 "RZMTBBoxVo.OnTriggerExit"
@@ -2622,7 +2692,8 @@
 "RZMTBPlayerController.Update"
 ],
 "RZMTBPutRay.cs": [
-"RZMTBPutRay.OnInit"
+"RZMTBPutRay.OnInit",
+"RZMTBPutRay.OnTriggerEnter"
 ],
 "RZMTBUIDailyWork.cs": [
 "RZMTBUIDailyWork.ShowText",
@@ -2668,6 +2739,7 @@
 "RZSteelManager.Awake",
 "RZSteelManager.OnDestroy",
 "RZSteelManager.SetEnable",
+"RZSteelManager.GameStart",
 "RZSteelManager.Update",
 "RZSteelManager.EndCut",
 "RZSteelManager.OnContinue",
@@ -2739,6 +2811,9 @@
 "Rb2DFollowTarget.cs": [
 "Rb2DFollowTarget.Start"
 ],
+"RecordLineChartPanel.cs": [
+"RecordLineChartPanel.Init"
+],
 "ClosureGen\\RecordLineChartPanel_closures.cs": [
 "RecordLineChartPanel__c__DisplayClass3_0._Init_b__0"
 ],
@@ -2779,6 +2854,7 @@
 "ReorganizePanel.HidePanel"
 ],
 "ReorganizePanelViewCom.cs": [
+"ReorganizePanelViewCom.Awake",
 "ReorganizePanelViewCom.UDConfirm_Button",
 "ReorganizePanelViewCom.UDConfirm_Image",
 "ReorganizePanelViewCom.UDCancel_Button",
@@ -2795,7 +2871,9 @@
 "RepairCarCtrl.AnimatorEnd"
 ],
 "RepairClickCom.cs": [
-"RepairClickCom.SetTaskTip"
+"RepairClickCom.SetTaskTip",
+"RepairClickCom.ShowOutline",
+"RepairClickCom.HideOutline"
 ],
 "RepairGameManager.cs": [
 "RepairGameManager.Awake",
@@ -2838,6 +2916,8 @@
 "ClosureGen\\RestaurantEmploye_closures.cs": [
 "RestaurantEmploye__c__DisplayClass34_0._OnPromotion_b__2",
 "RestaurantEmploye__c__DisplayClass35_0._OnSalaryAdd_b__5",
+"RestaurantEmploye__c__DisplayClass29_0._ShowDetail_b__1",
+"RestaurantEmploye__c__DisplayClass29_0._ShowDetail_b__2",
 "RestaurantEmploye__c__DisplayClass35_0._OnSalaryAdd_b__3",
 "RestaurantEmploye__c__DisplayClass37_0._OnBonus_b__4"
 ],
@@ -3492,6 +3572,7 @@
 "UCEmployeeJiangjin__c__DisplayClass10_0._OpenPanel_b__1"
 ],
 "UCEmployeeJiangjinViewCom.cs": [
+"UCEmployeeJiangjinViewCom.Awake",
 "UCEmployeeJiangjinViewCom.UEmotionChange_Text",
 "UCEmployeeJiangjinViewCom.UInputText_Text",
 "UCEmployeeJiangjinViewCom.UReduceBtn_Button",
@@ -3505,6 +3586,7 @@
 "UCEmployeeJiangjinViewCom.UJiangJinChange_Text"
 ],
 "UCEmployeeShenZhiViewCom.cs": [
+"UCEmployeeShenZhiViewCom.Awake",
 "UCEmployeeShenZhiViewCom.UTitle_Text",
 "UCEmployeeShenZhiViewCom.UAutobtn_Button",
 "UCEmployeeShenZhiViewCom.UAutobtn_Image",
@@ -3516,6 +3598,7 @@
 "UCEmployeeShenZhiViewCom.UNoBtn_Image"
 ],
 "UCEmployeeTiaoXinViewCom.cs": [
+"UCEmployeeTiaoXinViewCom.Awake",
 "UCEmployeeTiaoXinViewCom.UDaySalay_Text",
 "UCEmployeeTiaoXinViewCom.UEmotionChange_Text",
 "UCEmployeeTiaoXinViewCom.UInputText_Text",
@@ -3620,6 +3703,7 @@
 "WareThrowPanel.HidePanel"
 ],
 "WareThrowPanelViewCom.cs": [
+"WareThrowPanelViewCom.Awake",
 "WareThrowPanelViewCom.UButtonLeft_Button",
 "WareThrowPanelViewCom.UButtonLeft_Image",
 "WareThrowPanelViewCom.UButtonRight_Button",

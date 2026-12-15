@@ -18,7 +18,7 @@ public class PointerCityTrigger : MonoBehaviour, IPointerEnterHandler, IEventSys
 	internal void Awake()
 	{
 		// AUTOGEN PointerCityTrigger.Awake
-		Transform lVar3 = default;
+		UnityEngine.Transform lVar3 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		UnityEngine.GameObject pUVar4 = default;
 		pUVar1 = this.GetComponent<UnityEngine.UI.Image>();

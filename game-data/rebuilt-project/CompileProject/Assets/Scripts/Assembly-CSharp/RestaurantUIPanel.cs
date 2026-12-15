@@ -214,7 +214,7 @@ public class RestaurantUIPanel : BasePanel
 	public void OnClickBg()
 	{
 		// AUTOGEN RestaurantUIPanel.OnClickBg
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		RestaurantTableOderDetail pRVar1 = default;
 		pRVar1 = this.restaurantTableOderDetail;
 		if (pRVar1 != null) {
@@ -267,7 +267,7 @@ public class RestaurantUIPanel : BasePanel
 	{
 		// AUTOGEN RestaurantUIPanel.BeGinOpenGuide
 		RestaurantOpenGuide __this_00 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		RestaurantSystem pRVar1 = default;
 		RestaurantCooking pRVar3 = default;
 		UnityEngine.GameObject pUVar2 = default;
@@ -303,7 +303,7 @@ public class RestaurantUIPanel : BasePanel
 	internal void EndOpenGuide()
 	{
 		// AUTOGEN RestaurantUIPanel.EndOpenGuide
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		RestaurantSystem pRVar1 = default;
 		RestaurantCooking pRVar3 = default;
 		UnityEngine.GameObject pUVar2 = default;
@@ -642,7 +642,7 @@ public class RestaurantUIPanel : BasePanel
 		// AUTOGEN RestaurantUIPanel.OnEsc
 		RestaurantUIPanel __this_00 = default;
 		bool cVar6 = default;
-		GameObject lVar8 = default;
+		UnityEngine.GameObject lVar8 = default;
 		RestaurantMenu pRVar1 = default;
 		RestaurantWareHouse pRVar2 = default;
 		RestaurantEmploye pRVar3 = default;

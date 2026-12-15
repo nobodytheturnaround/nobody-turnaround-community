@@ -9,7 +9,7 @@ using UnityEngine;
 		internal void _ShowPanel_b__0()
 		{
 			// AUTOGEN MinesweeperGameManager__c__DisplayClass1_0._ShowPanel_b__0
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		MinesweeperGameManager pMVar2 = default;
 		SurfTheInternet pSVar1 = default;
 		pSVar1 = this.surf;

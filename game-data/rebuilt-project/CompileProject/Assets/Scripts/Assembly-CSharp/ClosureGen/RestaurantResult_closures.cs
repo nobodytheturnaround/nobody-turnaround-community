@@ -129,7 +129,7 @@ using UnityEngine;
 		internal void _InitDataTog1_b__18()
 		{
 			// AUTOGEN RestaurantResult__c__DisplayClass28_3._InitDataTog1_b__18
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.noticeTran;
 		if (pUVar1 != null) {

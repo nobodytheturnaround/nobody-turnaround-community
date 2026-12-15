@@ -91,6 +91,41 @@ public class PhonePanel : BasePanel
 
 	internal void CloseWorkPosShow()
 	{
+		// AUTOGEN PhonePanel.CloseWorkPosShow
+		int iVar2 = default;
+		int iVar6 = default;
+		object lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		iVar6 = 0;
+		while (Comma.Seq(pUVar1 = this.mapTransform, pUVar1 != null)) {
+			lVar3 = pUVar1.Find("work");
+			if (Cv.Z(((UnityEngine.Transform)lVar3))) {
+				break;
+			}
+			iVar2 = (int)(((UnityEngine.Transform)lVar3).childCount);
+			if (iVar2 <= iVar6) {
+				return;
+			}
+			pUVar1 = this.mapTransform;
+			if (pUVar1 == null) {
+				break;
+			}
+			lVar3 = pUVar1.Find("work");
+			if (Cv.Z(((UnityEngine.Transform)lVar3))) {
+				break;
+			}
+			lVar3 = ((UnityEngine.Transform)lVar3).GetChild(iVar6);
+			if (Cv.Z(((UnityEngine.Transform)lVar3))) {
+				break;
+			}
+			lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+			if (Cv.Z(((UnityEngine.GameObject)lVar3))) {
+				break;
+			}
+			((UnityEngine.GameObject)lVar3).SetActive(false);
+			iVar6 = (int)(iVar6 + 1);
+		}
+		// END-AUTOGEN
 	}
 
 	protected override void OnWillShowPanel()

@@ -30,6 +30,25 @@ public class HouseDetailPanel : BasePanel
 
 	internal void ChargeFunction(Button btn, int feets)
 	{
+		// AUTOGEN HouseDetailPanel.ChargeFunction
+		HouseDetailPanel__c__DisplayClass5_0 lVar3 = default;
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar1 = default;
+		lVar3 = new HouseDetailPanel__c__DisplayClass5_0();
+		if (lVar3 != null) {
+			lVar3.feets = feets;
+			lVar3.__4__this = this;
+			if ((btn != null) && (Comma.Seq(pUVar1 = btn.onClick, pUVar1 != null))) {
+				pUVar1.RemoveAllListeners();
+				pUVar1 = btn.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(lVar3._ChargeFunction_b__0);
+				if (pUVar1 != null) {
+					pUVar1.AddListener(lVar4);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public override void OnInit()

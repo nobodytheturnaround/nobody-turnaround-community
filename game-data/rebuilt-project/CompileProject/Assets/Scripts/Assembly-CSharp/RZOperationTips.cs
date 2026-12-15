@@ -25,7 +25,7 @@ public class RZOperationTips : MonoBehaviour
 	public void Init()
 	{
 		// AUTOGEN RZOperationTips.Init
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		lVar2 = this.gameObject;
 		lVar2.SetActive(true);
 		this.isPick = false;

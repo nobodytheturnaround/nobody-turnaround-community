@@ -66,7 +66,7 @@ public class RZKITPlayer : MonoBehaviour
 	{
 		// AUTOGEN RZKITPlayer.StartWork
 		KITWorkCom __this_00 = default;
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		__this_00 = this.tgrcom;
 		if (__this_00 != null) {
 			__this_00.StartWork();

@@ -35,7 +35,7 @@ public class RZGunMainCamera : MonoBehaviour
 	internal void Awake()
 	{
 		// AUTOGEN RZGunMainCamera.Awake
-		Transform lVar2 = default;
+		UnityEngine.Transform lVar2 = default;
 		UnityEngine.Animator pUVar3 = default;
 		lVar2 = this.transform;
 		if (lVar2 != null) {

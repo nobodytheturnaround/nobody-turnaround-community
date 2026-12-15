@@ -339,7 +339,7 @@ public class MainController : BaseController
 	{
 		// AUTOGEN MainController.UpdatePanels
 		int iVar1 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		EndGamePanel pEVar3 = default;
 		UnityEngine.GameObject pUVar2 = default;
 		pUVar2 = this.pauseBtn;

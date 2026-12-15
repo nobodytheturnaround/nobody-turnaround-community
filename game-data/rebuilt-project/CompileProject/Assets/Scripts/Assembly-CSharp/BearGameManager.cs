@@ -296,6 +296,60 @@ public class BearGameManager : SmallBaseManager
 
 	internal void SettingNpc(bool isShow)
 	{
+		// AUTOGEN BearGameManager.SettingNpc
+		bool cVar1 = default;
+		int iVar2 = default;
+		int iVar3 = default;
+		int iVar8 = default;
+		object lVar5 = default;
+		UnityEngine.Transform pUVar7 = default;
+		iVar8 = 0;
+		pUVar7 = this.NPCTrans;
+		while (pUVar7 != null) {
+			iVar2 = (int)(pUVar7.childCount);
+			if (iVar2 <= iVar8) {
+				return;
+			}
+			iVar2 = 0;
+			while (true) {
+				pUVar7 = this.NPCTrans;
+				if (pUVar7 == null) {
+					goto LAB_1806e047b;
+				}
+				lVar5 = pUVar7.GetChild(iVar8);
+				if (Cv.Z(((UnityEngine.Transform)lVar5))) {
+					goto LAB_1806e047b;
+				}
+				iVar3 = (int)(((UnityEngine.Transform)lVar5).childCount);
+				pUVar7 = this.NPCTrans;
+				if (iVar3 <= iVar2) {
+					break;
+				}
+				if (pUVar7 == null) {
+					goto LAB_1806e047b;
+				}
+				lVar5 = pUVar7.GetChild(iVar8);
+				if (Cv.Z(((UnityEngine.Transform)lVar5))) {
+					goto LAB_1806e047b;
+				}
+				lVar5 = ((UnityEngine.Transform)lVar5).GetChild(iVar2);
+				if (Cv.Z(((UnityEngine.Transform)lVar5))) {
+					goto LAB_1806e047b;
+				}
+				lVar5 = ((UnityEngine.Transform)lVar5).GetComponent<UnityEngine.Animator>();
+				cVar1 = Cv.B((((UnityEngine.Animator)lVar5) != null));
+				if (cVar1) {
+					if (Cv.Z(((UnityEngine.Animator)lVar5))) {
+						goto LAB_1806e047b;
+					}
+					((UnityEngine.Animator)lVar5).enabled = Cv.B(isShow);
+				}
+				iVar2 = (int)(iVar2 + 1);
+			}
+			iVar8 = (int)(iVar8 + 1);
+		}
+		LAB_1806e047b: ;
+		// END-AUTOGEN
 	}
 
 	public void ClickQuitButton()

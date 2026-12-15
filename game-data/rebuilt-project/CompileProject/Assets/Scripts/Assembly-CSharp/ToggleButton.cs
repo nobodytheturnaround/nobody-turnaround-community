@@ -38,7 +38,7 @@ public class ToggleButton : MonoBehaviour
 	{
 		// AUTOGEN ToggleButton.UpdateButtons
 		bool bVar1 = default;
-		GameObject lVar4 = default;
+		UnityEngine.GameObject lVar4 = default;
 		UnityEngine.UI.Button pUVar2 = default;
 		pUVar2 = this.on;
 		if (pUVar2 != null) {

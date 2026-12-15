@@ -44,7 +44,7 @@ public class BingXiangItem : MonoBehaviour
 	public void OnSelected(bool select)
 	{
 		// AUTOGEN BingXiangItem.OnSelected
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.UI.Image pUVar1 = default;
 		pUVar1 = this.selectBox;
 		if (this.food == null) {

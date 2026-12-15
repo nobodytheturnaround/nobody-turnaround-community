@@ -32,7 +32,7 @@ public class GameAchievementUnlockedViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UPic_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -78,7 +78,7 @@ public class GameAchievementUnlockedViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UName_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

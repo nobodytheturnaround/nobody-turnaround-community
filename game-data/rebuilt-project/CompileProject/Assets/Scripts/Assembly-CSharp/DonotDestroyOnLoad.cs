@@ -9,7 +9,7 @@ public class DonotDestroyOnLoad : MonoBehaviour
 		// AUTOGEN DonotDestroyOnLoad.Awake
 		bool cVar2 = default;
 		DonotDestroyOnLoad pDVar1 = default;
-		GameObject uVar4 = default;
+		UnityEngine.GameObject uVar4 = default;
 		pDVar1 = DonotDestroyOnLoad.instance;
 		cVar2 = Cv.B((pDVar1 == null));
 		if (!cVar2) {

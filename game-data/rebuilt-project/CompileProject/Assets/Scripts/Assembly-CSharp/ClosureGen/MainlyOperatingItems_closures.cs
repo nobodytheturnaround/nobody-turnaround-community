@@ -10,7 +10,7 @@ using UnityEngine;
 		{
 			// AUTOGEN MainlyOperatingItems__c__DisplayClass9_0._Init_b__0
 		FrameWork.AudioManager __this_00 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		MainlyOperatingItems pMVar3 = default;
 		OnlineShopPanel pOVar2 = default;
@@ -39,7 +39,7 @@ using UnityEngine;
 		OnLineShopSystem __this_00 = default;
 		HomePage __this_01 = default;
 		FrameWork.AudioManager __this_02 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar2 = default;
 		MainlyOperatingItems pMVar1 = default;
 		OnlineShopPanel pOVar3 = default;

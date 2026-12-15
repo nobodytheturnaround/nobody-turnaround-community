@@ -162,6 +162,26 @@ public class CalculatorGameManager : SmallBaseManager
 
 	internal void ClickHelpGuideCloseButtn()
 	{
+		// AUTOGEN CalculatorGameManager.ClickHelpGuideCloseButtn
+		object lVar4 = default;
+		CalculatorUIPanel pCVar1 = default;
+		UnityEngine.UI.Button pUVar2 = default;
+		pCVar1 = this.UIPanel;
+		if ((pCVar1 != null) && (Comma.Seq(pUVar2 = pCVar1.GuideCloseBtn, pUVar2 != null))) {
+			lVar4 = pUVar2.transform;
+			if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+				lVar4 = ((UnityEngine.Transform)lVar4).parent;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					lVar4 = ((UnityEngine.Transform)lVar4).gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+						((UnityEngine.GameObject)lVar4).SetActive(false);
+						this._IsEnable = true;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ClickQuitButton()
@@ -170,6 +190,37 @@ public class CalculatorGameManager : SmallBaseManager
 
 	internal void GameStart()
 	{
+		// AUTOGEN CalculatorGameManager.GameStart
+		object lVar4 = default;
+		CalculatorUIPanel pCVar1 = default;
+		UnityEngine.UI.Button pUVar2 = default;
+		pCVar1 = this.UIPanel;
+		if ((pCVar1 != null) && (Comma.Seq(pUVar2 = pCVar1.CloseBtn, pUVar2 != null))) {
+			lVar4 = pUVar2.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(true);
+				pCVar1 = this.UIPanel;
+				if ((pCVar1 != null) && (Comma.Seq(pUVar2 = pCVar1.HelpBtn, pUVar2 != null))) {
+					lVar4 = pUVar2.transform;
+					if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+						lVar4 = ((UnityEngine.Transform)lVar4).parent;
+						if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+							lVar4 = ((UnityEngine.Transform)lVar4).gameObject;
+							if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+								((UnityEngine.GameObject)lVar4).SetActive(true);
+								pCVar1 = this.UIPanel;
+								this._IsEnable = true;
+								if (pCVar1 != null) {
+									pCVar1.ShowTip(this.count);
+									return;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void QuitGame()
@@ -411,7 +462,7 @@ public class CalculatorGameManager : SmallBaseManager
 		FrameWork.AudioManager __this_00 = default;
 		CalculatorUIPanel __this_01 = default;
 		bool bVar3 = default;
-		GameObject lVar5 = default;
+		UnityEngine.GameObject lVar5 = default;
 		FrameWork.GameManager pFVar1 = default;
 		UnityEngine.Transform pUVar2 = default;
 		bVar3 = Cv.B(this.IsError());

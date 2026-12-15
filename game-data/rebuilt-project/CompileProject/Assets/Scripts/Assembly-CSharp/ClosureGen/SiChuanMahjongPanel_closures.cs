@@ -62,7 +62,7 @@ using UnityEngine;
 		{
 			// AUTOGEN SiChuanMahjongPanel__c__DisplayClass96_0._AddTotalScore_b__0
 		UnityEngine.Transform pUVar1 = default;
-		GameObject uVar3 = default;
+		UnityEngine.GameObject uVar3 = default;
 		pUVar1 = this.clone;
 		uVar3 = pUVar1.gameObject;
 		UnityEngine.Object.Destroy(uVar3);

@@ -1,0 +1,3238 @@
+{
+"Achievements__c__DisplayClass7_0": {
+"16": "id"
+},
+"Achievements__c": {
+"0": "__9",
+"8": "__9__12_0"
+},
+"PromoteController__c__DisplayClass6_0": {
+"16": "promoteType"
+},
+"PromoteController__c": {
+"0": "__9",
+"8": "__9__7_0",
+"16": "__9__9_0"
+},
+"PromoteController__c__DisplayClass13_0": {
+"16": "package"
+},
+"ListView__c": {
+"0": "__9",
+"8": "__9__17_0"
+},
+"MoveOnPath__c": {
+"0": "__9",
+"8": "__9__7_0"
+},
+"SpawnAndMoveObjects__c": {
+"0": "__9",
+"8": "__9__6_0"
+},
+"ShowPromoteDialog__c": {
+"0": "__9",
+"8": "__9__0_0"
+},
+"ScreenFader__c__DisplayClass3_0": {
+"16": "onComplete"
+},
+"ScreenFader__c__DisplayClass4_0": {
+"16": "__4__this",
+"24": "onComplete"
+},
+"ScreenFader__c__DisplayClass5_0": {
+"16": "sceneIndex"
+},
+"iTween__c": {
+"0": "__9",
+"8": "__9__253_0"
+},
+"MainController__c__DisplayClass57_0": {
+"16": "cost",
+"24": "__4__this"
+},
+"TetrisMainUIPanel__c": {
+"0": "__9",
+"8": "__9__10_2"
+},
+"EndGamePanel__c__DisplayClass23_0": {
+"16": "i"
+},
+"AirPlane2dUI__c": {
+"0": "__9",
+"8": "__9__10_0"
+},
+"AirPlaneHero__c": {
+"0": "__9",
+"8": "__9__41_0",
+"16": "__9__42_0"
+},
+"AIPottingStyleClosestBall__c": {
+"0": "__9",
+"8": "__9__0_0"
+},
+"AIPottingStyleClosestPocketToCueBall__c": {
+"0": "__9",
+"8": "__9__0_0"
+},
+"AIPottingStyleStraightestAngle__c": {
+"0": "__9",
+"8": "__9__0_0"
+},
+"UIShotController__c__DisplayClass31_0": {
+"16": "action"
+},
+"SendEamilSystem__c": {
+"0": "__9",
+"8": "__9__10_0"
+},
+"BuyCarPanel__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"BuyCarPanel__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "totalPrice",
+"32": "carSystem",
+"40": "carConfig"
+},
+"LoanPanel__c__DisplayClass17_0": {
+"16": "__4__this",
+"24": "carSystem",
+"32": "__9__3"
+},
+"NightEventSystem__c": {
+"0": "__9",
+"8": "__9__10_0",
+"16": "__9__12_1",
+"24": "__9__13_0",
+"32": "__9__26_0",
+"40": "__9__26_1",
+"48": "__9__26_2",
+"56": "__9__29_1"
+},
+"NightEventSystem__c__DisplayClass12_0": {
+"16": "over2"
+},
+"NightEventSystem__c__DisplayClass13_0": {
+"16": "__4__this",
+"24": "nsconfig",
+"32": "action",
+"40": "openmaincamera",
+"41": "isCloseAudio"
+},
+"NightEventSystem__c__DisplayClass26_0": {
+"16": "nighthandle",
+"32": "nsconfig",
+"40": "__4__this",
+"48": "nsc"
+},
+"NightEventSystem__c__DisplayClass29_0": {
+"16": "nsconfig"
+},
+"NightEventSystem__c__DisplayClass30_0": {
+"16": "nighthandle",
+"32": "openmaincamera",
+"36": "targetpos",
+"48": "action",
+"56": "__9__1"
+},
+"NightEventSystem__c__DisplayClass31_0": {
+"16": "__4__this",
+"24": "nightEventConfig",
+"32": "action",
+"40": "__9__2"
+},
+"SmallBaseManager__c__DisplayClass18_0": {
+"16": "tooltipsObj"
+},
+"SmallBaseManager__c__DisplayClass22_0": {
+"16": "config",
+"24": "__4__this",
+"32": "isWin",
+"40": "overTips",
+"48": "__9__1"
+},
+"NPCBirthGameNode__c__DisplayClass16_0": {
+"16": "startnodelist",
+"24": "__4__this"
+},
+"NPCBirthGameNode__c__DisplayClass16_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"NPCGroupBirthGameNode__c__DisplayClass10_0": {
+"16": "startNode"
+},
+"TriggerNode__c__DisplayClass18_0": {
+"16": "go",
+"24": "__4__this",
+"32": "__9__4"
+},
+"TriggerNode__c__DisplayClass19_0": {
+"16": "go",
+"24": "__4__this"
+},
+"PlayerDataSystem__c__DisplayClass30_0": {
+"16": "_foodid"
+},
+"PlayerDataSystem__c__DisplayClass31_0": {
+"16": "_foodid"
+},
+"PlayerDataSystem__c__DisplayClass58_0": {
+"16": "npctype"
+},
+"PlayerDataSystem__c": {
+"0": "__9",
+"8": "__9__58_0"
+},
+"AdvertisingPage__c__DisplayClass9_0": {
+"16": "__4__this",
+"24": "daystemp",
+"32": "shopSystem",
+"40": "_panel"
+},
+"AfterSaleItemInfo__c__DisplayClass12_0": {
+"16": "_onlineShopPanel",
+"24": "__4__this",
+"32": "_salePage",
+"40": "__9__2",
+"48": "__9__3"
+},
+"AfterSalePage__c": {
+"0": "__9",
+"8": "__9__13_0",
+"16": "__9__15_0"
+},
+"AfterSalePage__c__DisplayClass16_0": {
+"16": "__4__this",
+"24": "customeventTrigger",
+"32": "orderinfo"
+},
+"AfterSalePage__c__DisplayClass16_1": {
+"16": "im",
+"24": "CS___8__locals1"
+},
+"EmployeeItem__c__DisplayClass3_0": {
+"16": "_employeeMgrPanel",
+"24": "__4__this",
+"32": "_index"
+},
+"GoodPromotion__c__DisplayClass11_0": {
+"16": "__4__this",
+"24": "disstemp",
+"28": "daystemp",
+"32": "_panel",
+"40": "_goodsPage",
+"48": "_iteminfo",
+"56": "_scrollIndex"
+},
+"GoodsOrderPage__c__DisplayClass13_0": {
+"16": "_panel",
+"24": "__4__this"
+},
+"GoodsOrderPage__c": {
+"0": "__9",
+"8": "__9__13_4",
+"16": "__9__20_0",
+"24": "__9__21_0"
+},
+"GoodsOrderPage__c__DisplayClass23_0": {
+"16": "__4__this",
+"24": "customeventTrigger",
+"32": "orderinfo"
+},
+"GoodsOrderPage__c__DisplayClass23_1": {
+"16": "im",
+"24": "CS___8__locals1"
+},
+"GoodsPage__c": {
+"0": "__9",
+"8": "__9__4_0",
+"16": "__9__4_1",
+"24": "__9__9_0",
+"32": "__9__9_1",
+"40": "__9__14_0",
+"48": "__9__14_1",
+"56": "__9__19_0",
+"64": "__9__19_1",
+"72": "__9__39_0",
+"80": "__9__40_0",
+"88": "__9__41_0"
+},
+"GoodsPage__c__DisplayClass31_0": {
+"16": "_panel",
+"24": "__4__this"
+},
+"GoodsPage__c__DisplayClass42_0": {
+"16": "__4__this",
+"24": "itemInfo"
+},
+"GoodsPage__c__DisplayClass43_0": {
+"16": "goodinfo",
+"24": "__4__this",
+"32": "num",
+"40": "__9__4",
+"48": "__9__3",
+"56": "__9__6",
+"64": "__9__5"
+},
+"InDevilConfirmPanel__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "_orderPage"
+},
+"InDevilConfirmPanel__c": {
+"0": "__9",
+"8": "__9__8_0"
+},
+"MainlyOperatingItems__c__DisplayClass9_0": {
+"16": "_panel",
+"24": "__4__this"
+},
+"OnLineSetPricePanel__c": {
+"0": "__9",
+"8": "__9__1_0"
+},
+"OnLineSetPricePanel__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "stemp",
+"28": "itemid",
+"32": "action"
+},
+"OnLinegetMoney__c": {
+"0": "__9",
+"8": "__9__6_2"
+},
+"OnlineShopPanel__c__DisplayClass43_0": {
+"16": "__4__this",
+"24": "hometoggle",
+"32": "shopViewToggle",
+"40": "orderViewToggle",
+"48": "afterSaleViewToggle",
+"56": "chartViewToggle",
+"64": "employeeViewToggle"
+},
+"OnlineShopPanel__c__DisplayClass48_0": {
+"16": "CreditScore"
+},
+"OperateInpersonPage__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "disstemp",
+"28": "temp",
+"32": "maxcurstemp"
+},
+"ProcessReturnGoodResultPanel__c__DisplayClass8_0": {
+"16": "_panel",
+"24": "__4__this"
+},
+"RecordLineChartPanel__c__DisplayClass3_0": {
+"16": "_panel",
+"24": "__4__this"
+},
+"SelfOperateAnimPage__c__DisplayClass24_0": {
+"16": "__4__this",
+"24": "jumpHour"
+},
+"UCEmployeeDetails__c__DisplayClass4_0": {
+"16": "__4__this",
+"24": "index",
+"32": "__9__4"
+},
+"UCEmployeeJiangjin__c__DisplayClass10_0": {
+"16": "__4__this",
+"24": "index"
+},
+"UCEmployeeShenZhi__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "index"
+},
+"UCEmployeeTiaoXin__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "index"
+},
+"OnLineShopSystem__c": {
+"0": "__9",
+"8": "__9__7_0",
+"16": "__9__13_0",
+"24": "__9__20_0",
+"32": "__9__21_0",
+"40": "__9__36_0",
+"48": "__9__47_0",
+"56": "__9__48_0"
+},
+"OnLineShopSystem__c__DisplayClass35_0": {
+"16": "_orderid"
+},
+"OnLineShopSystem__c__DisplayClass38_0": {
+"16": "_type",
+"24": "__4__this"
+},
+"OnLineShopSystem__c__DisplayClass41_0": {
+"16": "_id"
+},
+"OnLineShopSystem__c__DisplayClass42_0": {
+"16": "_id"
+},
+"PurchasePanel__c": {
+"0": "__9",
+"8": "__9__31_0"
+},
+"PurchasePanel__c__DisplayClass41_0": {
+"16": "go"
+},
+"PurchasePanel__c__DisplayClass46_0": {
+"16": "__4__this",
+"24": "num",
+"32": "go"
+},
+"PurchaseRestaurantPanel__c": {
+"0": "__9",
+"8": "__9__33_0"
+},
+"PurchaseRestaurantPanel__c__DisplayClass40_0": {
+"16": "go"
+},
+"PurchaseRestaurantPanel__c__DisplayClass45_0": {
+"16": "__4__this",
+"24": "num",
+"32": "go"
+},
+"PurchaseRestaurantPanel__c__DisplayClass46_0": {
+"16": "go",
+"24": "str",
+"32": "__4__this"
+},
+"InventoryCheck__c": {
+"0": "__9",
+"8": "__9__12_0",
+"16": "__9__13_0"
+},
+"InventoryCheck__c__DisplayClass14_0": {
+"16": "go",
+"24": "__4__this",
+"32": "item"
+},
+"ReorganizePanel__c": {
+"0": "__9",
+"8": "__9__3_0"
+},
+"WareThrowPanel__c": {
+"0": "__9",
+"8": "__9__8_0"
+},
+"WarehousePanel__c": {
+"0": "__9",
+"8": "__9__42_0",
+"16": "__9__47_3",
+"24": "__9__47_4"
+},
+"WarehousePanel__c__DisplayClass45_0": {
+"16": "__4__this",
+"24": "itemInfo"
+},
+"WarehousePanel__c__DisplayClass47_0": {
+"16": "__4__this",
+"24": "ordeinfo",
+"32": "go",
+"40": "__9__1"
+},
+"WarehousePanel__c__DisplayClass47_1": {
+"16": "dur",
+"24": "CS___8__locals1"
+},
+"WarehousePanel__c__DisplayClass50_0": {
+"16": "go",
+"24": "item",
+"32": "__4__this",
+"40": "index",
+"48": "__9__6",
+"56": "__9__7"
+},
+"WarehouseSystem__c": {
+"0": "__9",
+"8": "__9__21_0"
+},
+"WarehouseSystem__c__DisplayClass22_0": {
+"16": "configId"
+},
+"SetStallShow__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"NPCConfigData__c__DisplayClass29_0": {
+"16": "__4__this",
+"24": "target"
+},
+"BaccaratPanel__c__DisplayClass34_0": {
+"16": "b",
+"24": "index",
+"32": "__4__this"
+},
+"BaccaratPanel__c__DisplayClass34_1": {
+"16": "index",
+"24": "__4__this"
+},
+"BaccaratPanel__c__DisplayClass42_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BaccaratPanel__c__DisplayClass42_1": {
+"16": "index",
+"24": "__4__this"
+},
+"RZBearUIPanel__c__DisplayClass63_0": {
+"16": "obj"
+},
+"CalculatorUIPanel__c__DisplayClass39_0": {
+"16": "obj"
+},
+"CarRepairEmploye__c__DisplayClass24_0": {
+"16": "go",
+"24": "__4__this",
+"32": "item",
+"40": "index"
+},
+"CarRepairEmploye__c__DisplayClass25_0": {
+"16": "obj",
+"24": "__4__this"
+},
+"CarRepairEmploye__c__DisplayClass29_0": {
+"16": "selectItem"
+},
+"CarRepairEmploye__c__DisplayClass31_0": {
+"16": "isAddSalary",
+"17": "isMaxLevel",
+"24": "__4__this",
+"32": "needExp",
+"40": "selectEmploye",
+"48": "nextSalary"
+},
+"CarRepairEmploye__c__DisplayClass32_0": {
+"16": "__4__this",
+"24": "selectEmploye",
+"32": "salaryInput"
+},
+"CarRepairCar__c": {
+"0": "__9",
+"8": "__9__27_0"
+},
+"CarRepairCar__c__DisplayClass30_0": {
+"16": "list1"
+},
+"CarRepairCar__c__DisplayClass30_1": {
+"16": "ranTagIndex",
+"24": "CS___8__locals1"
+},
+"CarRepairCar__c__DisplayClass30_2": {
+"16": "ranTagIndex",
+"24": "CS___8__locals2"
+},
+"CarRepiarTool__c__DisplayClass3_0": {
+"16": "id"
+},
+"CarRepirSystem__c": {
+"0": "__9",
+"8": "__9__42_2"
+},
+"CarRepirSystem__c__DisplayClass45_0": {
+"16": "toolId"
+},
+"CarRepirSystem__c__DisplayClass46_0": {
+"16": "toolId"
+},
+"CarRepirSystem__c__DisplayClass49_0": {
+"16": "toolId"
+},
+"CarRepairUIPanel__c__DisplayClass25_0": {
+"16": "sc"
+},
+"CarRepairUIPanel__c__DisplayClass28_0": {
+"16": "station",
+"24": "__4__this"
+},
+"CarRepairUIPanel__c__DisplayClass28_1": {
+"16": "needMoney",
+"24": "CS___8__locals1"
+},
+"CarRepairUIPanel__c__DisplayClass30_0": {
+"16": "car",
+"24": "__4__this"
+},
+"CarRepairUIPanel__c": {
+"0": "__9",
+"8": "__9__30_0"
+},
+"CarRepairUIPanel__c__DisplayClass31_0": {
+"16": "__4__this",
+"24": "car"
+},
+"CarRepairUIPanel__c__DisplayClass42_0": {
+"16": "index"
+},
+"RZCarWashUIPanel__c__DisplayClass55_0": {
+"16": "obj"
+},
+"CardSkillCard__c__DisplayClass51_0": {
+"16": "__4__this",
+"24": "attack"
+},
+"CardSkillGameManager__c__DisplayClass137_0": {
+"16": "obj",
+"24": "__4__this"
+},
+"CardSkillGameManager__c__DisplayClass140_0": {
+"16": "names",
+"24": "__4__this"
+},
+"CardSkillGameManager__c__DisplayClass145_0": {
+"16": "obj",
+"24": "__4__this"
+},
+"CardSkillGameManager__c__DisplayClass147_0": {
+"16": "__4__this",
+"24": "trans"
+},
+"CardSkillGameManager__c__DisplayClass147_1": {
+"16": "obj"
+},
+"CardSkillGameManager__c__DisplayClass148_0": {
+"16": "obj"
+},
+"CardSkillGameManager__c__DisplayClass149_0": {
+"16": "obj"
+},
+"CardSkillGameManager__c__DisplayClass150_0": {
+"16": "__4__this",
+"24": "leader"
+},
+"CardSkillGameManager__c__DisplayClass196_0": {
+"16": "__4__this",
+"24": "cardBoard"
+},
+"CardSkillGameManager__c": {
+"0": "__9",
+"8": "__9__221_0"
+},
+"RZChefUIPanel__c__DisplayClass79_0": {
+"16": "obj"
+},
+"RZMovingOfChess__c__DisplayClass5_0": {
+"16": "__4__this",
+"24": "chessGo",
+"32": "targetGrid"
+},
+"RZMovingOfChess__c__DisplayClass6_0": {
+"16": "__4__this",
+"24": "secondChess",
+"32": "firstChess",
+"40": "x2",
+"44": "y2",
+"48": "x1",
+"52": "y1"
+},
+"ClawCraneGameUIPanel__c__DisplayClass30_0": {
+"16": "__4__this",
+"24": "action"
+},
+"ClawCraneGameUIPanel__c__DisplayClass32_0": {
+"16": "__4__this",
+"24": "action"
+},
+"ClawCraneJointControl__c__DisplayClass21_0": {
+"16": "__4__this",
+"24": "aimTime",
+"32": "__9__1"
+},
+"RZSteelUIPanel__c__DisplayClass41_0": {
+"16": "obj"
+},
+"DartsGameManager__c__DisplayClass72_0": {
+"16": "__4__this",
+"24": "pos"
+},
+"DartsGameManager__c__DisplayClass73_0": {
+"16": "__4__this",
+"24": "cnt",
+"28": "num",
+"32": "pos"
+},
+"DartsGameUIPanel__c__DisplayClass65_0": {
+"16": "obj"
+},
+"RZDoormanUIPanel__c__DisplayClass57_0": {
+"16": "obj"
+},
+"RZDoormanUIPanel__c__DisplayClass58_0": {
+"16": "obj"
+},
+"RZDoormanUIPanel__c__DisplayClass59_0": {
+"16": "obj"
+},
+"HeroSelect__c__DisplayClass30_0": {
+"16": "heroIconGo"
+},
+"HeroSelect__c__DisplayClass36_0": {
+"16": "index",
+"24": "__4__this"
+},
+"HeroSelect__c__DisplayClass37_0": {
+"16": "heroData",
+"24": "heroGo",
+"32": "__4__this"
+},
+"RZElectricWeldingUIPanel__c__DisplayClass46_0": {
+"16": "obj"
+},
+"FMGameManager__c__DisplayClass44_0": {
+"16": "__4__this",
+"24": "time",
+"32": "__9__2",
+"40": "__9__1"
+},
+"GoBangUIPanel__c__DisplayClass39_0": {
+"16": "com",
+"24": "com1",
+"32": "__4__this"
+},
+"GoBangUIPanel__c": {
+"0": "__9",
+"8": "__9__40_1"
+},
+"GoBangUIPanel__c__DisplayClass43_0": {
+"16": "ori",
+"20": "v2i",
+"32": "mask"
+},
+"GoBangUIPanel__c__DisplayClass52_0": {
+"16": "__4__this",
+"24": "map"
+},
+"RZGunGameManager__c__DisplayClass49_0": {
+"16": "obj"
+},
+"RZGunGameManager__c__DisplayClass50_0": {
+"16": "obj"
+},
+"RZGunUIPanel__c__DisplayClass67_0": {
+"16": "__4__this",
+"24": "action"
+},
+"SingAudioRecording__c": {
+"0": "__9",
+"8": "__9__23_0"
+},
+"SingDataStorage__c__DisplayClass23_0": {
+"16": "sr"
+},
+"SingGameManager__c__DisplayClass52_0": {
+"16": "__4__this",
+"24": "isRe"
+},
+"SingGameUIPanel__c": {
+"0": "__9",
+"8": "__9__95_0"
+},
+"RZKITChopUIPanel__c__DisplayClass74_0": {
+"16": "obj"
+},
+"KITMainCamera__c__DisplayClass18_0": {
+"16": "__4__this",
+"24": "action"
+},
+"KITMainCamera__c__DisplayClass19_0": {
+"16": "__4__this",
+"24": "action"
+},
+"KITChopGo__c__DisplayClass24_0": {
+"16": "trans"
+},
+"LoveChatGameManager__c__DisplayClass92_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BrickAnimator__c__DisplayClass4_0": {
+"16": "__4__this",
+"24": "cnt",
+"32": "__9__0"
+},
+"BrickGameManager__c__DisplayClass38_0": {
+"16": "__4__this",
+"24": "_index",
+"32": "action"
+},
+"BrickGameManager__c__DisplayClass65_0": {
+"16": "__4__this",
+"24": "config",
+"32": "isWin",
+"36": "overstate",
+"40": "overTips",
+"48": "__9__2"
+},
+"BrickGameManager__c": {
+"0": "__9",
+"8": "__9__65_3",
+"16": "__9__65_1"
+},
+"BrickGameManager__c__DisplayClass66_0": {
+"16": "__4__this",
+"24": "go",
+"32": "handler",
+"48": "__9__3",
+"56": "__9__2",
+"64": "__9__1"
+},
+"RZBrickUIPanel__c__DisplayClass54_0": {
+"16": "obj"
+},
+"RZBrickUIPanel__c__DisplayClass68_0": {
+"16": "__4__this",
+"24": "index"
+},
+"RZMTBPlayer__c__DisplayClass47_0": {
+"16": "other",
+"24": "__4__this"
+},
+"RZScoreEffects__c__DisplayClass3_0": {
+"16": "__4__this",
+"24": "obj"
+},
+"RZMTBMain__c__DisplayClass8_0": {
+"16": "count"
+},
+"NetBarGameUIPanel__c__DisplayClass60_0": {
+"16": "obj"
+},
+"Pool8BallGameUIPanel__c__DisplayClass39_0": {
+"16": "obj"
+},
+"Pool8BallGameUIPanel__c__DisplayClass53_0": {
+"16": "action",
+"24": "__4__this"
+},
+"PoolGameManager__c__DisplayClass82_0": {
+"16": "Fireworks"
+},
+"RZRepairUIPanel__c__DisplayClass71_0": {
+"16": "obj"
+},
+"RestaurantCooking__c__DisplayClass11_0": {
+"16": "cooker",
+"24": "__4__this"
+},
+"RestaurantCooking__c__DisplayClass11_1": {
+"16": "go",
+"24": "type",
+"32": "CS___8__locals1"
+},
+"RestaurantCooking__c": {
+"0": "__9",
+"8": "__9__11_0",
+"16": "__9__16_0",
+"24": "__9__17_0"
+},
+"RestaurantCooking__c__DisplayClass16_0": {
+"16": "order"
+},
+"RestaurantCooking__c__DisplayClass16_1": {
+"16": "order"
+},
+"RestaurantEmploye__c__DisplayClass26_0": {
+"16": "go",
+"24": "__4__this",
+"32": "item",
+"40": "index"
+},
+"RestaurantEmploye__c__DisplayClass27_0": {
+"16": "obj",
+"24": "__4__this"
+},
+"RestaurantEmploye__c__DisplayClass29_0": {
+"16": "tran",
+"24": "info"
+},
+"RestaurantEmploye__c__DisplayClass32_0": {
+"16": "selectItem"
+},
+"RestaurantEmploye__c": {
+"0": "__9",
+"8": "__9__32_0",
+"16": "__9__32_1",
+"24": "__9__32_2"
+},
+"RestaurantEmploye__c__DisplayClass34_0": {
+"16": "isAddSalary",
+"17": "isMaxLevel",
+"24": "__4__this",
+"32": "needExp",
+"40": "selectEmploye",
+"48": "nextSalary"
+},
+"RestaurantEmploye__c__DisplayClass35_0": {
+"16": "__4__this",
+"24": "selectEmploye",
+"32": "salaryInput"
+},
+"RestaurantEmploye__c__DisplayClass37_0": {
+"16": "bonusMoney",
+"24": "selectEmploye",
+"32": "percent",
+"36": "addMood",
+"40": "cfg",
+"48": "percentText",
+"56": "bonusText",
+"64": "__4__this",
+"72": "moodText"
+},
+"RestaurantEvaluation__c": {
+"0": "__9",
+"8": "__9__8_0",
+"16": "__9__8_1"
+},
+"RestaurantGameManager__c__DisplayClass54_0": {
+"16": "id"
+},
+"RestaurantGameManager__c": {
+"0": "__9",
+"8": "__9__56_0",
+"16": "__9__61_0",
+"24": "__9__61_1",
+"32": "__9__61_2",
+"40": "__9__62_0",
+"48": "__9__63_0",
+"56": "__9__64_0",
+"64": "__9__65_0"
+},
+"RestaurantIceBox__c__DisplayClass5_0": {
+"16": "item",
+"24": "__4__this"
+},
+"RestaurantMenu__c__DisplayClass16_0": {
+"16": "item",
+"24": "__4__this"
+},
+"RestaurantMenu__c__DisplayClass22_0": {
+"16": "item",
+"24": "__4__this",
+"32": "index",
+"40": "__9__2"
+},
+"RestaurantMenu__c__DisplayClass25_0": {
+"16": "item",
+"24": "__4__this"
+},
+"RestaurantOpenGuide__c": {
+"0": "__9",
+"8": "__9__12_0",
+"16": "__9__12_1",
+"24": "__9__12_2"
+},
+"RestaurantResult__c__DisplayClass26_0": {
+"16": "item",
+"24": "__4__this"
+},
+"RestaurantResult__c__DisplayClass28_0": {
+"16": "tran",
+"24": "__4__this",
+"32": "addGuFenTran",
+"40": "addMoneyTran",
+"48": "removeMoneyTran"
+},
+"RestaurantResult__c__DisplayClass28_1": {
+"16": "addText",
+"24": "addNum",
+"32": "moneyText",
+"40": "guFengText",
+"48": "step",
+"56": "noticeTran",
+"64": "CS___8__locals1"
+},
+"RestaurantResult__c__DisplayClass28_2": {
+"16": "addText",
+"24": "addNum",
+"32": "moneyText",
+"40": "guFengText",
+"48": "step",
+"56": "noticeTran",
+"64": "CS___8__locals2"
+},
+"RestaurantResult__c__DisplayClass28_3": {
+"16": "addText",
+"24": "addNum",
+"32": "restMoneyText",
+"40": "addMoneyText",
+"48": "step",
+"56": "noticeTran",
+"64": "CS___8__locals3"
+},
+"RestaurantResult__c__DisplayClass29_0": {
+"16": "item"
+},
+"RestaurantResult__c__DisplayClass29_1": {
+"16": "vegetableId"
+},
+"RestaurantResult__c__DisplayClass29_2": {
+"16": "item"
+},
+"RestaurantResult__c": {
+"0": "__9",
+"8": "__9__29_0",
+"16": "__9__29_1"
+},
+"RestaurantResult__c__DisplayClass34_0": {
+"16": "item",
+"24": "go"
+},
+"RestaurantSceneLoading__c": {
+"0": "__9",
+"8": "__9__10_0"
+},
+"RestaurantSceneLoading__c__DisplayClass11_0": {
+"16": "sys"
+},
+"RestaurantSceneLoading__c__DisplayClass11_1": {
+"16": "list",
+"24": "CS___8__locals1"
+},
+"RestaurantSystem__c__DisplayClass57_0": {
+"16": "item"
+},
+"RestaurantSystem__c__DisplayClass57_1": {
+"16": "item"
+},
+"RestaurantSystem__c__DisplayClass57_2": {
+"16": "item"
+},
+"RestaurantSystem__c__DisplayClass57_3": {
+"16": "item"
+},
+"RestaurantSystem__c__DisplayClass58_0": {
+"16": "haveList"
+},
+"RestaurantSystem__c__DisplayClass58_1": {
+"16": "i",
+"24": "CS___8__locals1"
+},
+"RestaurantSystem__c__DisplayClass58_2": {
+"16": "i",
+"24": "CS___8__locals2"
+},
+"RestaurantSystem__c__DisplayClass58_3": {
+"16": "i",
+"24": "CS___8__locals3"
+},
+"RestaurantSystem__c__DisplayClass58_4": {
+"16": "i",
+"24": "CS___8__locals4"
+},
+"RestaurantSystem__c": {
+"0": "__9",
+"8": "__9__60_0",
+"16": "__9__61_0",
+"24": "__9__62_0",
+"32": "__9__86_0",
+"40": "__9__87_1",
+"48": "__9__87_2",
+"56": "__9__91_0"
+},
+"RestaurantSystem__c__DisplayClass75_0": {
+"16": "__4__this",
+"24": "cfgBorn",
+"32": "cfg"
+},
+"RestaurantSystem__c__DisplayClass87_0": {
+"16": "vegId"
+},
+"RestaurantSystem__c__DisplayClass92_0": {
+"16": "selectItem"
+},
+"RestaurantCooker__c": {
+"0": "__9",
+"8": "__9__12_0"
+},
+"RestaurantCooker__c__DisplayClass15_0": {
+"16": "type"
+},
+"RestaurantTableOderDetail__c__DisplayClass6_0": {
+"16": "_restaurantSys",
+"24": "__4__this",
+"32": "__9__2",
+"40": "__9__3"
+},
+"RestaurantTableOderDetail__c__DisplayClass6_1": {
+"16": "order",
+"24": "CS___8__locals1"
+},
+"RestaurantTableOderDetail__c__DisplayClass6_2": {
+"16": "orderObj",
+"24": "CS___8__locals2"
+},
+"RestaurantTableOderDetail__c__DisplayClass9_0": {
+"16": "orderObj"
+},
+"RestaurantUIPanel__c__DisplayClass95_0": {
+"16": "canvasGroup"
+},
+"RestaurantUIPanel__c__DisplayClass97_0": {
+"16": "sc"
+},
+"RestaurantUIPanel__c__DisplayClass99_0": {
+"16": "sc",
+"24": "__4__this"
+},
+"RestaurantUIPanel__c__DisplayClass109_0": {
+"16": "camera"
+},
+"RestaurantUIPanel__c": {
+"0": "__9",
+"8": "__9__109_7",
+"16": "__9__109_8",
+"24": "__9__109_9"
+},
+"RestaurantUIPanel__c__DisplayClass114_0": {
+"16": "__4__this",
+"24": "needMoney",
+"32": "clone",
+"40": "tableNum",
+"48": "__9__3",
+"56": "__9__1"
+},
+"RestaurantUIPanel__c__DisplayClass114_1": {
+"16": "eff"
+},
+"RestaurantUIPanel__c__DisplayClass116_0": {
+"16": "__4__this",
+"24": "buyName",
+"32": "buildList",
+"40": "buildGoList",
+"48": "curNum",
+"56": "updateAct",
+"64": "act"
+},
+"RestaurantUIPanel__c__DisplayClass116_1": {
+"16": "btn",
+"24": "needMoney",
+"32": "clone",
+"40": "CS___8__locals1",
+"48": "__9__1"
+},
+"RestaurantUIPanel__c__DisplayClass116_2": {
+"16": "eff",
+"24": "CS___8__locals2"
+},
+"RestaurantUIPanel__c__DisplayClass117_0": {
+"16": "__4__this",
+"24": "buyName",
+"32": "updateAct",
+"40": "buildList",
+"48": "act"
+},
+"RestaurantUIPanel__c__DisplayClass117_1": {
+"16": "needMoney",
+"24": "clone",
+"32": "CS___8__locals1",
+"40": "__9__1"
+},
+"RestaurantUIPanel__c__DisplayClass122_0": {
+"16": "__4__this",
+"24": "btn",
+"32": "tableId",
+"40": "tableState"
+},
+"RestaurantUIPanel__c__DisplayClass123_0": {
+"16": "moveObj"
+},
+"RestaurantUIPanel__c__DisplayClass126_0": {
+"16": "clone",
+"24": "__4__this"
+},
+"RestaurantUIPanel__c__DisplayClass126_1": {
+"16": "go",
+"24": "CS___8__locals1"
+},
+"RestaurantUIPanel__c__DisplayClass130_0": {
+"16": "__4__this",
+"24": "btn"
+},
+"RestaurantUIPanel__c__DisplayClass135_0": {
+"16": "canvasGroup"
+},
+"RestaurantUIPanel__c__DisplayClass135_1": {
+"16": "canvasGroup"
+},
+"RestaurantWaitOrderList__c__DisplayClass7_0": {
+"16": "go"
+},
+"RestaurantWaitOrderList__c__DisplayClass8_0": {
+"16": "clone"
+},
+"RestaurantWareHouse__c__DisplayClass13_0": {
+"16": "item",
+"24": "__4__this"
+},
+"RestaurantWareHouse__c__DisplayClass16_0": {
+"16": "item",
+"24": "__4__this"
+},
+"RestaurantWareHouse__c__DisplayClass16_1": {
+"16": "menuItem",
+"24": "CS___8__locals1"
+},
+"RestaurantWareHouse__c__DisplayClass17_0": {
+"16": "__4__this",
+"24": "item",
+"32": "numInput"
+},
+"SPGameUIPanel__c": {
+"0": "__9",
+"8": "__9__48_0",
+"16": "__9__52_1",
+"24": "__9__52_2",
+"32": "__9__52_0"
+},
+"SPGameUIPanel__c__DisplayClass50_0": {
+"16": "obj"
+},
+"tryeatsgpanel__c": {
+"0": "__9",
+"8": "__9__4_0",
+"16": "__9__4_1"
+},
+"MinesweeperGameManager__c__DisplayClass1_0": {
+"16": "surf",
+"24": "__4__this"
+},
+"SecurityStaffUIPanel__c": {
+"0": "__9",
+"8": "__9__42_0",
+"16": "__9__46_1",
+"24": "__9__46_2",
+"32": "__9__46_0"
+},
+"SecurityStaffUIPanel__c__DisplayClass44_0": {
+"16": "obj"
+},
+"SFGameUIPanel__c": {
+"0": "__9",
+"8": "__9__40_0",
+"16": "__9__45_1",
+"24": "__9__45_2",
+"32": "__9__45_0"
+},
+"SFGameUIPanel__c__DisplayClass43_0": {
+"16": "obj"
+},
+"gargagepanel__c": {
+"0": "__9",
+"8": "__9__4_0",
+"16": "__9__4_1"
+},
+"ShakeDiceControl__c__DisplayClass5_0": {
+"16": "_follow",
+"20": "_open",
+"24": "__4__this",
+"32": "person",
+"48": "seat"
+},
+"ShakeDiceGameManager__c": {
+"0": "__9",
+"8": "__9__40_0"
+},
+"ShakeDiceGameManager__c__DisplayClass50_0": {
+"16": "__4__this",
+"24": "isHpMin",
+"28": "_id"
+},
+"ShakeDiceGameUIPanel__c__DisplayClass115_0": {
+"16": "__4__this",
+"24": "_action"
+},
+"ShakeDiceGameUIPanel__c__DisplayClass117_0": {
+"16": "__4__this",
+"24": "action"
+},
+"MahjongGangTip__c__DisplayClass5_0": {
+"16": "__4__this",
+"24": "card"
+},
+"SiChuanMahjongCatch__c": {
+"0": "__9",
+"8": "__9__7_0"
+},
+"SiChuanMahjongPanel__c__DisplayClass84_0": {
+"16": "dice1",
+"24": "dice2",
+"32": "__4__this"
+},
+"SiChuanMahjongPanel__c__DisplayClass93_0": {
+"16": "current",
+"24": "__4__this",
+"32": "mopai",
+"33": "card",
+"40": "__9__3"
+},
+"SiChuanMahjongPanel__c__DisplayClass93_1": {
+"16": "sel",
+"24": "actType",
+"32": "CS___8__locals1"
+},
+"SiChuanMahjongPanel__c__DisplayClass96_0": {
+"16": "clone"
+},
+"SiChuanMahjongPanel__c__DisplayClass105_0": {
+"16": "__4__this",
+"24": "current"
+},
+"SiChuanMahjongPanel__c__DisplayClass112_0": {
+"16": "__4__this",
+"24": "act",
+"32": "player"
+},
+"RZInsert__c": {
+"0": "__9",
+"8": "__9__6_0",
+"16": "__9__7_0",
+"24": "__9__8_0",
+"32": "__9__9_0",
+"40": "__9__10_0"
+},
+"SquareDanceUIPanel__c": {
+"0": "__9",
+"8": "__9__47_3"
+},
+"SurfTheInternet__c": {
+"0": "__9",
+"8": "__9__69_9",
+"16": "__9__69_10",
+"24": "__9__69_11",
+"32": "__9__69_12",
+"40": "__9__69_13"
+},
+"TakeOutGamePanel__c__DisplayClass38_0": {
+"16": "p",
+"24": "__4__this"
+},
+"TakeOutGamePanel__c__DisplayClass38_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"TakeOutGamePanel__c__DisplayClass42_0": {
+"16": "deletask",
+"24": "__4__this"
+},
+"TakeOutGamePanel__c__DisplayClass45_0": {
+"16": "__4__this",
+"24": "isWin"
+},
+"TakeOutGamePanel__c__DisplayClass46_0": {
+"16": "__4__this",
+"24": "isWin"
+},
+"TakeOutGamePanel__c__DisplayClass47_0": {
+"16": "workID",
+"20": "overState"
+},
+"ZhanbuGamePanel__c": {
+"0": "__9",
+"8": "__9__21_0"
+},
+"Extension__c__DisplayClass13_0": {
+"16": "btn",
+"24": "clickClip",
+"32": "action",
+"40": "__9__1"
+},
+"Extension__c__DisplayClass14_0": {
+"16": "btn",
+"24": "clickClipName",
+"32": "action",
+"40": "__9__1"
+},
+"Loom__c": {
+"0": "__9",
+"8": "__9__19_0"
+},
+"ResTools__c__DisplayClass10_0": {
+"16": "action"
+},
+"ResTools__c__DisplayClass11_0": {
+"16": "action"
+},
+"ResTools__c__DisplayClass12_0": {
+"16": "action"
+},
+"ResTools__c__DisplayClass18_0": {
+"16": "parent",
+"24": "pos"
+},
+"TimeAsyncUtil__c__DisplayClass11_0": {
+"16": "__4__this",
+"24": "timer",
+"32": "tcs"
+},
+"TimeAsyncUtil__c__DisplayClass12_0": {
+"16": "__4__this",
+"24": "timer",
+"32": "tcs"
+},
+"AbilityImprovePanel__c": {
+"0": "__9",
+"8": "__9__17_0"
+},
+"AbilityImprovePanel__c__DisplayClass20_0": {
+"16": "uinode",
+"24": "__4__this"
+},
+"AbilityRankLabelShow__c": {
+"0": "__9",
+"8": "__9__6_2"
+},
+"AudoGameManager__c": {
+"0": "__9",
+"8": "__9__8_0"
+},
+"AudoGameManager__c__DisplayClass10_0": {
+"16": "config",
+"24": "__4__this",
+"32": "overTips",
+"40": "__9__1"
+},
+"BagGarbagePanel__c__DisplayClass7_0": {
+"16": "item",
+"24": "__4__this"
+},
+"BagGarbagePanel__c__DisplayClass8_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BagPanel__c__DisplayClass7_0": {
+"16": "item",
+"24": "__4__this"
+},
+"BagPanel__c__DisplayClass8_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyFlowersPanel__c__DisplayClass13_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyFlowersPanel__c__DisplayClass14_0": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyFlowersPanel__c": {
+"0": "__9",
+"8": "__9__14_0"
+},
+"BuyFoodPanel__c__DisplayClass12_0": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyFoodPanel__c": {
+"0": "__9",
+"8": "__9__12_0"
+},
+"BuyFoodPanel__c__DisplayClass15_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyGiftPanel__c__DisplayClass12_0": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyGiftPanel__c": {
+"0": "__9",
+"8": "__9__12_0"
+},
+"BuyGiftPanel__c__DisplayClass15_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyJiaDianTypePanel__c__DisplayClass12_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyJiaDianTypePanel__c__DisplayClass13_0": {
+"16": "needMoney",
+"24": "__4__this"
+},
+"BuyJiaDianTypePanel__c__DisplayClass13_1": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyJiaDianTypePanel__c": {
+"0": "__9",
+"8": "__9__13_0"
+},
+"BuyJiaJuPanel__c__DisplayClass11_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyJiaJuPanel__c__DisplayClass12_0": {
+"16": "needMoney",
+"24": "__4__this"
+},
+"BuyJiaJuPanel__c__DisplayClass12_1": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyJiaJuPanel__c": {
+"0": "__9",
+"8": "__9__12_0"
+},
+"BuyPhonePanel__c__DisplayClass13_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BuyPhonePanel__c__DisplayClass14_0": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyPhonePanel__c": {
+"0": "__9",
+"8": "__9__14_0"
+},
+"BuyToolPanel__c__DisplayClass12_0": {
+"16": "ti",
+"24": "__4__this"
+},
+"BuyToolPanel__c": {
+"0": "__9",
+"8": "__9__12_0",
+"16": "__9__12_2"
+},
+"BuyToolPanel__c__DisplayClass13_0": {
+"16": "index",
+"24": "__4__this"
+},
+"FlowerMyBag__c__DisplayClass13_0": {
+"16": "item",
+"24": "__4__this"
+},
+"FlowerMyBag__c__DisplayClass14_0": {
+"16": "index",
+"24": "__4__this"
+},
+"FlowerMyBag__c__DisplayClass15_0": {
+"16": "temp"
+},
+"FlowerMyBag__c__DisplayClass15_1": {
+"16": "tempindex",
+"24": "__4__this"
+},
+"FlowerMyBag__c__DisplayClass15_2": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"FoodBag__c__DisplayClass10_0": {
+"16": "item",
+"24": "__4__this"
+},
+"FoodBag__c__DisplayClass11_0": {
+"16": "index",
+"24": "__4__this"
+},
+"FoodBag__c__DisplayClass12_0": {
+"16": "temp"
+},
+"FoodBag__c__DisplayClass12_1": {
+"16": "tempindex",
+"24": "__4__this"
+},
+"FoodBag__c__DisplayClass12_2": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"GiveGiftPanel__c__DisplayClass9_0": {
+"16": "ti",
+"24": "__4__this"
+},
+"GiveGiftPanel__c": {
+"0": "__9",
+"8": "__9__9_0"
+},
+"GiveGiftPanel__c__DisplayClass10_0": {
+"16": "index",
+"24": "__4__this"
+},
+"DiscardBagPanel__c__DisplayClass7_0": {
+"16": "item",
+"24": "__4__this"
+},
+"DiscardBagPanel__c__DisplayClass8_0": {
+"16": "itemBgInfo",
+"24": "__4__this"
+},
+"DiscardBagPanel__c__DisplayClass9_0": {
+"16": "index",
+"20": "indextemp",
+"24": "__4__this"
+},
+"DiscardGarbagePanel__c__DisplayClass7_0": {
+"16": "item",
+"24": "__4__this"
+},
+"DiscardGarbagePanel__c__DisplayClass9_0": {
+"16": "garbageInfo",
+"24": "__4__this"
+},
+"DiscardGarbagePanel__c__DisplayClass10_0": {
+"16": "index",
+"20": "indextemp",
+"24": "__4__this"
+},
+"DiscardToolPanel__c__DisplayClass7_0": {
+"16": "item",
+"24": "__4__this"
+},
+"DiscardToolPanel__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "toolItme"
+},
+"DiscardToolPanel__c__DisplayClass9_0": {
+"16": "indextemp",
+"24": "__4__this"
+},
+"DiscardToolPanel__c__DisplayClass9_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"DiscardToolPanel__c__DisplayClass9_2": {
+"16": "indextemp",
+"24": "__4__this"
+},
+"DiscardToolPanel__c__DisplayClass9_3": {
+"16": "index",
+"24": "CS___8__locals2"
+},
+"DiscardWardrobePanel__c__DisplayClass7_0": {
+"16": "item",
+"24": "__4__this"
+},
+"DiscardWardrobePanel__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "_item"
+},
+"DiscardWardrobePanel__c__DisplayClass9_0": {
+"16": "indextemp",
+"24": "__4__this"
+},
+"DiscardWardrobePanel__c__DisplayClass9_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"ItemDiscardingPanel__c": {
+"0": "__9",
+"8": "__9__11_0"
+},
+"UNoticePanel__c__DisplayClass14_0": {
+"16": "__4__this",
+"24": "discardingPanel"
+},
+"JiaJuBag__c__DisplayClass13_0": {
+"16": "item",
+"24": "__4__this"
+},
+"JiaJuBag__c__DisplayClass13_1": {
+"16": "sellPrice",
+"24": "__4__this"
+},
+"JiaJuBag__c__DisplayClass15_0": {
+"16": "index",
+"24": "__4__this"
+},
+"JiaJuBag__c__DisplayClass17_0": {
+"16": "__4__this",
+"24": "tempindex"
+},
+"JiaJuBag__c__DisplayClass17_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"JiaJuTypeBag__c__DisplayClass13_0": {
+"16": "item",
+"24": "__4__this"
+},
+"JiaJuTypeBag__c__DisplayClass13_1": {
+"16": "sellPrice",
+"24": "__4__this"
+},
+"JiaJuTypeBag__c__DisplayClass15_0": {
+"16": "index",
+"24": "__4__this"
+},
+"JiaJuTypeBag__c__DisplayClass17_0": {
+"16": "__4__this",
+"24": "tempindex"
+},
+"JiaJuTypeBag__c__DisplayClass17_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"MainPlayerInfoPanel__c": {
+"0": "__9",
+"8": "__9__21_0",
+"16": "__9__21_1"
+},
+"PublicMyBag__c__DisplayClass12_0": {
+"16": "item",
+"24": "__4__this"
+},
+"PublicMyBag__c__DisplayClass13_0": {
+"16": "index",
+"24": "__4__this"
+},
+"PublicMyBag__c__DisplayClass14_0": {
+"16": "temp"
+},
+"PublicMyBag__c__DisplayClass14_1": {
+"16": "tempindex",
+"24": "__4__this"
+},
+"PublicMyBag__c__DisplayClass14_2": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"SellPhonePanel__c__DisplayClass11_0": {
+"16": "ssci",
+"24": "__4__this"
+},
+"SellPhonePanel__c": {
+"0": "__9",
+"8": "__9__11_0",
+"16": "__9__14_0"
+},
+"SellPhonePanel__c__DisplayClass14_0": {
+"16": "tempindex",
+"24": "__4__this"
+},
+"ToolPanel__c__DisplayClass9_0": {
+"16": "item",
+"24": "__4__this"
+},
+"ToolPanel__c__DisplayClass11_0": {
+"16": "indextemp",
+"24": "__4__this"
+},
+"ToolPanel__c__DisplayClass11_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"ToolPanel__c__DisplayClass11_2": {
+"16": "index",
+"24": "__4__this"
+},
+"WardrobePanel__c__DisplayClass9_0": {
+"16": "item",
+"24": "__4__this"
+},
+"WardrobePanel__c__DisplayClass11_0": {
+"16": "indextemp",
+"24": "__4__this"
+},
+"WardrobePanel__c__DisplayClass11_1": {
+"16": "index",
+"24": "CS___8__locals1"
+},
+"BathePanel__c__DisplayClass14_0": {
+"16": "index",
+"24": "__4__this"
+},
+"BathePanel__c__DisplayClass16_0": {
+"16": "__4__this",
+"24": "index"
+},
+"BathePanel__c__DisplayClass16_1": {
+"16": "btnindex",
+"24": "CS___8__locals1"
+},
+"BodybuildingPanel__c__DisplayClass23_0": {
+"16": "p",
+"24": "__4__this",
+"32": "__9__7",
+"40": "__9__6",
+"48": "__9__5"
+},
+"BodybuildingPanel__c": {
+"0": "__9",
+"8": "__9__24_0",
+"16": "__9__24_1"
+},
+"BuyClothesPanel__c__DisplayClass19_0": {
+"16": "item",
+"24": "__4__this"
+},
+"BuyClothesPanel__c": {
+"0": "__9",
+"8": "__9__19_0"
+},
+"BuyClothesPanel__c__DisplayClass23_0": {
+"16": "index",
+"24": "__4__this"
+},
+"CharacterPanel__c__DisplayClass14_0": {
+"16": "info",
+"24": "__4__this"
+},
+"CharacterPanel__c": {
+"0": "__9",
+"8": "__9__14_0"
+},
+"CharacterPanel__c__DisplayClass21_0": {
+"16": "npcid",
+"24": "item",
+"32": "__4__this"
+},
+"FoodPanel__c__DisplayClass21_0": {
+"16": "info",
+"24": "__4__this"
+},
+"FoodPanel__c__DisplayClass30_0": {
+"16": "item",
+"24": "__4__this"
+},
+"ChatPanel__c__DisplayClass24_0": {
+"16": "t",
+"24": "m",
+"32": "__4__this"
+},
+"ChuYuPanel__c": {
+"0": "__9",
+"8": "__9__4_0"
+},
+"CarDisplay__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "carid"
+},
+"CityTrafficMap__c__DisplayClass9_0": {
+"16": "indexTemp",
+"24": "__4__this"
+},
+"CityTrafficMap__c": {
+"0": "__9",
+"8": "__9__9_0"
+},
+"CityTrafficMap__c__DisplayClass13_0": {
+"16": "__4__this",
+"24": "_togoMapType"
+},
+"GasStationPanel__c": {
+"0": "__9",
+"8": "__9__4_2"
+},
+"MallClose__c": {
+"0": "__9",
+"8": "__9__2_0"
+},
+"MapPanel__c": {
+"0": "__9",
+"8": "__9__19_2",
+"16": "__9__19_3"
+},
+"ClimbOverTheIronGatePanel__c__DisplayClass7_0": {
+"16": "__4__this",
+"24": "time",
+"32": "aimname",
+"40": "pos",
+"52": "shoushang",
+"56": "__9__2",
+"64": "__9__1"
+},
+"ClothesStallBuy__c__DisplayClass11_0": {
+"16": "item",
+"24": "__4__this"
+},
+"ClothesStallBuy__c__DisplayClass14_0": {
+"16": "__4__this",
+"24": "item"
+},
+"ClothesStallBuy__c__DisplayClass18_0": {
+"16": "__4__this",
+"24": "clothconfiglist",
+"32": "randomclot"
+},
+"ClothesStallSell__c__DisplayClass11_0": {
+"16": "ssci",
+"24": "__4__this"
+},
+"ClothesStallSell__c": {
+"0": "__9",
+"8": "__9__11_0"
+},
+"ClothesStallSell__c__DisplayClass14_0": {
+"16": "tempindex",
+"24": "__4__this"
+},
+"CreateRole__c__DisplayClass82_0": {
+"16": "index",
+"24": "winfo",
+"32": "__4__this"
+},
+"CreateRole__c__DisplayClass82_1": {
+"16": "delGo"
+},
+"CreateRole__c": {
+"0": "__9",
+"8": "__9__86_0"
+},
+"CreateRole__c__DisplayClass97_0": {
+"16": "__4__this",
+"24": "wordIndex"
+},
+"CreateRole__c__DisplayClass97_1": {
+"16": "item",
+"24": "CS___8__locals1"
+},
+"CreateRole__c__DisplayClass97_2": {
+"16": "clone"
+},
+"CreateRole__c__DisplayClass103_0": {
+"16": "roleId"
+},
+"CrimeToiletPanel__c": {
+"0": "__9",
+"8": "__9__5_2"
+},
+"CrimeStealPanel__c": {
+"0": "__9",
+"8": "__9__7_1"
+},
+"CrimeWhoringPanel__c__DisplayClass7_0": {
+"16": "msgriphicarray",
+"24": "__4__this"
+},
+"CrimeWhoringPanel__c": {
+"0": "__9",
+"8": "__9__7_3"
+},
+"DamaSpecialRandomPanel__c__DisplayClass7_0": {
+"16": "cfg"
+},
+"DamaSpecialRandomPanel__c__DisplayClass7_1": {
+"16": "rsdrname"
+},
+"DamaSpecialRandomPanel__c__DisplayClass7_2": {
+"16": "laname"
+},
+"DamaSpecialRandomPanel__c": {
+"0": "__9",
+"8": "__9__7_0",
+"16": "__9__7_2",
+"24": "__9__7_3",
+"32": "__9__7_4",
+"40": "__9__7_5",
+"48": "__9__7_6"
+},
+"DaysIncreaseTipsPanel__c": {
+"0": "__9",
+"8": "__9__10_0"
+},
+"DeadPanel__c": {
+"0": "__9",
+"8": "__9__3_1",
+"16": "__9__3_0"
+},
+"DialogPanel__c": {
+"0": "__9",
+"8": "__9__40_2",
+"16": "__9__63_1",
+"24": "__9__68_3",
+"32": "__9__68_0",
+"40": "__9__68_1",
+"48": "__9__68_2",
+"56": "__9__70_2"
+},
+"DialogPanel__c__DisplayClass63_0": {
+"16": "m",
+"24": "itemBtn",
+"32": "__4__this"
+},
+"DialogPanel__c__DisplayClass68_0": {
+"16": "model",
+"24": "__4__this"
+},
+"DialogPanel__c__DisplayClass68_1": {
+"16": "pn",
+"24": "CS___8__locals1"
+},
+"DialogPanel__c__DisplayClass68_2": {
+"16": "fc",
+"24": "action",
+"32": "CS___8__locals2"
+},
+"DialogPanel__c__DisplayClass70_0": {
+"16": "busobj",
+"24": "__9__3",
+"32": "__9__1"
+},
+"DialogPanel_B__c__DisplayClass10_0": {
+"16": "m",
+"24": "__4__this"
+},
+"DialogPanel_C__c__DisplayClass13_0": {
+"16": "m",
+"24": "itemBtn",
+"32": "__4__this"
+},
+"DialogPanel_C__c__DisplayClass14_0": {
+"16": "fc"
+},
+"DialogPanel_C__c": {
+"0": "__9",
+"8": "__9__14_0"
+},
+"DialogPanel_D__c__DisplayClass9_0": {
+"16": "m",
+"24": "itemBtn",
+"32": "__4__this"
+},
+"DialogPanel_D__c__DisplayClass10_0": {
+"16": "fc",
+"24": "action",
+"32": "__4__this"
+},
+"DialogShowTexture__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "content",
+"32": "action"
+},
+"DialogShowTexture__c": {
+"0": "__9",
+"8": "__9__8_0",
+"16": "__9__8_1"
+},
+"EmotionPanelNew__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"EmotionPanelNew__c__DisplayClass8_0": {
+"16": "itemtrans",
+"24": "__4__this"
+},
+"EvaluatePanel__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"ExpressPanel__c__DisplayClass16_0": {
+"16": "index",
+"24": "__4__this"
+},
+"ExpressPanel__c__DisplayClass18_0": {
+"16": "go",
+"24": "iteminfo",
+"32": "__4__this"
+},
+"ExpressPanel__c__DisplayClass19_0": {
+"16": "item",
+"24": "__4__this"
+},
+"ExpressPanel__c": {
+"0": "__9",
+"8": "__9__19_0",
+"16": "__9__19_1"
+},
+"FriendPanel__c": {
+"0": "__9",
+"8": "__9__2_3",
+"16": "__9__2_0",
+"24": "__9__2_2"
+},
+"GameFailPanel__c__DisplayClass10_0": {
+"16": "__4__this",
+"24": "isShowRestart"
+},
+"GameLast__c__DisplayClass9_0": {
+"16": "__4__this",
+"24": "goodMask",
+"32": "badMask",
+"40": "gameOtherData",
+"48": "__9__11",
+"56": "__9__12"
+},
+"GameLast__c__DisplayClass9_1": {
+"16": "v"
+},
+"GameLast__c__DisplayClass9_2": {
+"16": "v"
+},
+"GameLast__c__DisplayClass10_0": {
+"16": "gameOtherData",
+"24": "selectWordList",
+"32": "content",
+"40": "__4__this"
+},
+"GameLast__c__DisplayClass10_1": {
+"16": "item",
+"24": "clone",
+"32": "CS___8__locals1"
+},
+"GameOver__c": {
+"0": "__9",
+"8": "__9__14_0"
+},
+"GameOverDebuffTipsPanel__c": {
+"0": "__9",
+"8": "__9__8_0"
+},
+"GarbageGitPanel__c": {
+"0": "__9",
+"8": "__9__23_0",
+"16": "__9__23_1",
+"24": "__9__30_0"
+},
+"GarbageGitPanel__c__DisplayClass33_0": {
+"16": "index",
+"24": "__4__this"
+},
+"TaoJaHuanJa__c__DisplayClass15_0": {
+"16": "action",
+"24": "__4__this"
+},
+"GarbagePanel__c__DisplayClass23_0": {
+"16": "item",
+"24": "__4__this"
+},
+"GarbagePanel__c": {
+"0": "__9",
+"8": "__9__23_0",
+"16": "__9__23_1"
+},
+"GarbagePanel__c__DisplayClass29_0": {
+"16": "index",
+"24": "__4__this"
+},
+"GarbagePanel__c__DisplayClass30_0": {
+"16": "barinfo",
+"24": "__4__this"
+},
+"BingXiangPanel__c__DisplayClass20_0": {
+"16": "fc"
+},
+"BingXiangPanelNew__c__DisplayClass14_0": {
+"16": "idx",
+"24": "__4__this"
+},
+"BuyHousePanel__c__DisplayClass17_0": {
+"16": "__4__this",
+"24": "homeSystem"
+},
+"BuyHousePanel__c__DisplayClass20_0": {
+"16": "clone",
+"24": "cfg",
+"32": "__4__this"
+},
+"BuyHouseShowPanel__c": {
+"0": "__9",
+"8": "__9__1_0"
+},
+"CookDragItem__c__DisplayClass18_0": {
+"16": "id"
+},
+"CookPanel__c": {
+"0": "__9",
+"8": "__9__27_0"
+},
+"CookPanel__c__DisplayClass31_0": {
+"16": "id"
+},
+"CookPanel__c__DisplayClass32_0": {
+"16": "__4__this",
+"24": "food"
+},
+"EnterHomePanel__c": {
+"0": "__9",
+"8": "__9__3_0"
+},
+"HomeLockerPanel__c__DisplayClass41_0": {
+"16": "itemName",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass41_1": {
+"16": "itemName",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass41_2": {
+"16": "itemName",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass41_3": {
+"16": "itemName",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass41_4": {
+"16": "itemName",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass41_5": {
+"16": "itemName",
+"24": "__4__this"
+},
+"HomeLockerPanel__c": {
+"0": "__9",
+"8": "__9__43_0",
+"16": "__9__65_4"
+},
+"HomeLockerPanel__c__DisplayClass58_0": {
+"16": "__4__this",
+"24": "item",
+"32": "target"
+},
+"HomeLockerPanel__c__DisplayClass71_0": {
+"16": "item",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass71_1": {
+"16": "item",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass72_0": {
+"16": "item",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass73_0": {
+"16": "item",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass75_0": {
+"16": "item",
+"24": "__4__this"
+},
+"HomeLockerPanel__c__DisplayClass76_0": {
+"16": "item",
+"24": "itemPath",
+"32": "__4__this"
+},
+"HomeSystem__c__DisplayClass13_0": {
+"16": "fm"
+},
+"HomeSystem__c__DisplayClass38_0": {
+"16": "rt",
+"24": "UIPanel",
+"32": "tvhandler",
+"48": "vpTrans",
+"56": "sourceobj",
+"64": "oldmater",
+"72": "Animhandler",
+"88": "mainCamera",
+"96": "attvalue"
+},
+"HomeSystem__c": {
+"0": "__9",
+"8": "__9__38_1",
+"16": "__9__38_3",
+"24": "__9__39_0",
+"32": "__9__39_1",
+"40": "__9__40_0",
+"48": "__9__40_1"
+},
+"HomeSystem__c__DisplayClass43_0": {
+"16": "id"
+},
+"HomeSystem__c__DisplayClass44_0": {
+"16": "type"
+},
+"HouseDetailPanel__c__DisplayClass2_0": {
+"16": "__4__this",
+"24": "homeSystem"
+},
+"HouseDetailPanel__c__DisplayClass2_1": {
+"16": "maxDays",
+"20": "totalProce",
+"24": "CS___8__locals1"
+},
+"HouseDetailPanel__c": {
+"0": "__9",
+"8": "__9__2_2"
+},
+"HouseDetailPanel__c__DisplayClass4_0": {
+"16": "go"
+},
+"HouseDetailPanel__c__DisplayClass5_0": {
+"16": "feets",
+"24": "__4__this",
+"32": "__9__1"
+},
+"JiaDianReplacePanel__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"JiaDianReplacePanel__c__DisplayClass9_0": {
+"16": "indextemp",
+"24": "jiajuinfo",
+"32": "__4__this"
+},
+"LeaveHomePanel__c": {
+"0": "__9",
+"8": "__9__3_0"
+},
+"WashClothesPanel__c__DisplayClass47_0": {
+"16": "obj"
+},
+"WashClothesPanel__c__DisplayClass48_0": {
+"16": "obj"
+},
+"WashClothesPanel__c__DisplayClass65_0": {
+"16": "wash",
+"32": "__4__this"
+},
+"WashClothesPanel__c__DisplayClass69_0": {
+"16": "item",
+"32": "__4__this"
+},
+"WashClothesPanel__c__DisplayClass70_0": {
+"16": "CurClothesIcon"
+},
+"LaJiSpecialRandomPanel__c__DisplayClass8_0": {
+"16": "yilaguan",
+"24": "ylg",
+"32": "suliaopin",
+"40": "slp"
+},
+"LaJiSpecialRandomPanel__c__DisplayClass8_1": {
+"16": "dianpin",
+"24": "dp"
+},
+"LaJiSpecialRandomPanel__c": {
+"0": "__9",
+"8": "__9__8_0",
+"16": "__9__8_4",
+"24": "__9__8_5",
+"32": "__9__8_6",
+"40": "__9__8_11",
+"48": "__9__8_14",
+"56": "__9__8_1",
+"64": "__9__8_2"
+},
+"LaundryPanel__c__DisplayClass10_0": {
+"16": "_CurClothesIcon",
+"24": "__4__this"
+},
+"LvYouGuiLaiPanel__c": {
+"0": "__9",
+"8": "__9__4_0"
+},
+"LvYouGuiLaiPanel__c__DisplayClass6_0": {
+"16": "img",
+"24": "__4__this"
+},
+"GameMainPanel__c": {
+"0": "__9",
+"8": "__9__42_0",
+"16": "__9__45_1",
+"24": "__9__53_0",
+"32": "__9__53_1",
+"40": "__9__53_4",
+"48": "__9__53_5",
+"56": "__9__53_6",
+"64": "__9__53_7",
+"72": "__9__53_8",
+"80": "__9__54_0",
+"88": "__9__54_1"
+},
+"GameMainPanel__c__DisplayClass45_0": {
+"16": "__4__this",
+"24": "type"
+},
+"GameMainPanel__c__DisplayClass82_0": {
+"16": "__4__this",
+"24": "debuff"
+},
+"GameMainPanel__c__DisplayClass84_0": {
+"16": "__4__this",
+"24": "go",
+"32": "__9__1"
+},
+"GameMainPanel__c__DisplayClass85_0": {
+"16": "__4__this",
+"24": "tipscolor",
+"32": "go",
+"40": "tips",
+"48": "desc"
+},
+"LyricPanel__c__DisplayClass12_0": {
+"16": "index",
+"24": "__4__this"
+},
+"MainBottomDetail__c": {
+"0": "__9",
+"8": "__9__25_0"
+},
+"MainMovingShowDetail__c": {
+"0": "__9",
+"8": "__9__8_1",
+"16": "__9__8_0"
+},
+"MainMovingShowDetail__c__DisplayClass10_0": {
+"16": "deletask",
+"24": "__4__this"
+},
+"MainTaskShowDetail__c__DisplayClass10_0": {
+"16": "taskid"
+},
+"MainTaskShowDetail__c__DisplayClass14_0": {
+"16": "taskid"
+},
+"MentailyShowDetail__c": {
+"0": "__9",
+"8": "__9__17_2"
+},
+"PlayerTargetShowDetail__c": {
+"0": "__9",
+"8": "__9__6_0"
+},
+"VolunteerShowDetail__c": {
+"0": "__9",
+"8": "__9__8_0"
+},
+"MainMenuPanel__c": {
+"0": "__9",
+"8": "__9__8_4",
+"16": "__9__8_2",
+"24": "__9__11_0"
+},
+"MassageAPanel__c__DisplayClass7_0": {
+"16": "objs",
+"24": "index"
+},
+"MassageBPanel__c__DisplayClass7_0": {
+"16": "objs",
+"24": "index"
+},
+"MenuPanel__c": {
+"0": "__9",
+"8": "__9__12_0",
+"16": "__9__14_1",
+"24": "__9__16_6",
+"32": "__9__16_7",
+"40": "__9__16_8",
+"48": "__9__16_9",
+"56": "__9__16_3",
+"64": "__9__16_4"
+},
+"MenuPanel__c__DisplayClass16_0": {
+"16": "b"
+},
+"MovetheBoxEnterPanel__c": {
+"0": "__9",
+"8": "__9__8_0",
+"16": "__9__8_1",
+"24": "__9__8_5",
+"32": "__9__8_4",
+"40": "__9__8_2",
+"48": "__9__8_3"
+},
+"MovingFurniturePanel__c__DisplayClass32_0": {
+"16": "deletask",
+"24": "__4__this"
+},
+"MovingFurniturePanel__c__DisplayClass41_0": {
+"16": "__4__this",
+"24": "isWin"
+},
+"MovingFurniturePanel__c__DisplayClass42_0": {
+"16": "workID",
+"20": "overState"
+},
+"MuiscPlayPanel__c__DisplayClass10_0": {
+"16": "__4__this",
+"24": "selectValue"
+},
+"MuiscPlayPanel__c": {
+"0": "__9",
+"8": "__9__10_1"
+},
+"HotelSleepPanel__c__DisplayClass23_0": {
+"16": "__4__this",
+"24": "n1",
+"32": "n2"
+},
+"HotelSleepPanel__c": {
+"0": "__9",
+"8": "__9__23_3",
+"16": "__9__23_5",
+"24": "__9__23_4",
+"32": "__9__23_0"
+},
+"RentinghousePanel__c__DisplayClass26_0": {
+"16": "__4__this",
+"24": "n1",
+"32": "n2",
+"40": "n3"
+},
+"RentinghousePanel__c": {
+"0": "__9",
+"8": "__9__26_0",
+"16": "__9__26_1",
+"24": "__9__26_2"
+},
+"RentinghousePanel__c__DisplayClass27_0": {
+"16": "totalProce",
+"20": "maxDays",
+"24": "__4__this"
+},
+"RentinghousePanel__c__DisplayClass27_1": {
+"16": "maxDays",
+"20": "totalProce"
+},
+"RentinghousePanel__c__DisplayClass27_2": {
+"16": "totalProce",
+"20": "maxDays",
+"24": "__4__this"
+},
+"NightNoticePanel__c__DisplayClass7_0": {
+"16": "__4__this",
+"24": "confirmAction",
+"32": "cancelAction"
+},
+"NoticePanel__c__DisplayClass5_0": {
+"16": "__4__this",
+"24": "confirmAction",
+"32": "cancelAction"
+},
+"NoticePanel__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"NoticeSingActionPanel__c__DisplayClass5_0": {
+"16": "confirmAction"
+},
+"OnLineNoticePanel__c__DisplayClass4_0": {
+"16": "confirmAction"
+},
+"OnLineNoticePanel__c": {
+"0": "__9",
+"8": "__9__4_0",
+"16": "__9__4_1"
+},
+"HealthSlider__c__DisplayClass13_0": {
+"16": "__4__this",
+"24": "tips",
+"32": "desc"
+},
+"HealthSlider__c__DisplayClass14_0": {
+"16": "__4__this",
+"24": "sprite",
+"32": "title",
+"40": "desc",
+"48": "tempgo"
+},
+"PlayerAttributePanel__c": {
+"0": "__9",
+"8": "__9__18_0",
+"16": "__9__25_0"
+},
+"TriggerPlayerAnimPanel__c__DisplayClass18_0": {
+"16": "curValue",
+"24": "__4__this"
+},
+"TriggerPlayerAnimPanel__c__DisplayClass18_1": {
+"16": "curfoodValue",
+"24": "__4__this"
+},
+"TriggerPlayerAnimPanel__c__DisplayClass19_0": {
+"16": "p",
+"24": "config",
+"32": "gratification",
+"40": "action"
+},
+"staminaSlider__c__DisplayClass12_0": {
+"16": "__4__this",
+"24": "tips",
+"32": "desc"
+},
+"staminaSlider__c__DisplayClass14_0": {
+"16": "__4__this",
+"24": "sprite",
+"32": "title",
+"40": "desc",
+"48": "tempgo"
+},
+"AchievementPanel__c": {
+"0": "__9",
+"8": "__9__10_0"
+},
+"AchievementPanel__c__DisplayClass11_0": {
+"16": "info",
+"24": "__4__this"
+},
+"AchievementPanel__c__DisplayClass16_0": {
+"16": "item"
+},
+"ChatAnimItem__c__DisplayClass5_0": {
+"16": "im",
+"24": "__4__this"
+},
+"IntroItem__c__DisplayClass12_0": {
+"16": "config"
+},
+"IntroItem__c": {
+"0": "__9",
+"8": "__9__12_1"
+},
+"PhoneChatAnim__c__DisplayClass4_0": {
+"16": "rpf"
+},
+"PhoneChatAnim__c__DisplayClass4_1": {
+"16": "returnMoney",
+"24": "CS___8__locals1"
+},
+"PhoneChatAnim__c": {
+"0": "__9",
+"8": "__9__4_0",
+"16": "__9__4_1",
+"24": "__9__4_2"
+},
+"PhoneChatPanel__c__DisplayClass26_0": {
+"16": "head"
+},
+"PhoneChatPanel__c__DisplayClass39_0": {
+"16": "t",
+"24": "m",
+"32": "__4__this",
+"40": "__9__3"
+},
+"PhoneChatPanel__c__DisplayClass39_1": {
+"16": "model",
+"24": "CS___8__locals1"
+},
+"PhoneCommunicationPanel__c__DisplayClass39_0": {
+"16": "_btn",
+"24": "clickAction"
+},
+"PhoneFriendsPanel__c__DisplayClass5_0": {
+"16": "npcinfo",
+"24": "__4__this"
+},
+"PhoneFriendsPanel__c__DisplayClass5_1": {
+"16": "go"
+},
+"PhoneFriendsPanel__c__DisplayClass5_2": {
+"16": "go",
+"24": "rpf",
+"32": "__4__this"
+},
+"PhoneFriendsPanel__c__DisplayClass8_0": {
+"16": "_rpf",
+"24": "__4__this",
+"32": "go"
+},
+"PhoneNoticePanel__c__DisplayClass6_0": {
+"16": "__4__this",
+"24": "confirmAction",
+"32": "cancelAction"
+},
+"PhoneNoticePanel__c": {
+"0": "__9",
+"8": "__9__6_0"
+},
+"PhonePanel__c": {
+"0": "__9",
+"8": "__9__30_6"
+},
+"ShoppongPanel__c__DisplayClass14_0": {
+"16": "go",
+"24": "ic",
+"32": "__4__this"
+},
+"ShoppongPanel__c__DisplayClass18_0": {
+"16": "go"
+},
+"loanPanel__c__DisplayClass8_0": {
+"16": "__4__this",
+"24": "action"
+},
+"PhoneFriendCheckTriggerPanel__c": {
+"0": "__9",
+"8": "__9__9_0"
+},
+"PickupPanel__c": {
+"0": "__9",
+"8": "__9__14_1",
+"16": "__9__15_0",
+"24": "__9__15_2",
+"32": "__9__16_1",
+"40": "__9__17_1",
+"48": "__9__17_2",
+"56": "__9__19_1",
+"64": "__9__19_7",
+"72": "__9__19_3"
+},
+"PickupPanel__c__DisplayClass15_0": {
+"16": "__4__this",
+"24": "item",
+"32": "curnum",
+"36": "curwight",
+"40": "__9__3",
+"48": "__9__4"
+},
+"PickupPanel__c__DisplayClass16_0": {
+"16": "p",
+"24": "__4__this",
+"32": "__9__2"
+},
+"PickupPanel__c__DisplayClass17_0": {
+"16": "p",
+"24": "__4__this",
+"32": "__9__3"
+},
+"PickupPanel__c__DisplayClass19_0": {
+"16": "__4__this",
+"24": "item",
+"32": "curnum",
+"36": "curwight",
+"40": "__9__4",
+"48": "__9__6"
+},
+"PickupPanel__c__DisplayClass19_1": {
+"16": "action"
+},
+"PlayerSayPanel__c": {
+"0": "__9",
+"8": "__9__7_1"
+},
+"PlayerTopUI__c__DisplayClass19_0": {
+"16": "item",
+"24": "curnum",
+"32": "pn",
+"40": "__4__this"
+},
+"PlayerTopUI__c__DisplayClass20_0": {
+"16": "panelname",
+"24": "__4__this"
+},
+"PlayerTopUI__c": {
+"0": "__9",
+"8": "__9__20_1",
+"16": "__9__20_2"
+},
+"PlotFinishTips__c": {
+"0": "__9",
+"8": "__9__8_0"
+},
+"PlotFinishTips__c__DisplayClass11_0": {
+"16": "go"
+},
+"PlotFinishTips__c__DisplayClass11_1": {
+"16": "go"
+},
+"PlotFinishTips__c__DisplayClass11_2": {
+"16": "go"
+},
+"PlotFinishTips__c__DisplayClass11_3": {
+"16": "go"
+},
+"PlotFinishTips__c__DisplayClass11_4": {
+"16": "go"
+},
+"PlotFinishTips__c__DisplayClass11_5": {
+"16": "go"
+},
+"PlotFinishTips__c__DisplayClass11_6": {
+"16": "go"
+},
+"ProductionItem__c__DisplayClass4_0": {
+"16": "index",
+"24": "__4__this"
+},
+"ProductionStaff__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"RecruitEmployees__c__DisplayClass25_0": {
+"16": "obj",
+"24": "__4__this"
+},
+"RecruitEmployees__c__DisplayClass26_0": {
+"16": "id"
+},
+"RecruitEmployees__c__DisplayClass27_0": {
+"16": "go",
+"24": "__4__this",
+"32": "item",
+"40": "index"
+},
+"RecruitEmployees__c__DisplayClass28_0": {
+"16": "tran"
+},
+"RecruitEmployees__c__DisplayClass29_0": {
+"16": "jobId",
+"24": "__4__this"
+},
+"RecruitEmployeesSystem__c__DisplayClass4_0": {
+"16": "item"
+},
+"RecruitEmployeesSystem__c__DisplayClass8_0": {
+"16": "jobId"
+},
+"RecruitEmployeesSystem__c__DisplayClass9_0": {
+"16": "shopType"
+},
+"RecruitEmployeesSystem__c__DisplayClass10_0": {
+"16": "employeId"
+},
+"RecruitEmployeInfo__c__DisplayClass17_0": {
+"16": "jobId"
+},
+"RoleSetting__c": {
+"0": "__9",
+"8": "__9__25_0",
+"16": "__9__27_0",
+"24": "__9__27_1",
+"32": "__9__27_2",
+"40": "__9__27_3"
+},
+"RoleSetting__c__DisplayClass28_0": {
+"16": "curlayer",
+"24": "__4__this"
+},
+"RoleSetting__c__DisplayClass28_1": {
+"16": "btn",
+"24": "CS___8__locals1"
+},
+"RoleSetting__c__DisplayClass28_2": {
+"16": "index",
+"20": "id",
+"24": "CS___8__locals2"
+},
+"RoleSetting__c__DisplayClass29_0": {
+"16": "color1",
+"32": "__4__this"
+},
+"RoleSetting__c__DisplayClass29_1": {
+"16": "iTemp",
+"24": "com",
+"32": "CS___8__locals1"
+},
+"ScratchcardPanel__c": {
+"0": "__9",
+"8": "__9__25_2"
+},
+"SetTimePanel__c": {
+"0": "__9",
+"8": "__9__10_3"
+},
+"SpecialRandomPanel__c": {
+"0": "__9",
+"8": "__9__4_0"
+},
+"SpriteLoader__c__DisplayClass1_0": {
+"16": "img"
+},
+"SetupStallPanel__c__DisplayClass20_0": {
+"16": "index",
+"24": "__4__this"
+},
+"SetupStallPanel__c__DisplayClass23_0": {
+"16": "item",
+"24": "__4__this"
+},
+"SetupStallPanel__c__DisplayClass23_1": {
+"16": "newinfo",
+"24": "CS___8__locals1"
+},
+"SetupStallPanel__c": {
+"0": "__9",
+"8": "__9__23_0"
+},
+"setStallTime__c__DisplayClass10_0": {
+"16": "__4__this",
+"24": "maxchangehour",
+"32": "action"
+},
+"StoryPanel__c": {
+"0": "__9",
+"8": "__9__25_0",
+"16": "__9__30_1",
+"24": "__9__30_0"
+},
+"StudybuildingPanel__c": {
+"0": "__9",
+"8": "__9__24_0"
+},
+"SurfTheInternetNoticePanel__c__DisplayClass4_0": {
+"16": "__4__this",
+"24": "confirmAction",
+"32": "cancelAction"
+},
+"SurfTheInternetNoticePanel__c": {
+"0": "__9",
+"8": "__9__4_0"
+},
+"TakeOutPanel__c__DisplayClass7_0": {
+"16": "p"
+},
+"TakeOutPanel__c": {
+"0": "__9",
+"8": "__9__7_0",
+"16": "__9__7_1",
+"24": "__9__7_3"
+},
+"TaskFinishTips__c__DisplayClass13_0": {
+"16": "go"
+},
+"TaskFinishTips__c__DisplayClass13_1": {
+"16": "go"
+},
+"TaskFinishTips__c__DisplayClass13_2": {
+"16": "go"
+},
+"TaskFinishTips__c__DisplayClass13_3": {
+"16": "go"
+},
+"TaskPanel__c__DisplayClass20_0": {
+"16": "stask",
+"24": "__4__this"
+},
+"TaskPanel__c__DisplayClass20_1": {
+"16": "stask",
+"24": "__4__this"
+},
+"TaskPanel__c__DisplayClass20_2": {
+"16": "stask",
+"24": "__4__this"
+},
+"TaskPanel__c": {
+"0": "__9",
+"8": "__9__21_0",
+"16": "__9__22_0"
+},
+"TestEndPanel__c": {
+"0": "__9",
+"8": "__9__5_0",
+"16": "__9__5_1"
+},
+"ToolActionTips__c": {
+"0": "__9",
+"8": "__9__2_0"
+},
+"AttenClass__c__DisplayClass15_0": {
+"16": "courseid",
+"24": "__4__this"
+},
+"AttenClass__c__DisplayClass15_1": {
+"16": "handle",
+"32": "CS___8__locals1"
+},
+"AttenClass__c": {
+"0": "__9",
+"8": "__9__15_0",
+"16": "__9__15_4",
+"24": "__9__15_6"
+},
+"CourseRegistration__c__DisplayClass6_0": {
+"16": "item",
+"24": "__4__this"
+},
+"CourseRegistration__c": {
+"0": "__9",
+"8": "__9__6_1"
+},
+"TrainNoticePanel__c": {
+"0": "__9",
+"8": "__9__2_0",
+"16": "__9__2_1"
+},
+"TrainingSchool__c": {
+"0": "__9",
+"8": "__9__9_0"
+},
+"TransitionPanel__c": {
+"0": "__9",
+"8": "__9__9_0",
+"16": "__9__13_0",
+"24": "__9__13_3",
+"32": "__9__13_5"
+},
+"TransitionShotPanel__c__DisplayClass4_0": {
+"16": "confirmAction"
+},
+"TransitionShotPanel__c": {
+"0": "__9",
+"8": "__9__4_1"
+},
+"TravelPanel__c": {
+"0": "__9",
+"8": "__9__29_0"
+},
+"UpGradePanel__c__DisplayClass15_0": {
+"16": "panel",
+"24": "texiaoeffect",
+"32": "re"
+},
+"UpGradePanel__c__DisplayClass15_1": {
+"16": "value",
+"24": "CS___8__locals1"
+},
+"WorkConditionPanel__c__DisplayClass11_0": {
+"16": "go"
+},
+"WorkConditionPanel__c": {
+"0": "__9",
+"8": "__9__11_0"
+},
+"WorkPanel__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"WorkPanel__c__DisplayClass10_0": {
+"16": "index",
+"24": "__4__this"
+},
+"WorkResultPanel__c__DisplayClass37_0": {
+"16": "__4__this",
+"24": "action",
+"32": "emotionType",
+"40": "resultInfo"
+},
+"WorkResultPanel__c__DisplayClass37_1": {
+"16": "value",
+"24": "CS___8__locals1"
+},
+"WorkResultPanel__c__DisplayClass39_0": {
+"16": "go"
+},
+"WorkResultPanel__c__DisplayClass40_0": {
+"16": "go",
+"24": "value"
+},
+"WorkScreenPanel__c": {
+"0": "__9",
+"8": "__9__5_0"
+},
+"WorkScreenPanel__c__DisplayClass8_0": {
+"16": "index",
+"24": "__4__this"
+},
+"YaoyaoPanel__c": {
+"0": "__9",
+"8": "__9__17_0"
+},
+"bikeSharingPanel__c__DisplayClass6_0": {
+"16": "__4__this",
+"24": "targetpos",
+"40": "__9__1"
+},
+"BasketballSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_1",
+"16": "__9__2_0"
+},
+"CarRepairEnterPanel__c": {
+"0": "__9",
+"8": "__9__2_1",
+"16": "__9__2_0"
+},
+"ClawCraneSmallEnter__c": {
+"0": "__9",
+"8": "__9__5_1"
+},
+"DanceSmallEnter__c__DisplayClass2_0": {
+"16": "number"
+},
+"DanceSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_0",
+"16": "__9__2_1",
+"24": "__9__2_3"
+},
+"DartsGameSmallEnter__c__DisplayClass2_0": {
+"16": "number"
+},
+"DartsGameSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_1"
+},
+"FreeuleEnterPanel__c": {
+"0": "__9",
+"8": "__9__2_1",
+"16": "__9__2_0"
+},
+"GunSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_1",
+"16": "__9__2_0"
+},
+"Pool8BallSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_1",
+"16": "__9__2_0"
+},
+"RestaurantEnterPanel__c": {
+"0": "__9",
+"8": "__9__2_2",
+"16": "__9__2_1",
+"24": "__9__2_0"
+},
+"ShakeDiceSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_1",
+"16": "__9__2_0"
+},
+"SingSmallEnter__c__DisplayClass2_0": {
+"16": "number"
+},
+"SingSmallEnter__c": {
+"0": "__9",
+"8": "__9__2_1"
+},
+"SmallGameStartPanel__c": {
+"0": "__9",
+"8": "__9__45_0",
+"16": "__9__54_1",
+"24": "__9__54_2",
+"32": "__9__54_6",
+"40": "__9__54_8",
+"48": "__9__56_3",
+"56": "__9__59_2",
+"64": "__9__59_3",
+"72": "__9__59_0",
+"80": "__9__59_1"
+},
+"SmallGameStartPanel__c__DisplayClass47_0": {
+"16": "go1"
+},
+"SmallGameStartPanel__c__DisplayClass48_0": {
+"16": "go1"
+},
+"SmallGameStartPanel__c__DisplayClass54_0": {
+"16": "__4__this",
+"24": "arg0",
+"32": "__9__5",
+"40": "__9__7"
+},
+"SmallGameStartPanel__c__DisplayClass60_0": {
+"16": "go"
+},
+"VolunteerEnter__c": {
+"0": "__9",
+"8": "__9__6_0",
+"16": "__9__6_1",
+"24": "__9__6_2"
+},
+"ET.ETTaskHelper__c__DisplayClass2_0": {
+"16": "coroutineBlocker"
+},
+"ET.ETTaskHelper__c__DisplayClass5_0": {
+"16": "coroutineBlocker"
+},
+"ET.ETTaskHelper__c__DisplayClass6_0": {
+"16": "coroutineBlocker"
+},
+"Mahjong.Character__c__DisplayClass80_0": {
+"16": "__4__this",
+"24": "cardObj"
+},
+"Mahjong.Character__c__DisplayClass80_1": {
+"16": "card",
+"24": "CS___8__locals1"
+},
+"Mahjong.Character__c__DisplayClass92_0": {
+"16": "point"
+},
+"Mahjong.Character__c__DisplayClass99_0": {
+"16": "card"
+},
+"Mahjong.Character__c__DisplayClass108_0": {
+"16": "temp",
+"24": "__4__this",
+"32": "color",
+"40": "result"
+},
+"Mahjong.Character__c__DisplayClass109_0": {
+"16": "__4__this",
+"24": "color",
+"28": "score",
+"32": "best",
+"40": "best_left",
+"48": "best_count"
+},
+"LOLMini.Camp__c__DisplayClass11_0": {
+"16": "team",
+"24": "__4__this"
+},
+"LOLMini.Camp__c__DisplayClass11_1": {
+"16": "ai",
+"24": "attr",
+"32": "heroData",
+"40": "p",
+"48": "CS___8__locals1"
+},
+"LOLMini.ActTower__c__DisplayClass5_0": {
+"16": "__4__this",
+"24": "pos"
+},
+"LOLMini.Actor__c__DisplayClass48_0": {
+"16": "asset",
+"24": "__4__this"
+},
+"LOLMini.Actor__c__DisplayClass48_1": {
+"16": "img"
+},
+"LOLMini.LJsonObject__c__DisplayClass41_0": {
+"16": "name"
+},
+"LOLMini.SmallDota2DGamePanel__c": {
+"0": "__9",
+"8": "__9__10_0"
+},
+"FrameWork.AssetBundleManager__c": {
+"0": "__9",
+"8": "__9__12_0",
+"16": "__9__12_1"
+},
+"FrameWork.CameraManager__c": {
+"0": "__9",
+"8": "__9__18_1",
+"16": "__9__18_3"
+},
+"FrameWork.GameManager__c": {
+"0": "__9",
+"8": "__9__47_0",
+"16": "__9__50_0"
+},
+"FrameWork.GameManager__c__DisplayClass53_0": {
+"16": "__4__this",
+"24": "action"
+},
+"FrameWork.GameManager__c__DisplayClass54_0": {
+"16": "busobj",
+"24": "__4__this"
+},
+"FrameWork.GameTimeManager__c": {
+"0": "__9",
+"8": "__9__22_1"
+},
+"FrameWork.InputManager__c__DisplayClass2_0": {
+"16": "panel"
+},
+"FrameWork.PlayerManager__c": {
+"0": "__9",
+"8": "__9__77_0",
+"16": "__9__78_0",
+"24": "__9__79_0"
+},
+"FrameWork.ResManager__c__DisplayClass5_0": {
+"16": "action"
+},
+"FrameWork.SaveManager__c__DisplayClass18_0": {
+"16": "__4__this",
+"24": "json",
+"32": "endPath"
+},
+"FrameWork.UIManager__c__DisplayClass19_0": {
+"16": "__4__this",
+"24": "act"
+},
+"FrameWork.UIManager__c__DisplayClass23_0": {
+"16": "__4__this",
+"24": "isTip"
+},
+"FrameWork.knapsackManager__c": {
+"0": "__9",
+"8": "__9__10_0",
+"16": "__9__11_0"
+},
+"SimpleJSON.JSONClass__c__DisplayClass12_0": {
+"16": "aNode"
+}
+}

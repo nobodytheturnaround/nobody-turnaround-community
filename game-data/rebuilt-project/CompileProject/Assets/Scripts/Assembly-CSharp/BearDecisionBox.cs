@@ -195,7 +195,7 @@ public class BearDecisionBox : MonoBehaviour
 	public void OnAnimatorEnd()
 	{
 		// AUTOGEN BearDecisionBox.OnAnimatorEnd
-		GameObject uVar2 = default;
+		UnityEngine.GameObject uVar2 = default;
 		uVar2 = this.gameObject;
 		UnityEngine.Object.Destroy(uVar2);
 		return;

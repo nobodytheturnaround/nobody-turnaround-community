@@ -35,7 +35,7 @@ public class bikeSharingPanel : MonoBehaviour
 	public void ShowPanel()
 	{
 		// AUTOGEN bikeSharingPanel.ShowPanel
-		GameObject lVar2 = default;
+		UnityEngine.GameObject lVar2 = default;
 		lVar2 = this.gameObject;
 		lVar2.SetActive(true);
 		return;

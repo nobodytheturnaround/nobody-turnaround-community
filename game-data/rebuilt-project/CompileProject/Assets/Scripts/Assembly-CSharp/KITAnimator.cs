@@ -21,7 +21,7 @@ public class KITAnimator : MonoBehaviour
 	public void KnifeAnimatorEnd()
 	{
 		// AUTOGEN KITAnimator.KnifeAnimatorEnd
-		Transform lVar2 = default;
+		UnityEngine.Transform lVar2 = default;
 		lVar2 = this.transform;
 		if (lVar2 != null) {
 			lVar2 = lVar2.parent;

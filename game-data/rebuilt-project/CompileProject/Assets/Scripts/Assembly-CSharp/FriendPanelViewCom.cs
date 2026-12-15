@@ -98,7 +98,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UIcon_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -136,7 +136,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UName_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -174,7 +174,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UShip_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -212,7 +212,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDetail_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -250,7 +250,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UReleation_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -288,7 +288,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UTanBan_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -326,7 +326,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseAct_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -364,7 +364,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_ULabelDesic_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -418,7 +418,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Text pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDays_Text;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -456,7 +456,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMHug_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -486,7 +486,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMHug_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -524,7 +524,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMJgg_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -554,7 +554,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMJgg_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -592,7 +592,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMKiss_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -622,7 +622,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMKiss_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -660,7 +660,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMZJ_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -690,7 +690,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.CanvasGroup pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UQMZJ_CanvasGroup;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -728,7 +728,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UFSButton_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -758,7 +758,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UFSButton_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -796,7 +796,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Button pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Button;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {
@@ -826,7 +826,7 @@ public class FriendPanelViewCom : MonoBehaviour
 			bool cVar2 = default;
 			UnityEngine.UI.Image pUVar1 = default;
 			UnityEngine.Transform pUVar4 = default;
-			UnityEngine.Component pUVar5 = default;
+			object pUVar5 = default;
 			pUVar1 = this.m_UDCloseBtn_Image;
 			cVar2 = Cv.B((pUVar1 == null));
 			if (cVar2) {

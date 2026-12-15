@@ -159,7 +159,7 @@ using UnityEngine.Events;
 		{
 			// AUTOGEN RestaurantUIPanel__c__DisplayClass123_0._TableMenuFly_b__0
 		UnityEngine.Transform pUVar1 = default;
-		GameObject uVar3 = default;
+		UnityEngine.GameObject uVar3 = default;
 		pUVar1 = this.moveObj;
 		uVar3 = pUVar1.gameObject;
 		UnityEngine.Object.Destroy(uVar3);

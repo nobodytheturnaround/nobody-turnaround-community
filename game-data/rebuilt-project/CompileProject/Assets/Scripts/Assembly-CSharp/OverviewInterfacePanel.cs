@@ -54,6 +54,31 @@ public class OverviewInterfacePanel : BasePanel
 
 	public void RefreshAchievementToggleMask()
 	{
+		// AUTOGEN OverviewInterfacePanel.RefreshAchievementToggleMask
+		PlayerDataSystem __this_00 = default;
+		bool isShow = default;
+		UnityEngine.Transform lVar5 = default;
+		UnityEngine.GameObject obj = default;
+		FrameWork.GameManager pFVar2 = default;
+		FrameWork.PlayerManager pFVar3 = default;
+		UnityEngine.UI.Toggle pUVar1 = default;
+		pUVar1 = this.achieveToggle;
+		if (pUVar1 != null) {
+			lVar5 = pUVar1.transform;
+			if (lVar5 != null) {
+				lVar5 = lVar5.Find("mask");
+				if (lVar5 != null) {
+					obj = lVar5.gameObject;
+					pFVar2 = FrameWork.GameManager.Instance;
+					if (((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_PlayerManager, pFVar3 != null))) && (Comma.Seq(__this_00 = pFVar3.GetPlayerDataSystem, __this_00 != null))) {
+						isShow = Cv.B(__this_00.isHaveUnlockAchievement());
+						Extension.SetVisable(obj, Cv.B(isShow));
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public OverviewInterfacePanel()

@@ -130,7 +130,7 @@ public class RZDoormanUIPanel : BasePanel
 	public void SetCountdown(bool isTrue)
 	{
 		// AUTOGEN RZDoormanUIPanel.SetCountdown
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.tipTrans;
 		this.isShowCountdown = isTrue;
@@ -233,7 +233,7 @@ public class RZDoormanUIPanel : BasePanel
 	{
 		// AUTOGEN RZDoormanUIPanel.CancelBtn
 		DoormanGameManager __this_00 = default;
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.noticeTrans;
 		if (pUVar1 != null) {
@@ -262,7 +262,7 @@ public class RZDoormanUIPanel : BasePanel
 	public void HideTipFollow()
 	{
 		// AUTOGEN RZDoormanUIPanel.HideTipFollow
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		UIFollowCom pUVar1 = default;
 		pUVar1 = this.followCom;
 		if (pUVar1 != null) {

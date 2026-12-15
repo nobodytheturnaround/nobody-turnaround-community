@@ -24,7 +24,7 @@ public class AbilityRankLabelShow : MonoBehaviour
 	internal void Awake()
 	{
 		// AUTOGEN AbilityRankLabelShow.Awake
-		Transform lVar2 = default;
+		UnityEngine.Transform lVar2 = default;
 		UnityEngine.UI.Image pUVar3 = default;
 		UnityEngine.UI.Text pUVar4 = default;
 		lVar2 = this.transform;

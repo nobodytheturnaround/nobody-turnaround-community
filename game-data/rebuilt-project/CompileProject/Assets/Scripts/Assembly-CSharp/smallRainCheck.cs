@@ -7,7 +7,7 @@ public class smallRainCheck : MonoBehaviour
 	public void Awake()
 	{
 		// AUTOGEN smallRainCheck.Awake
-		Transform lVar2 = default;
+		UnityEngine.Transform lVar2 = default;
 		UnityEngine.GameObject pUVar3 = default;
 		lVar2 = this.transform;
 		if (lVar2 != null) {

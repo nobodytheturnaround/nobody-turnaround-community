@@ -60,7 +60,7 @@ public class CarRepairEmploye : MonoBehaviour
 	{
 		// AUTOGEN CarRepairEmploye.Show
 		bool cVar1 = default;
-		GameObject lVar3 = default;
+		UnityEngine.GameObject lVar3 = default;
 		lVar3 = this.gameObject;
 		if (lVar3 != null) {
 			cVar1 = Cv.B(lVar3.activeInHierarchy);

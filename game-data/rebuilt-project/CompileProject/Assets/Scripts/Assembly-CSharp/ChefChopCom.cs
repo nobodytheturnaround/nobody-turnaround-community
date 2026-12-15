@@ -28,7 +28,7 @@ public class ChefChopCom : MonoBehaviour
 	{
 		// AUTOGEN ChefChopCom.ResetChop
 		int iVar2 = default;
-		Transform lVar4 = default;
+		UnityEngine.Transform lVar4 = default;
 		UnityEngine.Transform pUVar1 = default;
 		pUVar1 = this.ChopDark;
 		this.isNull = false;

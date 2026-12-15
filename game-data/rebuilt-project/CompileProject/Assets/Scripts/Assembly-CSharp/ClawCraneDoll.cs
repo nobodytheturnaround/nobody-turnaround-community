@@ -8,7 +8,7 @@ public class ClawCraneDoll : MonoBehaviour
 	{
 		// AUTOGEN ClawCraneDoll.SetRigidbody
 		bool cVar1 = default;
-		Transform lVar3 = default;
+		UnityEngine.Transform lVar3 = default;
 		UnityEngine.Rigidbody pUVar4 = default;
 		pUVar4 = this.rigid;
 		cVar1 = Cv.B((pUVar4 == null));

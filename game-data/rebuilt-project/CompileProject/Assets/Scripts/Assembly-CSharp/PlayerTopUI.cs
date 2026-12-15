@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using FrameWork;
 using UnityEngine;
 using UnityEngine.Events;
@@ -46,6 +46,50 @@ public class PlayerTopUI : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN PlayerTopUI.OnInit
+		object lVar6 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.CameraManager pFVar2 = default;
+		FrameWork.SceneManager pFVar3 = default;
+		UnityEngine.GameObject pUVar4 = default;
+		UnityEngine.UI.Text pUVar7 = default;
+		UnityEngine.UI.Button pUVar8 = default;
+		this.OnInit();
+		this.panelType = (FrameWork.PanelType)(2);
+		this.linkObj = null;
+		lVar6 = this.transform;
+		if (!Cv.Z(((UnityEngine.Transform)lVar6))) {
+			lVar6 = ((UnityEngine.Transform)lVar6).Find("Text");
+			if (!Cv.Z(((UnityEngine.Transform)lVar6))) {
+				pUVar7 = ((UnityEngine.Transform)lVar6).GetComponent<UnityEngine.UI.Text>();
+				this.topName = pUVar7;
+				pFVar1 = FrameWork.GameManager.Instance;
+				if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_CameraManager, pFVar2 != null))) {
+					this.uicamera = pFVar2.UICamera;
+					pFVar1 = FrameWork.GameManager.Instance;
+					if ((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_CameraManager, pFVar2 != null))) {
+						this.Canvas = pFVar2.Canvas;
+						pUVar8 = this.GetComponent<UnityEngine.UI.Button>();
+						this.clickBtn = pUVar8;
+						pFVar1 = FrameWork.GameManager.Instance;
+						if (((pFVar1 != null) && (Comma.Seq(pFVar3 = pFVar1.m_SceneManager, pFVar3 != null))) && (Comma.Seq(pUVar4 = pFVar3.currentScene, pUVar4 != null))) {
+							lVar6 = pUVar4.transform;
+							if (!Cv.Z(((UnityEngine.Transform)lVar6))) {
+								lVar6 = ((UnityEngine.Transform)lVar6).Find("Audio/Audio Source RockingCar");
+								if (!Cv.Z(((UnityEngine.Transform)lVar6))) {
+									lVar6 = ((UnityEngine.Transform)lVar6).gameObject;
+									if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+										((UnityEngine.GameObject)lVar6).SetActive(false);
+										return;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	protected override void OnWillShowPanel()
