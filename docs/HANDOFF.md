@@ -1,0 +1,30 @@
+# Handoff notes (start a new session from here)
+
+State: 1,690 methods + 686 property accessors compile with 0 errors (~11% of ~15,200). Loop was stopped by the owner after round dc0.
+
+## Layout
+- Work root `work/` (not in repo): `out/il2cpp/` (dump.cs, script.json), `out/decomp2/classes/<Class>.c` (Ghidra C), `base_stubs/` (empty C# stubs), `CompileProject/Assets/Scripts/Assembly-CSharp` (stubs + filled bodies), `handwritten/Assembly-CSharp/` (hand-written files, copied over by apply3), `tools2/` (= `tools/translator/` here).
+- Everything needed is in this repo: `game-data/` (dump, decompiled classes, rebuilt project, indexes), `tools/translator/` (scripts), `tools/translator/handwritten_overrides/`.
+
+## Pipeline (one round)
+1. `: > out/loop3.log; nohup bash -c "powershell -NoProfile -File tools2/compile.ps1 TAG > out/compile_TAG_summary.txt 2>&1; bash tools2/loop3.sh TAG 7" &`
+2. loop3.sh = postfix learn, repair3 (excludes methods causing compile errors into `out/apply3_exclude.json`), apply3 (fills stubs), postfix apply, compile; repeats until 0 errors, then writes `DONE`. A compile takes ~2 min (Unity batch; "Exiting without the bug reporter" = finished).
+3. Do not edit apply3/g2cs3/gen_closures/handwritten files while a round runs.
+4. If gain >= ~50 methods or a new hand-written system: sync into this repo, update PROGRESS/STATUS numbers + changelog, push straight to main.
+
+## Remaining translator blockers (by value)
+- goto into nested blocks (CS0159): ~57 methods, needs control-flow rewrite.
+- Missing members (CS1061): long tail of one-offs (PlayHelper, AddComponent<long>, HideOpenTrans, m_FirstSelected, SetMaterial...). Conversions CS0029 ~55 (NumberFormatInfo/string, Action -> FrameWork.TimerCallback), CS1503 ~34, CS0019 ~22.
+- Reject buckets: nostub ~3,700 (async state machines, generics, closure classes), ptr ~1,300 (&local struct-returning icalls), argc ~715 (e.g. Task..ctor), icall ~576, DAT_ ~460, overload ~400, alloc ~284.
+- ~520 closure classes skipped by gen_closures (outer class lookup failed).
+- for/switch statements, constructors.
+
+## Hand-written work still open
+- `FrameWork/SaveManager.cs`: `ReadPlayerData` (~900 lines C, `out/decomp2/classes/SaveManager.c` 284-1196), `SaveBaseData` (1600-3173), `SetTempGameRecordOtherData`, `ReadGameRecordData`. Legacy-file deletion is a logged no-op (vtable call unverified).
+- Next systems: PlayerManager, DataManager, AudioManager, CameraManager, SceneManager, busiest UI panels, mini-games. Verify against the running game via the Control API (windowed).
+
+## Owner rules
+- Push straight to main, no PRs. Identity noreply `nobodytheturnaround`. No tool or assistant attribution in commits, PRs or files. Check staged diff for attribution, personal emails, credentials; print message + file list before committing.
+- Never touch the original build folder; never stop processes not started by the agent; run the game windowed only.
+- Windows shutdown: PowerShell `shutdown.exe /s /t N` (Git Bash mangles `/s`); never `shutdown /a` unless asked.
+- Pending docs: NOTICE.md quoting the original developer's permission (needs owner's wording).

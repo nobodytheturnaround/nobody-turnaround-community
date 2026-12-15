@@ -56,7 +56,7 @@ public class BingXiangPanel : BasePanel
 		FrameWork.UIManager __this_00 = default;
 		FrameWork.GameManager pFVar1 = default;
 		this.HidePanel();
-		UnityEngine.Debug.Log("\u4fdd\u5b58 foodAmount", null);
+		UnityEngine.Debug.Log("\u4fdd\u5b58 foodAmount", default);
 		pFVar1 = FrameWork.GameManager.Instance;
 		__this_00.UnloadPanel((PanelName)0xa8);
 		return;

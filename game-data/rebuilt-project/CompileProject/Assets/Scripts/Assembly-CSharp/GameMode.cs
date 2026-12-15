@@ -27,6 +27,13 @@ public class GameMode : MonoBehaviour
 
 	public void OnSelectMode(int index)
 	{
+		// AUTOGEN GameMode.OnSelectMode
+		Sound __this_00 = default;
+		__this_00 = Sound.instance;
+		__this_00.PlayButton(default);
+		this.UpdateModes(index);
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void UpdateModes(int index)

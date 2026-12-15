@@ -658,7 +658,23 @@ public class OnLineShopModel
 
 	public RecruitEmployeInfo GetKeFuInfo()
 	{
-		return null;
+		// AUTOGEN OnLineShopModel.GetKeFuInfo
+		RecruitEmployeesSystem __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.PlayerManager pFVar2 = default;
+		System.Collections.Generic.List<RecruitEmployeInfo> pSVar3 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if (((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 != null))) && (Comma.Seq(__this_00 = pFVar2.RecruitEmployeesSystem, __this_00 != null))) {
+			pSVar3 = __this_00.GetEmployeByJobId(4);
+			if (pSVar3 != null) {
+				if (pSVar3.Count < 1) {
+					return null;
+				}
+				return pSVar3[0];
+			}
+		}
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public (int, float) GetZhuBoDaiHuoValueAndMoodFactor()

@@ -18,6 +18,13 @@ public class HomeController : BaseController
 
 	public void OnPlayClick()
 	{
+		// AUTOGEN HomeController.OnPlayClick
+		Sound __this_00 = default;
+		__this_00 = Sound.instance;
+		__this_00.PlayButton(default);
+		Superpow.Utils.GetGameMode();
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnFacebookClick()
@@ -27,7 +34,7 @@ public class HomeController : BaseController
 	public void OnRemoveAdsClick()
 	{
 		// AUTOGEN HomeController.OnRemoveAdsClick
-		UnityEngine.Debug.LogError("Please enable, import and install Unity IAP to use this function", null);
+		UnityEngine.Debug.LogError("Please enable, import and install Unity IAP to use this function", default);
 		return;
 		// END-AUTOGEN
 	}

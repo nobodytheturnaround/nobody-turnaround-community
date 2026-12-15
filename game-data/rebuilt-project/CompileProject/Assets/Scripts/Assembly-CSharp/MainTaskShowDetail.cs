@@ -27,6 +27,31 @@ public class MainTaskShowDetail : MonoBehaviour
 
 	internal void OnEnable()
 	{
+		// AUTOGEN MainTaskShowDetail.OnEnable
+		UnityEngine.GameObject lVar4 = default;
+		System.Collections.Generic.Dictionary<string, GameObject> pSVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pSVar1 = this.taskshowDic;
+		if (pSVar1 != null) {
+			pUVar2 = this.taskparent;
+			if (pSVar1.Count - 0 < 1) {
+				if (pUVar2 != null) {
+					lVar4 = pUVar2.gameObject;
+					if (lVar4 != null) {
+						lVar4.SetActive(false);
+						return;
+					}
+				}
+			} else
+			if (pUVar2 != null) {
+				lVar4 = pUVar2.gameObject;
+				if (lVar4 != null) {
+					lVar4.SetActive(true);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void NoticeAddMainTask(string taskid)

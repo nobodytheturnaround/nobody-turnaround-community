@@ -233,6 +233,13 @@ def E(n, cx):
             return E(a, cx)
         if fld == '_size':
             return E(a, cx) + '.Count'
+        if fld in ('count', 'freeCount', '_items'):
+            _b = a
+            if _b.type == 'field_expression' and T(_b.child_by_field_name('field')) == 'fields': _b = strip_parens(_b.child_by_field_name('argument'))
+            _lt = cx.locals.get(T(_b), '') if _b.type == 'identifier' else ''
+            if 'Dictionary' in _lt and fld == 'count': return E(_b, cx) + '.Count'
+            if 'Dictionary' in _lt and fld == 'freeCount': return '0'
+            if 'List' in _lt and fld == '_items': return E(_b, cx)
         mbf = re.match(r'^_(\w+)_k__BackingField$', fld)
         if mbf:
             return f'{E(a, cx)}.{mbf.group(1)}'
@@ -436,7 +443,7 @@ def call(n, cx):
                 elif t in ENUMS and v not in ('null',):
                     vals[j] = f'({resolve_short(t) or t}){v}'
                 elif v == '0' and t not in PRIMS_CS and t not in ENUMS and not t.endswith('[]') and t[0].isupper() and t not in ('Vector2', 'Vector3', 'Quaternion', 'Color', 'Rect', 'Matrix4x4', 'Vector4', 'Bounds', 'IntPtr', 'Int32', 'Single'):
-                    vals[j] = 'null'
+                    vals[j] = 'default'
     cx.last_ret = None
     if not sg and inf.get('ret'):
         try:
@@ -671,6 +678,12 @@ def S(n, cx, out, ind):
         e = n.named_children[0]
         # skip throw helper calls
         if is_throw_stmt(n): return
+        _e0 = strip_parens(e)
+        if _e0.type == 'assignment_expression':
+            _rr = strip_parens(_e0.child_by_field_name('right'))
+            while _rr.type == 'cast_expression': _rr = strip_parens(_rr.child_by_field_name('value'))
+            if _rr.type == 'call_expression' and _rr.child_by_field_name('function').type == 'identifier' and T(_rr.child_by_field_name('function')) in ('System_Globalization_NumberFormatInfo__get_CurrentInfo', 'System_Globalization_NumberFormatInfo__GetInstance'):
+                return   # provider objects are not needed: number formatting/parsing is mapped to culture-default ToString/Parse
         es = E(e, cx)
         if strip_parens(e).type not in ('call_expression', 'assignment_expression', 'update_expression'):
             es = '_ = ' + es

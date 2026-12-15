@@ -13,7 +13,7 @@ public class ShopDialog : Dialog
 	public void OnBuyProduct(int index)
 	{
 		// AUTOGEN ShopDialog.OnBuyProduct
-		UnityEngine.Debug.LogError("Please enable, import and install Unity IAP to use this function", null);
+		UnityEngine.Debug.LogError("Please enable, import and install Unity IAP to use this function", default);
 		return;
 		// END-AUTOGEN
 	}

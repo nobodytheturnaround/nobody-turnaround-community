@@ -316,13 +316,15 @@
 "ButtonMoreGames.OnButtonClick"
 ],
 "ButtonMusicToggle.cs": [
-"ButtonMusicToggle.Start"
+"ButtonMusicToggle.Start",
+"ButtonMusicToggle.OnButtonClick"
 ],
 "ButtonPlay.cs": [
 "ButtonPlay.OnButtonClick"
 ],
 "ButtonSoundToggle.cs": [
-"ButtonSoundToggle.Start"
+"ButtonSoundToggle.Start",
+"ButtonSoundToggle.OnButtonClick"
 ],
 "ButtonTriggerActiveObj.cs": [
 "ButtonTriggerActiveObj.OnPointerExit",
@@ -779,7 +781,8 @@
 "DANCEAnimator.EndAnimator"
 ],
 "DANCECntroller.cs": [
-"DANCECntroller.OnCtrl"
+"DANCECntroller.OnCtrl",
+"DANCECntroller.GetKey"
 ],
 "DANCEGameManager.cs": [
 "DANCEGameManager.Awake",
@@ -1095,6 +1098,7 @@
 "SmallGame\\EventAnimator.cs": [
 "SmallGame.EventAnimator.Init",
 "SmallGame.EventAnimator.AddAnimator",
+"SmallGame.EventAnimator.OrderPlayAnimator",
 "SmallGame.EventAnimator.PlayEnd"
 ],
 "Examination.cs": [
@@ -1269,6 +1273,7 @@
 "GameMaster.Awake"
 ],
 "GameMode.cs": [
+"GameMode.OnSelectMode",
 "GameMode.IsClassicMode"
 ],
 "GameOptionPanel.cs": [
@@ -1306,6 +1311,9 @@
 ],
 "GameVoiceConfig.cs": [
 "GameVoiceConfig.onSpeaker"
+],
+"GameVoiceListener.cs": [
+"GameVoiceListener.onPlayEnd"
 ],
 "GameVoiceSpeaker.cs": [
 "GameVoiceSpeaker.SetGameManager",
@@ -1411,6 +1419,7 @@
 ],
 "HomeController.cs": [
 "HomeController.Awake",
+"HomeController.OnPlayClick",
 "HomeController.OnRemoveAdsClick"
 ],
 "ClosureGen\\HomeLockerPanel_closures.cs": [
@@ -1544,6 +1553,9 @@
 "SimpleJSON\\JSONArray.cs": [
 "SimpleJSON.JSONArray.Add",
 "SimpleJSON.JSONArray.Count"
+],
+"SimpleJSON\\JSONClass.cs": [
+"SimpleJSON.JSONClass.Count"
 ],
 "SimpleJSON\\JSONData.cs": [
 "SimpleJSON.JSONData.Value"
@@ -1778,6 +1790,9 @@
 "LeaveHomePanel.cs": [
 "LeaveHomePanel.HidePanel"
 ],
+"LevelButton.cs": [
+"LevelButton.OnClick"
+],
 "LevelController.cs": [
 "LevelController.SetCurrentWorld",
 "LevelController.SetUnlockWorld",
@@ -1883,7 +1898,10 @@
 "MainController.OnDownPressUp",
 "MainController.OnRotatePress",
 "MainController.OnMoveFlashPress",
+"MainController.OnPauseClick",
+"MainController.OnResumeClick",
 "MainController.OnEscClick",
+"MainController.OnNextClick",
 "MainController.UpdatePanels",
 "MainController.IsPlaying",
 "MainController.IsPaused",
@@ -1902,6 +1920,7 @@
 "MainPlayerInfoPanel.isDrag"
 ],
 "MainTaskShowDetail.cs": [
+"MainTaskShowDetail.OnEnable",
 "MainTaskShowDetail.NoticeAddTaskWithOutReward"
 ],
 "MainlineSelectPlane.cs": [
@@ -1996,6 +2015,9 @@
 "Music.cs": [
 "Music.Awake",
 "Music.Stop"
+],
+"MyButton.cs": [
+"MyButton.OnButtonClick"
 ],
 "NBCameraFollow.cs": [
 "NBCameraFollow.LateUpdate"
@@ -2151,6 +2173,7 @@
 "OnLineShopItem.StockCount"
 ],
 "OnLineShopModel.cs": [
+"OnLineShopModel.GetKeFuInfo",
 "OnLineShopModel.GetAllDaBaoList",
 "OnLineShopModel.GetZhuBoList",
 "OnLineShopModel.OnlineMoney",
@@ -2261,7 +2284,8 @@
 "PauseDialog.cs": [
 "PauseDialog.GotoMenu",
 "PauseDialog.ContinueClick",
-"PauseDialog.SaveSetting"
+"PauseDialog.SaveSetting",
+"PauseDialog.OnToggleChanged"
 ],
 "PhoneChatAnim.cs": [
 "PhoneChatAnim.HidePanel"
@@ -2444,7 +2468,12 @@
 "PromoteController.KeyPref"
 ],
 "PromoteDialog.cs": [
+"PromoteDialog.OnInstallClick",
+"PromoteDialog.LaterClick",
 "PromoteDialog.HideText"
+],
+"PromoteQuitDialog.cs": [
+"PromoteQuitDialog.OnInstallClick"
 ],
 "PurchaseGoodItem.cs": [
 "PurchaseGoodItem.itemGoodsConfig",
@@ -3307,7 +3336,9 @@
 "Small_Splash.Start"
 ],
 "SnapScrollRect.cs": [
-"SnapScrollRect.OnBeginDrag"
+"SnapScrollRect.OnBeginDrag",
+"SnapScrollRect.NextPage",
+"SnapScrollRect.PreviousPage"
 ],
 "SongLrc.cs": [
 "SongLrc.QueueRemove",
@@ -3662,6 +3693,9 @@
 "FrameWork.UnityWebRequestAsync.Dispose",
 "FrameWork.UnityWebRequestAsync.ByteDownloaded"
 ],
+"UpDownNumber.cs": [
+"UpDownNumber.OnNumberChanged"
+],
 "UpGradePanel.cs": [
 "UpGradePanel.Start",
 "UpGradePanel.OnWillShowPanel",
@@ -3739,7 +3773,11 @@
 ],
 "WashClothesPanel.cs": [
 "WashClothesPanel.HidePanel",
-"WashClothesPanel.IsToBag"
+"WashClothesPanel.RefreshWashBtn",
+"WashClothesPanel.IsToBag",
+"WashClothesPanel.IsAirClothesNull",
+"WashClothesPanel.IsClothesNull",
+"WashClothesPanel.IsWashClothesNull"
 ],
 "LOLMini\\WildCamp.cs": [
 "LOLMini.WildCamp.Clear",

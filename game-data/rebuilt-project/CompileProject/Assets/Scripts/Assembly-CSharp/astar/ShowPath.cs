@@ -147,7 +147,7 @@ namespace astar
 				this.FindPath();
 				return;
 			}
-			UnityEngine.Debug.Log("ShowPath - onFind - cannot ResetMap", null);
+			UnityEngine.Debug.Log("ShowPath - onFind - cannot ResetMap", default);
 		}
 		return;
 			// END-AUTOGEN

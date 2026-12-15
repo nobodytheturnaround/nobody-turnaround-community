@@ -41,7 +41,12 @@ namespace SimpleJSON
 		{
 			get
 			{
-				return default;
+				// AUTOGEN SimpleJSON.JSONClass.get_Count
+			System.Collections.Generic.Dictionary<string, JSONNode> pSVar1 = default;
+			pSVar1 = this.m_Dict;
+			return pSVar1.Count - 0;
+					throw new System.InvalidOperationException();
+				// END-AUTOGEN
 			}
 		}
 

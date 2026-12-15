@@ -16,10 +16,35 @@ public class PromoteDialog : Dialog
 
 	public void OnInstallClick()
 	{
+		// AUTOGEN PromoteDialog.OnInstallClick
+		PromoteController __this_00 = default;
+		Sound __this_01 = default;
+		Promote pPVar1 = default;
+		if (this.promote != null) {
+			__this_00 = PromoteController.instance;
+			pPVar1 = this.promote;
+			if ((pPVar1 != null) && (__this_00 != null)) {
+				__this_00.OnInstallClick(pPVar1.package);
+				__this_01 = Sound.instance;
+				if (__this_01 != null) {
+					__this_01.PlayButton(default);
+					this.Close();
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void LaterClick()
 	{
+		// AUTOGEN PromoteDialog.LaterClick
+		Sound __this_00 = default;
+		__this_00 = Sound.instance;
+		__this_00.PlayButton(default);
+		this.Close();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void HideText()

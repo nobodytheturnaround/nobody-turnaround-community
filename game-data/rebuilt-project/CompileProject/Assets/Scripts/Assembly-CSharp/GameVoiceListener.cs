@@ -31,6 +31,21 @@ public class GameVoiceListener : MonoBehaviour
 
 	internal void onPlayEnd()
 	{
+		// AUTOGEN GameVoiceListener.onPlayEnd
+		System.Collections.Generic.List<AudioClip> pSVar1 = default;
+		pSVar1 = this.m_szClips;
+		if (pSVar1 != null) {
+			if (pSVar1.Count < 1) {
+				return;
+			}
+			this.playclip(pSVar1[0]);
+			pSVar1 = this.m_szClips;
+			if (pSVar1 != null) {
+				pSVar1.RemoveAt(0);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal IEnumerator waitPlayEnd(float sec)

@@ -97,7 +97,7 @@ public class RZUIManager : MonoBehaviour
 		UnityEngine.UI.Image pUVar1 = default;
 		pUVar1 = this.tipUIImage;
 		if (pUVar1 != null) {
-			pUVar1.sprite = null;
+			pUVar1.sprite = default;
 			pUVar1 = this.tipUIImage;
 			if (pUVar1 != null) {
 				pUVar1.enabled = false;

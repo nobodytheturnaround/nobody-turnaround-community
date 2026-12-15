@@ -399,7 +399,7 @@ public class SingGameUIPanel : BasePanel
 		pUVar1 = this.PlayAgeinBtn;
 		pUVar1.interactable = Cv.B(isRe);
 		if (isRe) {
-			UnityEngine.Debug.Log("\u5b58\u5728\u5f55\u97f3\u6587\u4ef6", null);
+			UnityEngine.Debug.Log("\u5b58\u5728\u5f55\u97f3\u6587\u4ef6", default);
 		}
 		return;
 		// END-AUTOGEN

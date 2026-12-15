@@ -49,6 +49,22 @@ namespace SmallGame
 
 		public void OrderPlayAnimator()
 		{
+			// AUTOGEN SmallGame.EventAnimator.OrderPlayAnimator
+		BrickAnimator __this_00 = default;
+		System.Collections.Generic.List<BrickAnimator> pSVar1 = default;
+		pSVar1 = this.animators;
+		if (pSVar1 != null) {
+			if (pSVar1.Count < 1) {
+				return;
+			}
+			__this_00 = pSVar1[0];
+			pSVar1.RemoveAt(0);
+			if (__this_00 != null) {
+				__this_00.Show();
+				return;
+			}
+		}
+			// END-AUTOGEN
 		}
 
 		public void PlayEnd()

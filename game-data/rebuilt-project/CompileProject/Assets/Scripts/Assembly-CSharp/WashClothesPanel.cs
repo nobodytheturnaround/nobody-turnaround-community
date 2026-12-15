@@ -100,7 +100,13 @@ public class WashClothesPanel : BasePanel
 	{
 		get
 		{
-			return default;
+			// AUTOGEN WashClothesPanel.get_IsAirClothesNull
+			System.Collections.Generic.Dictionary<int, WashClothCom> pSVar1 = default;
+			System.Collections.Generic.Dictionary<int, ClothesSaveData> pSVar2 = default;
+			pSVar1 = this.airClothesComArr;
+			return pSVar2.Count - 0 < pSVar1.Count - 0;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -108,7 +114,13 @@ public class WashClothesPanel : BasePanel
 	{
 		get
 		{
-			return default;
+			// AUTOGEN WashClothesPanel.get_IsClothesNull
+			System.Collections.Generic.Dictionary<int, WashClothCom> pSVar1 = default;
+			System.Collections.Generic.Dictionary<int, ClothesSaveData> pSVar2 = default;
+			pSVar1 = this.beibaoComArr;
+			return pSVar2.Count - 0 < pSVar1.Count - 0;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -116,7 +128,13 @@ public class WashClothesPanel : BasePanel
 	{
 		get
 		{
-			return default;
+			// AUTOGEN WashClothesPanel.get_IsWashClothesNull
+			System.Collections.Generic.Dictionary<int, WashClothCom> pSVar1 = default;
+			System.Collections.Generic.Dictionary<int, SaveWashClothesData> pSVar2 = default;
+			pSVar1 = this.washClothesComArr;
+			return pSVar2.Count - 0 < pSVar1.Count - 0;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 
@@ -207,6 +225,12 @@ public class WashClothesPanel : BasePanel
 
 	internal void RefreshWashBtn()
 	{
+		// AUTOGEN WashClothesPanel.RefreshWashBtn
+		System.Collections.Generic.Dictionary<int, SaveWashClothesData> pSVar1 = default;
+		pSVar1 = this.washClothesDic;
+		this.EnableTradeBtn(this.WashBtn, Cv.B(0 < pSVar1.Count - 0));
+		return;
+		// END-AUTOGEN
 	}
 
 	internal ClothesSaveData IsPlayerHoldList(int ID)

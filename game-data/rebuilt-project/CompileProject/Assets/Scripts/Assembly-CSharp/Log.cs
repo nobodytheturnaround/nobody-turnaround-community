@@ -6,7 +6,7 @@ public class Log
 	public static void Error(object message)
 	{
 		// AUTOGEN Log.Error
-		UnityEngine.Debug.LogError(message, null);
+		UnityEngine.Debug.LogError(message, default);
 		return;
 		// END-AUTOGEN
 	}
@@ -17,7 +17,7 @@ public class Log
 		if (Log.isShow == false) {
 			return;
 		}
-		UnityEngine.Debug.Log(message, null);
+		UnityEngine.Debug.Log(message, default);
 		return;
 		// END-AUTOGEN
 	}
@@ -28,7 +28,7 @@ public class Log
 		if (Log.isShow == false) {
 			return;
 		}
-		UnityEngine.Debug.LogWarning(message, null);
+		UnityEngine.Debug.LogWarning(message, default);
 		return;
 		// END-AUTOGEN
 	}

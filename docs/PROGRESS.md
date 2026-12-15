@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ██░░░░░░░░░░░░░░░░░░  11%  1,668 of ~15,200 compile (+682 property accessors)
+Machine-translated methods      ██░░░░░░░░░░░░░░░░░░  11%  1,690 of ~15,200 compile (+686 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (1,668)" : 11
+    "Translated (1,690)" : 11
     "Not yet (~13,950)" : 92
 ```
 
@@ -53,6 +53,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 
 ## Changelog
+- 1,690 methods + 686 property accessors compile with 0 errors (was 1,668 / 682). Dictionary/List internals mapped to public members. Added docs/HANDOFF.md.
 - 1,668 methods + 682 property accessors compile with 0 errors (was 1,599 / 683). Delegate creation (lambdas wired into callbacks), closure objects, .NET number format/parse calls mapped to ToString/Parse/TryParse, reused decompiler locals declared as object with casts, enum names qualified.
 - 1,599 methods + 683 property accessors compile with 0 errors (was ~1,250 / 330).
 - Translator: generic component calls, value-boxing, virtual-table calls, goto/labels, enum cast post-fix.

@@ -287,10 +287,33 @@ public class MainController : BaseController
 
 	public void OnPauseClick()
 	{
+		// AUTOGEN MainController.OnPauseClick
+		Sound __this_00 = default;
+		this.gameState = (MainController.GAMESTATE)(1);
+		__this_00 = Sound.instance;
+		__this_00.PlayButton(default);
+		this.UpdatePanels();
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnResumeClick()
 	{
+		// AUTOGEN MainController.OnResumeClick
+		Sound __this_00 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		this.gameState = 0;
+		__this_00 = Sound.instance;
+		if (__this_00 != null) {
+			__this_00.PlayButton(default);
+			this.UpdatePanels();
+			pUVar1 = this.rulePanel;
+			if (pUVar1 != null) {
+				pUVar1.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnEscClick()
@@ -317,6 +340,32 @@ public class MainController : BaseController
 
 	public void OnNextClick()
 	{
+		// AUTOGEN MainController.OnNextClick
+		Sound __this_00 = default;
+		int iVar1 = default;
+		int iVar2 = default;
+		int level = default;
+		__this_00 = Sound.instance;
+		__this_00.PlayButton(default);
+		iVar2 = (int)(this.currLevel);
+		iVar1 = (int)(Superpow.Utils.GetNumLevels(this.currWorld));
+		if (iVar2 < iVar1) {
+			level = (int)(this.currLevel + 1);
+			iVar1 = (int)(this.currWorld);
+		} else {
+			iVar1 = (int)(LevelController.GetUnlockWorld());
+			iVar2 = (int)(this.currWorld);
+			if ((Const.NUM_WORLD <= iVar2) || (Comma.Seq(iVar2 = (int)(this.currWorld + 1), iVar1 < iVar2))) {
+				goto LAB_18070d86e;
+			}
+			LevelController.SetCurrentWorld(iVar2);
+			iVar1 = (int)(this.currWorld + 1);
+			level = 1;
+		}
+		LevelController.SetCurrentLevel(iVar1, level);
+		LAB_18070d86e: ;
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnHoldClick()

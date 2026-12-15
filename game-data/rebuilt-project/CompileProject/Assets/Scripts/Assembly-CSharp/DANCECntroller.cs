@@ -84,6 +84,56 @@ public class DANCECntroller : MonoBehaviour
 
 	internal void GetKey(DANCEKeyCode code)
 	{
+		// AUTOGEN DANCECntroller.GetKey
+		FrameWork.AudioManager __this_00 = default;
+		DANCEGameManager pDVar3 = default;
+		FrameWork.GameManager pFVar2 = default;
+		System.Collections.Generic.List<DANCEKeyCode> pSVar1 = default;
+		System.Collections.Generic.List<DANCEKeyCode> pSVar4 = default;
+		SquareDanceUIPanel pSVar5 = default;
+		pSVar1 = this.arrCodes;
+		if (pSVar1 != null) {
+			if ((pSVar1.Count < 1) || (pSVar1[0] != code)) {
+				if (pSVar1 != null) {
+					if ((pSVar1.Count < 1) || (pSVar1[0] == code)) {
+						return;
+					}
+					this.ResetCtrl();
+					pDVar3 = DANCEGameManager.SP;
+					if ((pDVar3 != null) && (Comma.Seq(pSVar5 = pDVar3.UIPanel, pSVar5 != null))) {
+						pSVar5.ShowDarkKeyCode();
+						return;
+					}
+				}
+			} else {
+				pFVar2 = FrameWork.GameManager.Instance;
+				if (pFVar2 != null) {
+					__this_00 = pFVar2.m_AudioManager;
+					pDVar3 = DANCEGameManager.SP;
+					if ((pDVar3 != null) && (__this_00 != null)) {
+						__this_00.PlaySoundContent(pDVar3.ClickClip, false);
+						pSVar1 = this.arrCodes;
+						if (pSVar1 != null) {
+							if ((long)pSVar1.Count == 1) {
+								this.getSpace = true;
+								this.Allow = false;
+							}
+							pDVar3 = DANCEGameManager.SP;
+							pSVar4 = this.keyCodes;
+							if (((pSVar4 != null) && (pDVar3 != null)) && (Comma.Seq(pSVar5 = pDVar3.UIPanel, pSVar5 != null))) {
+								pSVar5.ShowLightKeyCode(pSVar4.Count - pSVar1.Count);
+								pSVar1 = this.arrCodes;
+								if (pSVar1 != null) {
+									pSVar1.RemoveAt(0);
+									return;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal IEnumerator NextCtrl()

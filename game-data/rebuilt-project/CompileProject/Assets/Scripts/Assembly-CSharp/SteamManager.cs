@@ -32,7 +32,7 @@ public class SteamManager : MonoBehaviour
 	protected static void SteamAPIDebugTextHook(int nSeverity, StringBuilder pchDebugText)
 	{
 		// AUTOGEN SteamManager.SteamAPIDebugTextHook
-		UnityEngine.Debug.LogWarning(pchDebugText, null);
+		UnityEngine.Debug.LogWarning(pchDebugText, default);
 		return;
 		// END-AUTOGEN
 	}

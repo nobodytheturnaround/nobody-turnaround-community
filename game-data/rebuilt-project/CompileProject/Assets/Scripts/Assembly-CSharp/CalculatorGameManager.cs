@@ -497,7 +497,7 @@ public class CalculatorGameManager : SmallBaseManager
 		if ((long)this.BufferZoneState != 999) {
 			return false;
 		}
-		UnityEngine.Debug.Log("\u6309\u952e\u9519\u8bef", null);
+		UnityEngine.Debug.Log("\u6309\u952e\u9519\u8bef", default);
 		pFVar1 = FrameWork.GameManager.Instance;
 		__this_00.PlaySound("CalculatorCuoWu");
 		return true;
