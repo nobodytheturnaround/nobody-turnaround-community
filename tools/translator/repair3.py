@@ -10,6 +10,12 @@ CJ = os.path.join(ROOT, 'out', 'casts.json')
 casts = json.load(open(CJ, encoding='utf-8')) if os.path.exists(CJ) else {}
 cs266 = set((a, int(b)) for a, b in re.findall(r'(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d+\): error CS0266', log))
 cs_other = set((a, int(b)) for a, b in re.findall(r'(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d+\): error CS(?!0266)\d+', log))
+BJ = os.path.join(ROOT, 'out', 'boolargs.json')
+BARGS = json.load(open(BJ, encoding='utf-8')) if os.path.exists(BJ) else {}
+cs_nonbool = set((a, int(b)) for a, b in re.findall(r"(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d+\): error CS(?!1503)\d+", log)) | set((a, int(b)) for a, b in re.findall(r"(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d+\): error CS1503: Argument \d+: cannot convert from '(?!int'|uint'|long'|byte'|char')", log))
+OJ = os.path.join(ROOT, 'out', 'opfix.json')
+OPF = json.load(open(OJ, encoding='utf-8')) if os.path.exists(OJ) else {}
+cs_not19 = set((a, int(b)) for a, b in re.findall(r"(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d+\): error CS(?!0019)\d+", log))
 new = set(); other = 0
 for m in set(re.findall(r'(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d+\): error CS\d+', log)):
     f, ln = m[0], int(m[1])
@@ -17,6 +23,8 @@ for m in set(re.findall(r'(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d
         cache[f] = open(os.path.join(CP, f.replace('/', os.sep)), encoding='utf-8-sig').read().split('\n')
     L = cache[f]; key = None
     if (f, ln) in cs266 and (f, ln) not in cs_other and L[ln - 1].strip() in casts.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}): continue
+    if os.environ.get('FIRSTPASS') and (re.search(r"%s\(%d,\d+\): error CS1503: Argument \d+: cannot convert from '(?:int|uint|long|byte|char|short|ushort|ulong|sbyte)' to '(?!System\.|string'|bool'|<)" % (re.escape(f), ln), log) or re.search(r"%s\(%d,\d+\): error CS1503: Argument \d+: cannot convert from '(?:int|uint|long|byte|char)' to 'bool'" % (re.escape(f), ln), log)) and L[ln - 1].strip() in BARGS.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}) and (f, ln) not in cs_nonbool: continue
+    if os.environ.get('FIRSTPASS') and re.search(r"%s\(%d,\d+\): error CS0019" % (re.escape(f), ln), log) and L[ln - 1].strip() in OPF.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}) and (f, ln) not in cs_not19: continue
     for i in range(min(ln, len(L)) - 1, -1, -1):
         if 'END-AUTOGEN' in L[i] and i < ln - 1: break
         mm = re.search(r'// AUTOGEN (\S+)', L[i])

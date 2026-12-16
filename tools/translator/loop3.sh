@@ -4,6 +4,7 @@ cd 'd:/Games/Nobody The turn around/work'
 n=$2; tag=$1
 for i in $(seq 1 $n); do
   python tools2/postfix.py learn out/compile_$tag.log | tee -a out/loop3.log
+  if [ $i = 1 ]; then export FIRSTPASS=1; else unset FIRSTPASS; fi
   python tools2/repair3.py out/compile_$tag.log | tee -a out/loop3.log
   python tools2/apply3.py | head -1 >> out/loop3.log
   python tools2/postfix.py apply | tee -a out/loop3.log
