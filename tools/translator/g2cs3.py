@@ -939,6 +939,22 @@ def method_chunks(cls):
     return [(x.split('\n', 1)[0], x.split('\n', 1)[1] if '\n' in x else '') for x in parts[1:]], icalls
 
 
+def sig_param_count(body):
+    """number of managed parameters of the decompiled function (excludes __this and the trailing MethodInfo)"""
+    src = sanitize(re.sub(r'/\* WARNING[^*]*\*/', '', body.replace('\r', '')))
+    root = PARSER.parse(src.encode('utf-8')).root_node
+    fn = next((c for c in root.children if c.type == 'function_definition'), None)
+    if fn is None: return None
+    d = fn.child_by_field_name('declarator')
+    while d is not None and d.type != 'function_declarator': d = d.child_by_field_name('declarator')
+    if d is None: return None
+    ps = [T(c) for c in d.child_by_field_name('parameters').named_children]
+    n = len(ps)
+    if ps and 'MethodInfo' in ps[-1]: n -= 1
+    if ps and '__this' in ps[0]: n -= 1
+    return n
+
+
 def translate(head, body, icalls):
     multi = set()
     for _try in range(5):

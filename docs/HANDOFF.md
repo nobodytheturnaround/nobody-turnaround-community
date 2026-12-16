@@ -1,6 +1,6 @@
 # Handoff notes (start a new session from here)
 
-State: 2,414 methods + 697 property accessors compile with 0 errors (~16% of ~15,200). Constructors are now applied (apply3 was skipping all of them). Loop was stopped by the owner after round dc0.
+State: 2,578 methods + 697 property accessors compile with 0 errors (~16% of ~15,200). Constructors are now applied (apply3 was skipping all of them). Loop was stopped by the owner after round dc0.
 
 ## Layout
 - Work root `work/` (not in repo): `out/il2cpp/` (dump.cs, script.json), `out/decomp2/classes/<Class>.c` (Ghidra C), `base_stubs/` (empty C# stubs), `CompileProject/Assets/Scripts/Assembly-CSharp` (stubs + filled bodies), `handwritten/Assembly-CSharp/` (hand-written files, copied over by apply3), `tools2/` (= `tools/translator/` here).

@@ -133,8 +133,23 @@ def main():
                 ms = [CM(m) for m in CTOR.finditer(text) if m.group(3) == _sn and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
             else:
                 ms = [m for m in alld if m.group(4) == meth and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
-            if not ms: why['nostub'] += 1; continue
-            if len(ms) != 1: why['overload'] += 1; continue
+            if not ms:
+                why['nostub'] += 1
+                if os.environ.get('NSLOG'): open(os.environ['NSLOG'],'a',encoding='utf-8').write(key+'\n')
+                continue
+            if len(ms) > 1:
+                try:
+                    _pc = g.sig_param_count(b)
+                    if _pc is not None:
+                        _sp = lambda mm: len([x for x in re.split(r',(?![^<]*>)', mm.group(5)) if x.strip()]) if mm.group(5).strip() else 0
+                        _f = [mm for mm in ms if _sp(mm) == _pc]
+                        if len(_f) == 1: ms = _f
+                except Exception:
+                    pass
+            if len(ms) != 1:
+                why['overload'] += 1
+                if os.environ.get('NSLOG'): open(os.environ['NSLOG'],'a',encoding='utf-8').write('OVL '+key+'\n')
+                continue
             m = ms[0]
             params = [x.strip().split(' ')[-1] for x in m.group(5).split(',') if x.strip()]
             ck = key + '|' + ','.join(params)

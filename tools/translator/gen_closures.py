@@ -102,7 +102,7 @@ for i, m in enumerate(heads):
             p = fl(p)
             tyname = p.rsplit(' ', 1)
             ps.append(tyname[0] + ' ' + san(tyname[1]) if len(tyname) == 2 else p)
-        if not need_usings(ret2 + ' ' + ' '.join(ps), OWN | {cname}, USE[(ns, osimple)]): continue
+        if not need_usings(ret2 + ' ' + ' '.join((q.rsplit(' ', 1)[0] if ' ' in q else q) for q in ps), OWN | {cname}, USE[(ns, osimple)]): continue
         retbody = '' if ret2.strip() == 'void' else '\t\t\treturn default;\n'
         L.append(f'\t\tXX{mod} {ret2} {san(nme)}({", ".join(ps)})\n\t\t{{\n{retbody}\t\t}}\n')
     out[(ns, osimple)].append((cname, '\n'.join(L)))
