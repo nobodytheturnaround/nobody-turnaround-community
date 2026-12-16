@@ -22,7 +22,7 @@ for m in set(re.findall(r'(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d
     if f not in cache:
         cache[f] = open(os.path.join(CP, f.replace('/', os.sep)), encoding='utf-8-sig').read().split('\n')
     L = cache[f]; key = None
-    if (f, ln) in cs266 and (f, ln) not in cs_other and L[ln - 1].strip() in casts.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}): continue
+    if os.environ.get('FIRSTPASS') and (f, ln) in cs266 and (f, ln) not in cs_other and L[ln - 1].strip() in casts.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}): continue
     if os.environ.get('FIRSTPASS') and (re.search(r"%s\(%d,\d+\): error CS1503: Argument \d+: cannot convert from '(?:int|uint|long|byte|char|short|ushort|ulong|sbyte)' to '(?!System\.|string'|bool'|<)" % (re.escape(f), ln), log) or re.search(r"%s\(%d,\d+\): error CS1503: Argument \d+: cannot convert from '(?:int|uint|long|byte|char)' to 'bool'" % (re.escape(f), ln), log)) and L[ln - 1].strip() in BARGS.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}) and (f, ln) not in cs_nonbool: continue
     if os.environ.get('FIRSTPASS') and re.search(r"%s\(%d,\d+\): error CS0019" % (re.escape(f), ln), log) and L[ln - 1].strip() in OPF.get(f[len('Assets/Scripts/Assembly-CSharp/'):], {}) and (f, ln) not in cs_not19: continue
     for i in range(min(ln, len(L)) - 1, -1, -1):

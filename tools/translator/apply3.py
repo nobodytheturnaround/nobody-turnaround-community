@@ -71,6 +71,19 @@ def relax(text):
 PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| override| virtual| sealed| new)*) ([\w\.<>\[\],\? ]+?) (\w+)\n\1\{\n(\1\tget\n\1\t\{\n(?:\1\t\t(?:return default;|return null;)\n)?\1\t\}\n)?(\1\tset\n\1\t\{\n\1\t\}\n)?\1\}\n', re.M)
 
 
+def fixdeleg(dl, s, ctext):
+    out = []
+    for d in dl:
+        m = re.match(r'^(\t+)(\S+) (\w+) = default;$', d)
+        if m and (m.group(2) in ('System.Xml.Serialization.XmlSerializationWriteCallback', 'FrameWork.TimerCallback') or g.is_delegate_type(m.group(2))):
+            a = re.search(r'^\s*%s = this\.(\w+);' % re.escape(m.group(3)), s, re.M)
+            if a:
+                f = re.search(r'(?:public|private|protected|internal)(?: static| readonly)*(?: event)? ([\w\.<>,\[\]]+(?:, ?[\w\.<>\[\]]+)*>?) %s\s*(?:;|\n|=)' % re.escape(a.group(1)), ctext)
+                if f: d = f'{m.group(1)}{f.group(1)} {m.group(3)} = default;'
+        out.append(d)
+    return out
+
+
 def translate_full(head, body, icalls, stub_params, ret):
     s, cx = g.translate(head, body, icalls)
     # C parameter names
@@ -160,12 +173,14 @@ def main():
                 v = cache[ck]
                 if v is None: why['cached-reject'] += 1; continue
                 dl, s = v
+                dl = fixdeleg(dl, s, text[cs0:cs1])
                 if '\ufffd' in s: why['badchar'] += 1; continue
             else:
                 try:
                     dl, s = translate_full(h, b, ic, params, m.group(3))
                     if '\ufffd' in s: raise Reject('badchar')
                     cache[ck] = [dl, s]
+                    dl = fixdeleg(dl, s, text[cs0:cs1])
                 except Reject as r:
                     cache[ck] = None; why[str(r)[:14]] += 1; continue
                 except Exception as ex:

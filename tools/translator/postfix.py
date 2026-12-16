@@ -8,6 +8,8 @@ casts = json.load(open(CJ, encoding='utf-8')) if os.path.exists(CJ) else {}
 PRIM = {'int', 'uint', 'long', 'ulong', 'float', 'double', 'short', 'ushort', 'byte', 'sbyte', 'char'}
 
 def wrap(line, t):
+    mr = re.match(r'^(\s*)return (.+);\s*$', line.rstrip('\n'))
+    if mr and line.count(';') == 1 and not mr.group(2).startswith(f'({t})'): return f'{mr.group(1)}return ({t})({mr.group(2)});\n'
     m = re.match(r'^(\s*)(.+?) = (.+);\s*$', line.rstrip('\n'))
     if not m or line.count(';') != 1 or '= default' in line or line.strip().startswith(('{', 'for', 'if', 'while', 'var ', 'return')) or m.group(3).startswith(f'({t})'): return None
     return f'{m.group(1)}{m.group(2)} = ({t})({m.group(3)});\n'
