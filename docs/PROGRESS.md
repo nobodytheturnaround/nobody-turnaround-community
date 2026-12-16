@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ███░░░░░░░░░░░░░░░░░  17%  2,578 of ~15,200 compile (+697 property accessors)
+Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  2,740 of ~15,200 compile (+712 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (2,578)" : 17
+    "Translated (2,740)" : 18
     "Not yet (~13,950)" : 92
 ```
 
@@ -55,6 +55,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 ## Changelog
 - 2,105 methods + 694 property accessors compile with 0 errors (was 2,030). Trailing default arguments trimmed when matching calls; ThrowHelper calls treated as throws.
 - 2,030 methods + 694 property accessors compile with 0 errors (was 1,728 / 694). Lambda methods of outer classes (_X_b__N_M) now have stubs (tools/translator/gen_lambdas.py) and are translated.
+- 2,740 methods + 712 property accessors compile with 0 errors (was 2,578). Re-decompiled the game with typed icall function pointers (`tools/ghidra/TypeIcalls.java`, prototypes from `gen_icall_protos.py`): decompiled calls like GameObject.SetActive now keep their bool argument. Float constants (DAT_ symbols) are read from the binary. Run the translator on `out/decomp3/classes`.
 - 2,578 methods + 697 property accessors compile with 0 errors (was 2,414). Closure-class (`<>c`, DisplayClass) lambda stubs were being dropped by the stub generator whenever they had parameters (parameter names were checked as types); fixed. Overloads are now picked by parameter count.
 - 2,414 methods + 697 property accessors compile with 0 errors (was 2,105 / 694). Constructor bodies are now applied to stubs (they were never matched before; 292 compile). Base-constructor calls are dropped. Raw offsets map to fields via `gen_fields.py` (all class layouts from the dump), list-element locals are typed, List version bumps removed.
 - Hand-written `SaveManager.ReadPlayerData` and `SaveBaseData` (load/save of the player state: stats, tasks, inventory, restaurant, recruits). Compiles with 0 errors. Model-class constructors are still stubs, so the save code creates missing lists itself. Made a few `PlayerConf`/`NightEventSystem` private fields public for it.

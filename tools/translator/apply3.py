@@ -118,7 +118,10 @@ def main():
             if meth.startswith('<') and '>b__' in meth: meth = meth.replace('<', '_').replace('>', '_')
             stats['total'] += 1
             ent = files.get(cls_full)
-            if not ent: stats['nofile'] += 1; continue
+            if not ent:
+                stats['nofile'] += 1
+                if os.environ.get('NFLOG'): open(os.environ['NFLOG'],'a',encoding='utf-8').write(cls_full+'\n')
+                continue
             byrel[ent[0]].append((cls_full, meth, h, b, ic))
     for rel, items in byrel.items():
         text = open(os.path.join(BASE, rel), encoding='utf-8-sig').read()

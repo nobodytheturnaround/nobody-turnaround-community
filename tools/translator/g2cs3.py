@@ -8,7 +8,7 @@ import g2cs2 as base
 LANG = _ts.Language(_tc.language())
 PARSER = _ts.Parser(LANG)
 ROOT = base.ROOT
-SRC = os.path.join(ROOT, 'out', 'decomp2', 'classes')
+SRC = os.environ.get('SRCDIR') or (os.path.join(ROOT, 'out', 'decomp3', 'classes') if os.path.isdir(os.path.join(ROOT, 'out', 'decomp3', 'classes')) else os.path.join(ROOT, 'out', 'decomp2', 'classes'))  # decomp3 = re-decompiled with typed icall pointers (keeps bool/float args)
 FUNCS, CLASSES, STRINGS, PRIM = base.FUNCS, base.CLASSES, base.STRINGS, base.PRIM
 def _jl(n, d):
     fp = os.path.join(ROOT, 'out', n)
@@ -87,6 +87,32 @@ base.PRIM.update({'unsigned int': 'uint', 'unsigned long long': 'ulong', 'long l
 _BARECAST_RE = re.compile(r'\((' + '|'.join(sorted(_BARECAST, key=len, reverse=True)) + r')\)')
 
 
+_PE = None
+
+
+def rdata_float(addr):
+    """float constant stored in GameAssembly.dll .rdata at a Ghidra address (image base 0x180000000), or None"""
+    global _PE
+    import struct
+    if _PE is None:
+        d = open(os.path.join(ROOT, '..', 'Nobody.The.Turnaround.Build.9972893', 'GameAssembly.dll'), 'rb').read()
+        pe = struct.unpack_from('<I', d, 0x3c)[0]
+        nsec = struct.unpack_from('<H', d, pe + 6)[0]; opt = struct.unpack_from('<H', d, pe + 20)[0]
+        so = pe + 24 + opt; secs = []
+        for i in range(nsec):
+            nm = d[so + i * 40:so + i * 40 + 8].rstrip(b'\0'); vs, va, rs, ro = struct.unpack_from('<IIII', d, so + i * 40 + 8)
+            secs.append((nm, va, vs, ro, rs))
+        _PE = (d, secs)
+    d, secs = _PE
+    rva = addr - 0x180000000
+    for nm, va, vs, ro, rs in secs:
+        if nm == b'.rdata' and va <= rva < va + rs:
+            v = struct.unpack_from('<f', d, ro + rva - va)[0]
+            if v == 0 or (1e-6 <= abs(v) <= 1e9 and float('%.9g' % v) == v): return v
+            return None
+    return None
+
+
 def sanitize(src):
     if os.environ.get('BARECAST'): src = _BARECAST_RE.sub(lambda m: '(' + _BARECAST[m.group(1)] + ')', src)  # experimental: net -3 methods when on
     return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_'), src)
@@ -161,7 +187,15 @@ def E(n, cx):
             v = STRINGS.get(int(m.group(1), 16))
             if v is None: raise Reject('str')
             return base.cs_str(v)
-        if s.startswith(('DAT_', 'PTR_', 'LAB_', 'FUN_', 'Method_')): raise Reject('sym:' + s[:4])
+        _dm = re.fullmatch(r'DAT_([0-9a-f]{9})', s)
+        if _dm:
+            _fv = rdata_float(int(_dm.group(1), 16))
+            if _fv is not None:
+                _r = repr(float(_fv))
+                return (_r[:-2] if _r.endswith('.0') else _r) + 'f'
+        if s.startswith(('DAT_', 'PTR_', 'LAB_', 'FUN_', 'Method_')):
+            if os.environ.get('DATLOG'): open(os.environ['DATLOG'], 'a', encoding='utf-8').write(s + '\n')
+            raise Reject('sym:' + s[:4])
         if re.match(r'^(local_|uStack_|param_)', s) and s not in cx.locals: raise Reject('local')
         cx.used.add(s)
         if s in cx.gen_local: return f'(({cx.gen_local[s]}){s})'
@@ -233,6 +267,15 @@ def E(n, cx):
     if ty == 'binary_expression':
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
         op = T(n.child_by_field_name('operator'))
+        if op in ('==', '!='):
+            _l2, _r2 = strip_parens(l), strip_parens(r)
+            while _r2.type == 'cast_expression': _r2 = strip_parens(_r2.child_by_field_name('value'))
+            if _l2.type == 'field_expression' and T(_l2.child_by_field_name('field')) == 'klass' and _r2.type == 'identifier' and T(_r2).endswith('_TypeInfo'):
+                _obj = strip_parens(_l2.child_by_field_name('argument'))
+                if _obj.type == 'identifier' and T(_obj) != 'method':
+                    _tc = typeinfo_cs(T(_r2))
+                    _x = f'(({E(_obj, cx)}) is {_tc})'
+                    return _x if op == '==' else f'(!{_x})'
         ls, rs = E(l, cx), E(r, cx)
         if op in ('==', '!=') and rs == '0' and ls in cx.reffields: rs = 'null'
         if op in ('==', '!=') and re.fullmatch(r'[1-9]\d*', rs) and not isbool(l, cx) and ls not in cx.override:
@@ -332,7 +375,18 @@ def E(n, cx):
             full = CLASSES.get(m.group(1))
             if not full: raise Reject('staticcls:' + m.group(1))
             return full.replace('/', '.') + '.' + fld
-        if re.match(r'^(klass|monitor|obj|_1|_2|vtable)$', fld): raise Reject('il2cpp-member')
+        if fld in ('klass', 'monitor') and a.type == 'subscript_expression':
+            _sa = strip_parens(a.child_by_field_name('argument')); _si = a.child_by_field_name('index')
+            if _sa.type == 'identifier' and _si is not None and T(_si) == '1':
+                _oc = cx.objcls.get(T(_sa)) or obj_class(T(_sa), cx)
+                _fl = (CFIELDS.get(_oc) or fields_of(_oc)) if _oc else None
+                _off = 0x10 if fld == 'klass' else 0x18
+                if _fl and _off in _fl:
+                    cx.used.add(T(_sa))
+                    return f'{T(_sa)}.{_fl[_off]}'
+        if re.match(r'^(klass|monitor|obj|_1|_2|vtable)$', fld):
+            if os.environ.get('MLOG'): open(os.environ['MLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n.parent.parent if n.parent is not None and n.parent.parent is not None else n))[:160] + '\n')
+            raise Reject('il2cpp-member')
         return f'{E(a, cx)}.{fld}'
     if ty == 'subscript_expression':
         a = n.child_by_field_name('argument')
@@ -369,7 +423,7 @@ def icall_info(f, cx):
     if f.type == 'pointer_expression':
         a = strip_parens(f.child_by_field_name('argument'))
         s = T(a)
-        m = re.match(r'^DAT_([0-9a-f]+)$', s)
+        m = re.match(r'^(?:DAT|PTR)_([0-9a-f]+)$', s)
         if m and m.group(1) in cx.icalls:
             nm = cx.icalls[m.group(1)]
             mm = re.match(r'^([\w\.`<>]+?)::(\w+)\((.*)\)$', nm)
@@ -391,6 +445,19 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    _vt = re.fullmatch(r'\(\*\((\w+)->klass->vtable\)\.(?:_\d+_|v)(\w+)\.methodPtr\)', re.sub(r'\s+', '', T(f)))
+    if _vt and _vt.group(2) != 'unknown' and argn and T(strip_parens(argn[0])) == _vt.group(1):
+        _o = 'this' if _vt.group(1) == '__this' else _vt.group(1)
+        _nm = _vt.group(2)
+        _rest = argn[1:]
+        if _rest and re.search(r'\.method$|^0$|^\(MethodInfo', T(strip_parens(_rest[-1]))): _rest = _rest[:-1]
+        if _o != 'this': cx.used.add(_o)
+        if _nm.startswith('set_') and len(_rest) == 1:
+            return f'{_o}.{_nm[4:]} = {E(_rest[0], cx)}'
+        if _nm.startswith('get_') and not _rest:
+            return f'{_o}.{_nm[4:]}'
+        if _nm in ('Equals', 'GetHashCode', 'ToString', 'Dispose', 'MoveNext', 'Clear', 'Add', 'Remove', 'Contains', 'GetEnumerator') or _nm[:1].isupper():
+            return f'{_o}.{_nm}(' + ', '.join(E(x, cx) for x in _rest) + ')'
     if f.type == 'identifier' and T(f).startswith('System_Number__'):
         _nm = T(f)[len('System_Number__'):]
         _ps = [x for x in argn]
@@ -489,7 +556,7 @@ def call(n, cx):
         infos = icall_info(f, cx)
         if not infos:
             if os.environ.get('ILOG'):
-                _f = strip_parens(f); _m = re.match(r'^DAT_([0-9a-f]+)$', T(strip_parens(_f.child_by_field_name('argument')))) if _f.type == 'pointer_expression' else None
+                _f = strip_parens(f); _m = re.match(r'^(?:DAT|PTR)_([0-9a-f]+)$', T(strip_parens(_f.child_by_field_name('argument')))) if _f.type == 'pointer_expression' else None
                 open(os.environ['ILOG'], 'a', encoding='utf-8').write((cx.icalls.get(_m.group(1)) if _m else ('NOTDAT ' + ' '.join(T(_f).split())[:60])) or 'UNRESOLVED' + '\n')
                 open(os.environ['ILOG'], 'a', encoding='utf-8').write('\n')
             raise Reject('icall')
@@ -730,7 +797,7 @@ def is_throw_stmt(s):
 
 def lazy_init_cond(c):
     t = T(c)
-    return bool(re.match(r"^\(?\s*DAT_\w+\s*==\s*'\\0'\s*\)?$", t) or re.match(r'^\(?\s*DAT_\w+\s*==\s*\(code \*\)0x0\s*\)?$', t)
+    return bool(re.match(r"^\(?\s*DAT_\w+\s*==\s*'\\0'\s*\)?$", t) or re.match(r'^\(?\s*(?:DAT|PTR)_\w+\s*==\s*\((?:code|icall_\w+) \*\)0x0\s*\)?$', t)
                 or 'cctor_finished' in t or 'bitflags' in t)
 
 
@@ -969,7 +1036,7 @@ def _translate(head, body, icalls, multi):
     src = body.replace('\r', '')
     src = re.sub(r'/\* WARNING[^*]*\*/', '', src)
     icalls = dict(icalls)
-    for m in re.finditer(r'if \(DAT_([0-9a-f]+) == \(code \*\)0x0\) \{.*?FUN_180117fa0\(\s*"([^"]+)"\s*\).*?DAT_\1 = pcVar\d+;\s*\}', src, re.S):
+    for m in re.finditer(r'if \((?:DAT|PTR)_([0-9a-f]+) == \((?:code|icall_\w+) \*\)0x0\) \{.*?FUN_180117fa0\(\s*"([^"]+)"\s*\).*?(?:DAT|PTR)_\1 = \w+;\s*\}', src, re.S):
         icalls[m.group(1)] = m.group(2)
     src = sanitize(src)
     tree = PARSER.parse(src.encode('utf-8'))
