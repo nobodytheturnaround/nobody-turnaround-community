@@ -55,6 +55,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 ## Changelog
 - 2,105 methods + 694 property accessors compile with 0 errors (was 2,030). Trailing default arguments trimmed when matching calls; ThrowHelper calls treated as throws.
 - 2,030 methods + 694 property accessors compile with 0 errors (was 1,728 / 694). Lambda methods of outer classes (_X_b__N_M) now have stubs (tools/translator/gen_lambdas.py) and are translated.
+- Hand-written `SaveManager.ReadPlayerData` and `SaveBaseData` (load/save of the player state: stats, tasks, inventory, restaurant, recruits). Compiles with 0 errors. Model-class constructors are still stubs, so the save code creates missing lists itself. Made a few `PlayerConf`/`NightEventSystem` private fields public for it.
 - 1,728 methods + 694 property accessors compile with 0 errors (was 1,690 / 686). Jumps to null-check throw labels now translate to throw statements instead of goto.
 - 1,690 methods + 686 property accessors compile with 0 errors (was 1,668 / 682). Dictionary/List internals mapped to public members. Added docs/HANDOFF.md.
 - 1,668 methods + 682 property accessors compile with 0 errors (was 1,599 / 683). Delegate creation (lambdas wired into callbacks), closure objects, .NET number format/parse calls mapped to ToString/Parse/TryParse, reused decompiler locals declared as object with casts, enum names qualified.
