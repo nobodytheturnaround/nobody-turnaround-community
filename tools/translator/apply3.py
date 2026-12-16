@@ -49,6 +49,19 @@ for dp, _, fns in os.walk(BASE):
 
 DECL = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| override| virtual| sealed| new| unsafe)*) ([\w\.<>\[\],\? ]+?) (\w+)\(([^)]*)\)\n\1\{\n((?:\1\t(?:return default;|return null;)\n)?)\1\}\n', re.M)
 
+CTOR = re.compile(r'^(\t+)((?:public|private|protected|internal|static)(?: unsafe)*) (\w+)\(([^)]*)\)((?: : (?:base|this)\([^)]*\))?)\n\1\{\n\1\}\n', re.M)
+
+
+class CM:
+    # adapter so a constructor stub looks like a DECL match: (indent, mods, rettype, name, params, tail)
+    def __init__(self, m): self.m = m
+    def start(self): return self.m.start()
+    def end(self): return self.m.end()
+    def group(self, i):
+        g = self.m.group
+        return {1: g(1), 2: g(2), 3: 'void', 4: g(3), 5: g(4), 6: ''}[i]
+    ctail = property(lambda self: self.m.group(5))
+
 
 def relax(text):
     # IL2CPP code reaches into private members of other classes; internal is not serialized by Unity and is visible assembly-wide
@@ -115,7 +128,11 @@ def main():
             _, cind, cs0, cs1 = files[cls_full]
             key = cls_full + '.' + meth
             if key in exclude: why['excluded'] += 1; continue
-            ms = [m for m in alld if m.group(4) == meth and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
+            if meth == '.ctor':
+                _sn = cls_full.split('.')[-1].split('_')[-1] if False else cls_full.split('.')[-1]
+                ms = [CM(m) for m in CTOR.finditer(text) if m.group(3) == _sn and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
+            else:
+                ms = [m for m in alld if m.group(4) == meth and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
             if not ms: why['nostub'] += 1; continue
             if len(ms) != 1: why['overload'] += 1; continue
             m = ms[0]
@@ -138,7 +155,8 @@ def main():
             ind = m.group(1)
             tail = [] if m.group(3).strip() == 'void' else [f'{ind}\tthrow new System.InvalidOperationException(); // translated method fell through (original threw)']
             body = '\n'.join(dl + s.split('\n') + tail)
-            new = f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})\n{ind}{{\n{ind}\t// AUTOGEN {key}\n{body}\n{ind}\t// END-AUTOGEN\n{ind}}}\n"
+            _hdr = f"{ind}{m.group(2)} {m.group(4)}({m.group(5)}){m.ctail}" if meth == '.ctor' else f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})"
+            new = f"{_hdr}\n{ind}{{\n{ind}\t// AUTOGEN {key}\n{body}\n{ind}\t// END-AUTOGEN\n{ind}}}\n"
             if any(e[0] == m.start() for e in edits): why['dupstub'] += 1; continue
             edits.append((m.start(), m.end(), new, key))
             stats['ok'] += 1

@@ -16,7 +16,7 @@ A BepInEx IL2CPP plugin (`plugin/`) patches the real game at runtime. Verified o
 The original source is not available. Class/field/method names come from the (repaired) IL2CPP metadata; logic comes from decompiled machine code. State:
 - ~1,440 classes exist as stubs with the right names, fields and signatures (regenerate locally, see HOW_TO_CONTINUE.md). Not published: they are derived from the game.
 - Hand-written and compiling (in `rebuilt-source-handwritten/`): the ET async library, GameManager, UIManager and panel model, message/timer/coroutine managers, the academy fix, the in-engine Control API.
-- Machine-translated method bodies (`tools/translator/`): 2,105 methods and 694 property accessors out of ~15,200 methods compile with 0 errors (roughly 11%). About 3,200 methods (async state machines, generics, closure classes with unresolved outer types) still have no stub slot. Next: delegate creation for lambdas, constructors, struct-returning Unity calls, and goto into nested blocks.
+- Machine-translated method bodies (`tools/translator/`): 2,414 methods and 697 property accessors out of ~15,200 methods compile with 0 errors (roughly 16%). About 3,200 methods (async state machines, generics, closure classes with unresolved outer types) still have no stub slot. Next: delegate creation for lambdas, constructors, struct-returning Unity calls, and goto into nested blocks.
 - Everything compiles as a Unity project in batch mode; the project does not run as a game yet.
 
 ## Known blockers / open questions

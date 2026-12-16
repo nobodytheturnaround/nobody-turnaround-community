@@ -13,6 +13,32 @@ FUNCS, CLASSES, STRINGS, PRIM = base.FUNCS, base.CLASSES, base.STRINGS, base.PRI
 def _jl(n, d):
     fp = os.path.join(ROOT, 'out', n)
     return json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else d
+ALLF = _jl('all_fields.json', {})
+
+
+def fields_of(cs, types=False):
+    """merged {offset: field} for a C# class name, walking base classes known in the dump"""
+    parts = cs.split('.')
+    ent = None
+    for i in range(len(parts)):
+        ent = ALLF.get('.'.join(parts[i:]))
+        if ent: break
+    if not ent: return None
+    out = {}
+    seen = 0
+    while ent and seen < 12:
+        for o, f in ent['f'].items(): out.setdefault(int(o), (ent['t'].get(o) if types else f))
+        b = ent.get('base'); seen += 1
+        if not b: break
+        bp = b.split('.')
+        nxt = None
+        ns = '.'.join(parts[:-1])
+        for cand in ([ns + '.' + b] if ns else []) + ['.'.join(bp[i:]) for i in range(len(bp))]:
+            if cand in ALLF: nxt = ALLF[cand]; break
+        ent = nxt
+    return out
+
+
 CFIELDS = {k: {int(o): f for o, f in v.items()} for k, v in _jl('closure_fields.json', {}).items()}
 DELEGS = set(_jl('delegates.json', [])) | {'System.Action', 'System.Func', 'System.Predicate', 'System.Comparison', 'System.EventHandler', 'System.Converter', 'System.Threading.ThreadStart', 'System.Threading.WaitCallback', 'System.Threading.TimerCallback'}
 _cm = os.path.join(ROOT, 'out', 'closures.json')
@@ -53,7 +79,16 @@ def T(n):
 _GEN = re.compile(r'[A-Za-z_][\w.$]*(?:<[\w.<>,$]*>[\w.$]*)+')
 
 
+_BARECAST = {'uint': 'unsigned int', 'ulonglong': 'unsigned long long', 'longlong': 'long long', 'ushort': 'unsigned short', 'byte': 'unsigned char',
+             'undefined4': 'unsigned int', 'undefined8': 'unsigned long long', 'undefined2': 'unsigned short', 'undefined1': 'unsigned char', 'undefined': 'unsigned char',
+             'int32_t': 'int', 'uint32_t': 'unsigned int', 'int64_t': 'long long', 'uint64_t': 'unsigned long long', 'uint16_t': 'unsigned short', 'int16_t': 'short',
+             'uint8_t': 'unsigned char', 'ulong': 'unsigned long long', 'sbyte': 'signed char'}
+base.PRIM.update({'unsigned int': 'uint', 'unsigned long long': 'ulong', 'long long': 'long', 'unsigned short': 'ushort', 'unsigned char': 'byte', 'signed char': 'sbyte', 'short': 'short'})
+_BARECAST_RE = re.compile(r'\((' + '|'.join(sorted(_BARECAST, key=len, reverse=True)) + r')\)')
+
+
 def sanitize(src):
+    if os.environ.get('BARECAST'): src = _BARECAST_RE.sub(lambda m: '(' + _BARECAST[m.group(1)] + ')', src)  # experimental: net -3 methods when on
     return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_'), src)
 
 
@@ -84,6 +119,9 @@ class Ctx:
         self.last_ret = None
         self.generic_t = None
         self.objcls = {}
+        self.verdrop = set()
+        self.pending_elem = None
+        self.reffields = set()
         self.multi = set()
         self.gen_local = {}
 
@@ -154,9 +192,37 @@ def E(n, cx):
             return f'!Cv.B({E(arg, cx)})'
         return f'{op}{E(arg, cx)}'
     if ty == 'pointer_expression':
+        _tn = re.sub(r'\s+', ' ', T(n)).replace('( ', '(').replace(' )', ')')
+        _lm = re.fullmatch(r'\*\(longlong \*\)\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
+        _am = re.fullmatch(r'\*\(longlong \*\)\(\(longlong\)(\w+)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
+        if _lm or _am:
+            _mm = _lm or _am
+            _lt = cx.locals.get(_mm.group(1), '').strip()
+            _em = re.match(r'^System_Collections_Generic_List_(\w+?)__o\s*\*$', _lt) if _lm else re.match(r'^(\w+)_array\s*\*$', _lt)
+            _ec = CLASSES.get(_em.group(1)) if _em else None
+            if _ec and _mm.group(2) in cx.locals and _mm.group(1) not in cx.gen_local:
+                cx.used.add(_mm.group(1)); cx.used.add(_mm.group(2))
+                cx.pending_elem = _ec.replace('/', '.')
+                return f'{_mm.group(1)}[(int)(({_mm.group(2)} - {int(_mm.group(3), 16)}) / 8)]'
         _do = decode_off(n)
         if _do and _do[0] in cx.objcls:
-            _flds = CFIELDS.get(cx.objcls[_do[0]])
+            _flds = CFIELDS.get(cx.objcls[_do[0]]) or fields_of(cx.objcls[_do[0]])
+            if _flds and _do[1] in _flds:
+                cx.used.add(_do[0])
+                _base = f'(({cx.gen_local[_do[0]]}){_do[0]})' if _do[0] in cx.gen_local else _do[0]
+                return f'{_base}.{_flds[_do[1]]}'
+        _oc = obj_class(_do[0], cx) if _do else None
+        if _oc:
+            _flds = fields_of(_oc)
+            if _flds and _do[1] in _flds and _do[0] not in cx.gen_local:
+                cx.used.add(_do[0])
+                _res = ('this' if _do[0] == '__this' else _do[0]) + '.' + _flds[_do[1]]
+                _ft = (fields_of(_oc, True) or {}).get(_do[1]) or ''
+                if _ft in ('string',) or _ft.startswith(('List<', 'Dictionary<')) or _ft.endswith('[]') or (ALLF.get(_ft, {}).get('k') == 'class'):
+                    cx.reffields.add(_res)
+                return _res
+        if False:
+            _flds = None
             if _flds and _do[1] in _flds:
                 cx.used.add(_do[0])
                 _base = f'(({cx.gen_local[_do[0]]}){_do[0]})' if _do[0] in cx.gen_local else _do[0]
@@ -168,6 +234,7 @@ def E(n, cx):
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
         op = T(n.child_by_field_name('operator'))
         ls, rs = E(l, cx), E(r, cx)
+        if op in ('==', '!=') and rs == '0' and ls in cx.reffields: rs = 'null'
         if op in ('==', '!=') and re.fullmatch(r'[1-9]\d*', rs) and not isbool(l, cx) and ls not in cx.override:
             ls = f'(long){ls}'
         if op in ('==', '!=') and re.fullmatch(r'[1-9]\d*', ls) and not isbool(r, cx) and rs not in cx.override:
@@ -191,9 +258,14 @@ def E(n, cx):
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
         op = T(n.child_by_field_name('operator'))
         cx.last_ret = None; cx.generic_t = None
+        cx.pending_elem = None
         rs = E(r, cx)
         lt = strip_parens(l)
         _gt = cx.generic_t; cx.generic_t = None
+        if cx.pending_elem and lt.type == 'identifier' and op == '=':
+            _pe = cx.pending_elem; cx.pending_elem = None
+            settype(cx, T(lt), _pe); cx.objcls[T(lt)] = _pe
+            return f'{T(lt)} = {rs}'
         if lt.type == 'identifier' and cx.locals.get(T(lt), '').replace('*', '').strip() in LONGT:
             rr = strip_parens(r)
             while rr.type == 'cast_expression': rr = strip_parens(rr.child_by_field_name('value'))
@@ -415,7 +487,12 @@ def call(n, cx):
         infos = [FUNCS[name] | {'c': name}]
     else:
         infos = icall_info(f, cx)
-        if not infos: raise Reject('icall')
+        if not infos:
+            if os.environ.get('ILOG'):
+                _f = strip_parens(f); _m = re.match(r'^DAT_([0-9a-f]+)$', T(strip_parens(_f.child_by_field_name('argument')))) if _f.type == 'pointer_expression' else None
+                open(os.environ['ILOG'], 'a', encoding='utf-8').write((cx.icalls.get(_m.group(1)) if _m else ('NOTDAT ' + ' '.join(T(_f).split())[:60])) or 'UNRESOLVED' + '\n')
+                open(os.environ['ILOG'], 'a', encoding='utf-8').write('\n')
+            raise Reject('icall')
     # drop trailing MethodInfo arg
     args = list(argn)
     if args and (is_null(args[-1]) or (strip_parens(args[-1]).type == 'number_literal' and T(strip_parens(args[-1])) == '0')) and len(args) > 0:
@@ -549,6 +626,8 @@ def is_methodinfo_arg(a):
 def decode_off(n):
     """pointer_expression `*(T *)(var + 0xNN)` -> (var_identifier, offset) or None"""
     if n.type != 'pointer_expression': return None
+    _m = re.match(r'^\*\(\w[\w ]*\*\)&(\w+)\[1\]\.(klass|monitor)$', re.sub(r'\s+', ' ', T(n)).replace('* )', '*)'))
+    if _m: return _m.group(1), (0x10 if _m.group(2) == 'klass' else 0x18)
     a = strip_parens(n.child_by_field_name('argument'))
     while a.type == 'cast_expression': a = strip_parens(a.child_by_field_name('value'))
     if a.type != 'binary_expression' or T(a.child_by_field_name('operator')) != '+': return None
@@ -557,6 +636,18 @@ def decode_off(n):
     if l.type == 'identifier' and r.type == 'number_literal':
         try: return T(l), int(T(r), 0)
         except ValueError: return None
+    return None
+
+
+def obj_class(var, cx):
+    """C# class of an object variable from its declared Ghidra type (X_o *) or __this"""
+    if var == '__this': return getattr(cx, 'thiscls', None)
+    t = cx.locals.get(var)
+    if t:
+        m = re.match(r'^(\w+)_o\s*\*$', t.strip())
+        if m:
+            c = CLASSES.get(m.group(1))
+            if c: return c.replace('/', '.')
     return None
 
 
@@ -681,6 +772,11 @@ def S(n, cx, out, ind):
         while i < len(kids):
             if i in sskip: i += 1; continue
             c = kids[i]
+            _ct = ' '.join(T(c).split())
+            _vm = re.fullmatch(r'(\w+) = &\(\w+->fields\)\._version;', _ct)
+            if _vm: cx.verdrop.add(_vm.group(1)); i += 1; continue
+            _vm2 = re.fullmatch(r'\*(\w+) = \*\1 \+ 1;', _ct)
+            if _vm2 and _vm2.group(1) in cx.verdrop: i += 1; continue
             _sp = struct_pat(kids, i)
             if _sp is not None:
                 _pv, _callnode, _a, _b = _sp
@@ -727,7 +823,9 @@ def S(n, cx, out, ind):
                     i += 1; continue
                 if i + 1 >= len(kids): raise Reject('alloc')
                 cc = ctor_call(kids[i + 1], at[0])
-                if cc is None: raise Reject('alloc')
+                if cc is None:
+                    if os.environ.get('ALOG'): print('ALLOC', at[1], '|', ' '.join(T(kids[i+1]).split())[:160])
+                    raise Reject('alloc')
                 if _cs in CFIELDS: cx.objcls[at[0]] = _cs; settype(cx, at[0], _cs)
                 fname, al = cc
                 if fname in FUNCS: al = al[:FUNCS[fname]['n']]
@@ -759,6 +857,8 @@ def S(n, cx, out, ind):
         e = n.named_children[0]
         # skip throw helper calls
         if is_throw_stmt(n): return
+        if ctor_call(n, '__this') is not None:
+            out.append(p + '// base constructor call omitted'); return
         _e0 = strip_parens(e)
         if _e0.type == 'assignment_expression':
             _rr = strip_parens(_e0.child_by_field_name('right'))
@@ -878,6 +978,8 @@ def _translate(head, body, icalls, multi):
                 locals_[T(d)] = t + ptr
                 if isarr: arrs.add(T(d))
     cx = Ctx(icalls, locals_)
+    _tm = re.search(r'(\w+)_o \*\s*__this', head)
+    cx.thiscls = (CLASSES.get(_tm.group(1)) or '').replace('/', '.') if _tm else None
     cx.arrs = arrs
     cx.multi = set(multi)
     for _n in multi: cx.gen_local[_n] = 'object'
