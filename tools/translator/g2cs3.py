@@ -581,6 +581,7 @@ def call(n, cx):
             if cand is not None: break
     if cand is None and args:
         _f0 = strip_parens(args[0])
+        while _f0.type == 'cast_expression': _f0 = strip_parens(_f0.child_by_field_name('value'))
         if _f0.type == 'pointer_expression' and T(_f0).startswith('&'):
             _a5 = list(args[1:])
             while True:
@@ -606,12 +607,14 @@ def call(n, cx):
     vals = []
     for a in a2:
         _aa = strip_parens(a)
+        while _aa.type == 'cast_expression': _aa = strip_parens(_aa.child_by_field_name('value'))
         if _inj and _aa.type == 'pointer_expression' and T(_aa).startswith('&') and strip_parens(_aa.child_by_field_name('argument')).type == 'identifier':
             _nm2 = T(strip_parens(_aa.child_by_field_name('argument')))
             if m.startswith('set_') and cx.override.get(_nm2) is None and _nm2 not in cx.gen_local: raise Reject('ptr')
             cx.used.add(_nm2); vals.append(_nm2)
         else: vals.append(E(a, cx))
     if _inj: m = m[:-9]
+    if cls == 'UnityEngine.Animator' and m in _ANIM_ALIAS: m = _ANIM_ALIAS[m]
     sg = SIGS.get(str(inf.get('addr')))
     if sg and not m.startswith('op_'):
         pt = sg['p']; off = 0 if inf['static'] else 1
@@ -646,12 +649,18 @@ def call(n, cx):
               ('UnityEngine.SystemInfo', 'GetGraphicsMemorySize'): 'UnityEngine.SystemInfo.graphicsMemorySize'}
     mp = MAPPED.get((cls, m))
     if mp and inf['static']: return mp.format(*vals)
+    if inf['static'] and cls == 'UnityEngine.AudioSource' and m == 'PlayHelper' and vals: return f'{vals[0]}.Play()'
+    if inf['static'] and cls == 'UnityEngine.MonoBehaviour' and m == 'InvokeDelayed' and len(vals) == 4:
+        return f'{vals[0]}.Invoke({vals[1]}, {vals[2]})' if vals[3] in ('0', '0f', '0.0f') else f'{vals[0]}.InvokeRepeating({vals[1]}, {vals[2]}, {vals[3]})'
     if inf['static']:
         if m.startswith('get_') and not vals: return f'{cls}.{m[4:]}'
         if m.startswith('set_') and len(vals) == 1: return f'({cls}.{m[4:]} = {vals[0]})'
         return f'{cls}.{m}({", ".join(vals)})'
     recv = vals[0]
     if m == 'GetParent' and len(vals) == 1: return f'{recv}.parent'
+    if cls.endswith('UI.Toggle') and m == 'Set' and len(vals) in (2, 3):
+        _cb = vals[2] if len(vals) == 3 else 'true'
+        return f'{recv}.SetIsOnWithoutNotify({vals[1]})' if _cb in ('0', 'false') else f'({recv}.isOn = {vals[1]})'
     if m.startswith('get_') and len(vals) == 1: return f'{recv}.{m[4:]}'
     if m.startswith('set_') and len(vals) == 2: return f'({recv}.{m[4:]} = {vals[1]})'
     return f'{recv}.{m}({", ".join(vals[1:])})'
@@ -814,6 +823,7 @@ def struct_pat(kids, i):
     al = r_.child_by_field_name('arguments').named_children
     if not al: return None
     f0 = strip_parens(al[0])
+    while f0.type == 'cast_expression': f0 = strip_parens(f0.child_by_field_name('value'))
     if not (f0.type == 'pointer_expression' and T(f0).startswith('&') and strip_parens(f0.child_by_field_name('argument')).type == 'identifier'): return None
     pv = T(l_); first = None; skip = []
     for j in range(i + 1, min(len(kids), i + 7)):
@@ -840,6 +850,9 @@ def S(n, cx, out, ind):
             if i in sskip: i += 1; continue
             c = kids[i]
             _ct = ' '.join(T(c).split())
+            _lc = re.fullmatch(r'if \(0 < (\w+)\) \{ System_Array__Clear\(\((\w+)->fields\)\._items, ?0, ?\1, ?0\); \(\2->fields\)\._size = 0; \}', _ct)
+            if _lc and _lc.group(2) in cx.locals:
+                cx.used.add(_lc.group(2)); out.append(p + f'{_lc.group(2)}.Clear();'); i += 1; continue
             _vm = re.fullmatch(r'(\w+) = &\(\w+->fields\)\._version;', _ct)
             if _vm: cx.verdrop.add(_vm.group(1)); i += 1; continue
             _vm2 = re.fullmatch(r'\*(\w+) = \*\1 \+ 1;', _ct)
@@ -890,6 +903,20 @@ def S(n, cx, out, ind):
                     i += 1; continue
                 if i + 1 >= len(kids): raise Reject('alloc')
                 cc = ctor_call(kids[i + 1], at[0])
+                if cc is None:
+                    # zero-initialising writes and the empty Object..ctor thunk after an allocation are no-ops in C#
+                    _j = i + 1; _eat = []; _ok = False
+                    while _j < len(kids) and _j < i + 12:
+                        _k = kids[_j]
+                        _kt = ' '.join(T(_k).split())
+                        _mz = re.fullmatch(r'\*\(\w[\w ]*\*\)(?:&' + re.escape(at[0]) + r'\[1\]\.(?:klass|monitor)|\(' + re.escape(at[0]) + r' \+ 0x[0-9a-f]+\)) = 0;', _kt.replace('* )', '*)'))
+                        if _mz: _eat.append(_j); _j += 1; continue
+                        if re.fullmatch(r'FUN_18000a950\(' + re.escape(at[0]) + r'\);', _kt): _eat.append(_j); _ok = True; _j += 1; break
+                        break
+                    if _ok:
+                        out.append(p + f'{at[0]} = new {typeinfo_cs(at[1])}();'); settype(cx, at[0], typeinfo_cs(at[1]))
+                        if _cs in CFIELDS: cx.objcls[at[0]] = _cs
+                        sskip.update(_eat); i += 1; continue
                 if cc is None:
                     if os.environ.get('ALOG'): print('ALLOC', at[1], '|', ' '.join(T(kids[i+1]).split())[:160])
                     raise Reject('alloc')
@@ -1004,6 +1031,10 @@ def method_chunks(cls):
         try: icalls = json.loads(m.group(1))
         except Exception: pass
     return [(x.split('\n', 1)[0], x.split('\n', 1)[1] if '\n' in x else '') for x in parts[1:]], icalls
+
+
+_ANIM_ALIAS = {'SetBoolString': 'SetBool', 'SetFloatString': 'SetFloat', 'SetIntegerString': 'SetInteger', 'SetTriggerString': 'SetTrigger', 'ResetTriggerString': 'ResetTrigger',
+               'GetBoolString': 'GetBool', 'GetFloatString': 'GetFloat', 'GetIntegerString': 'GetInteger', 'SetFloatStringDamp': 'SetFloat'}
 
 
 def sig_param_count(body):
