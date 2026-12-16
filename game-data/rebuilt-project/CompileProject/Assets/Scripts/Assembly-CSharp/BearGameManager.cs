@@ -314,11 +314,11 @@ public class BearGameManager : SmallBaseManager
 			while (true) {
 				pUVar7 = this.NPCTrans;
 				if (pUVar7 == null) {
-					goto LAB_1806e047b;
+					throw new System.NullReferenceException();
 				}
 				lVar5 = pUVar7.GetChild(iVar8);
 				if (Cv.Z(((UnityEngine.Transform)lVar5))) {
-					goto LAB_1806e047b;
+					throw new System.NullReferenceException();
 				}
 				iVar3 = (int)(((UnityEngine.Transform)lVar5).childCount);
 				pUVar7 = this.NPCTrans;
@@ -326,21 +326,21 @@ public class BearGameManager : SmallBaseManager
 					break;
 				}
 				if (pUVar7 == null) {
-					goto LAB_1806e047b;
+					throw new System.NullReferenceException();
 				}
 				lVar5 = pUVar7.GetChild(iVar8);
 				if (Cv.Z(((UnityEngine.Transform)lVar5))) {
-					goto LAB_1806e047b;
+					throw new System.NullReferenceException();
 				}
 				lVar5 = ((UnityEngine.Transform)lVar5).GetChild(iVar2);
 				if (Cv.Z(((UnityEngine.Transform)lVar5))) {
-					goto LAB_1806e047b;
+					throw new System.NullReferenceException();
 				}
 				lVar5 = ((UnityEngine.Transform)lVar5).GetComponent<UnityEngine.Animator>();
 				cVar1 = Cv.B((((UnityEngine.Animator)lVar5) != null));
 				if (cVar1) {
 					if (Cv.Z(((UnityEngine.Animator)lVar5))) {
-						goto LAB_1806e047b;
+						throw new System.NullReferenceException();
 					}
 					((UnityEngine.Animator)lVar5).enabled = Cv.B(isShow);
 				}
@@ -348,7 +348,7 @@ public class BearGameManager : SmallBaseManager
 			}
 			iVar8 = (int)(iVar8 + 1);
 		}
-		LAB_1806e047b: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 
@@ -416,6 +416,79 @@ public class BearGameManager : SmallBaseManager
 
 	internal void OnCtrl()
 	{
+		// AUTOGEN BearGameManager.OnCtrl
+		bool cVar4 = default;
+		int iVar1 = default;
+		BearDecisionBox pBVar3 = default;
+		System.Collections.Generic.List<BearDecisionBox> pSVar2 = default;
+		pSVar2 = this.queueBearTimes;
+		if (pSVar2 == null) {
+			throw new System.NullReferenceException();
+		}
+		if (pSVar2.Count < 1) {
+			return;
+		}
+		pBVar3 = pSVar2[0];
+		cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x77));
+		if (!cVar4) {
+			cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x111));
+			if (!cVar4) {
+				cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((KeyCode)0x73));
+				if ((!cVar4) && (Comma.Seq(cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((KeyCode)0x112)), !cVar4))) {
+					cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((KeyCode)0x61));
+					if ((cVar4) || (Comma.Seq(cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((KeyCode)0x114)), cVar4))) {
+						if (pBVar3 == null) {
+							throw new System.NullReferenceException();
+						}
+						if (pBVar3.isJudge == false) {
+							return;
+						}
+						if (!Cv.Z((pBVar3.directionID - 2U & 0xfffffffd))) {
+							return;
+						}
+						goto LAB_1806e1ce3;
+					}
+					cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((KeyCode)100));
+					if ((!cVar4) && (Comma.Seq(cVar4 = Cv.B(UnityEngine.Input.GetKeyDown((KeyCode)0x113)), !cVar4))) {
+						return;
+					}
+					if (pBVar3 != null) {
+						if (pBVar3.isJudge == false) {
+							return;
+						}
+						if (1 < pBVar3.directionID - 3U) {
+							return;
+						}
+						goto LAB_1806e1ce3;
+					}
+					throw new System.NullReferenceException();
+				}
+				if (pBVar3 == null) {
+					throw new System.NullReferenceException();
+				}
+				if (pBVar3.isJudge == false) {
+					return;
+				}
+				iVar1 = (int)(pBVar3.directionID);
+				if (((long)iVar1 != 1) && ((long)iVar1 != 4)) {
+					return;
+				}
+				goto LAB_1806e1ce3;
+			}
+		}
+		if (pBVar3 == null) {
+			throw new System.NullReferenceException();
+		}
+		if (pBVar3.isJudge == false) {
+			return;
+		}
+		if (!Cv.Z((pBVar3.directionID & 0xfffffffbU))) {
+			return;
+		}
+		LAB_1806e1ce3: ;
+		this.ClickKeyCodeTrue();
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void JudgeCreate()

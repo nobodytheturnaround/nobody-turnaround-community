@@ -234,21 +234,21 @@ public class BrickGameManager : MonoBehaviour
 					pRVar5 = this.UIPanel;
 					if (!cVar7) {
 						if ((pRVar5 == null) || (Comma.Seq(pUVar6 = pRVar5.CloseBtn, pUVar6 == null))) {
-							goto LAB_180868a40;
+							throw new System.NullReferenceException();
 						}
 						lVar9 = pUVar6.gameObject;
 						if (Cv.Z(((UnityEngine.GameObject)lVar9))) {
-							goto LAB_180868a40;
+							throw new System.NullReferenceException();
 						}
 						((UnityEngine.GameObject)lVar9).SetActive(true);
 						this.isEsc = false;
 					} else {
 						if ((pRVar5 == null) || (Comma.Seq(pUVar6 = pRVar5.CloseBtn, pUVar6 == null))) {
-							goto LAB_180868a40;
+							throw new System.NullReferenceException();
 						}
 						lVar9 = pUVar6.gameObject;
 						if (Cv.Z(((UnityEngine.GameObject)lVar9))) {
-							goto LAB_180868a40;
+							throw new System.NullReferenceException();
 						}
 						((UnityEngine.GameObject)lVar9).SetActive(false);
 					}
@@ -272,7 +272,7 @@ public class BrickGameManager : MonoBehaviour
 				}
 			}
 		}
-		LAB_180868a40: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

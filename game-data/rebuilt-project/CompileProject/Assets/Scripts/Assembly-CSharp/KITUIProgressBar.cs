@@ -79,7 +79,7 @@ public class KITUIProgressBar : MonoBehaviour
 					if ((long)iVar1 == 4) {
 						pKVar3 = pRVar2.dishCtrl;
 						if (pKVar3 == null) {
-							goto LAB_180971ce8;
+							throw new System.NullReferenceException();
 						}
 						fVar7 = (float)(pKVar3.ProgressBar);
 					}
@@ -91,7 +91,7 @@ public class KITUIProgressBar : MonoBehaviour
 				}
 			}
 		}
-		LAB_180971ce8: ;
+		throw new System.NullReferenceException();
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}

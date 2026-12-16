@@ -69,7 +69,7 @@ public class ClawCraneJointControl : MonoBehaviour
 				if (!cVar1) {
 					lVar3 = collider.transform;
 					if (lVar3 == null) {
-						goto LAB_1806bc67f;
+						throw new System.NullReferenceException();
 					}
 					cVar1 = Cv.B(lVar3.CompareTag("Finish"));
 					if (!cVar1) {
@@ -80,7 +80,7 @@ public class ClawCraneJointControl : MonoBehaviour
 				return;
 			}
 		}
-		LAB_1806bc67f: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

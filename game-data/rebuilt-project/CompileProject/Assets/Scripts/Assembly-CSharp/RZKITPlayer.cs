@@ -148,6 +148,23 @@ public class RZKITPlayer : MonoBehaviour
 
 	public void AddMoveCom(KITMoveCom com)
 	{
+		// AUTOGEN RZKITPlayer.AddMoveCom
+		bool cVar2 = default;
+		System.Collections.Generic.List<KITMoveCom> pSVar1 = default;
+		pSVar1 = this.tgrMoveCom;
+		if (pSVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		cVar2 = Cv.B(pSVar1.Contains(com));
+		if (!cVar2) {
+			pSVar1 = this.tgrMoveCom;
+			if (pSVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pSVar1.Add(com);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void DelMoveCom(KITMoveCom com)
@@ -169,14 +186,14 @@ public class RZKITPlayer : MonoBehaviour
 				if (!cVar2) {
 					pSVar1 = this.tgrWorkCom;
 					if (pSVar1 == null) {
-						goto LAB_180a0b776;
+						throw new System.NullReferenceException();
 					}
 					pSVar1.Add(com);
 				}
 				return;
 			}
 		}
-		LAB_180a0b776: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

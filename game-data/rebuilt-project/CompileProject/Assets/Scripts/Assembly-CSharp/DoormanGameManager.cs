@@ -419,7 +419,7 @@ public class DoormanGameManager : SmallBaseManager
 			this.isSleep = false;
 			pRVar1 = this.UIPanel;
 			if (pRVar1 == null) {
-				goto LAB_181d860fc;
+				throw new System.NullReferenceException();
 			}
 			pRVar1.HideTipFollow();
 		}
@@ -429,7 +429,7 @@ public class DoormanGameManager : SmallBaseManager
 			pRVar1.ShowSleepNotice(4);
 			return;
 		}
-		LAB_181d860fc: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

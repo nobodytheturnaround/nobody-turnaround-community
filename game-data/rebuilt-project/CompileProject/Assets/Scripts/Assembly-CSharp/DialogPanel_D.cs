@@ -58,7 +58,7 @@ public class DialogPanel_D : BasePanel
 		if (this.isCloseMusic != false) {
 			pFVar1 = FrameWork.GameManager.Instance;
 			if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_AudioManager, pFVar2 == null))) {
-				goto LAB_180de7a96;
+				throw new System.NullReferenceException();
 			}
 			pFVar2.CtrlToEnvir = Cv.B(true);
 		}
@@ -68,7 +68,7 @@ public class DialogPanel_D : BasePanel
 			this.isCloseMusic = false;
 			return;
 		}
-		LAB_180de7a96: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

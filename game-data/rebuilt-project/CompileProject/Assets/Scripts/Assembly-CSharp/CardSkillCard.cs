@@ -183,7 +183,32 @@ public class CardSkillCard : MonoBehaviour
 
 	public bool AllowPlacement(CSCard card)
 	{
-		return default;
+		// AUTOGEN CardSkillCard.AllowPlacement
+		SmallGame.CSCard pSVar1 = default;
+		pSVar1 = this.nowcard;
+		if (pSVar1 == null) {
+			if (card == null) {
+				throw new System.NullReferenceException();
+			}
+			if (Cv.Z(card.cardType)) {
+				if (this.isLeader == false) {
+					return false;
+				}
+			} else
+			if (this.isLeader != false) {
+				return false;
+			}
+		} else {
+			if (card == null) {
+				throw new System.NullReferenceException();
+			}
+			if ((pSVar1.cardType != card.cardType) || (pSVar1.cardCompose <= this.nowCompose)) {
+				return false;
+			}
+		}
+		return true;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
 	}
 
 	public bool AllowAttackTo()

@@ -44,7 +44,7 @@ public class BaccaraSelectPosTrigger : MonoBehaviour, IPointerEnterHandler, IEve
 			if (cVar3) {
 				pUVar1 = this.TipsObj;
 				if (pUVar1 == null) {
-					goto LAB_180a6073d;
+					throw new System.NullReferenceException();
 				}
 				pUVar1.SetActive(false);
 			}
@@ -63,7 +63,7 @@ public class BaccaraSelectPosTrigger : MonoBehaviour, IPointerEnterHandler, IEve
 				}
 			}
 		}
-		LAB_180a6073d: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

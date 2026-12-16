@@ -89,6 +89,28 @@ public class StallNode : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN StallNode.Awake
+		bool cVar4 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.SceneManager pFVar2 = default;
+		System.Collections.Generic.List<StallNode> pSVar3 = default;
+		UnityEngine.Transform pUVar6 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if (((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_SceneManager, pFVar2 == null))) || (Comma.Seq(pSVar3 = pFVar2.stallbirths, pSVar3 == null))) {
+			throw new System.NullReferenceException();
+		}
+		cVar4 = Cv.B(pSVar3.Contains(this));
+		if (!cVar4) {
+			pFVar1 = FrameWork.GameManager.Instance;
+			if (((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_SceneManager, pFVar2 == null))) || (Comma.Seq(pSVar3 = pFVar2.stallbirths, pSVar3 == null))) {
+				throw new System.NullReferenceException();
+			}
+			pSVar3.Add(this);
+		}
+		pUVar6 = this.transform;
+		this._transform = pUVar6;
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnStart()

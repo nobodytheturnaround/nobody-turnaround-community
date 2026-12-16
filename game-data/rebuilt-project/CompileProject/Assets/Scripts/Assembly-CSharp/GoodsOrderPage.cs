@@ -113,14 +113,14 @@ public class GoodsOrderPage : MonoBehaviour
 				if (cVar2) {
 					pUVar1 = this.triggerTipsObj;
 					if (pUVar1 == null) {
-						goto LAB_1805f3bef;
+						throw new System.NullReferenceException();
 					}
 					pUVar1.SetActive(false);
 				}
 				return;
 			}
 		}
-		LAB_1805f3bef: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

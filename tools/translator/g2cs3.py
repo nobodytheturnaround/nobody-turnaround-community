@@ -25,6 +25,7 @@ SIGS, ENUMS = _SG['sigs'], set(_SG['enums'])
 LONGT = {'longlong', 'ulonglong', 'long', 'undefined8', 'int64_t', 'uint64_t', 'ulong'}
 PRIMS_CS = {'int', 'uint', 'long', 'ulong', 'float', 'double', 'bool', 'char', 'byte', 'sbyte', 'short', 'ushort', 'void', 'string', 'object', 'IntPtr'}
 
+_THROWLABELS = set()
 THROW = {'FUN_18015bce0', 'FUN_18015bcd0', 'FUN_18015bf90', 'FUN_180115770', 'FUN_18015bd40', 'FUN_180114c40', 'FUN_180116240', 'FUN_180125050', 'FUN_1800028d0'}
 # (class,method)->[infos] for icall resolution
 BYNAME = collections.defaultdict(list)
@@ -665,12 +666,18 @@ def S(n, cx, out, ind):
         return
     if ty == 'labeled_statement':
         lab = n.child_by_field_name('label')
+        if T(lab) in _THROWLABELS:
+            out.append(p + 'throw new System.NullReferenceException();')
+            return
         out.append(p + T(lab) + ': ;')
         for c in n.named_children:
             if c.type not in ('statement_identifier', 'comment'): S(c, cx, out, ind)
         return
     if ty == 'goto_statement':
         lab = n.child_by_field_name('label')
+        if T(lab) in _THROWLABELS:
+            out.append(p + 'throw new System.NullReferenceException();')
+            return
         out.append(p + 'goto ' + T(lab) + ';')
         return
     if ty == 'expression_statement':
@@ -801,6 +808,14 @@ def _translate(head, body, icalls, multi):
     cx.multi = set(multi)
     for _n in multi: cx.gen_local[_n] = 'object'
     out = []
+    _THROWLABELS.clear()
+    def _walk(nd):
+        if nd.type == 'labeled_statement':
+            body = [c for c in nd.named_children if c.type not in ('statement_identifier', 'comment')]
+            if body and all(is_throw_stmt(b) for b in body):
+                _THROWLABELS.add(T(nd.child_by_field_name('label')))
+        for ch in nd.children: _walk(ch)
+    _walk(cbody)
     S(cbody, cx, out, 2)
     return '\n'.join(out), cx
 

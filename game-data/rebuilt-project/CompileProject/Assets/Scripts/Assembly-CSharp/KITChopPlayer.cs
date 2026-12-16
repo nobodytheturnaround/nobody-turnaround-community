@@ -69,6 +69,59 @@ public class KITChopPlayer : MonoBehaviour
 
 	public void touckFood(int foodID)
 	{
+		// AUTOGEN KITChopPlayer.touckFood
+		KITChopGameManager pKVar2 = default;
+		RZKITChopUIPanel pRVar3 = default;
+		System.Collections.Generic.List<int> pSVar1 = default;
+		if ((this.isAnimator == false) && (this.tarFoodCom != foodID)) {
+			pSVar1 = this.VegesId;
+			if (pSVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pSVar1.Count < 1) {
+				if (foodID == -1) {
+					pKVar2 = KITChopGameManager.SP;
+					if ((pKVar2 == null) || (Comma.Seq(pRVar3 = pKVar2.UIPanel, pRVar3 == null))) {
+						throw new System.NullReferenceException();
+					}
+					pRVar3.HidePickUpTips();
+				} else {
+					pKVar2 = KITChopGameManager.SP;
+					if ((pKVar2 == null) || (Comma.Seq(pRVar3 = pKVar2.UIPanel, pRVar3 == null))) {
+						throw new System.NullReferenceException();
+					}
+					pRVar3.ShowPickUpTips();
+				}
+			} else
+			if (foodID == -1) {
+				pKVar2 = KITChopGameManager.SP;
+				if ((pKVar2 == null) || (Comma.Seq(pRVar3 = pKVar2.UIPanel, pRVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				pRVar3.HidePutDownTips();
+			} else {
+				pKVar2 = KITChopGameManager.SP;
+				if ((pKVar2 == null) || (Comma.Seq(pRVar3 = pKVar2.UIPanel, pRVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				pRVar3.ShowPutDownTips();
+				pKVar2 = KITChopGameManager.SP;
+				if ((pKVar2 == null) || (Comma.Seq(pRVar3 = pKVar2.UIPanel, pRVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				pRVar3.HidePickUpTips();
+			}
+			if (this.tarFoodCom != foodID) {
+				this.tarFoodCom = foodID;
+				pKVar2 = KITChopGameManager.SP;
+				if ((pKVar2 == null) || (Comma.Seq(pRVar3 = pKVar2.UIPanel, pRVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				pRVar3.ShowCurrentChooseFood(foodID + -1);
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal bool GetIsPutDown(KITChopWork com)
@@ -96,13 +149,13 @@ public class KITChopPlayer : MonoBehaviour
 		if (this.isUpdate != false) {
 			pKVar1 = KITChopGameManager.SP;
 			if (pKVar1 == null) {
-				goto LAB_18095bffb;
+				throw new System.NullReferenceException();
 			}
 			if (pKVar1.enable != false) {
 				this.OnCtrl();
 				pRVar2 = this.playerCtrl;
 				if (pRVar2 == null) {
-					goto LAB_18095bffb;
+					throw new System.NullReferenceException();
 				}
 				pRVar2.HandleCharacterMovement();
 			}
@@ -121,7 +174,7 @@ public class KITChopPlayer : MonoBehaviour
 				return;
 			}
 		}
-		LAB_18095bffb: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

@@ -65,20 +65,20 @@ namespace astar
 		astar.Node paVar1 = default;
 		astar.Map paVar2 = default;
 		if (_node == null) {
-			goto LAB_1802ef6ac;
+			throw new System.NullReferenceException();
 		}
 		paVar1 = _node.parent;
 		if (paVar1 == null) {
 			paVar2 = this.map;
 			if (paVar2 == null) {
-				goto LAB_1802ef6ac;
+				throw new System.NullReferenceException();
 			}
 			iVar4 = (int)(paVar2.startPoint.x);
 			iVar3 = (int)(_node.position.x);
 			iVar3 = (int)(UnityEngine.Mathf.Abs(iVar4 - iVar3));
 			paVar2 = this.map;
 			if (paVar2 == null) {
-				goto LAB_1802ef6ac;
+				throw new System.NullReferenceException();
 			}
 			iVar4 = (int)(UnityEngine.Mathf.Abs(paVar2.startPoint.y - _node.position.y));
 			iVar4 = (int)(iVar4 + iVar3);
@@ -100,7 +100,7 @@ namespace astar
 				return iVar4;
 			}
 		}
-		LAB_1802ef6ac: ;
+		throw new System.NullReferenceException();
 			throw new System.InvalidOperationException(); // translated method fell through (original threw)
 			// END-AUTOGEN
 		}

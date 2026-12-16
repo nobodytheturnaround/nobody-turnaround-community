@@ -32,6 +32,27 @@ public class RZMTBMain : SmallBaseManager
 
 	internal void Update()
 	{
+		// AUTOGEN RZMTBMain.Update
+		float fVar2 = default;
+		RZMTBGameMgr pRVar1 = default;
+		pRVar1 = RZMTBGameMgr.Instance;
+		if (pRVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		if ((pRVar1.IsFirst == false) && (this.startGame != false)) {
+			fVar2 = (float)(pRVar1.NowTime);
+			if (fVar2 <= 0.0f) {
+				this.startGame = false;
+				pRVar1 = RZMTBGameMgr.Instance;
+				if (pRVar1 != null) {
+					pRVar1.ShowTopUISmallGameSettlementTip();
+					return;
+				}
+				throw new System.NullReferenceException();
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	protected override void AddGameUI()

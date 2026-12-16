@@ -96,14 +96,14 @@ public class RZOperationTips : MonoBehaviour
 					this.isRotate = false;
 					pUVar1 = this.RotateObj;
 					if (pUVar1 == null) {
-						goto LAB_180a29e99;
+						throw new System.NullReferenceException();
 					}
 					pUVar1.SetActive(false);
 				}
 				return;
 			}
 		}
-		LAB_180a29e99: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

@@ -201,6 +201,29 @@ public class PoolGameManager : MonoBehaviour
 		}
 		set
 		{
+			// AUTOGEN PoolGameManager.set_TargetID
+			Pool8BallGameUIPanel pPVar1 = default;
+			if (!Cv.Z(value)) {
+				if (value == -1) {
+					pPVar1 = this.UIPanel;
+					if (pPVar1 != null) {
+						pPVar1.UIResetBallTrans();
+						this.targetID = -1;
+						return;
+					}
+					throw new System.NullReferenceException();
+				}
+				if (this.targetID != value) {
+					pPVar1 = this.UIPanel;
+					if (pPVar1 == null) {
+						throw new System.NullReferenceException();
+					}
+					pPVar1.ShowBallPic(value);
+				}
+			}
+			this.targetID = value;
+			return;
+			// END-AUTOGEN
 		}
 	}
 

@@ -42,7 +42,32 @@ public class DANCECntroller : MonoBehaviour
 	{
 		get
 		{
-			return default;
+			// AUTOGEN DANCECntroller.get_GetThreshold
+			int iVar1 = default;
+			int iVar3 = default;
+			DANCEGameManager pDVar2 = default;
+			pDVar2 = DANCEGameManager.SP;
+			if (pDVar2 == null) {
+				throw new System.NullReferenceException();
+			}
+			iVar1 = (int)(this.maxSuccess);
+			if (iVar1 <= pDVar2.successCount) {
+				this.maxSuccess = iVar1 + 3;
+				iVar3 = (int)(this.threshold);
+				iVar1 = (int)(iVar3 + 1);
+				if (iVar1 < 10) {
+					iVar3 = (int)(iVar1);
+				}
+				this.threshold = iVar3;
+				pDVar2 = DANCEGameManager.SP;
+				if (pDVar2 == null) {
+					throw new System.NullReferenceException();
+				}
+				pDVar2.successCount = 0;
+			}
+			return this.threshold;
+				throw new System.InvalidOperationException();
+			// END-AUTOGEN
 		}
 	}
 

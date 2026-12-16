@@ -104,6 +104,29 @@ public class NPCNormal : MonoBehaviour
 
 	internal void OnEnable()
 	{
+		// AUTOGEN NPCNormal.OnEnable
+		bool cVar4 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.SceneManager pFVar2 = default;
+		System.Collections.Generic.List<NPCNormal> pSVar3 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		cVar4 = Cv.B((pFVar1 == null));
+		if (!cVar4) {
+			pFVar1 = FrameWork.GameManager.Instance;
+			if (((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_SceneManager, pFVar2 == null))) || (Comma.Seq(pSVar3 = pFVar2.playerlist, pSVar3 == null))) {
+				throw new System.NullReferenceException();
+			}
+			cVar4 = Cv.B(pSVar3.Contains(this));
+			if (!cVar4) {
+				pFVar1 = FrameWork.GameManager.Instance;
+				if (((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_SceneManager, pFVar2 == null))) || (Comma.Seq(pSVar3 = pFVar2.playerlist, pSVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				pSVar3.Add(this);
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnDisable()

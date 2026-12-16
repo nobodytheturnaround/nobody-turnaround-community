@@ -31,6 +31,32 @@ public class SmallAreaStallNode : MonoBehaviour
 
 	internal void OnDisable()
 	{
+		// AUTOGEN SmallAreaStallNode.OnDisable
+		bool cVar4 = default;
+		UnityEngine.Collider other = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.PlayerManager pFVar2 = default;
+		UnityEngine.GameObject pUVar3 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		cVar4 = Cv.B((pFVar1 == null));
+		if (!cVar4) {
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 == null))) {
+				throw new System.NullReferenceException();
+			}
+			pUVar3 = pFVar2.PlayerPrefab;
+			cVar4 = Cv.B((pUVar3 == null));
+			if (!cVar4) {
+				pFVar1 = FrameWork.GameManager.Instance;
+				if (((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_PlayerManager, pFVar2 == null))) || (Comma.Seq(pUVar3 = pFVar2.PlayerPrefab, pUVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				other = pUVar3.GetComponent<UnityEngine.Collider>();
+				this.OnTriggerExit(other);
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void GetTopUI()

@@ -72,7 +72,7 @@ public class WarehouseSystem
 						this.isHave = Cv.B(pWVar5.isHave);
 						pWVar5 = this.warehouseModel;
 						if (pWVar5 == null) {
-							goto LAB_181cc74a5;
+							throw new System.NullReferenceException();
 						}
 						bVar1 = Cv.B(pWVar5.isLock);
 						this._isLock = bVar1;
@@ -82,7 +82,7 @@ public class WarehouseSystem
 				}
 			}
 		}
-		LAB_181cc74a5: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

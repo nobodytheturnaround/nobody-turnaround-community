@@ -151,6 +151,25 @@ public class OptionPanel : BasePanel
 
 	internal void SetLanguageTest(LanguageType type)
 	{
+		// AUTOGEN OptionPanel.SetLanguageTest
+		UnityEngine.UI.Text pUVar1 = default;
+		if ((long)type == 1) {
+			pUVar1 = this.LanguageText;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pUVar1.text = "\u4e2d\u6587";
+		} else
+		if ((long)type == 2) {
+			pUVar1 = this.LanguageText;
+			if (pUVar1 != null) {
+				pUVar1.text = "English";
+				return;
+			}
+			throw new System.NullReferenceException();
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void SetFunction()

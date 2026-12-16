@@ -922,7 +922,7 @@ public class CardSkillGameManager : BasePanel
 					}
 					return;
 				}
-				goto LAB_1804bf89a;
+				throw new System.NullReferenceException();
 			}
 		}
 		if ((card != null) && (Comma.Seq(pSVar1 = card.nowcard, pSVar1 != null))) {
@@ -947,7 +947,7 @@ public class CardSkillGameManager : BasePanel
 			this.PreviewAttackTo(rangeMin, range, card);
 			return;
 		}
-		LAB_1804bf89a: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

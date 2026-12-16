@@ -656,7 +656,7 @@ public class RestaurantUIPanel : BasePanel
 				if (cVar6) {
 					pRVar1 = this.restaurantMenu;
 					if (pRVar1 == null) {
-						goto LAB_181dcd725;
+						throw new System.NullReferenceException();
 					}
 					pRVar1.Hide();
 				}
@@ -668,7 +668,7 @@ public class RestaurantUIPanel : BasePanel
 						if (cVar6) {
 							pRVar2 = this.restaurantWareHouse;
 							if (pRVar2 == null) {
-								goto LAB_181dcd725;
+								throw new System.NullReferenceException();
 							}
 							pRVar2.Hide();
 						}
@@ -680,7 +680,7 @@ public class RestaurantUIPanel : BasePanel
 								if (cVar6) {
 									pRVar3 = this.restaurantEmploye;
 									if (pRVar3 == null) {
-										goto LAB_181dcd725;
+										throw new System.NullReferenceException();
 									}
 									pRVar3.Hide();
 								}
@@ -716,7 +716,7 @@ public class RestaurantUIPanel : BasePanel
 				}
 			}
 		}
-		LAB_181dcd725: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

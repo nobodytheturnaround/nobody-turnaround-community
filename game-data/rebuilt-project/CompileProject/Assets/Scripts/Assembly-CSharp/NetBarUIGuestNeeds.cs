@@ -97,13 +97,13 @@ public class NetBarUIGuestNeeds : MonoBehaviour
 								}
 							}
 						}
-						goto LAB_1805101c6;
+						throw new System.NullReferenceException();
 					}
 				}
 				return;
 			}
 		}
-		LAB_1805101c6: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

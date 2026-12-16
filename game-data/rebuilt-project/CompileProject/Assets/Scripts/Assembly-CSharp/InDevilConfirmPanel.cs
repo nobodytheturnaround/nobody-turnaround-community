@@ -36,7 +36,7 @@ public class InDevilConfirmPanel : MonoBehaviour
 			if (cVar3) {
 				lVar5 = this.gameObject;
 				if (lVar5 == null) {
-					goto LAB_18064e314;
+					throw new System.NullReferenceException();
 				}
 				lVar5.SetActive(false);
 			}
@@ -46,7 +46,7 @@ public class InDevilConfirmPanel : MonoBehaviour
 				return;
 			}
 		}
-		LAB_18064e314: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

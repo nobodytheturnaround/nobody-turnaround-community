@@ -53,12 +53,12 @@ public class GameLast : BasePanel
 		pSVar2 = this._negaList;
 		if (iVar1 < 2) {
 			if (pSVar2 == null) {
-				goto LAB_18078bc49;
+				throw new System.NullReferenceException();
 			}
 			bVar6 = Cv.B(pSVar2.Count == iVar1);
 		} else {
 			if (pSVar2 == null) {
-				goto LAB_18078bc49;
+				throw new System.NullReferenceException();
 			}
 			bVar6 = Cv.B((long)pSVar2.Count == 2);
 		}
@@ -67,7 +67,7 @@ public class GameLast : BasePanel
 			if (bVar6) {
 				pSVar2 = this._positiveList;
 				if (pSVar2 == null) {
-					goto LAB_18078bc49;
+					throw new System.NullReferenceException();
 				}
 				bVar7 = Cv.B(pSVar2.Count == iVar1);
 			}
@@ -75,7 +75,7 @@ public class GameLast : BasePanel
 		if (bVar6) {
 			pSVar2 = this._positiveList;
 			if (pSVar2 == null) {
-				goto LAB_18078bc49;
+				throw new System.NullReferenceException();
 			}
 			bVar7 = Cv.B((long)pSVar2.Count == 2);
 		}
@@ -84,7 +84,7 @@ public class GameLast : BasePanel
 			pUVar3.SetActive(Cv.B(bVar7));
 			return;
 		}
-		LAB_18078bc49: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

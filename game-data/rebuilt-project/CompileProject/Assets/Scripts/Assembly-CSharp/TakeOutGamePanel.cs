@@ -109,6 +109,24 @@ public class TakeOutGamePanel : BasePanel
 
 	protected override void OnWillShowPanel()
 	{
+		// AUTOGEN TakeOutGamePanel.OnWillShowPanel
+		bool cVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.haopingEffect;
+		if (pUVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		cVar2 = Cv.B(pUVar1.activeSelf);
+		if (cVar2) {
+			pUVar1 = this.haopingEffect;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pUVar1.SetActive(false);
+		}
+		SmallBaseManager.ShowSmallWorkTool(this.tooltipsObj, 0x10);
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ShowHaopingEffect()
@@ -122,7 +140,7 @@ public class TakeOutGamePanel : BasePanel
 			if (cVar2) {
 				pUVar1 = this.haopingEffect;
 				if (pUVar1 == null) {
-					goto LAB_1807f71a7;
+					throw new System.NullReferenceException();
 				}
 				pUVar1.SetActive(false);
 			}
@@ -132,7 +150,7 @@ public class TakeOutGamePanel : BasePanel
 				return;
 			}
 		}
-		LAB_1807f71a7: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

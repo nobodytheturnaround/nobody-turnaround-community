@@ -31,17 +31,17 @@ public class KITWorkCom : MonoBehaviour
 		if ((long)iVar1 == 1) {
 			pRVar2 = RZKitchen.RZKITGameManager.SP;
 			if ((pRVar2 == null) || (Comma.Seq(pKVar4 = pRVar2.sauteCtrl, pKVar4 == null))) {
-				goto LAB_180972ca0;
+				throw new System.NullReferenceException();
 			}
 			pKVar4.wok = this.com;
 			pRVar2 = RZKitchen.RZKITGameManager.SP;
 			if ((pRVar2 == null) || (Comma.Seq(pKVar4 = pRVar2.sauteCtrl, pKVar4 == null))) {
-				goto LAB_180972ca0;
+				throw new System.NullReferenceException();
 			}
 			pKVar4.LoadData();
 			lVar9 = pKVar4.gameObject;
 			if (lVar9 == null) {
-				goto LAB_180972ca0;
+				throw new System.NullReferenceException();
 			}
 			lVar9.SetActive(true);
 			pKVar4.isUpdate = true;
@@ -50,19 +50,19 @@ public class KITWorkCom : MonoBehaviour
 			if ((long)iVar1 == 3) {
 				pRVar2 = RZKitchen.RZKITGameManager.SP;
 				if ((pRVar2 == null) || (Comma.Seq(pKVar3 = pRVar2.churnCtrl, pKVar3 == null))) {
-					goto LAB_180972ca0;
+					throw new System.NullReferenceException();
 				}
 				pKVar3.spiceCtrl = this.spiceCtrl;
 				pRVar2 = RZKitchen.RZKITGameManager.SP;
 				if ((pRVar2 == null) || ((Comma.Seq(pKVar3 = pRVar2.churnCtrl, pKVar3 == null || (Comma.Seq(__this_01 = pKVar3.spiceCtrl, __this_01 == null)))))) {
-					goto LAB_180972ca0;
+					throw new System.NullReferenceException();
 				}
 				__this_01.Init();
 			} else
 			if ((long)iVar1 == 4) {
 				pRVar2 = RZKitchen.RZKITGameManager.SP;
 				if ((pRVar2 == null) || (Comma.Seq(__this_00 = pRVar2.dishCtrl, __this_00 == null))) {
-					goto LAB_180972ca0;
+					throw new System.NullReferenceException();
 				}
 				__this_00.cnt = 0;
 				__this_00.isCtrl = true;
@@ -85,7 +85,7 @@ public class KITWorkCom : MonoBehaviour
 				return;
 			}
 		}
-		LAB_180972ca0: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

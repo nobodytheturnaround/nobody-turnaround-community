@@ -147,6 +147,7 @@
 ],
 "BRICKPlayer.cs": [
 "BRICKPlayer.Awake",
+"BRICKPlayer.Update",
 "BRICKPlayer.SetPlayerTipsState",
 "BRICKPlayer.OnTimeOver",
 "BRICKPlayer.OnContinue",
@@ -227,6 +228,7 @@
 "BearGameManager.Start",
 "BearGameManager.SettingNpc",
 "BearGameManager.Update",
+"BearGameManager.OnCtrl",
 "BearGameManager.AudioStop",
 "BearGameManager.AudioContinue",
 "BearGameManager.Score",
@@ -549,6 +551,8 @@
 "CarSpraypaintCom.cs": [
 "CarSpraypaintCom.Init",
 "CarSpraypaintCom.Update",
+"CarSpraypaintCom.Loading",
+"CarSpraypaintCom.FixedUpdate",
 "CarSpraypaintCom.AddSticker"
 ],
 "CarSystem.cs": [
@@ -557,6 +561,7 @@
 "CardSkillCard.cs": [
 "CardSkillCard.SetSkillCD",
 "CardSkillCard.AllowSkill",
+"CardSkillCard.AllowPlacement",
 "CardSkillCard.ShowArea",
 "CardSkillCard.AllowAttack",
 "CardSkillCard.gameManager",
@@ -600,7 +605,8 @@
 ],
 "CardSkillPlayer.cs": [
 "CardSkillPlayer.AddHandCards",
-"CardSkillPlayer.UnderHit"
+"CardSkillPlayer.UnderHit",
+"CardSkillPlayer.curRoundPoint"
 ],
 "ChangeMainPlayerMateril.cs": [
 "ChangeMainPlayerMateril.Awake"
@@ -634,6 +640,7 @@
 "ChefGameManager.ClickHelpGuideCloseButtn",
 "ChefGameManager.Update",
 "ChefGameManager.TossSpoonComplete",
+"ChefGameManager.ShowChopTip",
 "ChefGameManager.AudioStop",
 "ChefGameManager.AudioContinue",
 "ChefGameManager.NowTime"
@@ -782,7 +789,8 @@
 ],
 "DANCECntroller.cs": [
 "DANCECntroller.OnCtrl",
-"DANCECntroller.GetKey"
+"DANCECntroller.GetKey",
+"DANCECntroller.GetThreshold"
 ],
 "DANCEGameManager.cs": [
 "DANCEGameManager.Awake",
@@ -897,6 +905,9 @@
 "DialogPanel_B.cs": [
 "DialogPanel_B.HidePanel"
 ],
+"DialogPanel_C.cs": [
+"DialogPanel_C.HidePanel"
+],
 "DialogPanel_D.cs": [
 "DialogPanel_D.OnInit",
 "DialogPanel_D.HidePanel"
@@ -953,7 +964,9 @@
 "EightBallRuleSet.ParseShotResults",
 "EightBallRuleSet.CheckForFirstBallHitFoul",
 "EightBallRuleSet.TestIfCueBallPotted",
-"EightBallRuleSet.CheckIfPottedWrongBall"
+"EightBallRuleSet.CheckIfPottedWrongBall",
+"EightBallRuleSet.CheckForFourBallsToRail",
+"EightBallRuleSet.CheckForSingleBallToRail"
 ],
 "ElectricWeldingGameManager.cs": [
 "ElectricWeldingGameManager.Start",
@@ -1165,7 +1178,8 @@
 ],
 "Forwardbody.cs": [
 "Forwardbody.Awake",
-"Forwardbody.Update"
+"Forwardbody.Update",
+"Forwardbody.AddCom"
 ],
 "FrameRateCap.cs": [
 "FrameRateCap.Start"
@@ -1267,7 +1281,8 @@
 "GameMainPanel.NoticeTaskComplete",
 "GameMainPanel.SetTempConf",
 "GameMainPanel.UpdateDayData",
-"GameMainPanel.SetisVoluteer"
+"GameMainPanel.SetisVoluteer",
+"GameMainPanel.CheckNightOverInfo"
 ],
 "GameMaster.cs": [
 "GameMaster.Awake"
@@ -1350,6 +1365,10 @@
 "GeneralUICanvasSize.FixedUpdate",
 "GeneralUICanvasSize.Loading"
 ],
+"GeneralUIClick.cs": [
+"GeneralUIClick.OnPointerEnter",
+"GeneralUIClick.OnPointerExit"
+],
 "GeneralUIFillAmount.cs": [
 "GeneralUIFillAmount.Init",
 "GeneralUIFillAmount.OnContinue"
@@ -1385,10 +1404,6 @@
 "GoodsPage.priceChangeSortType"
 ],
 "ClosureGen\\GoodsPage_closures.cs": [
-"GoodsPage__c__DisplayClass31_0._Init_b__2",
-"GoodsPage__c__DisplayClass31_0._Init_b__3",
-"GoodsPage__c__DisplayClass31_0._Init_b__4",
-"GoodsPage__c__DisplayClass31_0._Init_b__5",
 "GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__4",
 "GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__1",
 "GoodsPage__c__DisplayClass43_0._UpdateChildGameObject_b__6"
@@ -1404,6 +1419,8 @@
 "GunAnimator.UIChangeScoreAnimatorEnd"
 ],
 "GunControl.cs": [
+"GunControl.Update",
+"GunControl.Loading",
 "GunControl.OnHit"
 ],
 "ClosureGen\\HealthSlider_closures.cs": [
@@ -1437,6 +1454,7 @@
 "HomeSystem.UpdateDay",
 "HomeSystem.CheckHomeIsDeadTime",
 "HomeSystem.isHaveRentHouse",
+"HomeSystem.GetNightConfigIdBySingleHouseOrRentHouse",
 "HomeSystem.GetLoanHouseInfo"
 ],
 "ClosureGen\\HomeSystem_closures.cs": [
@@ -1626,6 +1644,7 @@
 "KITChopGo.Loading"
 ],
 "KITChopPlayer.cs": [
+"KITChopPlayer.touckFood",
 "KITChopPlayer.Update",
 "KITChopPlayer.Loading",
 "KITChopPlayer.PlayPutDownToCabinetAnimaEnd",
@@ -1663,7 +1682,9 @@
 "KITDishCtrl.IsHide",
 "KITDishCtrl.Init",
 "KITDishCtrl.OnScratchCard",
-"KITDishCtrl.GameVin"
+"KITDishCtrl.GameVin",
+"KITDishCtrl.Update",
+"KITDishCtrl.Ctrl"
 ],
 "KITEraserCtrl.cs": [
 "KITEraserCtrl.Init",
@@ -1858,6 +1879,9 @@
 "LyricPanel.cs": [
 "LyricPanel.OnEnable"
 ],
+"MTBBoxMgrCtrl.cs": [
+"MTBBoxMgrCtrl.Update"
+],
 "MTBCollision.cs": [
 "MTBCollision.OnTriggerEnter",
 "MTBCollision.OnTriggerExit"
@@ -1901,6 +1925,7 @@
 "MainController.OnPauseClick",
 "MainController.OnResumeClick",
 "MainController.OnEscClick",
+"MainController.onEscCancle",
 "MainController.OnNextClick",
 "MainController.UpdatePanels",
 "MainController.IsPlaying",
@@ -2040,6 +2065,9 @@
 "NPCGroupBirthGameNode.cs": [
 "NPCGroupBirthGameNode.Start"
 ],
+"NPCNormal.cs": [
+"NPCNormal.OnEnable"
+],
 "NPCObjectActive.cs": [
 "NPCObjectActive.CheckisActive"
 ],
@@ -2072,6 +2100,7 @@
 "NetBarMainPlayer.OnContinue",
 "NetBarMainPlayer.GetNeed",
 "NetBarMainPlayer.NewNeed",
+"NetBarMainPlayer.OnTriggerEnter",
 "NetBarMainPlayer.WorkEnd",
 "NetBarMainPlayer.GetRepair",
 "NetBarMainPlayer.Finish",
@@ -2259,6 +2288,7 @@
 "OperateInpersonPage.StartSelfOperate"
 ],
 "OptionPanel.cs": [
+"OptionPanel.SetLanguageTest",
 "OptionPanel.ChangeVsyncState",
 "OptionPanel.ChangeVoiceState",
 "OptionPanel.QualityIndex",
@@ -2271,6 +2301,9 @@
 "OverviewInterfacePanel.cs": [
 "OverviewInterfacePanel.HidePanel",
 "OverviewInterfacePanel.RefreshAchievementToggleMask"
+],
+"ParticeleLoopTool.cs": [
+"ParticeleLoopTool.Update"
 ],
 "FrameWork\\PathHelper.cs": [
 "FrameWork.PathHelper.AppResPath4Web"
@@ -2340,6 +2373,9 @@
 "PlayerConf.cs": [
 "PlayerConf.ChangeMorality",
 "PlayerConf.stamina",
+"PlayerConf.intelligence",
+"PlayerConf.physique",
+"PlayerConf.mentality",
 "PlayerConf.agility",
 "PlayerConf.Healthy",
 "PlayerConf.Food",
@@ -2517,6 +2553,7 @@
 ],
 "RZBearUIPanel.cs": [
 "RZBearUIPanel.Update",
+"RZBearUIPanel.OnStop",
 "RZBearUIPanel.OnContinue"
 ],
 "RZBrickUIPanel.cs": [
@@ -2526,6 +2563,7 @@
 "RZBrickUIPanel.ShowPlayerUIFollowInit",
 "RZBrickUIPanel.HidePlayerUI",
 "RZBrickUIPanel.Update",
+"RZBrickUIPanel.OnStop",
 "RZBrickUIPanel.OnContinue",
 "RZBrickUIPanel.ReleaseSmallGame"
 ],
@@ -2584,6 +2622,8 @@
 "RZElectricWeldingUIPanel.cs": [
 "RZElectricWeldingUIPanel.Start",
 "RZElectricWeldingUIPanel.ResetUI",
+"RZElectricWeldingUIPanel.ShowMouseImg",
+"RZElectricWeldingUIPanel.HideMouseImg",
 "RZElectricWeldingUIPanel.ShowMouseCentre",
 "RZElectricWeldingUIPanel.Update"
 ],
@@ -2607,6 +2647,7 @@
 ],
 "RZGunUIPanel.cs": [
 "RZGunUIPanel.HidePanel",
+"RZGunUIPanel.Update",
 "RZGunUIPanel.HideNumberAnimator",
 "RZGunUIPanel.ReleaseSmallGame",
 "RZGunUIPanel.OnStop",
@@ -2626,6 +2667,7 @@
 "RZKITChopUIPanel.ResetUI",
 "RZKITChopUIPanel.Update",
 "RZKITChopUIPanel.SetCountDownAnimaCom",
+"RZKITChopUIPanel.OnStop",
 "RZKITChopUIPanel.OnContinue",
 "RZKITChopUIPanel.HideCloseBtn",
 "RZKITChopUIPanel.ShowCloseBtn",
@@ -2647,6 +2689,7 @@
 "RZKITPlayer.StartWork",
 "RZKITPlayer.Update",
 "RZKITPlayer.Loading",
+"RZKITPlayer.AddMoveCom",
 "RZKITPlayer.AddWorkCom"
 ],
 "RZKITPlayerCtrl.cs": [
@@ -2700,7 +2743,8 @@
 ],
 "RZMTBMain.cs": [
 "RZMTBMain.StopGame",
-"RZMTBMain.OverTimeGame"
+"RZMTBMain.OverTimeGame",
+"RZMTBMain.Update"
 ],
 "RZMTBMainCamera.cs": [
 "RZMTBMainCamera.LateUpdate"
@@ -2708,9 +2752,11 @@
 "RZMTBPlayer.cs": [
 "RZMTBPlayer.SetGameManager",
 "RZMTBPlayer.Start",
+"RZMTBPlayer.Update",
 "RZMTBPlayer.StopGameEnd",
 "RZMTBPlayer.RotateFourBox",
-"RZMTBPlayer.RotateTwoBox"
+"RZMTBPlayer.RotateTwoBox",
+"RZMTBPlayer.collisonCube"
 ],
 "RZMTBPlayerController.cs": [
 "RZMTBPlayerController.Init",
@@ -3019,6 +3065,9 @@
 "RestaurantTextLanguageSpecial.cs": [
 "RestaurantTextLanguageSpecial.Awake"
 ],
+"RestaurantTrigger.cs": [
+"RestaurantTrigger.Awake"
+],
 "ClosureGen\\RestaurantUIPanel_closures.cs": [
 "RestaurantUIPanel__c__DisplayClass123_0._TableMenuFly_b__0"
 ],
@@ -3176,6 +3225,9 @@
 "SetStallShow.cs": [
 "SetStallShow.Awake"
 ],
+"SettlementAnimatorNext.cs": [
+"SettlementAnimatorNext.Start"
+],
 "SetupStallPanel.cs": [
 "SetupStallPanel.OnAwake"
 ],
@@ -3315,6 +3367,7 @@
 "SingPicCom.OnClick"
 ],
 "SmallAreaStallNode.cs": [
+"SmallAreaStallNode.OnDisable",
 "SmallAreaStallNode.CheckDialogTriggerCondition"
 ],
 "LOLMini\\SmallDota2DGamePanel.cs": [
@@ -3339,6 +3392,9 @@
 "SnapScrollRect.OnBeginDrag",
 "SnapScrollRect.NextPage",
 "SnapScrollRect.PreviousPage"
+],
+"LOLMini\\SolderLine.cs": [
+"LOLMini.SolderLine.GetLineTower"
 ],
 "SongLrc.cs": [
 "SongLrc.QueueRemove",
@@ -3378,6 +3434,7 @@
 "SquareDanceUIPanel__c._FirstCountdown_b__47_3"
 ],
 "StallNode.cs": [
+"StallNode.Awake",
 "StallNode.Disable",
 "StallNode.CheckDialogTriggerCondition"
 ],
@@ -3462,6 +3519,7 @@
 "Mahjong.Table.CardCount"
 ],
 "TakeOutGamePanel.cs": [
+"TakeOutGamePanel.OnWillShowPanel",
 "TakeOutGamePanel.ShowHaopingEffect",
 "TakeOutGamePanel.coundTime",
 "TakeOutGamePanel.PauseTime"
@@ -3489,7 +3547,11 @@
 "TextLanguage.Awake"
 ],
 "TextLanguageFontSize.cs": [
-"TextLanguageFontSize.Awake"
+"TextLanguageFontSize.Awake",
+"TextLanguageFontSize.OnEnable"
+],
+"TextMeshLanguage.cs": [
+"TextMeshLanguage.Awake"
 ],
 "TextSizePlus.cs": [
 "TextSizePlus.Loading"

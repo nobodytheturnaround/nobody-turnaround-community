@@ -77,6 +77,37 @@ public class BRICKPlayer : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN BRICKPlayer.Update
+		BrickGameManager pBVar1 = default;
+		BRICKPlayerController pBVar2 = default;
+		if (this.isUpdate != false) {
+			pBVar1 = BrickGameManager.SP;
+			if (pBVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pBVar1.enable != false) {
+				pBVar2 = this.playerCtrl;
+				if (pBVar2 == null) {
+					throw new System.NullReferenceException();
+				}
+				this.curstate = pBVar2.curstate;
+				this.Loading();
+				this.SearchBrickTakeComs();
+				this.SearchBrickOKComs();
+			}
+		}
+		if (this.isAnimator != false) {
+			pBVar1 = BrickGameManager.SP;
+			if (pBVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pBVar1.enable != false) {
+				this.OnChangeAnimator();
+				return;
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void SearchBrickOKComs()

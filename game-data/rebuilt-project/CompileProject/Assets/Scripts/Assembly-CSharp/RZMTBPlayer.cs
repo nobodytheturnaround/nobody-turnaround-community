@@ -69,6 +69,45 @@ public class RZMTBPlayer : MonoBehaviour
 		}
 		set
 		{
+			// AUTOGEN RZMTBPlayer.set_collisonCube
+			bool cVar3 = default;
+			UnityEngine.MeshRenderer lVar4 = default;
+			RZMTBGameMgr pRVar2 = default;
+			UnityEngine.GameObject pUVar1 = default;
+			pUVar1 = this.colcube;
+			cVar3 = Cv.B((pUVar1 != value));
+			if (cVar3) {
+				pUVar1 = this.colcube;
+				cVar3 = Cv.B((pUVar1 != null));
+				if (cVar3) {
+					pUVar1 = this.colcube;
+					if (pUVar1 == null) {
+						throw new System.NullReferenceException();
+					}
+					lVar4 = pUVar1.GetComponent<UnityEngine.MeshRenderer>();
+					pRVar2 = RZMTBGameMgr.Instance;
+					if ((pRVar2 == null) || (lVar4 == null)) {
+						throw new System.NullReferenceException();
+					}
+					lVar4.sharedMaterial = pRVar2.defMat;
+					this.colcube = null;
+				}
+				cVar3 = Cv.B((value != null));
+				if (cVar3) {
+					this.colcube = value;
+					if (value != null) {
+						lVar4 = value.GetComponent<UnityEngine.MeshRenderer>();
+						pRVar2 = RZMTBGameMgr.Instance;
+						if ((pRVar2 != null) && (lVar4 != null)) {
+							lVar4.sharedMaterial = pRVar2.lightMat;
+							return;
+						}
+					}
+					throw new System.NullReferenceException();
+				}
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 
@@ -110,6 +149,47 @@ public class RZMTBPlayer : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN RZMTBPlayer.Update
+		RZMTBPlayerController __this_00 = default;
+		bool bVar4 = default;
+		bool cVar3 = default;
+		int iVar1 = default;
+		RZMTBGameMgr pRVar2 = default;
+		pRVar2 = this.gameManager;
+		cVar3 = Cv.B((pRVar2 != null));
+		if (cVar3) {
+			pRVar2 = this.gameManager;
+			if (pRVar2 == null) {
+				throw new System.NullReferenceException();
+			}
+			bVar4 = Cv.B(pRVar2.IsEnabled);
+			if (bVar4) {
+				this.Loading();
+			}
+		}
+		if (this.PlayerMove != null) {
+			pRVar2 = this.gameManager;
+			cVar3 = Cv.B((pRVar2 != null));
+			if (cVar3) {
+				pRVar2 = this.gameManager;
+				if (pRVar2 == null) {
+					throw new System.NullReferenceException();
+				}
+				bVar4 = Cv.B(pRVar2.IsEnabled);
+				if (bVar4) {
+					__this_00 = this.PlayerMove;
+					if (__this_00 == null) {
+						throw new System.NullReferenceException();
+					}
+					iVar1 = (int)(__this_00.curstate);
+					if ((((long)iVar1 != 7) && (3 < iVar1 - 2U)) && (__this_00.isUpdate != false)) {
+						__this_00.HandleCharacterMovement();
+					}
+				}
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()

@@ -164,10 +164,46 @@ public class RZElectricWeldingUIPanel : BasePanel
 
 	public void ShowMouseImg()
 	{
+		// AUTOGEN RZElectricWeldingUIPanel.ShowMouseImg
+		bool cVar2 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.mouseCir;
+		if (pUVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		cVar2 = Cv.B(pUVar1.enabled);
+		if (!cVar2) {
+			UnityEngine.Cursor.visible = false;
+			pUVar1 = this.mouseCir;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pUVar1.enabled = true;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void HideMouseImg()
 	{
+		// AUTOGEN RZElectricWeldingUIPanel.HideMouseImg
+		bool cVar2 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.mouseCir;
+		if (pUVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		cVar2 = Cv.B(pUVar1.enabled);
+		if (cVar2) {
+			UnityEngine.Cursor.visible = true;
+			pUVar1 = this.mouseCir;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pUVar1.enabled = false;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ShowMouseUI(int cnt)

@@ -70,7 +70,7 @@ using UnityEngine.Events;
 					if (_goodAgreeInfo != null) {
 						pAVar4 = this._salePage;
 						if ((pAVar4 == null) || (Comma.Seq(__this_01 = pAVar4.processReturnGoodResultPanel, __this_01 == null))) {
-							goto LAB_18054f3b3;
+							throw new System.NullReferenceException();
 						}
 						__this_01.ShowPanelAgree(_goodAgreeInfo);
 					}
@@ -78,7 +78,7 @@ using UnityEngine.Events;
 				}
 			}
 		}
-		LAB_18054f3b3: ;
+		throw new System.NullReferenceException();
 			// END-AUTOGEN
 		}
 

@@ -125,6 +125,29 @@ public class RZGunUIPanel : BasePanel
 
 	internal void Update()
 	{
+		// AUTOGEN RZGunUIPanel.Update
+		RZGunGameManager pRVar1 = default;
+		if (this.isUpdate != false) {
+			pRVar1 = RZGunGameManager.SP;
+			if (pRVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pRVar1.IsEnable != false) {
+				this.Loading();
+			}
+		}
+		if (this.isFollow != false) {
+			pRVar1 = RZGunGameManager.SP;
+			if (pRVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pRVar1.IsEnable != false) {
+				this.FollowToCrosshairTrans();
+				return;
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()

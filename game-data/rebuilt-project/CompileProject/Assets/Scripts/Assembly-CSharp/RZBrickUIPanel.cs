@@ -282,6 +282,24 @@ public class RZBrickUIPanel : BasePanel
 
 	public void OnStop()
 	{
+		// AUTOGEN RZBrickUIPanel.OnStop
+		bool cVar2 = default;
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.countdownAnima;
+		if (pUVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		cVar2 = Cv.B(pUVar1.enabled);
+		if (cVar2) {
+			pUVar1 = this.countdownAnima;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pUVar1.enabled = false;
+			this.isStop = true;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnContinue()

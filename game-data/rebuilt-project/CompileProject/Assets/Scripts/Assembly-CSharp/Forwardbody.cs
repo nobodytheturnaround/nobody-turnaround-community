@@ -56,6 +56,23 @@ public class Forwardbody : MonoBehaviour
 
 	public void AddCom(ForwardbodyCom com)
 	{
+		// AUTOGEN Forwardbody.AddCom
+		bool cVar2 = default;
+		System.Collections.Generic.List<ForwardbodyCom> pSVar1 = default;
+		pSVar1 = this.fcoms;
+		if (pSVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		cVar2 = Cv.B(pSVar1.Contains(com));
+		if (!cVar2) {
+			pSVar1 = this.fcoms;
+			if (pSVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pSVar1.Add(com);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void DeleteCom(ForwardbodyCom com)

@@ -106,7 +106,7 @@ public class SecurityStaffUIPanel : BasePanel
 			if (cVar2) {
 				pUVar1 = this.haopingEffect;
 				if (pUVar1 == null) {
-					goto LAB_181d1c4c7;
+					throw new System.NullReferenceException();
 				}
 				pUVar1.SetActive(false);
 			}
@@ -116,7 +116,7 @@ public class SecurityStaffUIPanel : BasePanel
 				return;
 			}
 		}
-		LAB_181d1c4c7: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

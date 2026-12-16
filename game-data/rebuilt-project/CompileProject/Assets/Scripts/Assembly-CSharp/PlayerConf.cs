@@ -166,6 +166,26 @@ public class PlayerConf
 		}
 		set
 		{
+			// AUTOGEN PlayerConf.set_intelligence
+			int iVar3 = default;
+			FrameWork.GameManager pFVar1 = default;
+			FrameWork.DataManager pFVar2 = default;
+			this._intelligence = value;
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+				throw new System.NullReferenceException();
+			}
+			iVar3 = (int)(pFVar2.GetAttributeExpByLevel(10));
+			if (iVar3 < value) {
+				pFVar1 = FrameWork.GameManager.Instance;
+				if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+					throw new System.NullReferenceException();
+				}
+				iVar3 = (int)(pFVar2.GetAttributeExpByLevel(10));
+				this._intelligence = iVar3;
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 
@@ -177,6 +197,26 @@ public class PlayerConf
 		}
 		set
 		{
+			// AUTOGEN PlayerConf.set_physique
+			int iVar3 = default;
+			FrameWork.GameManager pFVar1 = default;
+			FrameWork.DataManager pFVar2 = default;
+			this._physique = value;
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+				throw new System.NullReferenceException();
+			}
+			iVar3 = (int)(pFVar2.GetAttributeExpByLevel(10));
+			if (iVar3 < value) {
+				pFVar1 = FrameWork.GameManager.Instance;
+				if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+					throw new System.NullReferenceException();
+				}
+				iVar3 = (int)(pFVar2.GetAttributeExpByLevel(10));
+				this._physique = iVar3;
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 
@@ -188,6 +228,26 @@ public class PlayerConf
 		}
 		set
 		{
+			// AUTOGEN PlayerConf.set_mentality
+			int iVar3 = default;
+			FrameWork.GameManager pFVar1 = default;
+			FrameWork.DataManager pFVar2 = default;
+			this._mentality = value;
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+				throw new System.NullReferenceException();
+			}
+			iVar3 = (int)(pFVar2.GetAttributeExpByLevel(10));
+			if (iVar3 < value) {
+				pFVar1 = FrameWork.GameManager.Instance;
+				if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
+					throw new System.NullReferenceException();
+				}
+				iVar3 = (int)(pFVar2.GetAttributeExpByLevel(10));
+				this._mentality = iVar3;
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 
@@ -212,7 +272,7 @@ public class PlayerConf
 				if (iVar4 < value) {
 					pFVar1 = FrameWork.GameManager.Instance;
 					if ((pFVar1 == null) || (Comma.Seq(pFVar2 = pFVar1.m_DataManager, pFVar2 == null))) {
-						goto LAB_1803770d7;
+						throw new System.NullReferenceException();
 					}
 					iVar4 = (int)(pFVar2.GetAttributeExpByLevel(10));
 					this._agility = iVar4;
@@ -226,7 +286,7 @@ public class PlayerConf
 					return;
 				}
 			}
-			LAB_1803770d7: ;
+			throw new System.NullReferenceException();
 			// END-AUTOGEN
 		}
 	}

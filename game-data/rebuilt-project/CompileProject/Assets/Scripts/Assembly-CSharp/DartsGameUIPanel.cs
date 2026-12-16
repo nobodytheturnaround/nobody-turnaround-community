@@ -190,11 +190,11 @@ public class DartsGameUIPanel : BasePanel
 				if (!cVar2) {
 					pUVar1 = this.countdownImg;
 					if (pUVar1 == null) {
-						goto LAB_1803cb4ac;
+						throw new System.NullReferenceException();
 					}
 					lVar4 = pUVar1.gameObject;
 					if (lVar4 == null) {
-						goto LAB_1803cb4ac;
+						throw new System.NullReferenceException();
 					}
 					lVar4.SetActive(true);
 				}
@@ -205,7 +205,7 @@ public class DartsGameUIPanel : BasePanel
 				}
 			}
 		}
-		LAB_1803cb4ac: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

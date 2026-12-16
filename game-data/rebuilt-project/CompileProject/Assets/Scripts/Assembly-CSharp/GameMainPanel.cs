@@ -520,6 +520,45 @@ public class GameMainPanel : BasePanel
 
 	internal void CheckNightOverInfo()
 	{
+		// AUTOGEN GameMainPanel.CheckNightOverInfo
+		PlayerDataSystem __this_00 = default;
+		bool bVar7 = default;
+		int iVar1 = default;
+		int iVar5 = default;
+		int iVar6 = default;
+		UnityEngine.GameObject obj = default;
+		FrameWork.GameManager pFVar2 = default;
+		FrameWork.PlayerManager pFVar3 = default;
+		PlayerConf pPVar4 = default;
+		pFVar2 = FrameWork.GameManager.Instance;
+		if (((pFVar2 == null) || (Comma.Seq(pFVar3 = pFVar2.m_PlayerManager, pFVar3 == null))) || (Comma.Seq(pPVar4 = pFVar3.PlayerConf, pPVar4 == null))) {
+			throw new System.NullReferenceException();
+		}
+		iVar1 = (int)(pPVar4.Seconds);
+		__this_00 = pFVar3.GetPlayerDataSystem;
+		if (__this_00 == null) {
+			throw new System.NullReferenceException();
+		}
+		iVar5 = (int)(__this_00.GetAbilityValue(0x409));
+		iVar6 = (int)((iVar5 + 0x8a) * 600);
+		if ((iVar1 < 0x12750) || (iVar6 < iVar1)) {
+			obj = this.JijiangNightOverObj;
+			bVar7 = Cv.B(false);
+			if (iVar6 < iVar1) {
+				Extension.SetVisable(obj, Cv.B(false));
+				bVar7 = Cv.B(true);
+				goto LAB_1808b5849;
+			}
+		} else {
+			bVar7 = Cv.B(true);
+			obj = this.JijiangNightOverObj;
+		}
+		Extension.SetVisable(obj, Cv.B(bVar7));
+		bVar7 = Cv.B(false);
+		LAB_1808b5849: ;
+		Extension.SetVisable(this.NightOverObj, Cv.B(bVar7));
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Update()

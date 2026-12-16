@@ -140,10 +140,83 @@ public class KITDishCtrl : MonoBehaviour
 
 	internal void Update()
 	{
+		// AUTOGEN KITDishCtrl.Update
+		bool cVar2 = default;
+		KITDish pKVar1 = default;
+		if (this.isUpdate != false) {
+			this.Loading();
+		}
+		if (this.isCtrl != false) {
+			if (this.isDish == false) {
+				cVar2 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x66));
+				if (cVar2) {
+					this.isDish = this.isLoading == false;
+				}
+			} else {
+				pKVar1 = this.dish;
+				if (pKVar1 == null) {
+					throw new System.NullReferenceException();
+				}
+				if (pKVar1.isPlayStart == false) {
+					pKVar1.isPlayStart = true;
+					pKVar1.isPlayEnd = false;
+				}
+			}
+			cVar2 = Cv.B(UnityEngine.Input.GetKeyUp((UnityEngine.KeyCode)(KeyCode)0x66));
+			if ((cVar2) && (this.isDish != false)) {
+				pKVar1 = this.dish;
+				if (pKVar1 == null) {
+					throw new System.NullReferenceException();
+				}
+				if (pKVar1.isPlayEnd == false) {
+					pKVar1.isPlayStart = false;
+					pKVar1.isPlayEnd = true;
+				}
+				this.isDish = false;
+				this.isLoading = true;
+			}
+			UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b);
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Ctrl()
 	{
+		// AUTOGEN KITDishCtrl.Ctrl
+		bool cVar2 = default;
+		KITDish pKVar1 = default;
+		if (this.isDish == false) {
+			cVar2 = Cv.B(UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x66));
+			if (cVar2) {
+				this.isDish = this.isLoading == false;
+			}
+		} else {
+			pKVar1 = this.dish;
+			if (pKVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pKVar1.isPlayStart == false) {
+				pKVar1.isPlayStart = true;
+				pKVar1.isPlayEnd = false;
+			}
+		}
+		cVar2 = Cv.B(UnityEngine.Input.GetKeyUp((UnityEngine.KeyCode)(KeyCode)0x66));
+		if ((cVar2) && (this.isDish != false)) {
+			pKVar1 = this.dish;
+			if (pKVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pKVar1.isPlayEnd == false) {
+				pKVar1.isPlayStart = false;
+				pKVar1.isPlayEnd = true;
+			}
+			this.isDish = false;
+			this.isLoading = true;
+		}
+		UnityEngine.Input.GetKeyDown((UnityEngine.KeyCode)(KeyCode)0x1b);
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void Loading()

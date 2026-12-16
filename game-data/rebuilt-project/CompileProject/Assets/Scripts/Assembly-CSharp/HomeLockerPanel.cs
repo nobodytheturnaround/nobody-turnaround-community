@@ -247,7 +247,7 @@ public class HomeLockerPanel : BasePanel
 						if (item.parameter <= 0.0f) {
 							pUVar2 = item.go;
 							if (pUVar2 == null) {
-								goto LAB_1807c6449;
+								throw new System.NullReferenceException();
 							}
 							pUVar2.SetActive(false);
 						}
@@ -261,7 +261,7 @@ public class HomeLockerPanel : BasePanel
 				}
 			}
 		}
-		LAB_1807c6449: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

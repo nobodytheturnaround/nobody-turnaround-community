@@ -354,7 +354,7 @@ public class OnLineShopModel
 						if (iVar2 != 0) {
 							pDVar4 = this.dailyNoticeInfo;
 							if (pDVar4 == null) {
-								goto LAB_180915d70;
+								throw new System.NullReferenceException();
 							}
 							pDVar4.LastCreditLevel = iVar2;
 						}
@@ -363,7 +363,7 @@ public class OnLineShopModel
 					return iVar1;
 				}
 			}
-			LAB_180915d70: ;
+			throw new System.NullReferenceException();
 				throw new System.InvalidOperationException();
 			// END-AUTOGEN
 		}

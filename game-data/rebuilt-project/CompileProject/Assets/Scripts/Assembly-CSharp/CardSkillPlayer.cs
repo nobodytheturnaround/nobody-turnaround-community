@@ -40,6 +40,30 @@ public class CardSkillPlayer
 		}
 		set
 		{
+			// AUTOGEN CardSkillPlayer.set_curRoundPoint
+			CardSkillGameManager pCVar1 = default;
+			int point = default;
+			point = (int)(this.point);
+			if (point != value) {
+				this.point = value;
+				point = (int)(value);
+			}
+			if (this.IsPlayer != false) {
+				pCVar1 = CardSkillGameManager.SP;
+				if (pCVar1 == null) {
+					throw new System.NullReferenceException();
+				}
+				pCVar1.ChangePoint(point);
+				if ((this.IsPlayer != false) && (Cv.Z(this.point))) {
+					pCVar1 = CardSkillGameManager.SP;
+					if (pCVar1 == null) {
+						throw new System.NullReferenceException();
+					}
+					pCVar1.SetNextBtn(Cv.B(false));
+				}
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 

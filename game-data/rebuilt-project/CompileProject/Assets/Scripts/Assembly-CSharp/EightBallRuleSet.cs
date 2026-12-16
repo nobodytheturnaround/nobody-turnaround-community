@@ -114,10 +114,52 @@ public class EightBallRuleSet : ShotResultController
 
 	internal void CheckForFourBallsToRail()
 	{
+		// AUTOGEN EightBallRuleSet.CheckForFourBallsToRail
+		System.Collections.Generic.List<int> pSVar1 = default;
+		System.Collections.Generic.List<GenericBallBehaviour> pSVar2 = default;
+		if (this.useRailRules != false) {
+			pSVar1 = this.BallsThatHitRail;
+			if (pSVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pSVar1.Count < 4) {
+				pSVar2 = this.BallsPottedThisShot;
+				if (pSVar2 == null) {
+					throw new System.NullReferenceException();
+				}
+				if (pSVar2.Count < 1) {
+					this.FoulCommitted = (EightBallRuleSet.Fouls)(5);
+					return;
+				}
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void CheckForSingleBallToRail()
 	{
+		// AUTOGEN EightBallRuleSet.CheckForSingleBallToRail
+		System.Collections.Generic.List<int> pSVar1 = default;
+		System.Collections.Generic.List<GenericBallBehaviour> pSVar2 = default;
+		if (this.useRailRules != false) {
+			pSVar1 = this.BallsThatHitRail;
+			if (pSVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			if (pSVar1.Count < 1) {
+				pSVar2 = this.BallsPottedThisShot;
+				if (pSVar2 == null) {
+					throw new System.NullReferenceException();
+				}
+				if (pSVar2.Count < 1) {
+					this.FoulCommitted = (EightBallRuleSet.Fouls)(6);
+					return;
+				}
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void SetPlayerBallType(bool wasPlayerOnesTurn, bool foundStripe)

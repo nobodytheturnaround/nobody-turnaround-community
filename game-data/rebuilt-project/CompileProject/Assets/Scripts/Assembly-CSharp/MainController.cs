@@ -328,6 +328,28 @@ public class MainController : BaseController
 
 	public void onEscCancle()
 	{
+		// AUTOGEN MainController.onEscCancle
+		bool cVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		if ((long)this.gameState == 1) {
+			pUVar1 = this.pausePanel;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			cVar2 = Cv.B(pUVar1.activeInHierarchy);
+			if (!cVar2) {
+				pUVar1 = this.rulePanel;
+				if (pUVar1 == null) {
+					throw new System.NullReferenceException();
+				}
+				cVar2 = Cv.B(pUVar1.activeInHierarchy);
+				if (!cVar2) {
+					this.gameState = 0;
+				}
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void OnRuleClick()

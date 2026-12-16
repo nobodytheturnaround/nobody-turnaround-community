@@ -15,11 +15,11 @@ public class ClawCraneDoll : MonoBehaviour
 		if (cVar1) {
 			lVar3 = this.transform;
 			if (lVar3 == null) {
-				goto LAB_1806b67a9;
+				throw new System.NullReferenceException();
 			}
 			lVar3 = lVar3.GetChild(0);
 			if (lVar3 == null) {
-				goto LAB_1806b67a9;
+				throw new System.NullReferenceException();
 			}
 			pUVar4 = lVar3.GetComponent<UnityEngine.Rigidbody>();
 			this.rigid = pUVar4;
@@ -33,7 +33,7 @@ public class ClawCraneDoll : MonoBehaviour
 				return;
 			}
 		}
-		LAB_1806b67a9: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

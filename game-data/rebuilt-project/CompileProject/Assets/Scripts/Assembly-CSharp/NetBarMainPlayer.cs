@@ -134,6 +134,56 @@ public class NetBarMainPlayer : MonoBehaviour
 
 	internal void OnTriggerEnter(Collider other)
 	{
+		// AUTOGEN NetBarMainPlayer.OnTriggerEnter
+		bool cVar5 = default;
+		int flow = default;
+		int iVar1 = default;
+		object lVar8 = default;
+		NetBarGameManager pNVar2 = default;
+		NetBarGameUIPanel pNVar3 = default;
+		NetBarNeedTable pNVar6 = default;
+		UnityEngine.Transform pUVar4 = default;
+		int state = default;
+		if (other == null) {
+			throw new System.NullReferenceException();
+		}
+		pNVar6 = other.GetComponent<NetBarNeedTable>();
+		cVar5 = Cv.B((pNVar6 != null));
+		if (cVar5) {
+			this.triggerNeed = pNVar6;
+			if (pNVar6 == null) {
+				throw new System.NullReferenceException();
+			}
+			iVar1 = (int)(pNVar6.nowState);
+			if (iVar1 == -1) {
+				if ((pNVar6.nowFlow == -1) && (Cv.Z(this.state))) {
+					pNVar2 = NetBarGameManager.SP;
+					if ((pNVar2 != null) && ((Comma.Seq(pNVar3 = pNVar2.UIPanel, pNVar3 != null && (Comma.Seq(pUVar4 = pNVar3.TaskOperationTips, pUVar4 != null)))))) {
+						lVar8 = pUVar4.GetChild(6);
+						if (!Cv.Z(((UnityEngine.Transform)lVar8))) {
+							lVar8 = ((UnityEngine.Transform)lVar8).gameObject;
+							if (!Cv.Z(((UnityEngine.GameObject)lVar8))) {
+								((UnityEngine.GameObject)lVar8).SetActive(true);
+								return;
+							}
+						}
+					}
+					throw new System.NullReferenceException();
+				}
+			} else {
+				flow = (int)(this.flowNumber);
+				state = (int)(this.state);
+				if ((state == iVar1) && (pNVar6.nowFlow == flow)) {
+					pNVar2 = NetBarGameManager.SP;
+					if ((pNVar2 == null) || (Comma.Seq(pNVar3 = pNVar2.UIPanel, pNVar3 == null))) {
+						throw new System.NullReferenceException();
+					}
+					pNVar3.PlayTaskOperationTip((NetBarNpcState)state, flow, Cv.B(true));
+				}
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnTriggerExit(Collider other)

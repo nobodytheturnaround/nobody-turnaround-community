@@ -394,6 +394,36 @@ public class ChefGameManager : SmallBaseManager
 
 	internal void ShowChopTip(ChefChopCom com)
 	{
+		// AUTOGEN ChefGameManager.ShowChopTip
+		bool cVar3 = default;
+		ChefChopCom pCVar1 = default;
+		RZChefUIPanel pRVar2 = default;
+		cVar3 = Cv.B((com == null));
+		if (cVar3) {
+			pCVar1 = this.nowChefChop;
+			cVar3 = Cv.B((pCVar1 != null));
+			if (cVar3) {
+				pRVar2 = this.UIPanel;
+				pCVar1 = this.nowChefChop;
+				if ((pCVar1 != null) && (pRVar2 != null)) {
+					pRVar2.ShowChopTip(pCVar1.ChopID + -1, Cv.B(false));
+					this.nowChefChop = null;
+					return;
+				}
+				throw new System.NullReferenceException();
+			}
+		}
+		cVar3 = Cv.B((com != null));
+		if (cVar3) {
+			pRVar2 = this.UIPanel;
+			if ((com == null) || (pRVar2 == null)) {
+				throw new System.NullReferenceException();
+			}
+			pRVar2.ShowChopTip(com.ChopID + -1, Cv.B(true));
+			this.nowChefChop = com;
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void ResetSaute()

@@ -119,12 +119,12 @@ namespace LOLMini
 						if (pLVar2.isDead == false) {
 							pLVar1 = this.mid;
 							if ((pLVar1 == null) || (Comma.Seq(pLVar2 = pLVar1.gaodiTower, pLVar2 == null))) {
-								goto LAB_180ebb77c;
+								throw new System.NullReferenceException();
 							}
 							if (pLVar2.isDead == false) {
 								pLVar1 = this.down;
 								if ((pLVar1 == null) || (Comma.Seq(pLVar2 = pLVar1.gaodiTower, pLVar2 == null))) {
-									goto LAB_180ebb77c;
+									throw new System.NullReferenceException();
 								}
 								if (pLVar2.isDead == false) {
 									return;
@@ -137,7 +137,7 @@ namespace LOLMini
 				}
 			}
 		}
-		LAB_180ebb77c: ;
+		throw new System.NullReferenceException();
 			// END-AUTOGEN
 		}
 

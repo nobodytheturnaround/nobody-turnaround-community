@@ -134,6 +134,30 @@ public class RestaurantSystem
 		}
 		set
 		{
+			// AUTOGEN RestaurantSystem.set_Money
+			bool cVar3 = default;
+			RestaurantGameManager pRVar1 = default;
+			RestaurantUIPanel pRVar2 = default;
+			this._money = value;
+			pRVar1 = RestaurantGameManager.SP;
+			cVar3 = Cv.B((pRVar1 != null));
+			if (cVar3) {
+				pRVar1 = RestaurantGameManager.SP;
+				if (pRVar1 == null) {
+					throw new System.NullReferenceException();
+				}
+				pRVar2 = pRVar1._ui;
+				cVar3 = Cv.B((pRVar2 != null));
+				if (cVar3) {
+					pRVar1 = RestaurantGameManager.SP;
+					if ((pRVar1 == null) || (Comma.Seq(pRVar2 = pRVar1._ui, pRVar2 == null))) {
+						throw new System.NullReferenceException();
+					}
+					pRVar2.UpdateMoneyTxt();
+				}
+			}
+			return;
+			// END-AUTOGEN
 		}
 	}
 

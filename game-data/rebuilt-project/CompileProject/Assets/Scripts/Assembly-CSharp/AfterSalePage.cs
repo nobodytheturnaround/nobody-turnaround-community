@@ -94,14 +94,14 @@ public class AfterSalePage : MonoBehaviour
 				if (cVar2) {
 					pUVar1 = this.triggerTipsObj;
 					if (pUVar1 == null) {
-						goto LAB_18055082f;
+						throw new System.NullReferenceException();
 					}
 					pUVar1.SetActive(false);
 				}
 				return;
 			}
 		}
-		LAB_18055082f: ;
+		throw new System.NullReferenceException();
 		// END-AUTOGEN
 	}
 

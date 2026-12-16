@@ -131,7 +131,7 @@ public class BearDecisionBox : MonoBehaviour
 			if (fVar3 <= fVar1) {
 				pBVar2 = this.timeCom;
 				if (pBVar2 == null) {
-					goto LAB_1806dd259;
+					throw new System.NullReferenceException();
 				}
 				fVar3 = (float)(pBVar2.GetTime("\u5b8c\u7f8e\u65f6\u95f4\u7ed3\u675f"));
 				if (fVar1 <= fVar3) {
@@ -144,7 +144,7 @@ public class BearDecisionBox : MonoBehaviour
 				if (fVar3 <= fVar1) {
 					pBVar2 = this.timeCom;
 					if (pBVar2 == null) {
-						goto LAB_1806dd259;
+						throw new System.NullReferenceException();
 					}
 					fVar3 = (float)(pBVar2.GetTime("\u826f\u597d\u65f6\u95f4\u7ed3\u675f"));
 					if (fVar1 <= fVar3) {
@@ -154,7 +154,7 @@ public class BearDecisionBox : MonoBehaviour
 				return 1;
 			}
 		}
-		LAB_1806dd259: ;
+		throw new System.NullReferenceException();
 		throw new System.InvalidOperationException(); // translated method fell through (original threw)
 		// END-AUTOGEN
 	}

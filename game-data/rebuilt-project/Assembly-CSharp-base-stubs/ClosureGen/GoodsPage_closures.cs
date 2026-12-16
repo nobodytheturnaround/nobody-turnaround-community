@@ -23,22 +23,6 @@ using UnityEngine.Events;
 	{
 		internal OnlineShopPanel _panel;
 		internal GoodsPage __4__this;
-		internal void _Init_b__2()
-		{
-		}
-
-		internal void _Init_b__3()
-		{
-		}
-
-		internal void _Init_b__4()
-		{
-		}
-
-		internal void _Init_b__5()
-		{
-		}
-
 	}
 
 	internal sealed class GoodsPage__c__DisplayClass42_0

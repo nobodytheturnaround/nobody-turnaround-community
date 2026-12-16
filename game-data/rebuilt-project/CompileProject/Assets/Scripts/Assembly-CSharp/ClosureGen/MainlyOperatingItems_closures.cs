@@ -45,17 +45,17 @@ using UnityEngine;
 		OnlineShopPanel pOVar3 = default;
 		pMVar1 = this.__4__this;
 		if (pMVar1 == null) {
-			goto LAB_180852639;
+			throw new System.NullReferenceException();
 		}
 		if (pMVar1.index < 3) {
 			__this_00 = pMVar1.onLineShopSystem;
 			if (__this_00 == null) {
-				goto LAB_180852639;
+				throw new System.NullReferenceException();
 			}
 			__this_00.AddShopType((OnLineShopType)pMVar1.curonLineShopType);
 			pMVar1 = this.__4__this;
 			if ((pMVar1 == null) || (Comma.Seq(__this_01 = pMVar1.homePage, __this_01 == null))) {
-				goto LAB_180852639;
+				throw new System.NullReferenceException();
 			}
 			__this_01.ShowPanel(null);
 		}
@@ -75,7 +75,7 @@ using UnityEngine;
 				}
 			}
 		}
-		LAB_180852639: ;
+		throw new System.NullReferenceException();
 			// END-AUTOGEN
 		}
 
