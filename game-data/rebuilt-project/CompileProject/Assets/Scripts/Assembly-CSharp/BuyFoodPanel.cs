@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyFoodPanel : BasePanel
+public partial class BuyFoodPanel : BasePanel
 {
 
 
@@ -79,4 +79,20 @@ public class BuyFoodPanel : BasePanel
 	internal void _003CSetToggleValue_003Eb__16_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__12_1()
+	{
+	}
+
+	internal void _ShowPanel_b__14_0()
+	{
+	}
+
+	internal void _SetToggleValue_b__16_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

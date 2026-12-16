@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class TakeOutGamePanel : BasePanel
+public partial class TakeOutGamePanel : BasePanel
 {
 
 
@@ -245,4 +245,44 @@ public class TakeOutGamePanel : BasePanel
 	internal void _003COnInit_003Eb__36_6()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__36_0()
+	{
+	}
+
+	internal void _OnInit_b__36_3()
+	{
+		// AUTOGEN TakeOutGamePanel._OnInit_b__36_3
+		this.GameOver(Cv.B(false));
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__36_4()
+	{
+	}
+
+	internal void _OnInit_b__36_1()
+	{
+	}
+
+	internal void _OnInit_b__36_5()
+	{
+		// AUTOGEN TakeOutGamePanel._OnInit_b__36_5
+		this._pauseTime = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__36_2()
+	{
+	}
+
+	internal void _OnInit_b__36_6()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

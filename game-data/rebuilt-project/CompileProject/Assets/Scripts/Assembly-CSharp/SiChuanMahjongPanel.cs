@@ -9,7 +9,7 @@ using Mahjong;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SiChuanMahjongPanel : BasePanel
+public partial class SiChuanMahjongPanel : BasePanel
 {
 
 
@@ -477,4 +477,148 @@ public class SiChuanMahjongPanel : BasePanel
 	internal void _003COnEsc_003Eb__118_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__77_0()
+	{
+	}
+
+	internal void _OnInit_b__77_1()
+	{
+	}
+
+	internal void _OnInit_b__77_2()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnInit_b__77_2
+		this.OnEsc();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__77_3()
+	{
+	}
+
+	internal void _OnInit_b__77_4()
+	{
+	}
+
+	internal void _OnInit_b__77_5()
+	{
+	}
+
+	internal void _OnInit_b__77_6()
+	{
+	}
+
+	internal void _OnInit_b__77_7()
+	{
+	}
+
+	internal void _OnInit_b__77_8()
+	{
+	}
+
+	internal void _OnInit_b__77_9()
+	{
+	}
+
+	internal void _OnInit_b__77_11()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnInit_b__77_11
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.totalScore;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(true);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__77_12()
+	{
+	}
+
+	internal void _OnInit_b__77_13()
+	{
+	}
+
+	internal void _OnInit_b__77_14()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnInit_b__77_14
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.totalScore;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__77_15()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnInit_b__77_15
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.liuShui;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__77_16()
+	{
+	}
+
+	internal void _OnInit_b__77_17()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnInit_b__77_17
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.helpContent;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__77_18()
+	{
+	}
+
+	internal void _OnInit_b__77_19()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnInit_b__77_19
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.jiaoTip;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnEsc_b__118_0()
+	{
+		// AUTOGEN SiChuanMahjongPanel._OnEsc_b__118_0
+		FrameWork.UIManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		this._isHalfExit = true;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ExitPanel((PanelName)0x87);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

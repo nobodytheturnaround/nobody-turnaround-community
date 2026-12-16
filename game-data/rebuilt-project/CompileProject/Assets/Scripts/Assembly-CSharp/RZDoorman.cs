@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class RZDoorman : MonoBehaviour
+public partial class RZDoorman : MonoBehaviour
 {
 	public Collider ActiveAreaCollider;
 
@@ -140,4 +140,18 @@ public class RZDoorman : MonoBehaviour
 	internal void _003CPlayWelcomeAnimator_003Eb__14_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _PlayWelcomeAnimator_b__14_0()
+	{
+		// AUTOGEN RZDoorman._PlayWelcomeAnimator_b__14_0
+		DoormanController __this_00 = default;
+		__this_00 = this.doormanCtrl;
+		__this_00.SetPlayState((RZDoormanState)2);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class TriggerNode : MonoBehaviour
+public partial class TriggerNode : MonoBehaviour
 {
 
 
@@ -91,4 +91,23 @@ public class TriggerNode : MonoBehaviour
 	internal void _003COnTriggerEnter_003Eb__18_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnTriggerEnter_b__18_0()
+	{
+	}
+
+	internal void _OnTriggerEnter_b__18_1()
+	{
+		// AUTOGEN TriggerNode._OnTriggerEnter_b__18_1
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySoundContent(this.clip, false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

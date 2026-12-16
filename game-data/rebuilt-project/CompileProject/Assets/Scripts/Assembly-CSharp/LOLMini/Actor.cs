@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace LOLMini
 {
-	public class Actor
+	public partial class Actor
 	{
 
 
@@ -238,5 +238,13 @@ namespace LOLMini
 		internal void _003CDie_003Eb__47_0()
 		{
 		}
+
+		// LAMBDAGEN-BEGIN
+		internal void _Die_b__47_0()
+		{
+		}
+
+		// LAMBDAGEN-END
+
 	}
 }

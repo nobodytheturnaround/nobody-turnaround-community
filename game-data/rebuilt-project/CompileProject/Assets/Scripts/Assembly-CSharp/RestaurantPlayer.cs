@@ -3,7 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class RestaurantPlayer : MonoBehaviour
+public partial class RestaurantPlayer : MonoBehaviour
 {
 	public SFPlayerController controller;
 
@@ -111,4 +111,20 @@ public class RestaurantPlayer : MonoBehaviour
 	internal void _003CUpdate_003Eb__26_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Update_b__26_0()
+	{
+	}
+
+	internal void _Update_b__26_1()
+	{
+		// AUTOGEN RestaurantPlayer._Update_b__26_1
+		this._isMoveEnd = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

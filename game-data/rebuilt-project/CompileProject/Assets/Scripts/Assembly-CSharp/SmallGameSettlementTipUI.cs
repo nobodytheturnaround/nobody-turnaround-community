@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SmallGameSettlementTipUI : BasePanel
+public partial class SmallGameSettlementTipUI : BasePanel
 {
 	public Transform SettlementTextTrans;
 
@@ -54,4 +54,16 @@ public class SmallGameSettlementTipUI : BasePanel
 	internal void _003CShowPanel_003Eb__8_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__8_0()
+	{
+	}
+
+	internal void _ShowPanel_b__8_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

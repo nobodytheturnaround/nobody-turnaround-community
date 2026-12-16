@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class JiaDianReplacePanel : BasePanel
+public partial class JiaDianReplacePanel : BasePanel
 {
 	internal class SelectJiaDianToggleUI
 	{
@@ -88,4 +88,12 @@ public class JiaDianReplacePanel : BasePanel
 	internal void _003CShowPanel_003Eb__9_3(Sprite s)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__9_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

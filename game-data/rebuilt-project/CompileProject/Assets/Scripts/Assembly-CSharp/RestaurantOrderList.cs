@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class RestaurantOrderList : MonoBehaviour
+public partial class RestaurantOrderList : MonoBehaviour
 {
 	public GameObject orderItemPre;
 
@@ -50,4 +50,16 @@ public class RestaurantOrderList : MonoBehaviour
 	internal void _003CShow_003Eb__3_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Show_b__3_0()
+	{
+		// AUTOGEN RestaurantOrderList._Show_b__3_0
+		this.UpdateMeg();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

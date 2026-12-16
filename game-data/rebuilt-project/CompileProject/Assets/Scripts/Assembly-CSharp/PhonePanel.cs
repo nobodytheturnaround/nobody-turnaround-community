@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class PhonePanel : BasePanel
+public partial class PhonePanel : BasePanel
 {
 	public enum PhoneType
 	{
@@ -229,4 +229,36 @@ public class PhonePanel : BasePanel
 	internal void _003COnWillShowPanel_003Eb__32_1(Sprite s)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__30_0()
+	{
+	}
+
+	internal void _OnInit_b__30_1()
+	{
+	}
+
+	internal void _OnInit_b__30_2()
+	{
+		// AUTOGEN PhonePanel._OnInit_b__30_2
+		this.OpenPanel(default, null);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__30_3()
+	{
+	}
+
+	internal void _OnInit_b__30_4()
+	{
+	}
+
+	internal void _OnInit_b__30_5()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

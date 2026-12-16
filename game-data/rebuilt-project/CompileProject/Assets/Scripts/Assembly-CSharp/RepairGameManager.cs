@@ -3,7 +3,7 @@ using MemoryCheck;
 using Obi;
 using UnityEngine;
 
-public class RepairGameManager : SmallBaseManager
+public partial class RepairGameManager : SmallBaseManager
 {
 	[HideInInspector]
 	public static RepairGameManager SP;
@@ -508,4 +508,24 @@ public class RepairGameManager : SmallBaseManager
 	internal void _003CMouseRepairCtrl_003Eb__90_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__5_0()
+	{
+	}
+
+	internal void _MouseCheckCtrl_b__76_0()
+	{
+	}
+
+	internal void _MouseRepairCtrl_b__90_0()
+	{
+		// AUTOGEN RepairGameManager._MouseRepairCtrl_b__90_0
+		this._IsEnable = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

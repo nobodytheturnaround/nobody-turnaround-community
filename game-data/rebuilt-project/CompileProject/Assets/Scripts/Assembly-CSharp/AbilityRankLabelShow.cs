@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class AbilityRankLabelShow : MonoBehaviour
+public partial class AbilityRankLabelShow : MonoBehaviour
 {
 
 
@@ -70,4 +70,16 @@ public class AbilityRankLabelShow : MonoBehaviour
 	internal void _003CStart_003Eb__6_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__6_0()
+	{
+	}
+
+	internal void _Start_b__6_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

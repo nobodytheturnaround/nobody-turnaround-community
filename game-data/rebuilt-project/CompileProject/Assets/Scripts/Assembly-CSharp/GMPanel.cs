@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GMPanel : BasePanel
+public partial class GMPanel : BasePanel
 {
 	public Button addTaskBtn;
 
@@ -49,6 +49,97 @@ public class GMPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN GMPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.OnInit();
+		pUVar1 = this.addTaskBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.addTaskBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pUVar1 = this.addMainTaskBtn;
+					if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+						pUVar2.RemoveAllListeners();
+						pUVar1 = this.addMainTaskBtn;
+						if (pUVar1 != null) {
+							pUVar2 = pUVar1.onClick;
+							lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_1);
+							if (pUVar2 != null) {
+								pUVar2.AddListener(lVar4);
+								pUVar1 = this.CompleteTaskBtn;
+								if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+									pUVar2.RemoveAllListeners();
+									pUVar1 = this.CompleteTaskBtn;
+									if (pUVar1 != null) {
+										pUVar2 = pUVar1.onClick;
+										lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_2);
+										if (pUVar2 != null) {
+											pUVar2.AddListener(lVar4);
+											pUVar1 = this.jumpdayBtn;
+											if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+												pUVar2.RemoveAllListeners();
+												pUVar1 = this.jumpdayBtn;
+												if (pUVar1 != null) {
+													pUVar2 = pUVar1.onClick;
+													lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_3);
+													if (pUVar2 != null) {
+														pUVar2.AddListener(lVar4);
+														pUVar1 = this.OpenWorkStartBtn;
+														if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+															pUVar2.RemoveAllListeners();
+															pUVar1 = this.OpenWorkStartBtn;
+															if (pUVar1 != null) {
+																pUVar2 = pUVar1.onClick;
+																lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_4);
+																if (pUVar2 != null) {
+																	pUVar2.AddListener(lVar4);
+																	pUVar1 = this.addshipBtn;
+																	if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+																		pUVar2.RemoveAllListeners();
+																		pUVar1 = this.addshipBtn;
+																		if (pUVar1 != null) {
+																			pUVar2 = pUVar1.onClick;
+																			lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_5);
+																			if (pUVar2 != null) {
+																				pUVar2.AddListener(lVar4);
+																				pUVar1 = this.addfriendBtn;
+																				if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+																					pUVar2.RemoveAllListeners();
+																					pUVar1 = this.addfriendBtn;
+																					if (pUVar1 != null) {
+																						pUVar2 = pUVar1.onClick;
+																						lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_6);
+																						if (pUVar2 != null) {
+																							pUVar2.AddListener(lVar4);
+																							return;
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	protected override void Start()
@@ -396,4 +487,36 @@ public class GMPanel : BasePanel
 	internal void _003COnInit_003Eb__16_6()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__16_0()
+	{
+	}
+
+	internal void _OnInit_b__16_1()
+	{
+	}
+
+	internal void _OnInit_b__16_2()
+	{
+	}
+
+	internal void _OnInit_b__16_3()
+	{
+	}
+
+	internal void _OnInit_b__16_4()
+	{
+	}
+
+	internal void _OnInit_b__16_5()
+	{
+	}
+
+	internal void _OnInit_b__16_6()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

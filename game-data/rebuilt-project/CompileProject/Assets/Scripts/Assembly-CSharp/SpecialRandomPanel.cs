@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SpecialRandomPanel : BasePanel
+public partial class SpecialRandomPanel : BasePanel
 {
 
 
@@ -51,4 +51,12 @@ public class SpecialRandomPanel : BasePanel
 	internal void _003C_003En__0(object[] objs)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__6_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

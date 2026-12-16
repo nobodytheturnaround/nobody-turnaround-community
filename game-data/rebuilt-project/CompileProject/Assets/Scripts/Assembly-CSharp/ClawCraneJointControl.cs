@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 
-public class ClawCraneJointControl : MonoBehaviour
+public partial class ClawCraneJointControl : MonoBehaviour
 {
 
 	internal Animator clawAim;
@@ -153,4 +153,42 @@ public class ClawCraneJointControl : MonoBehaviour
 	internal void _003CJudge_003Eb__24_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _StartJointAim_b__23_0()
+	{
+	}
+
+	internal void _StartJointAim_b__23_1()
+	{
+	}
+
+	internal void _StartJointAim_b__23_2()
+	{
+		// AUTOGEN ClawCraneJointControl._StartJointAim_b__23_2
+		this.Judge();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Judge_b__24_0()
+	{
+	}
+
+	internal void _Judge_b__24_2()
+	{
+	}
+
+	internal void _Judge_b__24_1()
+	{
+		// AUTOGEN ClawCraneJointControl._Judge_b__24_1
+		ClawCraneGameManager pCVar1 = default;
+		pCVar1 = this.gameManager;
+		pCVar1.isHold = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

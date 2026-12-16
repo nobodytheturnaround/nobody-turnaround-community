@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyToolPanel : BasePanel
+public partial class BuyToolPanel : BasePanel
 {
 	public class ToolItme
 	{
@@ -104,4 +104,35 @@ public class BuyToolPanel : BasePanel
 	internal void _003CSetToggleValue_003Eb__16_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__12_1()
+	{
+	}
+
+	internal void _OnInit_b__12_4()
+	{
+	}
+
+	internal void _ShowPanel_b__15_0()
+	{
+		// AUTOGEN BuyToolPanel._ShowPanel_b__15_0
+		UnityEngine.GameObject pUVar1 = default;
+		this.OnRecovery();
+		pUVar1 = this.giftObj;
+		pUVar1.SetActive(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _SetToggleValue_b__16_0()
+	{
+	}
+
+	internal void _SetToggleValue_b__16_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SecurityStaffUIPanel : BasePanel
+public partial class SecurityStaffUIPanel : BasePanel
 {
 	public class NPCContentC
 	{
@@ -126,6 +126,42 @@ public class SecurityStaffUIPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN SecurityStaffUIPanel.OnInit
+		UnityEngine.Events.UnityAction lVar8 = default;
+		FrameWork.GameManager pFVar2 = default;
+		FrameWork.CameraManager pFVar3 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		UnityEngine.UI.Button pUVar4 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar5 = default;
+		this.OnInit();
+		this.coundTime = 0x5a;
+		this.PauseTime = false;
+		pUVar1 = this.npcontentobj;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(false);
+			pFVar2 = FrameWork.GameManager.Instance;
+			if ((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_CameraManager, pFVar3 != null))) {
+				this.uicamera = pFVar3.UICamera;
+				pFVar2 = FrameWork.GameManager.Instance;
+				if ((pFVar2 != null) && (Comma.Seq(pFVar3 = pFVar2.m_CameraManager, pFVar3 != null))) {
+					this.Canvas = pFVar3.Canvas;
+					pUVar4 = this.GuideexplainBtn;
+					if ((pUVar4 != null) && (Comma.Seq(pUVar5 = pUVar4.onClick, pUVar5 != null))) {
+						pUVar5.RemoveAllListeners();
+						pUVar4 = this.GuideexplainBtn;
+						if (pUVar4 != null) {
+							pUVar5 = pUVar4.onClick;
+							lVar8 = new UnityEngine.Events.UnityAction(this._OnInit_b__37_0);
+							if (pUVar5 != null) {
+								pUVar5.AddListener(lVar8);
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OpenNPCContent(Transform world, string str, float maxtime)
@@ -181,4 +217,29 @@ public class SecurityStaffUIPanel : BasePanel
 	internal void _003COnInit_003Eb__37_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__37_0()
+	{
+	}
+
+	internal void _OnInit_b__37_1()
+	{
+		// AUTOGEN SecurityStaffUIPanel._OnInit_b__37_1
+		SecurityStaffGameManager __this_00 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.UIGuideObj;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(false);
+			__this_00 = SecurityStaffGameManager.Instance;
+			if (__this_00 != null) {
+				__this_00.SetEnable(Cv.B(true));
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

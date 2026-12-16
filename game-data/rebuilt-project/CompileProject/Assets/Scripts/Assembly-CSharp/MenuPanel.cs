@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class MenuPanel : BasePanel
+public partial class MenuPanel : BasePanel
 {
 
 
@@ -95,4 +95,37 @@ public class MenuPanel : BasePanel
 	internal void _003CShowPanel_003Eb__16_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__14_0()
+	{
+	}
+
+	internal void _ShowPanel_b__16_0()
+	{
+		// AUTOGEN MenuPanel._ShowPanel_b__16_0
+		OffestBg pOVar2 = default;
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.at;
+		if (pUVar1 != null) {
+			pUVar1.enabled = false;
+			pOVar2 = this.Offest;
+			if (pOVar2 != null) {
+				pOVar2.enabled = true;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _ShowPanel_b__16_1()
+	{
+	}
+
+	internal void _ShowPanel_b__16_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

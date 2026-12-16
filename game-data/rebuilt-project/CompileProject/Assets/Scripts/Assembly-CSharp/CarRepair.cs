@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class CarRepair : MonoBehaviour
+public partial class CarRepair : MonoBehaviour
 {
 	public static CarRepair SP;
 
@@ -153,4 +153,12 @@ public class CarRepair : MonoBehaviour
 	internal void _003CStart_003Eb__16_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__16_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

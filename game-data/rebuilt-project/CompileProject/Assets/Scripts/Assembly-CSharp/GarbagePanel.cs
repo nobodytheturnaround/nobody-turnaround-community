@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class GarbagePanel : BasePanel
+public partial class GarbagePanel : BasePanel
 {
 	public class BusinessBarInfo
 	{
@@ -276,4 +276,20 @@ public class GarbagePanel : BasePanel
 	internal void _003CUpdatePrice_003Eb__28_9(Sprite s)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__23_2()
+	{
+		// AUTOGEN GarbagePanel._OnInit_b__23_2
+		FrameWork.UIManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		this.SellGarbage();
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ExitPanel((PanelName)0x1f);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

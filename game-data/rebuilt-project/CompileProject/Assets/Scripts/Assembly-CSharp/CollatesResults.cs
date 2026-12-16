@@ -3,7 +3,7 @@ using ScrollView;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CollatesResults : MonoBehaviour
+public partial class CollatesResults : MonoBehaviour
 {
 	public LoopScrollView _LoopScrollView;
 
@@ -32,4 +32,12 @@ public class CollatesResults : MonoBehaviour
 	internal void _003CShowPanel_003Eb__4_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__4_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

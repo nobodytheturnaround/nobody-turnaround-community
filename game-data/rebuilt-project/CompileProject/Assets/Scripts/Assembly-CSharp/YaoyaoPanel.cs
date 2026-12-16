@@ -4,7 +4,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class YaoyaoPanel : BasePanel
+public partial class YaoyaoPanel : BasePanel
 {
 
 	public Button xiacheBtn;
@@ -86,6 +86,25 @@ public class YaoyaoPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN YaoyaoPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.OnInit();
+		pUVar1 = this.xiacheBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.xiacheBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__16_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void QuitYaoyaoche()
@@ -107,4 +126,29 @@ public class YaoyaoPanel : BasePanel
 	internal void _003COnInit_003Eb__16_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__13_0()
+	{
+	}
+
+	internal void _Update_b__15_0()
+	{
+		// AUTOGEN YaoyaoPanel._Update_b__15_0
+		this.continueTime = 0.0f;
+		this.QuitYaoyaoche();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__16_0()
+	{
+		// AUTOGEN YaoyaoPanel._OnInit_b__16_0
+		this.QuitYaoyaoche();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

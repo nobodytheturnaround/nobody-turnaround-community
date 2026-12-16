@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class NetBarGameManager : SmallBaseManager
+public partial class NetBarGameManager : SmallBaseManager
 {
 	public static NetBarGameManager SP;
 
@@ -398,4 +398,16 @@ public class NetBarGameManager : SmallBaseManager
 	internal void _003CPlayPlayerAnimation_003Eb__55_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__6_0()
+	{
+	}
+
+	internal void _PlayPlayerAnimation_b__55_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

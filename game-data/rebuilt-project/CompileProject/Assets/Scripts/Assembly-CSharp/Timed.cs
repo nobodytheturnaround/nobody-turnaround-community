@@ -1,7 +1,7 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
-public class Timed : MonoBehaviour
+public partial class Timed : MonoBehaviour
 {
 	public Material m_Mat;
 
@@ -72,4 +72,26 @@ public class Timed : MonoBehaviour
 	internal void _003COnStart_003Eb__11_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal float _OnStart_b__11_0()
+	{
+		// AUTOGEN Timed._OnStart_b__11_0
+		return this.m_fStart;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	internal void _OnStart_b__11_2()
+	{
+		// AUTOGEN Timed._OnStart_b__11_2
+		UnityEngine.Material pUVar1 = default;
+		pUVar1 = this.m_Mat;
+		pUVar1.SetFloat("_Amount", this.m_fStart);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

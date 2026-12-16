@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-public class CarRepirSystem
+public partial class CarRepirSystem
 {
 
 
@@ -223,4 +223,12 @@ public class CarRepirSystem
 	internal void _003COpenDoor_003Eb__42_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OpenDoor_b__42_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

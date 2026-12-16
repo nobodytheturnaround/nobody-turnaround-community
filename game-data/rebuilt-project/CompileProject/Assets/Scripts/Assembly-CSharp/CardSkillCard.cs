@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class CardSkillCard : MonoBehaviour
+public partial class CardSkillCard : MonoBehaviour
 {
 
 	public Animator CardAim;
@@ -296,4 +296,18 @@ public class CardSkillCard : MonoBehaviour
 	internal void _003CSetCard_003Eb__38_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _SetCard_b__38_0()
+	{
+		// AUTOGEN CardSkillCard._SetCard_b__38_0
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.curImg;
+		pUVar1.enabled = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

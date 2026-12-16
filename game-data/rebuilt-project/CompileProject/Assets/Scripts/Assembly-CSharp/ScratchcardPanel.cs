@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class ScratchcardPanel : BasePanel
+public partial class ScratchcardPanel : BasePanel
 {
 
 
@@ -98,4 +98,20 @@ public class ScratchcardPanel : BasePanel
 	internal void _003COnInit_003Eb__25_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__25_0()
+	{
+		// AUTOGEN ScratchcardPanel._OnInit_b__25_0
+		this.ReStartGame();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__25_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

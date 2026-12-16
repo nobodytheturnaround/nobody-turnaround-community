@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class WashClothesPanel : BasePanel
+public partial class WashClothesPanel : BasePanel
 {
 
 
@@ -282,4 +282,20 @@ public class WashClothesPanel : BasePanel
 	internal void _003CShowPanel_003Eb__2_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__2_0()
+	{
+		// AUTOGEN WashClothesPanel._ShowPanel_b__2_0
+		FrameWork.UIManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		this.SaveTime();
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.ExitPanel((PanelName)0xa9);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

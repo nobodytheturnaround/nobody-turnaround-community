@@ -6,7 +6,7 @@ using DG.Tweening;
 using SmallGame;
 using UnityEngine;
 
-public class BearNpcCtrl : MonoBehaviour
+public partial class BearNpcCtrl : MonoBehaviour
 {
 
 	[DisplayOnly]
@@ -73,4 +73,19 @@ public class BearNpcCtrl : MonoBehaviour
 	internal void _003COnToWalk_003Eb__12_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnToWalk_b__12_0()
+	{
+		// AUTOGEN BearNpcCtrl._OnToWalk_b__12_0
+		if (Cv.Z(this.m_ActionState)) {
+			this.OnCountinue();
+			return;
+		}
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

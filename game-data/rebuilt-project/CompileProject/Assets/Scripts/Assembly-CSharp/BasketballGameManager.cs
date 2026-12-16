@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class BasketballGameManager : MonoBehaviour
+public partial class BasketballGameManager : MonoBehaviour
 {
 
 	public static BasketballGameManager SP;
@@ -399,4 +399,67 @@ public class BasketballGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__87_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__46_0()
+	{
+	}
+
+	internal void _ShowEff_b__54_0()
+	{
+		// AUTOGEN BasketballGameManager._ShowEff_b__54_0
+		bool cVar3 = default;
+		UnityEngine.GameObject lVar5 = default;
+		BasketballGameManager pBVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pBVar1 = BasketballGameManager.SP;
+		cVar3 = Cv.B((pBVar1 != null));
+		if (!cVar3) {
+			return;
+		}
+		pUVar2 = this.Fireworks;
+		if (pUVar2 != null) {
+			lVar5 = pUVar2.gameObject;
+			if (lVar5 != null) {
+				lVar5.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnCtrl_b__64_0()
+	{
+		// AUTOGEN BasketballGameManager._OnCtrl_b__64_0
+		UnityEngine.GameObject lVar4 = default;
+		FMColor pFVar2 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.texieCamera;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (lVar4 != null) {
+				lVar4.SetActive(true);
+				pFVar2 = this.m_fmcolor;
+				if (pFVar2 != null) {
+					lVar4 = pFVar2.gameObject;
+					if (lVar4 != null) {
+						lVar4.SetActive(false);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnCtrl_b__64_1()
+	{
+	}
+
+	internal void _GameOver_b__87_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

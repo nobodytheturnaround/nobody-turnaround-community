@@ -84,7 +84,7 @@ public class LoanPanel : BasePanel
 	{
 	}
 }
-public class loanPanel : MonoBehaviour
+public partial class loanPanel : MonoBehaviour
 {
 
 	[HideInInspector]
@@ -131,4 +131,24 @@ public class loanPanel : MonoBehaviour
 	internal void _003CAwake_003Eb__6_3()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Awake_b__6_0()
+	{
+	}
+
+	internal void _Awake_b__6_1()
+	{
+	}
+
+	internal void _Awake_b__6_2()
+	{
+	}
+
+	internal void _Awake_b__6_3()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -21,7 +21,7 @@ public static class FeedbackConfig
 	public static bool Enabled { get { return !string.IsNullOrEmpty(FeedbackUrl); } }
 }
 
-public class FeedbackPanel : MonoBehaviour
+public partial class FeedbackPanel : MonoBehaviour
 {
 	[Serializable]
 	public class Feedback
@@ -204,6 +204,37 @@ public class FeedbackPanel : MonoBehaviour
 		using (var reader = new StreamReader(response.GetResponseStream()))
 			return reader.ReadToEnd() == FeedbackConfig.OkResponse;
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__20_0()
+	{
+	}
+
+	internal void _OnInit_b__20_1()
+	{
+	}
+
+	internal void _OnInit_b__20_2()
+	{
+	}
+
+	internal void _OnInit_b__20_3()
+	{
+		// AUTOGEN FeedbackPanel._OnInit_b__20_3
+		if (this.isFrozen == false) {
+			this.HidePanel();
+			return;
+		}
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__20_9()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }
 
 

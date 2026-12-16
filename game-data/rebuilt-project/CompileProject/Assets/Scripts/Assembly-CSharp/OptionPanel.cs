@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class OptionPanel : BasePanel
+public partial class OptionPanel : BasePanel
 {
 	public Slider musicSlider;
 
@@ -243,4 +243,48 @@ public class OptionPanel : BasePanel
 	internal void _003COnInit_003Eb__46_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__46_0()
+	{
+		// AUTOGEN OptionPanel._OnInit_b__46_0
+		FrameWork.AudioManager __this_00 = default;
+		int iVar1 = default;
+		FrameWork.GameManager pFVar2 = default;
+		pFVar2 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		iVar1 = (int)(this._qualityindex);
+		if (iVar1 < 1) {
+			this.QualityIndex = 2;
+			return;
+		}
+		this.QualityIndex = iVar1 + -1;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__46_1()
+	{
+		// AUTOGEN OptionPanel._OnInit_b__46_1
+		FrameWork.AudioManager __this_00 = default;
+		int iVar1 = default;
+		FrameWork.GameManager pFVar2 = default;
+		pFVar2 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		iVar1 = (int)(this._qualityindex);
+		if (iVar1 < 2) {
+			this.QualityIndex = iVar1 + 1;
+			return;
+		}
+		this.QualityIndex = 0;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__46_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

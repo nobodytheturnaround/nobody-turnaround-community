@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class RZUIManager : MonoBehaviour
+public partial class RZUIManager : MonoBehaviour
 {
 	internal static RZUIManager Instance__BackingField;
 
@@ -200,4 +200,36 @@ public class RZUIManager : MonoBehaviour
 	internal void _003CGameLose_003Eb__31_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ReturnThis_b__23_0()
+	{
+	}
+
+	internal void _ReturnThis_b__23_1()
+	{
+	}
+
+	internal void _GameWin_b__28_0()
+	{
+		// AUTOGEN RZUIManager._GameWin_b__28_0
+		this.Number12Over();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _GameWin_b__28_1()
+	{
+		// AUTOGEN RZUIManager._GameWin_b__28_1
+		this.Number34Over();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _GameLose_b__31_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

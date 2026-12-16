@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class MovingFurniturePanel : BasePanel
+public partial class MovingFurniturePanel : BasePanel
 {
 
 
@@ -181,4 +181,47 @@ public class MovingFurniturePanel : BasePanel
 	internal void _003COnInit_003Eb__29_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__29_0()
+	{
+	}
+
+	internal void _OnInit_b__29_3()
+	{
+		// AUTOGEN MovingFurniturePanel._OnInit_b__29_3
+		this.GameOver(Cv.B(false));
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__29_4()
+	{
+		// AUTOGEN MovingFurniturePanel._OnInit_b__29_4
+		this._pauseTime = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__29_1()
+	{
+	}
+
+	internal void _OnInit_b__29_5()
+	{
+		// AUTOGEN MovingFurniturePanel._OnInit_b__29_5
+		UnityEngine.GameObject pUVar1 = default;
+		this._pauseTime = false;
+		pUVar1 = this.UIGuideObj;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__29_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

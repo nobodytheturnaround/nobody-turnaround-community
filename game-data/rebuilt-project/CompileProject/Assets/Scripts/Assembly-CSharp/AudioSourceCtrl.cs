@@ -1,7 +1,7 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
-public class AudioSourceCtrl : MonoBehaviour
+public partial class AudioSourceCtrl : MonoBehaviour
 {
 	internal AudioSource source;
 
@@ -89,4 +89,30 @@ public class AudioSourceCtrl : MonoBehaviour
 	internal void _003CToHighVolum_003Eb__10_1(float x)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal float _ToLowerVolum_b__7_0()
+	{
+		return default;
+	}
+
+	internal float _ToClose_b__8_0()
+	{
+		return default;
+	}
+
+	internal float _ToHighVolum_b__10_0()
+	{
+		// AUTOGEN AudioSourceCtrl._ToHighVolum_b__10_0
+		float fVar4 = default;
+		UnityEngine.AudioSource pUVar1 = default;
+		pUVar1 = this.source;
+		fVar4 = (float)(((float)pUVar1.volume));
+		return fVar4;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

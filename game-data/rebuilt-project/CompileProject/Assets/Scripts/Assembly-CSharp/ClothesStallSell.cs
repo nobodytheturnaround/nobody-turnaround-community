@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class ClothesStallSell : BasePanel
+public partial class ClothesStallSell : BasePanel
 {
 	public class SellStallClothesItem
 	{
@@ -108,4 +108,12 @@ public class ClothesStallSell : BasePanel
 	internal void _003COnInit_003Eb__11_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__11_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

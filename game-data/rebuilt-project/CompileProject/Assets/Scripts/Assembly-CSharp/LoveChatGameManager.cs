@@ -7,7 +7,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LoveChatGameManager : BasePanel
+public partial class LoveChatGameManager : BasePanel
 {
 	[Serializable]
 	public struct ContentGroupSetting
@@ -467,4 +467,28 @@ public class LoveChatGameManager : BasePanel
 	internal void _003CDelayStart_003Eb__89_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Loading_b__73_0()
+	{
+		// AUTOGEN LoveChatGameManager._Loading_b__73_0
+		this.GameOver();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Loading_b__73_1()
+	{
+		// AUTOGEN LoveChatGameManager._Loading_b__73_1
+		this.ESC = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _DelayStart_b__89_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

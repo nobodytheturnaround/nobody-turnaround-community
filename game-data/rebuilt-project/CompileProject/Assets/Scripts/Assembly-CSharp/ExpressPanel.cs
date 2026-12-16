@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class ExpressPanel : BasePanel
+public partial class ExpressPanel : BasePanel
 {
 	public class StateItemInfo
 	{
@@ -107,4 +107,12 @@ public class ExpressPanel : BasePanel
 	internal void _003COnInit_003Eb__19_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__19_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

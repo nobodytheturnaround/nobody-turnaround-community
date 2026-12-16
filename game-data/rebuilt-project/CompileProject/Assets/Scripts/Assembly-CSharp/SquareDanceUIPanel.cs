@@ -5,7 +5,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SquareDanceUIPanel : BasePanel
+public partial class SquareDanceUIPanel : BasePanel
 {
 
 	public Transform STARTTRANS;
@@ -324,4 +324,44 @@ public class SquareDanceUIPanel : BasePanel
 	internal void _003CFirstCountdown_003Eb__47_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _FirstCountdown_b__47_0()
+	{
+		// AUTOGEN SquareDanceUIPanel._FirstCountdown_b__47_0
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound(this.CountinueAudioName);
+		this.Countdown(2);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _FirstCountdown_b__47_1()
+	{
+		// AUTOGEN SquareDanceUIPanel._FirstCountdown_b__47_1
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound(this.CountinueAudioName);
+		this.Countdown(1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _FirstCountdown_b__47_2()
+	{
+		// AUTOGEN SquareDanceUIPanel._FirstCountdown_b__47_2
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound(this.StartAudioName);
+		this.EndCountdown();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

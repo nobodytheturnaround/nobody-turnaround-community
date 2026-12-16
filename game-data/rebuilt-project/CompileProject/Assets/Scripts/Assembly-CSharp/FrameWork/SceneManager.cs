@@ -11,7 +11,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace FrameWork
 {
-	public class SceneManager : BaseManager
+	public partial class SceneManager : BaseManager
 	{
 
 
@@ -300,5 +300,13 @@ namespace FrameWork
 		internal void _003CCheckTaskTrigger_003Eb__58_0()
 		{
 		}
+
+		// LAMBDAGEN-BEGIN
+		internal void _CheckTaskTrigger_b__58_0()
+		{
+		}
+
+		// LAMBDAGEN-END
+
 	}
 }

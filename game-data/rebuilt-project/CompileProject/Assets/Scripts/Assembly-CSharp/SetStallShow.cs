@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class SetStallShow : MonoBehaviour
+public partial class SetStallShow : MonoBehaviour
 {
 
 
@@ -48,4 +48,20 @@ public class SetStallShow : MonoBehaviour
 	internal void _003CGameOver_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__5_1()
+	{
+		// AUTOGEN SetStallShow._Start_b__5_1
+		this.GameOver();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _GameOver_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

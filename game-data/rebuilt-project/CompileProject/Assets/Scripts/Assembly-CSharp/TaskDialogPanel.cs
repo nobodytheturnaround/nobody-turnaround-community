@@ -8,7 +8,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TaskDialogPanel : BasePanel
+public partial class TaskDialogPanel : BasePanel
 {
 
 	public Text text;
@@ -48,6 +48,25 @@ public class TaskDialogPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN TaskDialogPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.OnInit();
+		pUVar1 = this.closebtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.closebtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__12_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ShowMoveDir()
@@ -83,4 +102,12 @@ public class TaskDialogPanel : BasePanel
 	internal void _003C_003En__0(object[] objs)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__12_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

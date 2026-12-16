@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyClothesPanel : BasePanel
+public partial class BuyClothesPanel : BasePanel
 {
 	public class BuyClothItem
 	{
@@ -122,4 +122,24 @@ public class BuyClothesPanel : BasePanel
 	internal void _003CSetToggleValue_003Eb__24_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__19_1()
+	{
+	}
+
+	internal void _OnInit_b__19_4()
+	{
+	}
+
+	internal void _OnInit_b__19_2()
+	{
+	}
+
+	internal void _SetToggleValue_b__24_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

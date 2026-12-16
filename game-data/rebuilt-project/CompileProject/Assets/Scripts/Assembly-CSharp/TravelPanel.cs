@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class TravelPanel : BasePanel
+public partial class TravelPanel : BasePanel
 {
 
 
@@ -140,4 +140,16 @@ public class TravelPanel : BasePanel
 	internal void _003CClick_003Eb__26_1(Sprite o)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _InitContent_b__24_0()
+	{
+		// AUTOGEN TravelPanel._InitContent_b__24_0
+		this.isMute = Cv.B(this._isMute == false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

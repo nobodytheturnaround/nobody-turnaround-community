@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AlphaTools : MonoBehaviour
+public partial class AlphaTools : MonoBehaviour
 {
 	public float delaytime;
 
@@ -33,4 +33,12 @@ public class AlphaTools : MonoBehaviour
 	internal void _003COnEnable_003Eb__8_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnEnable_b__8_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

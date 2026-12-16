@@ -1,7 +1,7 @@
 ﻿using DG.Tweening;
 using UnityEngine;
 
-public class BigCar : MonoBehaviour
+public partial class BigCar : MonoBehaviour
 {
 	public int CarIndex;
 
@@ -36,4 +36,16 @@ public class BigCar : MonoBehaviour
 	internal void _003CNoticeCarToMove_003Eb__6_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _NoticeCarToMove_b__6_0()
+	{
+	}
+
+	internal void _NoticeCarToMove_b__6_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

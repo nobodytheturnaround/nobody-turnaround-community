@@ -5,7 +5,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PourWaterPanel : BasePanel
+public partial class PourWaterPanel : BasePanel
 {
 
 	public Image mask;
@@ -55,4 +55,20 @@ public class PourWaterPanel : BasePanel
 	internal void _003CShowPanel_003Eb__7_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__7_0()
+	{
+	}
+
+	internal void _ShowPanel_b__7_1()
+	{
+	}
+
+	internal void _ShowPanel_b__7_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -102,6 +102,7 @@ def main():
             if '.<' in cls_full:
                 _hd, _in = cls_full.split('.<', 1); cls_full = _hd + ('<' + _in).replace('<', '_').replace('>', '_')
                 meth = meth.replace('<', '_').replace('>', '_')
+            if meth.startswith('<') and '>b__' in meth: meth = meth.replace('<', '_').replace('>', '_')
             stats['total'] += 1
             ent = files.get(cls_full)
             if not ent: stats['nofile'] += 1; continue

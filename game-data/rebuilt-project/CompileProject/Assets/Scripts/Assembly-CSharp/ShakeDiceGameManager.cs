@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class ShakeDiceGameManager : MonoBehaviour
+public partial class ShakeDiceGameManager : MonoBehaviour
 {
 	[Serializable]
 	public class PersonSeats
@@ -344,6 +344,30 @@ public class ShakeDiceGameManager : MonoBehaviour
 
 	public void NormalOpen()
 	{
+		// AUTOGEN ShakeDiceGameManager.NormalOpen
+		ShakeDiceGameUIPanel __this_00 = default;
+		UnityEngine.Events.UnityAction lVar4 = default;
+		DelayAciton pDVar1 = default;
+		UnityEngine.Events.UnityEvent pUVar2 = default;
+		this.isCtrl = false;
+		__this_00 = this.UIPanel;
+		if (__this_00 != null) {
+			__this_00.ShowOpenTrans(this.nowPersonID);
+			pDVar1 = this.delayAc;
+			lVar4 = new UnityEngine.Events.UnityAction(this._NormalOpen_b__49_0);
+			if ((pDVar1 != null) && (Comma.Seq(pUVar2 = pDVar1.m_event, pUVar2 != null))) {
+				pUVar2.RemoveAllListeners();
+				pUVar2 = pDVar1.m_event;
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pDVar1.time = 2.0f;
+					pDVar1.moveTime = 0.0f;
+					pDVar1.IsUpdate = true;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void AmountOfBlood(int _id, int _blood)
@@ -470,4 +494,71 @@ public class ShakeDiceGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__66_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__31_0()
+	{
+	}
+
+	internal void _SetNowRoundPointNumber_b__43_0()
+	{
+	}
+
+	internal void _SetNowRoundPointNumber_b__43_1()
+	{
+		// AUTOGEN ShakeDiceGameManager._SetNowRoundPointNumber_b__43_1
+		ShakeDiceGameUIPanel __this_00 = default;
+		__this_00 = this.UIPanel;
+		__this_00.HideCallTheNumber();
+		this.isJumpCtrl = false;
+		this.NextRound();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _JumpOpen_b__47_0()
+	{
+	}
+
+	internal void _JumpOpen_b__47_1()
+	{
+	}
+
+	internal void _JumpOpen_b__47_2()
+	{
+	}
+
+	internal void _NormalOpen_b__49_0()
+	{
+	}
+
+	internal void _NormalOpen_b__49_1()
+	{
+	}
+
+	internal void _NormalOpen_b__49_2()
+	{
+		// AUTOGEN ShakeDiceGameManager._NormalOpen_b__49_2
+		ShakeDiceGameUIPanel __this_00 = default;
+		this.isContinue = false;
+		__this_00 = this.UIPanel;
+		__this_00.HideOpenTrans();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ShowSettlement_b__52_0()
+	{
+		// AUTOGEN ShakeDiceGameManager._ShowSettlement_b__52_0
+		this.GameOver();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _GameOver_b__66_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

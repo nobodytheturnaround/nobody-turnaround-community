@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SmallGameStartPanel : BasePanel
+public partial class SmallGameStartPanel : BasePanel
 {
 
 
@@ -203,4 +203,36 @@ public class SmallGameStartPanel : BasePanel
 	internal void _003CShowWorkImage_003Eb__58_0(Sprite s)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ClickMachineFunction_b__55_0()
+	{
+	}
+
+	internal void _ClickMachineFunction_b__55_1()
+	{
+	}
+
+	internal void _ClickMachineFunction_b__55_2()
+	{
+	}
+
+	internal void _ClickMachineFunction_b__55_3()
+	{
+	}
+
+	internal void _ClickAutoFunction_b__56_0()
+	{
+	}
+
+	internal void _ClickAutoFunction_b__56_1()
+	{
+	}
+
+	internal void _ClickAutoFunction_b__56_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

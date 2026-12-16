@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class MinesweeperGameManager : MonoBehaviour
+public partial class MinesweeperGameManager : MonoBehaviour
 {
 	public class MineItem : MonoBehaviour
 	{
@@ -271,4 +271,35 @@ public class MinesweeperGameManager : MonoBehaviour
 	internal void _003CResetUI_003Eb__28_3(PointerEventData t)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ResetUI_b__28_0()
+	{
+		// AUTOGEN MinesweeperGameManager._ResetUI_b__28_0
+		this.m_state = 0;
+		this.ResetUI();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ResetUI_b__28_1()
+	{
+		// AUTOGEN MinesweeperGameManager._ResetUI_b__28_1
+		this.m_state = (SmallGame.MinesweeperMapState)(1);
+		this.ResetUI();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ResetUI_b__28_2()
+	{
+		// AUTOGEN MinesweeperGameManager._ResetUI_b__28_2
+		this.m_state = (SmallGame.MinesweeperMapState)(2);
+		this.ResetUI();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

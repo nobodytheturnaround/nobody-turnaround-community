@@ -1,7 +1,7 @@
 using SmallGame;
 using UnityEngine;
 
-public class CalculatorGameManager : SmallBaseManager
+public partial class CalculatorGameManager : SmallBaseManager
 {
 	[HideInInspector]
 	public static CalculatorGameManager SP;
@@ -588,4 +588,148 @@ public class CalculatorGameManager : SmallBaseManager
 	internal void _003CInitNumberBtn_003Eb__31_16()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__4_0()
+	{
+	}
+
+	internal void _InitNumberBtn_b__31_0()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_0
+		this.OnClickEnter((CalculatorKey)0);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_1()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_1
+		this.OnClickEnter((CalculatorKey)1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_2()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_2
+		this.OnClickEnter((CalculatorKey)2);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_3()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_3
+		this.OnClickEnter((CalculatorKey)3);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_4()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_4
+		this.OnClickEnter((CalculatorKey)4);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_5()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_5
+		this.OnClickEnter((CalculatorKey)5);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_6()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_6
+		this.OnClickEnter((CalculatorKey)6);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_7()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_7
+		this.OnClickEnter((CalculatorKey)7);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_8()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_8
+		this.OnClickEnter((CalculatorKey)8);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_9()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_9
+		this.OnClickEnter((CalculatorKey)9);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_10()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_10
+		this.OnClickEnter((CalculatorKey)10);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_11()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_11
+		this.OnClickEnter((CalculatorKey)0xb);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_12()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_12
+		this.OnClickEnter((CalculatorKey)0xc);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_13()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_13
+		this.OnClickEnter((CalculatorKey)0xd);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_14()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_14
+		this.OnClickEnter((CalculatorKey)0xe);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_15()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_15
+		this.OnClickEnter((CalculatorKey)0xf);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitNumberBtn_b__31_16()
+	{
+		// AUTOGEN CalculatorGameManager._InitNumberBtn_b__31_16
+		this.OnClickEnter((CalculatorKey)0x10);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

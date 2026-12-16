@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class KITChopGo : MonoBehaviour
+public partial class KITChopGo : MonoBehaviour
 {
 
 	public GameObject[] foods;
@@ -242,4 +242,44 @@ public class KITChopGo : MonoBehaviour
 	internal void _003COnKnifeContinue_003Eb__21_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _SetKnifeCount_b__20_0()
+	{
+		// AUTOGEN KITChopGo._SetKnifeCount_b__20_0
+		KITChopGameManager pKVar1 = default;
+		pKVar1 = KITChopGameManager.SP;
+		if (pKVar1.enable == false) {
+			return;
+		}
+		this.GameStop();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnKnifeContinue_b__21_0()
+	{
+		// AUTOGEN KITChopGo._OnKnifeContinue_b__21_0
+		KITKnifeCtrl pKVar1 = default;
+		KITKnifeRay pKVar3 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pKVar1 = this.knife;
+		if (pKVar1 != null) {
+			pUVar2 = pKVar1.anim;
+			pKVar1.isCtrl = true;
+			if (pUVar2 != null) {
+				pUVar2.enabled = false;
+				pKVar3 = pKVar1.knifeRay;
+				if (pKVar3 != null) {
+					pKVar3.isLoading = true;
+					pKVar3.isUpdate = true;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

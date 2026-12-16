@@ -8,7 +8,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GoBangUIPanel : BasePanel
+public partial class GoBangUIPanel : BasePanel
 {
 	internal enum GoBangDir
 	{
@@ -290,4 +290,42 @@ public class GoBangUIPanel : BasePanel
 	internal void _003CUpdate_003Eb__80_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnExit_b__40_0()
+	{
+	}
+
+	internal void _ShowResult_b__47_0()
+	{
+		// AUTOGEN GoBangUIPanel._ShowResult_b__47_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.resultTran;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(true);
+				this._isWaitShowResult = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Update_b__80_0()
+	{
+		// AUTOGEN GoBangUIPanel._Update_b__80_0
+		int iVar1 = default;
+		int iVar2 = default;
+		iVar1 = (int)(this._nextIndex);
+		iVar2 = (int)(this.Width);
+		this.SetPiece(iVar1 / iVar2, iVar1 % iVar2);
+		this._nextIndex = -1;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

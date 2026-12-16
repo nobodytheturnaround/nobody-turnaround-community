@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class RZSteelManager : SmallBaseManager
+public partial class RZSteelManager : SmallBaseManager
 {
 	public static RZSteelManager SP;
 
@@ -347,4 +347,12 @@ public class RZSteelManager : SmallBaseManager
 	internal void _003CAddGameUI_003Eb__43_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__43_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

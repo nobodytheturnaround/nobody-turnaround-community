@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class enduranceShowDetail : MonoBehaviour
+public partial class enduranceShowDetail : MonoBehaviour
 {
 	public Image fillImage;
 
@@ -46,4 +46,20 @@ public class enduranceShowDetail : MonoBehaviour
 	internal void _003CNoticePlayerIsCanState_003Eb__10_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _NoticePlayerIsCanState_b__10_0()
+	{
+	}
+
+	internal void _NoticePlayerIsCanState_b__10_1()
+	{
+		// AUTOGEN enduranceShowDetail._NoticePlayerIsCanState_b__10_1
+		Extension.SetVisable(this.buffTIpsObj, Cv.B(false));
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -1,6 +1,6 @@
 # Handoff notes (start a new session from here)
 
-State: 1,728 methods + 694 property accessors compile with 0 errors (~11% of ~15,200). Loop was stopped by the owner after round dc0.
+State: 2,030 methods + 694 property accessors compile with 0 errors (~13% of ~15,200). Loop was stopped by the owner after round dc0.
 
 ## Layout
 - Work root `work/` (not in repo): `out/il2cpp/` (dump.cs, script.json), `out/decomp2/classes/<Class>.c` (Ghidra C), `base_stubs/` (empty C# stubs), `CompileProject/Assets/Scripts/Assembly-CSharp` (stubs + filled bodies), `handwritten/Assembly-CSharp/` (hand-written files, copied over by apply3), `tools2/` (= `tools/translator/` here).
@@ -15,6 +15,7 @@ State: 1,728 methods + 694 property accessors compile with 0 errors (~11% of ~15
 ## Remaining translator blockers (by value)
 - goto into nested blocks (CS0159): ~57 methods, needs control-flow rewrite.
 - Note: after changing g2cs3.py, move out/apply3_cache.json away or the old translations are reused.
+- Run tools2/gen_lambdas.py after regenerating base stubs: it inserts outer-class lambda stubs (_X_b__N_M) between LAMBDAGEN markers in base_stubs classes.
 - Missing members (CS1061): long tail of one-offs (PlayHelper, AddComponent<long>, HideOpenTrans, m_FirstSelected, SetMaterial...). Conversions CS0029 ~55 (NumberFormatInfo/string, Action -> FrameWork.TimerCallback), CS1503 ~34, CS0019 ~22.
 - Reject buckets: nostub ~3,700 (async state machines, generics, closure classes), ptr ~1,300 (&local struct-returning icalls), argc ~715 (e.g. Task..ctor), icall ~576, DAT_ ~460, overload ~400, alloc ~284.
 - ~520 closure classes skipped by gen_closures (outer class lookup failed).

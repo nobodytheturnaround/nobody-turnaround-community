@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SetTimePanel : BasePanel
+public partial class SetTimePanel : BasePanel
 {
 
 	public Text time;
@@ -60,4 +60,24 @@ public class SetTimePanel : BasePanel
 	internal void _003COnInit_003Eb__10_4()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__10_0()
+	{
+	}
+
+	internal void _OnInit_b__10_1()
+	{
+	}
+
+	internal void _OnInit_b__10_2()
+	{
+	}
+
+	internal void _OnInit_b__10_4()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

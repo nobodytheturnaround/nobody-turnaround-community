@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class NpcPictureSay : MonoBehaviour, INpcUISayBase
+public partial class NpcPictureSay : MonoBehaviour, INpcUISayBase
 {
 	public Image content;
 
@@ -53,4 +53,12 @@ public class NpcPictureSay : MonoBehaviour, INpcUISayBase
 	internal void _003CShow_003Eb__6_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Show_b__6_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

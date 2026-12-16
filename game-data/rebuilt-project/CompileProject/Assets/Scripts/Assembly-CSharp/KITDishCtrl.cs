@@ -1,7 +1,7 @@
 ﻿using ScratchCardAsset;
 using UnityEngine;
 
-public class KITDishCtrl : MonoBehaviour
+public partial class KITDishCtrl : MonoBehaviour
 {
 	[DisplayOnly]
 	public float ProgressBar;
@@ -234,4 +234,12 @@ public class KITDishCtrl : MonoBehaviour
 	internal void _003CLoading_003Eb__36_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Loading_b__36_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

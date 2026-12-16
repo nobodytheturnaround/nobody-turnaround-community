@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class OnlineShopPanel : BasePanel
+public partial class OnlineShopPanel : BasePanel
 {
 
 
@@ -215,4 +215,44 @@ public class OnlineShopPanel : BasePanel
 	internal void _003COnInit_003Eb__38_4()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__38_0()
+	{
+		// AUTOGEN OnlineShopPanel._OnInit_b__38_0
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		Extension.SetVisable(this.guidepanel, Cv.B(true));
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__38_1()
+	{
+		// AUTOGEN OnlineShopPanel._OnInit_b__38_1
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		Extension.SetVisable(this.guidepanel, Cv.B(false));
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__38_2()
+	{
+	}
+
+	internal void _OnInit_b__38_3()
+	{
+	}
+
+	internal void _OnInit_b__38_4()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

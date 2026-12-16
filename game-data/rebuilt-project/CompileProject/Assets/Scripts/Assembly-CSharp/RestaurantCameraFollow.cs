@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class RestaurantCameraFollow : MonoBehaviour
+public partial class RestaurantCameraFollow : MonoBehaviour
 {
 	public Transform target;
 
@@ -84,4 +84,25 @@ public class RestaurantCameraFollow : MonoBehaviour
 	internal void _003CMoveToTable_003Eb__22_1(float x)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal float _MoveToCook_b__21_0()
+	{
+		return default;
+	}
+
+	internal float _MoveToTable_b__22_0()
+	{
+		// AUTOGEN RestaurantCameraFollow._MoveToTable_b__22_0
+		float fVar4 = default;
+		UnityEngine.Camera pUVar1 = default;
+		pUVar1 = this.camera;
+		fVar4 = (float)(((float)pUVar1.fieldOfView));
+		return fVar4;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

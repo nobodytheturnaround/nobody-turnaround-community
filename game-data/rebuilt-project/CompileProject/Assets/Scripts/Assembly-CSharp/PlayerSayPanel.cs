@@ -3,7 +3,7 @@ using DG.Tweening;
 using FrameWork;
 using UnityEngine.UI;
 
-public class PlayerSayPanel : BasePanel
+public partial class PlayerSayPanel : BasePanel
 {
 
 	public Text content;
@@ -49,4 +49,12 @@ public class PlayerSayPanel : BasePanel
 	internal void _003CShowPanel_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -8,7 +8,7 @@ using MemoryCheck;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class RZGunGameManager : MonoBehaviour
+public partial class RZGunGameManager : MonoBehaviour
 {
 
 
@@ -284,4 +284,27 @@ public class RZGunGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__58_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _DelayStart_b__43_0()
+	{
+	}
+
+	internal void _HideButtle_b__52_0()
+	{
+		// AUTOGEN RZGunGameManager._HideButtle_b__52_0
+		if (this.BulletMax < this.BulletCnt) {
+			this.ShowSettlementPanel();
+			return;
+		}
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _GameOver_b__58_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

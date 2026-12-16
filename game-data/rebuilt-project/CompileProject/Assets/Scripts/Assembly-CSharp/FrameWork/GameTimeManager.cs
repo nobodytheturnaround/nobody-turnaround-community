@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 namespace FrameWork
 {
-	public class GameTimeManager : BaseManager
+	public partial class GameTimeManager : BaseManager
 	{
 
 		public static GameTimeManager Instance;
@@ -146,5 +146,13 @@ namespace FrameWork
 		internal void _003CCheckEnter21NightEvent_003Eb__22_0()
 		{
 		}
+
+		// LAMBDAGEN-BEGIN
+		internal void _CheckEnter21NightEvent_b__22_0()
+		{
+		}
+
+		// LAMBDAGEN-END
+
 	}
 }

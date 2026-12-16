@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using FrameWork;
 using UnityEngine;
 
-public class CrimeToiletPanel : BasePanel
+public partial class CrimeToiletPanel : BasePanel
 {
 
 
@@ -53,4 +53,16 @@ public class CrimeToiletPanel : BasePanel
 	internal void _003CShowPanel_003Eb__5_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__5_0()
+	{
+	}
+
+	internal void _ShowPanel_b__5_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

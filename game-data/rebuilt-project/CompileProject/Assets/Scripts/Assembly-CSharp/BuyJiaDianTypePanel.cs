@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyJiaDianTypePanel : BasePanel
+public partial class BuyJiaDianTypePanel : BasePanel
 {
 
 
@@ -86,4 +86,28 @@ public class BuyJiaDianTypePanel : BasePanel
 	internal void _003CShowPanel_003Eb__16_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__13_1()
+	{
+	}
+
+	internal void _OnInit_b__13_2()
+	{
+	}
+
+	internal void _OnInit_b__13_3()
+	{
+	}
+
+	internal void _OnInit_b__13_6()
+	{
+	}
+
+	internal void _ShowPanel_b__16_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

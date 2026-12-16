@@ -6,7 +6,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class MuiscPlayPanel : BasePanel
+public partial class MuiscPlayPanel : BasePanel
 {
 
 
@@ -146,4 +146,100 @@ public class MuiscPlayPanel : BasePanel
 	internal void _003CShowPanel_003Eb__16_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__7_0()
+	{
+	}
+
+	internal void _OnInit_b__7_13()
+	{
+	}
+
+	internal void _OnInit_b__7_1()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_1
+		this.EnterSelectToggle(1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_2()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_2
+		this.ExitSelectToggle(1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_3()
+	{
+	}
+
+	internal void _OnInit_b__7_4()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_4
+		this.EnterSelectToggle(2);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_5()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_5
+		this.ExitSelectToggle(2);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_6()
+	{
+	}
+
+	internal void _OnInit_b__7_7()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_7
+		this.EnterSelectToggle(3);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_8()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_8
+		this.ExitSelectToggle(3);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_9()
+	{
+	}
+
+	internal void _OnInit_b__7_10()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_10
+		this.EnterSelectToggle(4);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_11()
+	{
+		// AUTOGEN MuiscPlayPanel._OnInit_b__7_11
+		this.ExitSelectToggle(4);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_12()
+	{
+	}
+
+	internal void _ShowPanel_b__16_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

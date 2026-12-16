@@ -2,7 +2,7 @@
 using MemoryCheck;
 using UnityEngine;
 
-public class DoormanGameManager : SmallBaseManager
+public partial class DoormanGameManager : SmallBaseManager
 {
 	public static DoormanGameManager SP;
 
@@ -452,4 +452,20 @@ public class DoormanGameManager : SmallBaseManager
 	internal void _003CLoading_003Eb__86_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__57_0()
+	{
+	}
+
+	internal void _Loading_b__86_0()
+	{
+		// AUTOGEN DoormanGameManager._Loading_b__86_0
+		this.CreateOtherNPC();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

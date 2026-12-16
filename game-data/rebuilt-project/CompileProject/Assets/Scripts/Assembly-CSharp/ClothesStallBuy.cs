@@ -6,7 +6,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ClothesStallBuy : BasePanel
+public partial class ClothesStallBuy : BasePanel
 {
 	public class StallBuyClothItem
 	{
@@ -90,4 +90,12 @@ public class ClothesStallBuy : BasePanel
 	internal void _003COnInit_003Eb__11_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__11_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class FerruleGame : MonoBehaviour
+public partial class FerruleGame : MonoBehaviour
 {
 
 
@@ -113,4 +113,28 @@ public class FerruleGame : MonoBehaviour
 	internal void _003CUpdate_003Eb__23_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__15_0()
+	{
+	}
+
+	internal void _GameOver_b__21_0()
+	{
+	}
+
+	internal void _Update_b__23_0()
+	{
+		// AUTOGEN FerruleGame._Update_b__23_0
+		this.GameOver();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Update_b__23_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

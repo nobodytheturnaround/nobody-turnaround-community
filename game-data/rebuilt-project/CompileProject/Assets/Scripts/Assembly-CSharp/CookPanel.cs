@@ -4,7 +4,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CookPanel : BasePanel
+public partial class CookPanel : BasePanel
 {
 
 
@@ -143,4 +143,26 @@ public class CookPanel : BasePanel
 	internal void _003CCookComplete_003Eb__33_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _CookComplete_b__33_0()
+	{
+		// AUTOGEN CookPanel._CookComplete_b__33_0
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar2 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.cookResultPanel;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(false);
+			pFVar2 = FrameWork.GameManager.Instance;
+			if ((pFVar2 != null) && (Comma.Seq(__this_00 = pFVar2.m_AudioManager, __this_00 != null))) {
+				__this_00.PlaySound("chess_Choese");
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

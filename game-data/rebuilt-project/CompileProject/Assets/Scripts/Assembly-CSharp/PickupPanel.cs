@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class PickupPanel : BasePanel
+public partial class PickupPanel : BasePanel
 {
 
 
@@ -94,4 +94,16 @@ public class PickupPanel : BasePanel
 	internal void _003CProcessCaringelderly_003Eb__14_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ProcessCaringelderly_b__14_0()
+	{
+	}
+
+	internal void _ProcessCaringelderly_b__14_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

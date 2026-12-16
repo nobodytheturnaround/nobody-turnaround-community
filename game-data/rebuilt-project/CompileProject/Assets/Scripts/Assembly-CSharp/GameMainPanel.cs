@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class GameMainPanel : BasePanel
+public partial class GameMainPanel : BasePanel
 {
 
 
@@ -608,4 +608,49 @@ public class GameMainPanel : BasePanel
 	internal void _003CUpdate_003Eb__100_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__53_2()
+	{
+	}
+
+	internal void _OnInit_b__53_3()
+	{
+	}
+
+	internal void _OnInit_b__53_9()
+	{
+		// AUTOGEN GameMainPanel._OnInit_b__53_9
+		this.EndDayFunction();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ShowPickUpToBag_b__67_1()
+	{
+	}
+
+	internal void _NoticeBagAddItem_b__69_0()
+	{
+	}
+
+	internal void _Update_b__100_0()
+	{
+	}
+
+	internal void _Update_b__100_1()
+	{
+		// AUTOGEN GameMainPanel._Update_b__100_1
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		Extension.SetVisable(this.phoneCallObj, Cv.B(false));
+		this.phoneseconds = 0;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

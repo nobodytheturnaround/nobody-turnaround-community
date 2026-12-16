@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class BrickGameManager : MonoBehaviour
+public partial class BrickGameManager : MonoBehaviour
 {
 
 
@@ -424,4 +424,20 @@ public class BrickGameManager : MonoBehaviour
 	internal void _003CDelayShowGameOver_003Eb__63_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__35_0()
+	{
+	}
+
+	internal void _DelayShowGameOver_b__63_0()
+	{
+	}
+
+	internal void _DelayShowGameOver_b__63_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

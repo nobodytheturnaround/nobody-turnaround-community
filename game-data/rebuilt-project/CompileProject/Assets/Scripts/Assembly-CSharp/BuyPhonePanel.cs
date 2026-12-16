@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyPhonePanel : BasePanel
+public partial class BuyPhonePanel : BasePanel
 {
 
 
@@ -83,4 +83,39 @@ public class BuyPhonePanel : BasePanel
 	internal void _003CSetToggleValue_003Eb__17_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__14_1()
+	{
+	}
+
+	internal void _OnInit_b__14_4()
+	{
+	}
+
+	internal void _OnInit_b__14_2()
+	{
+	}
+
+	internal void _ShowPanel_b__16_0()
+	{
+		// AUTOGEN BuyPhonePanel._ShowPanel_b__16_0
+		UnityEngine.GameObject pUVar1 = default;
+		this.OnRecovery();
+		pUVar1 = this.giftObj;
+		pUVar1.SetActive(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _SetToggleValue_b__17_0()
+	{
+	}
+
+	internal void _SetToggleValue_b__17_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

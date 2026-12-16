@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using FrameWork;
 using UnityEngine;
 
-public class CrimeStealPanel : BasePanel
+public partial class CrimeStealPanel : BasePanel
 {
 
 	public GameObject stealObj;
@@ -39,4 +39,12 @@ public class CrimeStealPanel : BasePanel
 	internal void _003CShowPanel_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

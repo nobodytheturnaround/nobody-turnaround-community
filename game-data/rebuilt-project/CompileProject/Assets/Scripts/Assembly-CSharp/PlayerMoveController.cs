@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
 
-public class PlayerMoveController
+public partial class PlayerMoveController
 {
 
 
@@ -261,4 +261,20 @@ public class PlayerMoveController
 	internal void _003CStartPath_003Eb__42_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _InitMouseClick_b__40_0()
+	{
+	}
+
+	internal void _InitMouseClick_b__40_1()
+	{
+	}
+
+	internal void _StartPath_b__42_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

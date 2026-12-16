@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SetupStallPanel : BasePanel
+public partial class SetupStallPanel : BasePanel
 {
 	public class StallItemInfo
 	{
@@ -123,4 +123,20 @@ public class SetupStallPanel : BasePanel
 	internal void _003COnInit_003Eb__23_6()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__23_1()
+	{
+	}
+
+	internal void _OnInit_b__23_5()
+	{
+	}
+
+	internal void _OnInit_b__23_6()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

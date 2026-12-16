@@ -4,7 +4,7 @@ using SmallGame;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class NetBarGameUIPanel : BasePanel
+public partial class NetBarGameUIPanel : BasePanel
 {
 
 	public RectTransform smallGameGuideContent;
@@ -304,4 +304,28 @@ public class NetBarGameUIPanel : BasePanel
 	internal void _003CShowPlayerWaitWordTip_003Eb__69_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPlayerWordTip_b__68_0()
+	{
+		// AUTOGEN NetBarGameUIPanel._ShowPlayerWordTip_b__68_0
+		UnityEngine.GameObject lVar3 = default;
+		GeneralUIFollow pGVar1 = default;
+		pGVar1 = this.playerWordTip;
+		if (pGVar1 != null) {
+			lVar3 = pGVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _ShowPlayerWaitWordTip_b__69_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

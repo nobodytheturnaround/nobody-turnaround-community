@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class WardrobePanel : MonoBehaviour
+public partial class WardrobePanel : MonoBehaviour
 {
 
 
@@ -57,4 +57,12 @@ public class WardrobePanel : MonoBehaviour
 	internal void _003COnInit_003Eb__9_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__9_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

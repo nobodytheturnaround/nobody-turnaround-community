@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TriggerPhoneChatPanel : BasePanel
+public partial class TriggerPhoneChatPanel : BasePanel
 {
 	public Button clickBtn;
 
@@ -35,6 +35,25 @@ public class TriggerPhoneChatPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN TriggerPhoneChatPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.OnInit();
+		pUVar1 = this.clickBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.clickBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__7_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ProcessFun()
@@ -62,4 +81,27 @@ public class TriggerPhoneChatPanel : BasePanel
 	internal void _003COnInit_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__5_0()
+	{
+		// AUTOGEN TriggerPhoneChatPanel._ShowPanel_b__5_0
+		this.ProcessFun();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__7_0()
+	{
+		// AUTOGEN TriggerPhoneChatPanel._OnInit_b__7_0
+		UnityEngine.UI.Button pUVar1 = default;
+		pUVar1 = this.clickBtn;
+		pUVar1.interactable = false;
+		this.ProcessFun();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

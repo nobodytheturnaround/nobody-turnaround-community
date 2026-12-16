@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class PhoneChatPanel : MonoBehaviour
+public partial class PhoneChatPanel : MonoBehaviour
 {
 
 
@@ -81,6 +81,44 @@ public class PhoneChatPanel : MonoBehaviour
 
 	public void OnInit()
 	{
+		// AUTOGEN PhoneChatPanel.OnInit
+		UnityEngine.Events.UnityAction lVar6 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		UnityEngine.GameObject pUVar3 = default;
+		UnityEngine.UI.Image pUVar4 = default;
+		pUVar1 = this.CloseBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.CloseBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar6 = new UnityEngine.Events.UnityAction(this._OnInit_b__24_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar6);
+					pUVar3 = this.chatPrefab1;
+					if (pUVar3 != null) {
+						pUVar3.SetActive(false);
+						pUVar3 = this.chatPrefab2;
+						if (pUVar3 != null) {
+							pUVar3.SetActive(false);
+							pUVar3 = this.zhuanzhangPrefab;
+							if (pUVar3 != null) {
+								pUVar3.SetActive(false);
+								this.curdialogIndex = 0;
+								pUVar4 = this.bgImage;
+								if (pUVar4 != null) {
+									pUVar4.enabled = false;
+									this.isCloseMusic = false;
+									return;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void HidePanel()
@@ -154,4 +192,20 @@ public class PhoneChatPanel : MonoBehaviour
 	internal void _003COnInit_003Eb__24_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__24_0()
+	{
+		// AUTOGEN PhoneChatPanel._OnInit_b__24_0
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.HidePanel();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

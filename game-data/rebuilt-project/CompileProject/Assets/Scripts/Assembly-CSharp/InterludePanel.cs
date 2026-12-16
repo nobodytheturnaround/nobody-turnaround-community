@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using FrameWork;
 using UnityEngine.UI;
 
-public class InterludePanel : BasePanel
+public partial class InterludePanel : BasePanel
 {
 
 
@@ -94,4 +94,24 @@ public class InterludePanel : BasePanel
 	internal void _003C_003En__0(object[] objs)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__10_0()
+	{
+		// AUTOGEN InterludePanel._OnInit_b__10_0
+		CCancellationToken __this_00 = default;
+		if (this.isClick == false) {
+			return;
+		}
+		__this_00 = this.ctx;
+		if ((__this_00 != null) && (__this_00.actions != null)) {
+			__this_00.Invoke();
+		}
+		this.ClickFunction();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

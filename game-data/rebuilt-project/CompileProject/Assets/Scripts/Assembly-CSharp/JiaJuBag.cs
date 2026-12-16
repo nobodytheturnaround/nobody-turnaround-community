@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class JiaJuBag : MonoBehaviour
+public partial class JiaJuBag : MonoBehaviour
 {
 
 
@@ -87,4 +87,16 @@ public class JiaJuBag : MonoBehaviour
 	internal void _003CChangeItem_003Eb__16_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__13_0()
+	{
+	}
+
+	internal void _ChangeItem_b__16_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -8,7 +8,7 @@ using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
-public class DamaSpecialRandomPanel : BasePanel
+public partial class DamaSpecialRandomPanel : BasePanel
 {
 
 
@@ -65,4 +65,12 @@ public class DamaSpecialRandomPanel : BasePanel
 	internal void _003C_003En__0(object[] objs)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__7_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

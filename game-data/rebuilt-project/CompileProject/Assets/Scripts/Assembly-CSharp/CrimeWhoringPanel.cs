@@ -6,7 +6,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CrimeWhoringPanel : BasePanel
+public partial class CrimeWhoringPanel : BasePanel
 {
 
 
@@ -65,4 +65,20 @@ public class CrimeWhoringPanel : BasePanel
 	internal void _003CShowPanel_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__7_1()
+	{
+	}
+
+	internal void _ShowPanel_b__7_2()
+	{
+	}
+
+	internal void _ShowPanel_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

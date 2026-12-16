@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class DartsGameManager : MonoBehaviour
+public partial class DartsGameManager : MonoBehaviour
 {
 
 
@@ -377,4 +377,20 @@ public class DartsGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__90_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__42_0()
+	{
+	}
+
+	internal void _OnClickExitBtn_b__79_0()
+	{
+	}
+
+	internal void _GameOver_b__90_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ToolPanel : MonoBehaviour
+public partial class ToolPanel : MonoBehaviour
 {
 
 
@@ -58,4 +58,12 @@ public class ToolPanel : MonoBehaviour
 	internal void _003COnInit_003Eb__9_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__9_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

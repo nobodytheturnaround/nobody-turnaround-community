@@ -11,7 +11,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class CardSkillGameManager : BasePanel
+public partial class CardSkillGameManager : BasePanel
 {
 
 
@@ -531,6 +531,42 @@ public class CardSkillGameManager : BasePanel
 
 	public void InitStartPanel()
 	{
+		// AUTOGEN CardSkillGameManager.InitStartPanel
+		object lVar6 = default;
+		UnityEngine.Transform pUVar1 = default;
+		UnityEngine.UI.Button pUVar2 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar3 = default;
+		this.isStart = true;
+		this.nowRoundTime = 0.0f;
+		this.ShowCountdownUI();
+		pUVar1 = this.zdPanel;
+		if (pUVar1 != null) {
+			lVar6 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+				((UnityEngine.GameObject)lVar6).SetActive(false);
+				pUVar1 = this.StartPanel;
+				if (pUVar1 != null) {
+					lVar6 = pUVar1.gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar6))) {
+						((UnityEngine.GameObject)lVar6).SetActive(true);
+						pUVar2 = this.startpanelBtn;
+						if ((pUVar2 != null) && (Comma.Seq(pUVar3 = pUVar2.onClick, pUVar3 != null))) {
+							pUVar3.RemoveAllListeners();
+							pUVar2 = this.startpanelBtn;
+							if (pUVar2 != null) {
+								pUVar3 = pUVar2.onClick;
+								lVar6 = new UnityEngine.Events.UnityAction(this._InitStartPanel_b__143_0);
+								if (pUVar3 != null) {
+									pUVar3.AddListener(((UnityEngine.Events.UnityAction)lVar6));
+									return;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void FirstShowLeaderPanel()
@@ -1011,4 +1047,72 @@ public class CardSkillGameManager : BasePanel
 	internal void _003COnEnd_003Eb__181_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _DelayStart_b__131_0()
+	{
+	}
+
+	internal void _DelayStart_b__131_1()
+	{
+	}
+
+	internal void _DelayStart_b__131_2()
+	{
+	}
+
+	internal void _InitStartPanel_b__143_0()
+	{
+		// AUTOGEN CardSkillGameManager._InitStartPanel_b__143_0
+		this.FirstShowLeaderPanel();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _RollPrecedence_b__152_0()
+	{
+	}
+
+	internal void _NextRound_b__160_0()
+	{
+		// AUTOGEN CardSkillGameManager._NextRound_b__160_0
+		CardSkillControl __this_00 = default;
+		this.ResetUpOrAttackBtnGroup(Cv.B(false));
+		this.ResetUpOrAttackBtn();
+		__this_00 = this.ctrl;
+		__this_00.AIRoundStart();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _InitFristRound_b__175_0()
+	{
+		// AUTOGEN CardSkillGameManager._InitFristRound_b__175_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.zdPanel;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Update_b__180_0()
+	{
+		// AUTOGEN CardSkillGameManager._Update_b__180_0
+		this.ESC = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnEnd_b__181_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

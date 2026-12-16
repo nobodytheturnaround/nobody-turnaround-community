@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SingPicCom : MonoBehaviour
+public partial class SingPicCom : MonoBehaviour
 {
 	public int Index;
 
@@ -39,4 +39,18 @@ public class SingPicCom : MonoBehaviour
 	internal void _003CInit_003Eb__6_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__6_0()
+	{
+		// AUTOGEN SingPicCom._Init_b__6_0
+		SingGameUIPanel __this_00 = default;
+		__this_00 = this.UIPanel;
+		__this_00.OnCheck(this.Index);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

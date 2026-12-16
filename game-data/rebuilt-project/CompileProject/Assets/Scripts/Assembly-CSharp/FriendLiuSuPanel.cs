@@ -6,7 +6,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class FriendLiuSuPanel : BasePanel
+public partial class FriendLiuSuPanel : BasePanel
 {
 
 
@@ -55,4 +55,16 @@ public class FriendLiuSuPanel : BasePanel
 	internal void _003C_003En__0(object[] objs)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__2_0()
+	{
+	}
+
+	internal void _ShowPanel_b__2_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

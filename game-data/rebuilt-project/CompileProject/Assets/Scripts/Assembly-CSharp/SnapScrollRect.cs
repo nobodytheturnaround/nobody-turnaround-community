@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SnapScrollRect : MonoBehaviour, IDragHandler, IEventSystemHandler, IEndDragHandler, IBeginDragHandler
+public partial class SnapScrollRect : MonoBehaviour, IDragHandler, IEventSystemHandler, IEndDragHandler, IBeginDragHandler
 {
 	public int screens;
 
@@ -121,4 +121,32 @@ public class SnapScrollRect : MonoBehaviour, IDragHandler, IEventSystemHandler, 
 	internal void _003COnEndDrag_003Eb__19_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnEndDrag_b__19_0()
+	{
+		// AUTOGEN SnapScrollRect._OnEndDrag_b__19_0
+		float f = default;
+		UnityEngine.UI.ScrollRect pUVar1 = default;
+		int pageIndex = default;
+		pUVar1 = this.scroll;
+		if (pUVar1.horizontal == false) {
+			if (pUVar1.vertical == false) {
+				pageIndex = (int)(this.index);
+				goto LAB_18045eea5;
+			}
+			f = (float)(((float)pUVar1.verticalNormalizedPosition));
+		} else {
+			f = (float)(((float)pUVar1.horizontalNormalizedPosition));
+		}
+		pageIndex = (int)(this.FindNearest_FastSwipe(f, this.points));
+		LAB_18045eea5: ;
+		this.index = pageIndex;
+		this.MoveToPage(pageIndex);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

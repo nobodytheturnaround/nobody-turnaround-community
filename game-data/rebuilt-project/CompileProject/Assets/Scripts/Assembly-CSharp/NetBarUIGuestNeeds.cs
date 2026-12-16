@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class NetBarUIGuestNeeds : MonoBehaviour
+public partial class NetBarUIGuestNeeds : MonoBehaviour
 {
 	public Transform okey;
 
@@ -173,4 +173,42 @@ public class NetBarUIGuestNeeds : MonoBehaviour
 	internal void _003CFinish_003Eb__25_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Loading_b__23_0()
+	{
+		// AUTOGEN NetBarUIGuestNeeds._Loading_b__23_0
+		NetBarGameUIPanel __this_00 = default;
+		NetBarGameManager __this_01 = default;
+		__this_00 = this.uiPanel;
+		if (__this_00 != null) {
+			__this_00.RemoveUINeeds(this, 0);
+			__this_01 = NetBarGameManager.SP;
+			if (__this_01 != null) {
+				__this_01.TaskDisappear(this.npc);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Finish_b__25_0()
+	{
+		// AUTOGEN NetBarUIGuestNeeds._Finish_b__25_0
+		NetBarGameUIPanel __this_00 = default;
+		NetBarGameManager __this_01 = default;
+		__this_00 = this.uiPanel;
+		if (__this_00 != null) {
+			__this_00.RemoveUINeeds(this, 1);
+			__this_01 = NetBarGameManager.SP;
+			if (__this_01 != null) {
+				__this_01.TaskDisappear(this.npc);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

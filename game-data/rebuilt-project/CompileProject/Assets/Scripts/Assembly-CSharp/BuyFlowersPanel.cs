@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyFlowersPanel : BasePanel
+public partial class BuyFlowersPanel : BasePanel
 {
 	public class FlowerItme
 	{
@@ -104,4 +104,24 @@ public class BuyFlowersPanel : BasePanel
 	internal void _003CSetToggleValue_003Eb__16_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__12_0()
+	{
+	}
+
+	internal void _OnInit_b__14_1()
+	{
+	}
+
+	internal void _OnInit_b__14_3()
+	{
+	}
+
+	internal void _SetToggleValue_b__16_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

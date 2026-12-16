@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
-public class FoodPanel : MonoBehaviour
+public partial class FoodPanel : MonoBehaviour
 {
 	public class FoodItem
 	{
@@ -131,4 +131,44 @@ public class FoodPanel : MonoBehaviour
 	internal void _003CSetToggleValue_003Eb__24_1(Sprite o)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__21_0()
+	{
+		// AUTOGEN FoodPanel._OnInit_b__21_0
+		FrameWork.AudioManager __this_00 = default;
+		int iVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		iVar2 = (int)(this.curpagenum + -1);
+		this.curpagenum = iVar2;
+		if (iVar2 < 1) {
+			this.curpagenum = this.pagenum;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.UpdatePageData();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__21_1()
+	{
+		// AUTOGEN FoodPanel._OnInit_b__21_1
+		FrameWork.AudioManager __this_00 = default;
+		int iVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		iVar2 = (int)(this.curpagenum + 1);
+		if (this.pagenum < iVar2) {
+			iVar2 = 1;
+		}
+		this.curpagenum = iVar2;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.UpdatePageData();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

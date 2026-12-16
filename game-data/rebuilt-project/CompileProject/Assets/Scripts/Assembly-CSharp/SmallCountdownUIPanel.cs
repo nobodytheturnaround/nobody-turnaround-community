@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SmallCountdownUIPanel : BasePanel
+public partial class SmallCountdownUIPanel : BasePanel
 {
 	public Text numText;
 
@@ -79,4 +79,24 @@ public class SmallCountdownUIPanel : BasePanel
 	internal void _003CEnding_003Eb__15_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__12_0()
+	{
+	}
+
+	internal void _ToTwo_b__13_0()
+	{
+	}
+
+	internal void _ToOne_b__14_0()
+	{
+	}
+
+	internal void _Ending_b__15_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

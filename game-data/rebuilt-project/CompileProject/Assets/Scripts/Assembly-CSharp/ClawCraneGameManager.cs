@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class ClawCraneGameManager : MonoBehaviour
+public partial class ClawCraneGameManager : MonoBehaviour
 {
 	public static ClawCraneGameManager SP;
 
@@ -315,6 +315,32 @@ public class ClawCraneGameManager : MonoBehaviour
 
 	internal void ControllerEnd()
 	{
+		// AUTOGEN ClawCraneGameManager.ControllerEnd
+		ClawCraneCamera __this_00 = default;
+		UnityEngine.Events.UnityAction lVar4 = default;
+		DelayAciton pDVar1 = default;
+		UnityEngine.Events.UnityEvent pUVar2 = default;
+		this.enable = false;
+		__this_00 = this.cameraCtrl;
+		if (__this_00 != null) {
+			if (__this_00.IsChange != false) {
+				__this_00.ClickChangeBtn();
+			}
+			pDVar1 = this.callAction;
+			lVar4 = new UnityEngine.Events.UnityAction(this._ControllerEnd_b__61_0);
+			if ((pDVar1 != null) && (Comma.Seq(pUVar2 = pDVar1.m_event, pUVar2 != null))) {
+				pUVar2.RemoveAllListeners();
+				pUVar2 = pDVar1.m_event;
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pDVar1.time = 0.5f;
+					pDVar1.moveTime = 0.0f;
+					pDVar1.IsUpdate = true;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void showClawAim()
@@ -395,4 +421,48 @@ public class ClawCraneGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__69_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AnObject_b__43_0()
+	{
+		// AUTOGEN ClawCraneGameManager._AnObject_b__43_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.Fireworks;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Start_b__47_0()
+	{
+	}
+
+	internal void _HoldLoading_b__52_0()
+	{
+	}
+
+	internal void _HoldLoading_b__52_1()
+	{
+	}
+
+	internal void _ControllerEnd_b__61_0()
+	{
+	}
+
+	internal void _ControllerEnd_b__61_1()
+	{
+	}
+
+	internal void _GameOver_b__69_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

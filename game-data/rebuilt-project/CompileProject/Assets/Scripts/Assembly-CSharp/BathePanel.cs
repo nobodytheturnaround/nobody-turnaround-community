@@ -5,7 +5,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BathePanel : BasePanel
+public partial class BathePanel : BasePanel
 {
 
 
@@ -76,4 +76,16 @@ public class BathePanel : BasePanel
 	internal void _003CShowPanel_003Eb__14_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__14_2()
+	{
+	}
+
+	internal void _ShowPanel_b__14_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

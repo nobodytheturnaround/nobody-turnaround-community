@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class CreateRole : BasePanel
+public partial class CreateRole : BasePanel
 {
 	public class wordinfo
 	{
@@ -246,6 +246,112 @@ public class CreateRole : BasePanel
 
 	internal void InitAttributePanel()
 	{
+		// AUTOGEN CreateRole.InitAttributePanel
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.phypoints = 0;
+		this.menpoints = 0;
+		this.adapoints = 0;
+		this.intepoints = 0;
+		pUVar1 = this.phyaddbtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.phyaddbtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pUVar1 = this.phyreducebtn;
+					if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+						pUVar2.RemoveAllListeners();
+						pUVar1 = this.phyreducebtn;
+						if (pUVar1 != null) {
+							pUVar2 = pUVar1.onClick;
+							lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_1);
+							if (pUVar2 != null) {
+								pUVar2.AddListener(lVar4);
+								pUVar1 = this.menaddbtn;
+								if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+									pUVar2.RemoveAllListeners();
+									pUVar1 = this.menaddbtn;
+									if (pUVar1 != null) {
+										pUVar2 = pUVar1.onClick;
+										lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_2);
+										if (pUVar2 != null) {
+											pUVar2.AddListener(lVar4);
+											pUVar1 = this.menreducebtn;
+											if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+												pUVar2.RemoveAllListeners();
+												pUVar1 = this.menreducebtn;
+												if (pUVar1 != null) {
+													pUVar2 = pUVar1.onClick;
+													lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_3);
+													if (pUVar2 != null) {
+														pUVar2.AddListener(lVar4);
+														pUVar1 = this.agaaddbtn;
+														if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+															pUVar2.RemoveAllListeners();
+															pUVar1 = this.agaaddbtn;
+															if (pUVar1 != null) {
+																pUVar2 = pUVar1.onClick;
+																lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_4);
+																if (pUVar2 != null) {
+																	pUVar2.AddListener(lVar4);
+																	pUVar1 = this.agareducebtn;
+																	if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+																		pUVar2.RemoveAllListeners();
+																		pUVar1 = this.agareducebtn;
+																		if (pUVar1 != null) {
+																			pUVar2 = pUVar1.onClick;
+																			lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_5);
+																			if (pUVar2 != null) {
+																				pUVar2.AddListener(lVar4);
+																				pUVar1 = this.inteaddbtn;
+																				if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+																					pUVar2.RemoveAllListeners();
+																					pUVar1 = this.inteaddbtn;
+																					if (pUVar1 != null) {
+																						pUVar2 = pUVar1.onClick;
+																						lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_6);
+																						if (pUVar2 != null) {
+																							pUVar2.AddListener(lVar4);
+																							pUVar1 = this.intereducebtn;
+																							if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+																								pUVar2.RemoveAllListeners();
+																								pUVar1 = this.intereducebtn;
+																								if (pUVar1 != null) {
+																									pUVar2 = pUVar1.onClick;
+																									lVar4 = new UnityEngine.Events.UnityAction(this._InitAttributePanel_b__89_7);
+																									if (pUVar2 != null) {
+																										pUVar2.AddListener(lVar4);
+																										return;
+																									}
+																								}
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void RefreshAttribute()
@@ -425,4 +531,76 @@ public class CreateRole : BasePanel
 	{
 		return default;
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__82_0()
+	{
+	}
+
+	internal void _OnInit_b__82_1()
+	{
+		// AUTOGEN CreateRole._OnInit_b__82_1
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.RandomWords();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__82_2()
+	{
+	}
+
+	internal void _InitHeadAndClothes_b__86_1()
+	{
+	}
+
+	internal void _InitHeadAndClothes_b__86_2()
+	{
+	}
+
+	internal void _InitHeadAndClothes_b__86_3()
+	{
+	}
+
+	internal void _InitHeadAndClothes_b__86_4()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_0()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_1()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_2()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_3()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_4()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_5()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_6()
+	{
+	}
+
+	internal void _InitAttributePanel_b__89_7()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

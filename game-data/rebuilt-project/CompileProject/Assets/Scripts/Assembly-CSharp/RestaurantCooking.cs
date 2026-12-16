@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class RestaurantCooking : MonoBehaviour
+public partial class RestaurantCooking : MonoBehaviour
 {
 
 
@@ -108,4 +108,18 @@ public class RestaurantCooking : MonoBehaviour
 	internal void _003CInit_003Eb__11_3()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__11_3()
+	{
+		// AUTOGEN RestaurantCooking._Init_b__11_3
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.tips;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

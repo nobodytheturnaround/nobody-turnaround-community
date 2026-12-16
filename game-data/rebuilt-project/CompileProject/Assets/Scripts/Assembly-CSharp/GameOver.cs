@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class GameOver : BasePanel
+public partial class GameOver : BasePanel
 {
 
 
@@ -96,4 +96,16 @@ public class GameOver : BasePanel
 	internal void _003CShowPanel_003Eb__18_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__18_0()
+	{
+	}
+
+	internal void _ShowPanel_b__18_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

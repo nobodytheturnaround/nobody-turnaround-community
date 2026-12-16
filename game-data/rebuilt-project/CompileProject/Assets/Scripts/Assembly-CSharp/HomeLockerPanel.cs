@@ -9,7 +9,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class HomeLockerPanel : BasePanel
+public partial class HomeLockerPanel : BasePanel
 {
 	public enum ToolItemState
 	{
@@ -276,6 +276,60 @@ public class HomeLockerPanel : BasePanel
 
 	internal void RefreshButton()
 	{
+		// AUTOGEN HomeLockerPanel.RefreshButton
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		pUVar1 = this.noticeAddBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.noticeAddBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._RefreshButton_b__64_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pUVar1 = this.noticeSubBtn;
+					if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+						pUVar2.RemoveAllListeners();
+						pUVar1 = this.noticeSubBtn;
+						if (pUVar1 != null) {
+							pUVar2 = pUVar1.onClick;
+							lVar4 = new UnityEngine.Events.UnityAction(this._RefreshButton_b__64_1);
+							if (pUVar2 != null) {
+								pUVar2.AddListener(lVar4);
+								pUVar1 = this.maxNumberBtn;
+								if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+									pUVar2.RemoveAllListeners();
+									pUVar1 = this.maxNumberBtn;
+									if (pUVar1 != null) {
+										pUVar2 = pUVar1.onClick;
+										lVar4 = new UnityEngine.Events.UnityAction(this._RefreshButton_b__64_2);
+										if (pUVar2 != null) {
+											pUVar2.AddListener(lVar4);
+											pUVar1 = this.minNumberBtn;
+											if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+												pUVar2.RemoveAllListeners();
+												pUVar1 = this.minNumberBtn;
+												if (pUVar1 != null) {
+													pUVar2 = pUVar1.onClick;
+													lVar4 = new UnityEngine.Events.UnityAction(this._RefreshButton_b__64_3);
+													if (pUVar2 != null) {
+														pUVar2.AddListener(lVar4);
+														return;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void RefreshToggleTitle()
@@ -361,4 +415,28 @@ public class HomeLockerPanel : BasePanel
 	internal void _003CRefreshToggleTitle_003Eb__65_3(bool b)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _RefreshButton_b__64_0()
+	{
+	}
+
+	internal void _RefreshButton_b__64_1()
+	{
+	}
+
+	internal void _RefreshButton_b__64_2()
+	{
+		// AUTOGEN HomeLockerPanel._RefreshButton_b__64_2
+		this.itemCount = this.maxItemCount;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _RefreshButton_b__64_3()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

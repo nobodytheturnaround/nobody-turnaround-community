@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class GasStationPanel : BasePanel
+public partial class GasStationPanel : BasePanel
 {
 
 	internal GasStationPanelViewCom viewCom;
@@ -80,4 +80,24 @@ public class GasStationPanel : BasePanel
 	internal void _003COnWillShowPanel_003Eb__4_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnWillShowPanel_b__4_0()
+	{
+		// AUTOGEN GasStationPanel._OnWillShowPanel_b__4_0
+		this.isUI = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnWillShowPanel_b__4_1()
+	{
+		// AUTOGEN GasStationPanel._OnWillShowPanel_b__4_1
+		this.isUI = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

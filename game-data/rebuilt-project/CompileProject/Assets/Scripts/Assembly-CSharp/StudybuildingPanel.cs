@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class StudybuildingPanel : BasePanel
+public partial class StudybuildingPanel : BasePanel
 {
 
 	public Image mask;
@@ -108,4 +108,40 @@ public class StudybuildingPanel : BasePanel
 	internal void _003COnInit_003Eb__23_7()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__23_2()
+	{
+		// AUTOGEN StudybuildingPanel._OnInit_b__23_2
+		this.CurTimeSelect = this._curtimeSelect + 1;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__23_3()
+	{
+		// AUTOGEN StudybuildingPanel._OnInit_b__23_3
+		this.CurTimeSelect = this._curtimeSelect + -1;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__23_4()
+	{
+	}
+
+	internal void _OnInit_b__23_5()
+	{
+	}
+
+	internal void _OnInit_b__23_6()
+	{
+	}
+
+	internal void _OnInit_b__23_7()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

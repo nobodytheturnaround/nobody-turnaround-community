@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class RZMTBMain : SmallBaseManager
+public partial class RZMTBMain : SmallBaseManager
 {
 
 	public NPCConf PCConf;
@@ -78,4 +78,12 @@ public class RZMTBMain : SmallBaseManager
 	internal void _003CAddGameUI_003Eb__6_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__6_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

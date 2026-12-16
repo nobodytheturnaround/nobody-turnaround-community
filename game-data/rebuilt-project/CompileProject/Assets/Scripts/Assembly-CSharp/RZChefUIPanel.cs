@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RZChefUIPanel : BasePanel
+public partial class RZChefUIPanel : BasePanel
 {
 
 	public List<Transform> StartTrans;
@@ -259,4 +259,41 @@ public class RZChefUIPanel : BasePanel
 	internal void _003CSetChaoCaiTime_003Eb__53_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowClickError_b__50_0()
+	{
+		// AUTOGEN RZChefUIPanel._ShowClickError_b__50_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.ClickErrorTip;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				this.isShowClickError = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _SetChaoCaiTime_b__53_0()
+	{
+		// AUTOGEN RZChefUIPanel._SetChaoCaiTime_b__53_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.ChaoCaiTime;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

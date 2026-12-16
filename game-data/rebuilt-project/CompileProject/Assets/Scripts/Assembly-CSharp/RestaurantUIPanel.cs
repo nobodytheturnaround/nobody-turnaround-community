@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class RestaurantUIPanel : BasePanel
+public partial class RestaurantUIPanel : BasePanel
 {
 
 
@@ -825,4 +825,236 @@ public class RestaurantUIPanel : BasePanel
 	internal void _003CUpdate_003Eb__135_5()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__79_0()
+	{
+		// AUTOGEN RestaurantUIPanel._ShowPanel_b__79_0
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.popularyTip;
+		pUVar1.SetActive(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ShowPanel_b__79_1()
+	{
+		// AUTOGEN RestaurantUIPanel._ShowPanel_b__79_1
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.popularyTip;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ShowGuide_b__95_2()
+	{
+	}
+
+	internal float _OnOpenOrClose_b__109_4()
+	{
+		return default;
+	}
+
+	internal void _OnOpenOrClose_b__109_6()
+	{
+		// AUTOGEN RestaurantUIPanel._OnOpenOrClose_b__109_6
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.AudioSource pUVar1 = default;
+		pUVar1 = this.audioSource;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnOpenOrClose_b__109_1()
+	{
+	}
+
+	internal float _OnOpenOrClose_b__109_10()
+	{
+		// AUTOGEN RestaurantUIPanel._OnOpenOrClose_b__109_10
+		float fVar4 = default;
+		UnityEngine.AudioSource pUVar1 = default;
+		pUVar1 = this.audioSource;
+		fVar4 = (float)(((float)pUVar1.volume));
+		return fVar4;
+		throw new System.InvalidOperationException(); // translated method fell through (original threw)
+		// END-AUTOGEN
+	}
+
+	internal void _OnOpenOrClose_b__109_3()
+	{
+	}
+
+	internal void _UpdateTime_b__111_0()
+	{
+		// AUTOGEN RestaurantUIPanel._UpdateTime_b__111_0
+		RestaurantSystem __this_00 = default;
+		FrameWork.TimerManager __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		__this_00 = this._restaurantSys;
+		if (__this_00 != null) {
+			__this_00.StopAllTimer();
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 != null) && (Comma.Seq(__this_01 = pFVar1.m_TimerManager, __this_01 != null))) {
+				__this_01.RemoveTimer("restaurantUiTimeUpdate", false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _UpdateTime_b__111_1()
+	{
+		// AUTOGEN RestaurantUIPanel._UpdateTime_b__111_1
+		this.OnOpenOrClose(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _UpdateTime_b__111_2()
+	{
+		// AUTOGEN RestaurantUIPanel._UpdateTime_b__111_2
+		FrameWork.TimerManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		if (this._restaurantSys != null) {
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_TimerManager, __this_00 != null))) {
+				__this_00.RemoveTimer("restaurantTime", false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _CalcCookerBuild_b__118_0()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcCookerBuild_b__118_0
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateCookerBuildNum(__this_00.curCookerBuildNum + 1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcCookerBuild_b__118_1()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcCookerBuild_b__118_1
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateCookerBuildNum(__this_00.curCookerBuildNum + -1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcBackmanBuild_b__119_0()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcBackmanBuild_b__119_0
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateBackmanBuildNum(__this_00.curBackmanBuildNum + 1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcBackmanBuild_b__119_1()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcBackmanBuild_b__119_1
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateBackmanBuildNum(__this_00.curBackmanBuildNum + -1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcQiecaiBuild_b__120_0()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcQiecaiBuild_b__120_0
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateQiecaiBuildNum(__this_00.curQiecaiBuildNum + 1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcQiecaiBuild_b__120_1()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcQiecaiBuild_b__120_1
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateQiecaiBuildNum(__this_00.curQiecaiBuildNum + -1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcIceBoxBuild_b__121_0()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcIceBoxBuild_b__121_0
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateIceBoxBuildNum(__this_00.curIceBoxBuildNum + 1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _CalcIceBoxBuild_b__121_1()
+	{
+		// AUTOGEN RestaurantUIPanel._CalcIceBoxBuild_b__121_1
+		RestaurantSystem __this_00 = default;
+		__this_00 = this._restaurantSys;
+		__this_00.UpdateIceBoxBuildNum(__this_00.curIceBoxBuildNum + -1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Update_b__135_2()
+	{
+		// AUTOGEN RestaurantUIPanel._Update_b__135_2
+		RestaurantGameManager pRVar2 = default;
+		RestaurantCameraFollow pRVar3 = default;
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.guidSetp2;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(true);
+			pUVar1 = this.guidSetp1;
+			if (pUVar1 != null) {
+				pUVar1.SetActive(false);
+				pRVar2 = RestaurantGameManager.SP;
+				if ((pRVar2 != null) && (Comma.Seq(pRVar3 = pRVar2.cameraFollow, pRVar3 != null))) {
+					pRVar3.canScale = true;
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Update_b__135_5()
+	{
+		// AUTOGEN RestaurantUIPanel._Update_b__135_5
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.guidSetp2;
+		if (pUVar1 != null) {
+			pUVar1.SetActive(false);
+			pUVar1 = this.guidSetp3;
+			if (pUVar1 != null) {
+				pUVar1.SetActive(true);
+				pUVar1 = this.guidSetp3Arrow;
+				if (pUVar1 != null) {
+					pUVar1.SetActive(true);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

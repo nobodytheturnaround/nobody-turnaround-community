@@ -10,7 +10,7 @@ using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
-public class WarehousePanel : BasePanel
+public partial class WarehousePanel : BasePanel
 {
 
 
@@ -188,4 +188,157 @@ public class WarehousePanel : BasePanel
 	internal void _003COnInit_003Eb__40_8()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__40_0()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_0
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.selectObj;
+		if (pUVar1 != null) {
+			Extension.SetVisable(pUVar1, Cv.B(false));
+		}
+		pUVar1 = this.lastClickObj;
+		if (pUVar1 == null) {
+			return;
+		}
+		Extension.SetVisable(pUVar1, Cv.B(false));
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_1()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_1
+		FrameWork.AudioManager __this_00 = default;
+		wareUpgradePanel __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			__this_01 = this.wareUpgradePanel;
+			if (__this_01 != null) {
+				__this_01.ShowPanel(this, (UpgradeType)0);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_2()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_2
+		FrameWork.AudioManager __this_00 = default;
+		wareUpgradePanel __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			__this_01 = this.wareUpgradePanel;
+			if (__this_01 != null) {
+				__this_01.ShowPanel(this, (UpgradeType)1);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_3()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_3
+		FrameWork.AudioManager __this_00 = default;
+		wareUpgradePanel __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			__this_01 = this.wareUpgradePanel;
+			if (__this_01 != null) {
+				__this_01.ShowPanel(this, (UpgradeType)2);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_4()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_4
+		FrameWork.AudioManager __this_00 = default;
+		wareUpgradePanel __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			__this_01 = this.wareUpgradePanel;
+			if (__this_01 != null) {
+				__this_01.ShowPanel(this, (UpgradeType)3);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_5()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_5
+		FrameWork.AudioManager __this_00 = default;
+		renewalPanel __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			__this_01 = this.renewalPanel;
+			if (__this_01 != null) {
+				__this_01.ShowPanel(this);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_6()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_6
+		FrameWork.AudioManager __this_00 = default;
+		InventoryCheck __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			Extension.SetVisable(this.mainPanel, Cv.B(false));
+			this.OnFrozen();
+			__this_01 = this.inventoryCheck;
+			if (__this_01 != null) {
+				__this_01.ShowPanel(this);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__40_7()
+	{
+	}
+
+	internal void _OnInit_b__40_8()
+	{
+		// AUTOGEN WarehousePanel._OnInit_b__40_8
+		FrameWork.AudioManager __this_00 = default;
+		LossRecord __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			__this_01 = this.LossRecordPanel;
+			if (__this_01 != null) {
+				__this_01.ShowPanel();
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

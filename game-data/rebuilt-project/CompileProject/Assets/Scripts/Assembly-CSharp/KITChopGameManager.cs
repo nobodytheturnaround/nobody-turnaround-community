@@ -2,7 +2,7 @@
 using MemoryCheck;
 using UnityEngine;
 
-public class KITChopGameManager : SmallBaseManager
+public partial class KITChopGameManager : SmallBaseManager
 {
 	[HideInInspector]
 	public static KITChopGameManager SP;
@@ -356,4 +356,30 @@ public class KITChopGameManager : SmallBaseManager
 	internal void _003CPlayNPCAnimator_003Eb__59_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddScore_b__14_0()
+	{
+		// AUTOGEN KITChopGameManager._AddScore_b__14_0
+		RZKITChopUIPanel __this_00 = default;
+		__this_00 = this.UIPanel;
+		__this_00.AddScoreShowTipUI();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _AddGameUI_b__39_0()
+	{
+	}
+
+	internal void _PlayNPCAnimator_b__59_0()
+	{
+	}
+
+	internal void _PlayNPCAnimator_b__59_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

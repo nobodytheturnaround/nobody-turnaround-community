@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class SFGameManager : SmallBaseManager
+public partial class SFGameManager : SmallBaseManager
 {
 	public static SFGameManager Instance;
 
@@ -114,6 +114,45 @@ public class SFGameManager : SmallBaseManager
 
 	protected override void Init()
 	{
+		// AUTOGEN SFGameManager.Init
+		float fVar1 = default;
+		int iVar9 = default;
+		UnityEngine.Events.UnityAction lVar10 = default;
+		FrameWork.GameManager pFVar5 = default;
+		FrameWork.PlayerManager pFVar6 = default;
+		PlayerConf pPVar7 = default;
+		SFGameUIPanel pSVar2 = default;
+		UnityEngine.UI.Button pUVar3 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar4 = default;
+		pSVar2 = this.UIPanel;
+		if (((pSVar2 != null) && (Comma.Seq(pUVar3 = pSVar2.StartBtn, pUVar3 != null))) && (Comma.Seq(pUVar4 = pUVar3.onClick, pUVar4 != null))) {
+			pUVar4.RemoveAllListeners();
+			pSVar2 = this.UIPanel;
+			if ((pSVar2 != null) && (Comma.Seq(pUVar3 = pSVar2.StartBtn, pUVar3 != null))) {
+				pUVar4 = pUVar3.onClick;
+				lVar10 = new UnityEngine.Events.UnityAction(this._Init_b__30_0);
+				if (pUVar4 != null) {
+					pUVar4.AddListener(lVar10);
+					this.isPreOver = false;
+					this.singleleafnum = 1;
+					this.luckyDice = 0x3f;
+					this.absenceTime = 3;
+					pFVar5 = FrameWork.GameManager.Instance;
+					if ((pFVar5 != null) && (Comma.Seq(pFVar6 = pFVar5.m_PlayerManager, pFVar6 != null))) {
+						iVar9 = (int)(pFVar6.intelligenceLevel);
+						this.acceptDice = (iVar9 + 10) * 5;
+						pFVar5 = FrameWork.GameManager.Instance;
+						if ((pFVar5 != null) && ((Comma.Seq(pFVar6 = pFVar5.m_PlayerManager, pFVar6 != null && (Comma.Seq(pPVar7 = pFVar6.PlayerConf, pPVar7 != null)))))) {
+							fVar1 = (float)(pPVar7._stamina);
+							this.resultmoney = ((int)(fVar1 + fVar1));
+							SmallGameControl.Init();
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void StartGameo()
@@ -164,4 +203,16 @@ public class SFGameManager : SmallBaseManager
 	internal void _003CInit_003Eb__30_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__29_0()
+	{
+	}
+
+	internal void _Init_b__30_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

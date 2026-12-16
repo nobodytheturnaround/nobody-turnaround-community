@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using MemoryCheck;
 using UnityEngine;
 
-public class CARGameManager : SmallBaseManager
+public partial class CARGameManager : SmallBaseManager
 {
 	public static CARGameManager SP;
 
@@ -683,4 +683,12 @@ public class CARGameManager : SmallBaseManager
 	internal void _003CAddGameUI_003Eb__84_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__84_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

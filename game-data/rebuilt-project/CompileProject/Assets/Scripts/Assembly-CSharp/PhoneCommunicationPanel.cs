@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class PhoneCommunicationPanel : MonoBehaviour
+public partial class PhoneCommunicationPanel : MonoBehaviour
 {
 	public enum ChatEnum
 	{
@@ -199,4 +199,81 @@ public class PhoneCommunicationPanel : MonoBehaviour
 	internal void _003CInit_003Eb__38_8()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _set_CurConmmunication_b__35_0()
+	{
+	}
+
+	internal void _Init_b__38_0()
+	{
+		// AUTOGEN PhoneCommunicationPanel._Init_b__38_0
+		PhonePanel pPVar1 = default;
+		UnityEngine.UI.Button pUVar2 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar3 = default;
+		pPVar1 = this._phonePanel;
+		if (pPVar1 != null) {
+			if (pPVar1.isFrozen != false) {
+				return;
+			}
+			this.HidePanel();
+			pPVar1 = this._phonePanel;
+			if (((pPVar1 != null) && (Comma.Seq(pUVar2 = pPVar1.wechatBtn, pUVar2 != null))) && (Comma.Seq(pUVar3 = pUVar2.onClick, pUVar3 != null))) {
+				pUVar3.Invoke();
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Init_b__38_1()
+	{
+		// AUTOGEN PhoneCommunicationPanel._Init_b__38_1
+		this.CurConmmunication = (PhoneCommunicationPanel.CommunicationEnum)(1);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Init_b__38_2()
+	{
+		// AUTOGEN PhoneCommunicationPanel._Init_b__38_2
+		this.CurConmmunication = (PhoneCommunicationPanel.CommunicationEnum)(7);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Init_b__38_3()
+	{
+		// AUTOGEN PhoneCommunicationPanel._Init_b__38_3
+		this.CurConmmunication = (PhoneCommunicationPanel.CommunicationEnum)(8);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Init_b__38_4()
+	{
+	}
+
+	internal void _Init_b__38_5()
+	{
+		// AUTOGEN PhoneCommunicationPanel._Init_b__38_5
+		this.CurConmmunication = (PhoneCommunicationPanel.CommunicationEnum)(4);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Init_b__38_6()
+	{
+	}
+
+	internal void _Init_b__38_7()
+	{
+	}
+
+	internal void _Init_b__38_8()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

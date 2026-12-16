@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DartsGameUIPanel : BasePanel
+public partial class DartsGameUIPanel : BasePanel
 {
 
 	public List<Transform> StartTrans;
@@ -276,4 +276,24 @@ public class DartsGameUIPanel : BasePanel
 	internal void _003CShowBust_003Eb__57_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowBust_b__57_0()
+	{
+		// AUTOGEN DartsGameUIPanel._ShowBust_b__57_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.BustPanel;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

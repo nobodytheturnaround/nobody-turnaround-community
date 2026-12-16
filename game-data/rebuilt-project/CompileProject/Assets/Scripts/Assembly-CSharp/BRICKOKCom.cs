@@ -2,7 +2,7 @@
 using RZBrickGame;
 using UnityEngine;
 
-public class BRICKOKCom : MonoBehaviour
+public partial class BRICKOKCom : MonoBehaviour
 {
 	public int ComID;
 
@@ -59,4 +59,18 @@ public class BRICKOKCom : MonoBehaviour
 	internal void _003CGetIsOver_003Eb__12_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _GetIsOver_b__12_0()
+	{
+		// AUTOGEN BRICKOKCom._GetIsOver_b__12_0
+		BrickGameManager __this_00 = default;
+		__this_00 = BrickGameManager.SP;
+		__this_00.ResetBrickOK(this.ComID);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

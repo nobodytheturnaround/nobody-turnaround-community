@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class StoryPanel : BasePanel
+public partial class StoryPanel : BasePanel
 {
 
 
@@ -157,4 +157,33 @@ public class StoryPanel : BasePanel
 	internal void _003CShowPanel_003Eb__29_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__29_0()
+	{
+		// AUTOGEN StoryPanel._ShowPanel_b__29_0
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar3 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		pUVar1 = this.continueBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pFVar3 = FrameWork.GameManager.Instance;
+			if ((pFVar3 != null) && (Comma.Seq(__this_00 = pFVar3.m_AudioManager, __this_00 != null))) {
+				__this_00.PlaySound("UI_Click");
+				this.ContinueGame();
+				SmallGameControl.Init();
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _ShowPanel_b__29_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

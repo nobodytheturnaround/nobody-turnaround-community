@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class PoolGameManager : MonoBehaviour
+public partial class PoolGameManager : MonoBehaviour
 {
 
 
@@ -519,4 +519,16 @@ public class PoolGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__105_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__4_0()
+	{
+	}
+
+	internal void _GameOver_b__105_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

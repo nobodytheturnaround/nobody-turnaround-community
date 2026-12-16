@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class RoleSetting : BasePanel
+public partial class RoleSetting : BasePanel
 {
 
 
@@ -118,4 +118,12 @@ public class RoleSetting : BasePanel
 	internal void _003COnInit_003Eb__25_2(bool b)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__25_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

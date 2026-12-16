@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class BuyJiaJuPanel : BasePanel
+public partial class BuyJiaJuPanel : BasePanel
 {
 
 
@@ -92,4 +92,28 @@ public class BuyJiaJuPanel : BasePanel
 	internal void _003CShowPanel_003Eb__15_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__12_1()
+	{
+	}
+
+	internal void _OnInit_b__12_2()
+	{
+	}
+
+	internal void _OnInit_b__12_3()
+	{
+	}
+
+	internal void _OnInit_b__12_6()
+	{
+	}
+
+	internal void _ShowPanel_b__15_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

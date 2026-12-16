@@ -4,7 +4,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CarRepairUIPanel : BasePanel
+public partial class CarRepairUIPanel : BasePanel
 {
 
 
@@ -177,4 +177,38 @@ public class CarRepairUIPanel : BasePanel
 	{
 		return default;
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnOpenOrClose_b__34_1()
+	{
+	}
+
+	internal void _UpdateTime_b__36_0()
+	{
+		// AUTOGEN CarRepairUIPanel._UpdateTime_b__36_0
+		CarRepirSystem __this_00 = default;
+		FrameWork.TimerManager __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		__this_00 = this._sys;
+		if (__this_00 != null) {
+			__this_00.StopAllTimer();
+			pFVar1 = FrameWork.GameManager.Instance;
+			if ((pFVar1 != null) && (Comma.Seq(__this_01 = pFVar1.m_TimerManager, __this_01 != null))) {
+				__this_01.RemoveTimer("CarRepairUiTimeUpdate", false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _UpdateTime_b__36_1()
+	{
+		// AUTOGEN CarRepairUIPanel._UpdateTime_b__36_1
+		this.OnOpenOrClose(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

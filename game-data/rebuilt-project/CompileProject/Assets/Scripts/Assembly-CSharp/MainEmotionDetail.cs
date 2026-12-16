@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class MainEmotionDetail : MonoBehaviour
+public partial class MainEmotionDetail : MonoBehaviour
 {
 	public Image fillImage;
 
@@ -50,4 +50,32 @@ public class MainEmotionDetail : MonoBehaviour
 	internal void _003CSetSprite_003Eb__5_0(Sprite o)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__3_0()
+	{
+	}
+
+	internal void _OnInit_b__3_1()
+	{
+		// AUTOGEN MainEmotionDetail._OnInit_b__3_1
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.emotionTipsObj;
+		pUVar1.SetActive(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__3_2()
+	{
+		// AUTOGEN MainEmotionDetail._OnInit_b__3_2
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.emotionTipsObj;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

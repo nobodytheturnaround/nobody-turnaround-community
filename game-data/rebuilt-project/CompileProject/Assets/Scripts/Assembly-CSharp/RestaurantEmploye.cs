@@ -7,7 +7,7 @@ using ScrollView;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RestaurantEmploye : MonoBehaviour
+public partial class RestaurantEmploye : MonoBehaviour
 {
 
 
@@ -169,4 +169,12 @@ public class RestaurantEmploye : MonoBehaviour
 	internal void _003COnRemoveEmploye_003Eb__31_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnRemoveEmploye_b__31_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

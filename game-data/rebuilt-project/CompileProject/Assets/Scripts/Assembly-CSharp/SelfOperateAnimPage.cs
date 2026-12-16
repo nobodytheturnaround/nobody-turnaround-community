@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SelfOperateAnimPage : MonoBehaviour
+public partial class SelfOperateAnimPage : MonoBehaviour
 {
 
 
@@ -86,4 +86,26 @@ public class SelfOperateAnimPage : MonoBehaviour
 	internal void _003CProcessSelfOver_003Eb__25_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ProcessSelfOver_b__25_0()
+	{
+		// AUTOGEN SelfOperateAnimPage._ProcessSelfOver_b__25_0
+		OnlineShopPanel pOVar1 = default;
+		this.HidePanel();
+		pOVar1 = this.onlineShopPanel;
+		if (pOVar1 != null) {
+			pOVar1.RefreshGameTime();
+		}
+		pOVar1 = this.onlineShopPanel;
+		if (pOVar1 == null) {
+			return;
+		}
+		pOVar1.RefreshCurPage();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

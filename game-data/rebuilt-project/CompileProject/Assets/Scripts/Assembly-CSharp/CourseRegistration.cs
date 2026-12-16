@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class CourseRegistration : MonoBehaviour
+public partial class CourseRegistration : MonoBehaviour
 {
 	public class CourseItem
 	{
@@ -74,4 +74,16 @@ public class CourseRegistration : MonoBehaviour
 	internal void _003CInit_003Eb__6_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__6_3()
+	{
+	}
+
+	internal void _Init_b__6_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class GameFailPanel : BasePanel
+public partial class GameFailPanel : BasePanel
 {
 
 	public Button closeBtn;
@@ -41,6 +41,25 @@ public class GameFailPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN GameFailPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.OnInit();
+		pUVar1 = this.closeBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.closeBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__7_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public override void ShowPanel(params object[] objs)
@@ -54,4 +73,12 @@ public class GameFailPanel : BasePanel
 	internal void _003COnInit_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

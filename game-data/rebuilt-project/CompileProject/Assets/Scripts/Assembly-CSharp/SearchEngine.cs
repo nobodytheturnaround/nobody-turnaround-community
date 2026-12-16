@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 
-public class SearchEngine
+public partial class SearchEngine
 {
 
 	public int searchDepth;
@@ -167,4 +167,17 @@ public class SearchEngine
 	internal void _003CSearchAGoodMove_003Eb__15_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _SearchAGoodMove_b__15_0()
+	{
+		// AUTOGEN SearchEngine._SearchAGoodMove_b__15_0
+		this._count = 0;
+		this.PrincipalVariation(this.searchDepth, -20000, 20000);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

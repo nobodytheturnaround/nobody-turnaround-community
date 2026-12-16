@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class TransitionPanel : BasePanel
+public partial class TransitionPanel : BasePanel
 {
 
 	public GameObject BlackObj;
@@ -95,4 +95,20 @@ public class TransitionPanel : BasePanel
 	internal void _003CShowPanel_003Eb__13_4()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__13_1()
+	{
+	}
+
+	internal void _ShowPanel_b__13_2()
+	{
+	}
+
+	internal void _ShowPanel_b__13_4()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

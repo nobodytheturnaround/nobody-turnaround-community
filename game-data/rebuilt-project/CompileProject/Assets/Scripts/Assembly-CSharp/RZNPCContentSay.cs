@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class RZNPCContentSay : MonoBehaviour
+public partial class RZNPCContentSay : MonoBehaviour
 {
 	public Text content;
 
@@ -49,4 +49,12 @@ public class RZNPCContentSay : MonoBehaviour
 	internal void _003CShow_003Eb__6_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Show_b__6_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

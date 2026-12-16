@@ -3,7 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AirPlaneHero : MonoBehaviour
+public partial class AirPlaneHero : MonoBehaviour
 {
 
 	public float moveSpeed;
@@ -127,4 +127,28 @@ public class AirPlaneHero : MonoBehaviour
 	internal void _003CBeginWuDi_003Eb__42_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _BeginWuDi_b__42_1()
+	{
+		// AUTOGEN AirPlaneHero._BeginWuDi_b__42_1
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.UI.Image pUVar1 = default;
+		pUVar1 = this.redBg;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _BeginWuDi_b__42_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

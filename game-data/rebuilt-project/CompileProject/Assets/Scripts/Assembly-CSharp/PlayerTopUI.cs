@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class PlayerTopUI : BasePanel
+public partial class PlayerTopUI : BasePanel
 {
 
 
@@ -169,4 +169,32 @@ public class PlayerTopUI : BasePanel
 	internal void _003CSetTime_003Eb__24_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowTakeOutTopUI_b__16_0()
+	{
+	}
+
+	internal void _ShowTryEatsgPanel_b__17_0()
+	{
+	}
+
+	internal void _ShowSendFlySmallGameGarbagePanel_b__18_0()
+	{
+	}
+
+	internal void _ShowHomePanel_b__21_0()
+	{
+	}
+
+	internal void _ShowPanel_b__22_0()
+	{
+	}
+
+	internal void _SetTime_b__24_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GarbageItem : MonoBehaviour
+public partial class GarbageItem : MonoBehaviour
 {
 	internal MemoryFloat _maxNum;
 
@@ -161,4 +161,20 @@ public class GarbageItem : MonoBehaviour
 	internal void _003CStart_003Eb__19_3()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__19_1()
+	{
+	}
+
+	internal void _Start_b__19_2()
+	{
+	}
+
+	internal void _Start_b__19_3()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

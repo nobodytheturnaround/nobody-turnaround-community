@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class HotelSleepPanel : BasePanel
+public partial class HotelSleepPanel : BasePanel
 {
 
 
@@ -82,4 +82,12 @@ public class HotelSleepPanel : BasePanel
 	internal void _003COpenNotice_003Eb__24_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OpenNotice_b__24_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

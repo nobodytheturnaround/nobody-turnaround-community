@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class FerruleGameUI : BasePanel
+public partial class FerruleGameUI : BasePanel
 {
 	public AudioSource xuliaudio;
 
@@ -107,4 +107,22 @@ public class FerruleGameUI : BasePanel
 	internal void _003CNoticeTaoZhong_003Eb__28_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__26_0()
+	{
+	}
+
+	internal void _NoticeTaoZhong_b__28_0()
+	{
+		// AUTOGEN FerruleGameUI._NoticeTaoZhong_b__28_0
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.scoreObj;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

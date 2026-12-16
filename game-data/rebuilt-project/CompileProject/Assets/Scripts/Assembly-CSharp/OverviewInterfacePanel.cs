@@ -1,7 +1,7 @@
 ﻿using FrameWork;
 using UnityEngine.UI;
 
-public class OverviewInterfacePanel : BasePanel
+public partial class OverviewInterfacePanel : BasePanel
 {
 	public CharacterPanel character;
 
@@ -100,4 +100,12 @@ public class OverviewInterfacePanel : BasePanel
 	internal void _003COnInit_003Eb__7_3(bool o)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

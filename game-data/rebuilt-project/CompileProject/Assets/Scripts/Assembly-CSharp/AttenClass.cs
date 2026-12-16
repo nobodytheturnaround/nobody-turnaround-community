@@ -7,7 +7,7 @@ using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
-public class AttenClass : MonoBehaviour
+public partial class AttenClass : MonoBehaviour
 {
 
 
@@ -78,4 +78,30 @@ public class AttenClass : MonoBehaviour
 	internal void _003CInit_003Eb__15_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__15_1()
+	{
+		// AUTOGEN AttenClass._Init_b__15_1
+		AttenClass __this_00 = default;
+		CourseRegistration __this_01 = default;
+		TrainingSchool pTVar1 = default;
+		pTVar1 = this.trainingSchool;
+		if ((pTVar1 != null) && (Comma.Seq(__this_00 = pTVar1.attenClass, __this_00 != null))) {
+			__this_00.HidePanel();
+			__this_01 = pTVar1.courseRegistration;
+			if (__this_01 != null) {
+				__this_01.ShowPanel();
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Init_b__15_2()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -6,7 +6,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BaccaratPanel : BasePanel
+public partial class BaccaratPanel : BasePanel
 {
 
 
@@ -177,4 +177,28 @@ public class BaccaratPanel : BasePanel
 	internal void _003COnInit_003Eb__34_3()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__34_0()
+	{
+	}
+
+	internal void _OnInit_b__34_3()
+	{
+		// AUTOGEN BaccaratPanel._OnInit_b__34_3
+		CCancellationToken __this_00 = default;
+		FrameWork.UIManager __this_01 = default;
+		FrameWork.GameManager pFVar1 = default;
+		__this_00 = this.ctx;
+		if ((__this_00 != null) && (__this_00.actions != null)) {
+			__this_00.Invoke();
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_01.ExitPanel((PanelName)0x52);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

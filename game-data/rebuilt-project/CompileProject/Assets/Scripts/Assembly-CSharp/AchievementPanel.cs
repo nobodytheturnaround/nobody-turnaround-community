@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AchievementPanel : MonoBehaviour
+public partial class AchievementPanel : MonoBehaviour
 {
 	public class AcievementItem
 	{
@@ -118,4 +118,54 @@ public class AchievementPanel : MonoBehaviour
 	internal void _003COnInit_003Eb__11_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__11_0()
+	{
+		// AUTOGEN AchievementPanel._OnInit_b__11_0
+		FrameWork.AudioManager __this_00 = default;
+		int iVar1 = default;
+		int iVar3 = default;
+		FrameWork.GameManager pFVar2 = default;
+		iVar1 = (int)(this.pagenum);
+		if ((long)iVar1 == 1) {
+			return;
+		}
+		iVar3 = (int)(this.curpagenum + -1);
+		if (iVar3 < 1) {
+			iVar3 = (int)(iVar1);
+		}
+		this.curpagenum = iVar3;
+		pFVar2 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.UpdatePageData();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__11_1()
+	{
+		// AUTOGEN AchievementPanel._OnInit_b__11_1
+		FrameWork.AudioManager __this_00 = default;
+		int iVar1 = default;
+		int iVar3 = default;
+		FrameWork.GameManager pFVar2 = default;
+		iVar1 = (int)(this.pagenum);
+		if ((long)iVar1 == 1) {
+			return;
+		}
+		iVar3 = (int)(this.curpagenum + 1);
+		if (iVar1 < iVar3) {
+			iVar3 = 1;
+		}
+		this.curpagenum = iVar3;
+		pFVar2 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.UpdatePageData();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

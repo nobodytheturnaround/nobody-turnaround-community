@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class RZStartTipPanel : MonoBehaviour
+public partial class RZStartTipPanel : MonoBehaviour
 {
 	public Text numText;
 
@@ -46,4 +46,24 @@ public class RZStartTipPanel : MonoBehaviour
 	internal void _003CEnding_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__4_0()
+	{
+	}
+
+	internal void _ToTwo_b__5_0()
+	{
+	}
+
+	internal void _ToOne_b__6_0()
+	{
+	}
+
+	internal void _Ending_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

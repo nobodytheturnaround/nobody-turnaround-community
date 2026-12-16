@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class FMGameManager : MonoBehaviour
+public partial class FMGameManager : MonoBehaviour
 {
 
 	public static FMGameManager SP;
@@ -177,4 +177,31 @@ public class FMGameManager : MonoBehaviour
 	internal void _003CClickQuitButton_003Eb__46_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _DelayEnd_b__45_0()
+	{
+	}
+
+	internal void _DelayEnd_b__45_1()
+	{
+		// AUTOGEN FMGameManager._DelayEnd_b__45_1
+		this.GameOver();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ClickQuitButton_b__46_0()
+	{
+		// AUTOGEN FMGameManager._ClickQuitButton_b__46_0
+		DelayAciton pDVar1 = default;
+		pDVar1 = this.delayAc;
+		pDVar1.IsUpdate = pDVar1.isStopSave;
+		this.ESC = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

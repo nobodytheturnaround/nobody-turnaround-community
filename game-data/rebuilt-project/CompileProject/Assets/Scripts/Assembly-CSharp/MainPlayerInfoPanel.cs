@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class MainPlayerInfoPanel : BasePanel
+public partial class MainPlayerInfoPanel : BasePanel
 {
 
 	public WardrobePanel Wardrobe;
@@ -226,4 +226,18 @@ public class MainPlayerInfoPanel : BasePanel
 	internal void _003CShowPanel_003Eb__28_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__28_0()
+	{
+		// AUTOGEN MainPlayerInfoPanel._ShowPanel_b__28_0
+		UnityEngine.Animator lVar1 = default;
+		lVar1 = this.GetComponent<UnityEngine.Animator>();
+		lVar1.enabled = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -2,7 +2,7 @@
 using SmallGame;
 using UnityEngine;
 
-public class ElectricWeldingGameManager : SmallBaseManager
+public partial class ElectricWeldingGameManager : SmallBaseManager
 {
 	public static ElectricWeldingGameManager SP;
 
@@ -418,4 +418,12 @@ public class ElectricWeldingGameManager : SmallBaseManager
 	internal void _003CAddGameUI_003Eb__51_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__51_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

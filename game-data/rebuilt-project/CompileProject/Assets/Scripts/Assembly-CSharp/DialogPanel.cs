@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class DialogPanel : BasePanel
+public partial class DialogPanel : BasePanel
 {
 	public class DialogInfo
 	{
@@ -245,4 +245,34 @@ public class DialogPanel : BasePanel
 	internal void _003CStartDialog_003Eb__66_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowPanel_b__53_1()
+	{
+		// AUTOGEN DialogPanel._ShowPanel_b__53_1
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.frientshipTips;
+		pUVar1.SetActive(true);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _ShowPanel_b__53_2()
+	{
+	}
+
+	internal void _ShowPanel_b__53_0()
+	{
+	}
+
+	internal void _StartDialog_b__66_0()
+	{
+		// AUTOGEN DialogPanel._StartDialog_b__66_0
+		this.ClickNextFun();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

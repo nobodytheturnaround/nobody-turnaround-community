@@ -11,7 +11,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using XCharts;
 
-public class PurchaseRestaurantPanel : BasePanel
+public partial class PurchaseRestaurantPanel : BasePanel
 {
 	public enum PurChaseType
 	{
@@ -208,4 +208,22 @@ public class PurchaseRestaurantPanel : BasePanel
 	internal void _003CInitTips_003Eb__46_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__33_1()
+	{
+	}
+
+	internal void _InitTips_b__46_2()
+	{
+		// AUTOGEN PurchaseRestaurantPanel._InitTips_b__46_2
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.tips;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

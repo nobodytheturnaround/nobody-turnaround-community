@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace FrameWork
 {
-	public class AudioManager : BaseManager
+	public partial class AudioManager : BaseManager
 	{
 
 
@@ -247,5 +247,47 @@ namespace FrameWork
 		internal void _003CPlayMusic_003Eb__51_0()
 		{
 		}
+
+		// LAMBDAGEN-BEGIN
+		internal float _CloseMusic_b__46_0()
+		{
+			// AUTOGEN FrameWork.AudioManager._CloseMusic_b__46_0
+		float fVar4 = default;
+		UnityEngine.AudioSource pUVar1 = default;
+		pUVar1 = this.musicSource;
+		fVar4 = (float)(((float)pUVar1.volume));
+		return fVar4;
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
+		}
+
+		internal void _CloseMusic_b__46_2()
+		{
+			// AUTOGEN FrameWork.AudioManager._CloseMusic_b__46_2
+		float fVar1 = default;
+		UnityEngine.AudioSource pUVar2 = default;
+		pUVar2 = this.musicSource;
+		if (pUVar2 != null) {
+			pUVar2.clip = default;
+			pUVar2 = this.musicSource;
+			fVar1 = (float)(this.m_musicVolum);
+			if (pUVar2 != null) {
+				pUVar2.volume = fVar1;
+				pUVar2 = this.musicSource;
+				if (pUVar2 != null) {
+					pUVar2.Stop();
+					return;
+				}
+			}
+		}
+			// END-AUTOGEN
+		}
+
+		internal void _PlayMusic_b__51_0()
+		{
+		}
+
+		// LAMBDAGEN-END
+
 	}
 }

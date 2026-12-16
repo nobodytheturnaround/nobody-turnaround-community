@@ -2,7 +2,7 @@
 using MemoryCheck;
 using UnityEngine;
 
-public class ChefGameManager : SmallBaseManager
+public partial class ChefGameManager : SmallBaseManager
 {
 	public static ChefGameManager SP;
 
@@ -497,4 +497,24 @@ public class ChefGameManager : SmallBaseManager
 	internal void _003CSauteEnd_003Eb__113_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__5_0()
+	{
+	}
+
+	internal void _OnClickMouse_b__100_0()
+	{
+		// AUTOGEN ChefGameManager._OnClickMouse_b__100_0
+		this.isSaute = true;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _SauteEnd_b__113_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

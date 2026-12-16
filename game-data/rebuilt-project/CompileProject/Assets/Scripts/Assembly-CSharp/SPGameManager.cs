@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using UnityEngine;
 
-public class SPGameManager : SmallBaseManager
+public partial class SPGameManager : SmallBaseManager
 {
 
 	public static SPGameManager Instance;
@@ -175,4 +175,16 @@ public class SPGameManager : SmallBaseManager
 	internal void _003CInit_003Eb__32_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__31_0()
+	{
+	}
+
+	internal void _Init_b__32_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

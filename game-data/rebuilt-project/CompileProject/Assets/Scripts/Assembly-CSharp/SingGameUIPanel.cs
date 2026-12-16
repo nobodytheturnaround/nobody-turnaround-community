@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SingGameUIPanel : BasePanel
+public partial class SingGameUIPanel : BasePanel
 {
 	public class SongPic
 	{
@@ -493,4 +493,12 @@ public class SingGameUIPanel : BasePanel
 	internal void _003COnPlaySong_003Eb__95_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnPlaySong_b__95_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

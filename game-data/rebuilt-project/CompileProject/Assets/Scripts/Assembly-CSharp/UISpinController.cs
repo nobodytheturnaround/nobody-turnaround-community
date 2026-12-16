@@ -2,7 +2,7 @@
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class UISpinController : MonoBehaviour
+public partial class UISpinController : MonoBehaviour
 {
 	internal const int HitPointOffsetValue = 50;
 
@@ -26,6 +26,101 @@ public class UISpinController : MonoBehaviour
 
 	internal void Awake()
 	{
+		// AUTOGEN UISpinController.Awake
+		object lVar4 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar1 = default;
+		UnityEngine.UI.Button pUVar5 = default;
+		UnityEngine.UI.Image pUVar6 = default;
+		lVar4 = this.transform;
+		if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+			lVar4 = ((UnityEngine.Transform)lVar4).Find("btnForwardSpin");
+			if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+				pUVar5 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.UI.Button>();
+				this.btnForwardSpin = pUVar5;
+				lVar4 = this.transform;
+				if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+					lVar4 = ((UnityEngine.Transform)lVar4).Find("btnReverseSpin");
+					if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+						pUVar5 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.UI.Button>();
+						this.btnReverseSpin = pUVar5;
+						lVar4 = this.transform;
+						if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+							lVar4 = ((UnityEngine.Transform)lVar4).Find("btnSideSpinRight");
+							if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+								pUVar5 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.UI.Button>();
+								this.btnSideSpinRight = pUVar5;
+								lVar4 = this.transform;
+								if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+									lVar4 = ((UnityEngine.Transform)lVar4).Find("btnSideSpinLeft");
+									if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+										pUVar5 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.UI.Button>();
+										this.btnSideSpinLeft = pUVar5;
+										lVar4 = this.transform;
+										if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+											lVar4 = ((UnityEngine.Transform)lVar4).Find("btnNoSpin");
+											if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+												pUVar5 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.UI.Button>();
+												this.btnNoSpin = pUVar5;
+												pUVar5 = this.btnForwardSpin;
+												if (pUVar5 != null) {
+													pUVar1 = pUVar5.onClick;
+													lVar4 = new UnityEngine.Events.UnityAction(this._Awake_b__9_0);
+													if (pUVar1 != null) {
+														pUVar1.AddListener(((UnityEngine.Events.UnityAction)lVar4));
+														pUVar5 = this.btnReverseSpin;
+														if (pUVar5 != null) {
+															pUVar1 = pUVar5.onClick;
+															lVar4 = new UnityEngine.Events.UnityAction(this._Awake_b__9_1);
+															if (pUVar1 != null) {
+																pUVar1.AddListener(((UnityEngine.Events.UnityAction)lVar4));
+																pUVar5 = this.btnSideSpinRight;
+																if (pUVar5 != null) {
+																	pUVar1 = pUVar5.onClick;
+																	lVar4 = new UnityEngine.Events.UnityAction(this._Awake_b__9_2);
+																	if (pUVar1 != null) {
+																		pUVar1.AddListener(((UnityEngine.Events.UnityAction)lVar4));
+																		pUVar5 = this.btnSideSpinLeft;
+																		if (pUVar5 != null) {
+																			pUVar1 = pUVar5.onClick;
+																			lVar4 = new UnityEngine.Events.UnityAction(this._Awake_b__9_3);
+																			if (pUVar1 != null) {
+																				pUVar1.AddListener(((UnityEngine.Events.UnityAction)lVar4));
+																				pUVar5 = this.btnNoSpin;
+																				if (pUVar5 != null) {
+																					pUVar1 = pUVar5.onClick;
+																					lVar4 = new UnityEngine.Events.UnityAction(this._Awake_b__9_4);
+																					if (pUVar1 != null) {
+																						pUVar1.AddListener(((UnityEngine.Events.UnityAction)lVar4));
+																						lVar4 = this.transform;
+																						if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																							lVar4 = ((UnityEngine.Transform)lVar4).Find("imgHitPoint");
+																							if (!Cv.Z(((UnityEngine.Transform)lVar4))) {
+																								pUVar6 = ((UnityEngine.Transform)lVar4).GetComponent<UnityEngine.UI.Image>();
+																								this.imgHitPoint = pUVar6;
+																								return;
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void Start()
@@ -143,4 +238,28 @@ public class UISpinController : MonoBehaviour
 	internal void _003CAwake_003Eb__9_4()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Awake_b__9_0()
+	{
+	}
+
+	internal void _Awake_b__9_1()
+	{
+	}
+
+	internal void _Awake_b__9_2()
+	{
+	}
+
+	internal void _Awake_b__9_3()
+	{
+	}
+
+	internal void _Awake_b__9_4()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

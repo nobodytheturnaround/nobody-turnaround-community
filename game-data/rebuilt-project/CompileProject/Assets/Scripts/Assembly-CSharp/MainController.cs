@@ -5,7 +5,7 @@ using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MainController : BaseController
+public partial class MainController : BaseController
 {
 	public enum GAMESTATE
 	{
@@ -574,4 +574,29 @@ public class MainController : BaseController
 	internal void _003CSpawnNextBrick_003Eb__98_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnTimeUp_b__57_1()
+	{
+		// AUTOGEN MainController._OnTimeUp_b__57_1
+		int iVar1 = default;
+		iVar1 = (int)(this.gameMode);
+		this.ShowEndGame(Cv.B(iVar1 == GameMode.CLASSIC_MODE), false);
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _SpawnNextBrick_b__98_0()
+	{
+		// AUTOGEN MainController._SpawnNextBrick_b__98_0
+		Brick pBVar1 = default;
+		pBVar1 = this.nextBrick;
+		this.SpawnABrick(pBVar1.brickType, true);
+		this.RandomNextBrick();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

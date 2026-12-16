@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
 
-public class ButtonLanguage : MonoBehaviour, IPointerExitHandler, IEventSystemHandler, IPointerDownHandler
+public partial class ButtonLanguage : MonoBehaviour, IPointerExitHandler, IEventSystemHandler, IPointerDownHandler
 {
 	public Sprite ChineseHighlightedSprite;
 
@@ -58,4 +58,16 @@ public class ButtonLanguage : MonoBehaviour, IPointerExitHandler, IEventSystemHa
 	internal void _003COnPointerDown_003Eb__4_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnPointerDown_b__4_0()
+	{
+		// AUTOGEN ButtonLanguage._OnPointerDown_b__4_0
+		this.PointerUp();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

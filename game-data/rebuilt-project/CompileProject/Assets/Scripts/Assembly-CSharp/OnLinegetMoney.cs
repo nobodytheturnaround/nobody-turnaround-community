@@ -2,7 +2,7 @@
 using FrameWork;
 using UnityEngine.Events;
 
-public class OnLinegetMoney : BasePanel
+public partial class OnLinegetMoney : BasePanel
 {
 
 	internal OnLinegetMoneyViewCom _viewCom;
@@ -77,4 +77,40 @@ public class OnLinegetMoney : BasePanel
 	internal void _003COnInit_003Eb__6_5()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__6_1()
+	{
+	}
+
+	internal void _OnInit_b__6_3()
+	{
+	}
+
+	internal void _OnInit_b__6_4()
+	{
+		// AUTOGEN OnLinegetMoney._OnInit_b__6_4
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.panelstate = 1;
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__6_5()
+	{
+		// AUTOGEN OnLinegetMoney._OnInit_b__6_5
+		FrameWork.AudioManager __this_00 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.panelstate = 2;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -2,7 +2,7 @@
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SurfDaoBanPanel : MonoBehaviour
+public partial class SurfDaoBanPanel : MonoBehaviour
 {
 	public Transform[] targetTrans;
 
@@ -33,4 +33,19 @@ public class SurfDaoBanPanel : MonoBehaviour
 	internal void _003CStart_003Eb__4_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__4_0()
+	{
+		// AUTOGEN SurfDaoBanPanel._Start_b__4_0
+		UnityEngine.GameObject lVar2 = default;
+		this.ResetUI();
+		lVar2 = this.gameObject;
+		lVar2.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

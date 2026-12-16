@@ -11,7 +11,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using XCharts;
 
-public class PurchasePanel : BasePanel
+public partial class PurchasePanel : BasePanel
 {
 	public class PurchaseUIItem
 	{
@@ -181,4 +181,12 @@ public class PurchasePanel : BasePanel
 	{
 		return default;
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__31_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -6,7 +6,7 @@ using ScrollView;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CarRepairEmploye : MonoBehaviour
+public partial class CarRepairEmploye : MonoBehaviour
 {
 
 
@@ -137,4 +137,12 @@ public class CarRepairEmploye : MonoBehaviour
 	internal void _003COnRemoveEmploye_003Eb__29_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnRemoveEmploye_b__29_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

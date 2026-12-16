@@ -1,7 +1,7 @@
 ﻿using System;
 using FrameWork;
 
-public class PlayerDataSystem
+public partial class PlayerDataSystem
 {
 
 
@@ -456,4 +456,16 @@ public class PlayerDataSystem
 	internal void _003CInitData_003Eb__2_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _InitData_b__2_0()
+	{
+		// AUTOGEN PlayerDataSystem._InitData_b__2_0
+		this.RefreshPhoneWorkList();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

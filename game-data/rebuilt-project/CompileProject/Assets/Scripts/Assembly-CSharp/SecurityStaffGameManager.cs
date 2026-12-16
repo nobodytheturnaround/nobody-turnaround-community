@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class SecurityStaffGameManager : SmallBaseManager
+public partial class SecurityStaffGameManager : SmallBaseManager
 {
 	public static SecurityStaffGameManager Instance;
 
@@ -197,4 +197,16 @@ public class SecurityStaffGameManager : SmallBaseManager
 	internal void _003CInit_003Eb__42_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__41_0()
+	{
+	}
+
+	internal void _Init_b__42_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

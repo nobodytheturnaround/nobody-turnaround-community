@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BingXiangPanel : BasePanel
+public partial class BingXiangPanel : BasePanel
 {
 
 	[HideInInspector]
@@ -86,4 +86,12 @@ public class BingXiangPanel : BasePanel
 	internal void _003COnClickAdd_003Eb__21_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnClickAdd_b__21_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class GiveGiftPanel : BasePanel
+public partial class GiveGiftPanel : BasePanel
 {
 
 
@@ -63,4 +63,20 @@ public class GiveGiftPanel : BasePanel
 	internal void _003CSetToggleValue_003Eb__13_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__9_1()
+	{
+	}
+
+	internal void _OnInit_b__9_3()
+	{
+	}
+
+	internal void _SetToggleValue_b__13_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

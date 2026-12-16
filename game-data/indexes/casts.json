@@ -56,7 +56,11 @@
 "this.state = -1;": "SmallGame.NetBarNpcState"
 },
 "PhoneCommunicationPanel.cs": {
-"this.CurConmmunication = 2;": "PhoneCommunicationPanel.CommunicationEnum"
+"this.CurConmmunication = 2;": "PhoneCommunicationPanel.CommunicationEnum",
+"this.CurConmmunication = 1;": "PhoneCommunicationPanel.CommunicationEnum",
+"this.CurConmmunication = 7;": "PhoneCommunicationPanel.CommunicationEnum",
+"this.CurConmmunication = 8;": "PhoneCommunicationPanel.CommunicationEnum",
+"this.CurConmmunication = 4;": "PhoneCommunicationPanel.CommunicationEnum"
 },
 "PhonePanel.cs": {
 "this.current = 8;": "PhonePanel.PhoneType"
@@ -93,5 +97,22 @@
 },
 "PlayerTopUI.cs": {
 "this.panelType = 2;": "FrameWork.PanelType"
+},
+"BallSpinApplicator.cs": {
+"this.spinType = 4;": "BallSpinApplicator.SpinType",
+"this.spinType = 3;": "BallSpinApplicator.SpinType",
+"this.spinType = 2;": "BallSpinApplicator.SpinType",
+"this.spinType = 1;": "BallSpinApplicator.SpinType"
+},
+"MinesweeperGameManager.cs": {
+"this.m_state = 1;": "SmallGame.MinesweeperMapState",
+"this.m_state = 2;": "SmallGame.MinesweeperMapState"
+},
+"ZhanbuGamePanel.cs": {
+"this.CurZhanBuStage = 2;": "ZhanbuGamePanel.ZhanBuStage",
+"this.CurZhanBuStage = 1;": "ZhanbuGamePanel.ZhanBuStage"
+},
+"FrameWork/CameraManager.cs": {
+"pFVar1.LutMode = 0x3b;": "LutPack"
 }
 }

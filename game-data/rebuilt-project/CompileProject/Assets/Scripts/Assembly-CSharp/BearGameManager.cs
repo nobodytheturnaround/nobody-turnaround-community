@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class BearGameManager : SmallBaseManager
+public partial class BearGameManager : SmallBaseManager
 {
 	public static BearGameManager SP;
 
@@ -532,4 +532,20 @@ public class BearGameManager : SmallBaseManager
 	internal void _003CStopTime_003Eb__83_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _AddGameUI_b__26_0()
+	{
+	}
+
+	internal void _StopTime_b__83_0()
+	{
+		// AUTOGEN BearGameManager._StopTime_b__83_0
+		this.isStop = false;
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

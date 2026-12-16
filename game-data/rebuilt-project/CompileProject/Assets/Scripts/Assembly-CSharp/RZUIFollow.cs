@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class RZUIFollow : MonoBehaviour
+public partial class RZUIFollow : MonoBehaviour
 {
 	public bool IsShow;
 
@@ -62,4 +62,12 @@ public class RZUIFollow : MonoBehaviour
 	internal void _003COnStart_003Eb__12_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnStart_b__12_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

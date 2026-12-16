@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class CharacterPanel : MonoBehaviour
+public partial class CharacterPanel : MonoBehaviour
 {
 	public class CharacterItem
 	{
@@ -120,4 +120,44 @@ public class CharacterPanel : MonoBehaviour
 	internal void _003COnInit_003Eb__14_2()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__14_1()
+	{
+		// AUTOGEN CharacterPanel._OnInit_b__14_1
+		FrameWork.AudioManager __this_00 = default;
+		int iVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		iVar2 = (int)(this.curpagenum + -1);
+		this.curpagenum = iVar2;
+		if (iVar2 < 1) {
+			this.curpagenum = this.pagenum;
+		}
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.UpdatePageData();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _OnInit_b__14_2()
+	{
+		// AUTOGEN CharacterPanel._OnInit_b__14_2
+		FrameWork.AudioManager __this_00 = default;
+		int iVar2 = default;
+		FrameWork.GameManager pFVar1 = default;
+		iVar2 = (int)(this.curpagenum + 1);
+		if (this.pagenum < iVar2) {
+			iVar2 = 1;
+		}
+		this.curpagenum = iVar2;
+		pFVar1 = FrameWork.GameManager.Instance;
+		__this_00.PlaySound("UI_Click");
+		this.UpdatePageData();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

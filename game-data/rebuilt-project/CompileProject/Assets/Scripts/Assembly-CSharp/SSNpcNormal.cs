@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class SSNpcNormal : MonoBehaviour
+public partial class SSNpcNormal : MonoBehaviour
 {
 
 
@@ -74,4 +74,12 @@ public class SSNpcNormal : MonoBehaviour
 	internal void _003CInit_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Init_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

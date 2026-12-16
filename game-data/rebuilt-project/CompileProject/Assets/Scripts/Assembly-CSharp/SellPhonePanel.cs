@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class SellPhonePanel : BasePanel
+public partial class SellPhonePanel : BasePanel
 {
 	internal class SellPhoneItem
 	{
@@ -94,4 +94,12 @@ public class SellPhonePanel : BasePanel
 	internal void _003COnInit_003Eb__11_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__11_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

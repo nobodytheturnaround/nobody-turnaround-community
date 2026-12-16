@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class OrderPanel : MonoBehaviour
+public partial class OrderPanel : MonoBehaviour
 {
 	public Text descrText;
 
@@ -72,4 +72,38 @@ public class OrderPanel : MonoBehaviour
 	internal void _003CStart_003Eb__15_4()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__15_0()
+	{
+	}
+
+	internal void _Start_b__15_1()
+	{
+	}
+
+	internal void _Start_b__15_3()
+	{
+		// AUTOGEN OrderPanel._Start_b__15_3
+		FrameWork.AudioManager __this_00 = default;
+		UnityEngine.GameObject lVar3 = default;
+		FrameWork.GameManager pFVar1 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if ((pFVar1 != null) && (Comma.Seq(__this_00 = pFVar1.m_AudioManager, __this_00 != null))) {
+			__this_00.PlaySound("UI_Click");
+			lVar3 = this.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				return;
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _Start_b__15_4()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

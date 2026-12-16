@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class GarbageGitPanel : BasePanel
+public partial class GarbageGitPanel : BasePanel
 {
 
 
@@ -143,4 +143,20 @@ public class GarbageGitPanel : BasePanel
 	internal void _003COnInit_003Eb__23_4()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__23_2()
+	{
+	}
+
+	internal void _OnInit_b__23_3()
+	{
+	}
+
+	internal void _OnInit_b__23_4()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

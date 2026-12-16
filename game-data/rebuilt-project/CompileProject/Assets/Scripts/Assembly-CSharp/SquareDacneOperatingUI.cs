@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 
-public class SquareDacneOperatingUI : MonoBehaviour
+public partial class SquareDacneOperatingUI : MonoBehaviour
 {
 	public Transform[] Tips;
 
@@ -67,4 +67,21 @@ public class SquareDacneOperatingUI : MonoBehaviour
 	internal void _003CLoading_003Eb__14_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Loading_b__14_0()
+	{
+		// AUTOGEN SquareDacneOperatingUI._Loading_b__14_0
+		UnityEngine.Events.UnityEvent pUVar1 = default;
+		pUVar1 = this.m_event;
+		if (pUVar1 == null) {
+			return;
+		}
+		pUVar1.Invoke();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

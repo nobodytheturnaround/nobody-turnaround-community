@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LyricPanel : MonoBehaviour
+public partial class LyricPanel : MonoBehaviour
 {
 
 	public Text LyTxt;
@@ -82,4 +82,18 @@ public class LyricPanel : MonoBehaviour
 	internal void _003CUpdate_003Eb__12_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Update_b__12_0()
+	{
+		// AUTOGEN LyricPanel._Update_b__12_0
+		UnityEngine.UI.Text pUVar1 = default;
+		pUVar1 = this.LyTxt;
+		pUVar1.text = "";
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

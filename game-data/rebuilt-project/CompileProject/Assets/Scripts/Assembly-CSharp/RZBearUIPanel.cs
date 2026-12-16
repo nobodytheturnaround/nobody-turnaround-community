@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RZBearUIPanel : BasePanel
+public partial class RZBearUIPanel : BasePanel
 {
 
 	public RectTransform smallGameGuideContent;
@@ -223,4 +223,31 @@ public class RZBearUIPanel : BasePanel
 	internal void _003CShowEffBear_003Eb__50_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _ShowEffBear_b__50_0()
+	{
+		// AUTOGEN RZBearUIPanel._ShowEffBear_b__50_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.EffBearTrans;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				pUVar1 = this.EffBearEnglishTrans;
+				if (pUVar1 != null) {
+					lVar3 = pUVar1.gameObject;
+					if (lVar3 != null) {
+						lVar3.SetActive(false);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

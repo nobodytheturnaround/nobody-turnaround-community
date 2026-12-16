@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class ShakeDiceGameUIPanel : BasePanel
+public partial class ShakeDiceGameUIPanel : BasePanel
 {
 
 
@@ -404,6 +404,36 @@ public class ShakeDiceGameUIPanel : BasePanel
 
 	public void SetTip()
 	{
+		// AUTOGEN ShakeDiceGameUIPanel.SetTip
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		pUVar1 = this.ShowTipButton;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.ShowTipButton;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._SetTip_b__19_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pUVar1 = this.HideTipButton;
+					if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+						pUVar2.RemoveAllListeners();
+						pUVar1 = this.HideTipButton;
+						if (pUVar1 != null) {
+							pUVar2 = pUVar1.onClick;
+							lVar4 = new UnityEngine.Events.UnityAction(this._SetTip_b__19_1);
+							if (pUVar2 != null) {
+								pUVar2.AddListener(lVar4);
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void ResetChoiceBtn()
@@ -593,4 +623,86 @@ public class ShakeDiceGameUIPanel : BasePanel
 	internal void _003CShowSay_003Eb__114_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _SetTip_b__19_0()
+	{
+		// AUTOGEN ShakeDiceGameUIPanel._SetTip_b__19_0
+		ShakeDiceGameManager __this_00 = default;
+		UnityEngine.GameObject lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		UnityEngine.RectTransform pUVar2 = default;
+		this._isHideShow = true;
+		__this_00 = this.gameManager;
+		if (__this_00 != null) {
+			__this_00.OnStop();
+			pUVar1 = this.TipWordPanel;
+			if (pUVar1 != null) {
+				lVar4 = pUVar1.gameObject;
+				if (lVar4 != null) {
+					lVar4.SetActive(true);
+					pUVar2 = this.smallGameGuideContent;
+					UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(pUVar2);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _SetTip_b__19_1()
+	{
+		// AUTOGEN ShakeDiceGameUIPanel._SetTip_b__19_1
+		ShakeDiceGameManager __this_00 = default;
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		this._isHideShow = false;
+		__this_00 = this.gameManager;
+		if (__this_00 != null) {
+			__this_00.OnContinue();
+			pUVar1 = this.TipWordPanel;
+			if (pUVar1 != null) {
+				lVar3 = pUVar1.gameObject;
+				if (lVar3 != null) {
+					lVar3.SetActive(false);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	internal void _ShowChoicePointPanel_b__93_0()
+	{
+	}
+
+	internal void _ShowCallTheNumber_b__107_0()
+	{
+	}
+
+	internal void _ShowSay_b__114_0()
+	{
+		// AUTOGEN ShakeDiceGameUIPanel._ShowSay_b__114_0
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.SayTrans;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(false);
+				pUVar1 = this.Say180Trans;
+				if (pUVar1 != null) {
+					lVar3 = pUVar1.gameObject;
+					if (lVar3 != null) {
+						lVar3.SetActive(false);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

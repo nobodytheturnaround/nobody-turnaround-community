@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class ReorganizePanel : BasePanel
+public partial class ReorganizePanel : BasePanel
 {
 
 	internal ReorganizePanelViewCom _viewCom;
@@ -47,4 +47,12 @@ public class ReorganizePanel : BasePanel
 	internal void _003CShowPanel_003Eb__5_0(Sprite o)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__3_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -2,7 +2,7 @@
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class TopDescPanel : BasePanel
+public partial class TopDescPanel : BasePanel
 {
 	public Button confirmBtn;
 
@@ -16,6 +16,37 @@ public class TopDescPanel : BasePanel
 
 	public override void OnInit()
 	{
+		// AUTOGEN TopDescPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		this.OnInit();
+		pUVar1 = this.confirmBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.confirmBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__3_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					pUVar1 = this.cancelBtn;
+					if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+						pUVar2.RemoveAllListeners();
+						pUVar1 = this.cancelBtn;
+						if (pUVar1 != null) {
+							pUVar2 = pUVar1.onClick;
+							lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__3_1);
+							if (pUVar2 != null) {
+								pUVar2.AddListener(lVar4);
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public override void HidePanel()
@@ -49,4 +80,16 @@ public class TopDescPanel : BasePanel
 	internal void _003COnInit_003Eb__3_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__3_0()
+	{
+	}
+
+	internal void _OnInit_b__3_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

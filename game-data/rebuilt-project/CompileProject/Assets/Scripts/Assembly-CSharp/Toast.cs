@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class Toast : MonoBehaviour
+public partial class Toast : MonoBehaviour
 {
 	internal class AToast
 	{
@@ -86,4 +86,12 @@ public class Toast : MonoBehaviour
 	internal void _003CSetMessage_003Eb__7_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _SetMessage_b__7_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

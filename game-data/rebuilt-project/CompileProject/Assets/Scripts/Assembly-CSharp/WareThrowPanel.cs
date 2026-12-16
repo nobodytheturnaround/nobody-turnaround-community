@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class WareThrowPanel : BasePanel
+public partial class WareThrowPanel : BasePanel
 {
 
 	internal WareThrowPanelViewCom _viewCom;
@@ -74,4 +74,20 @@ public class WareThrowPanel : BasePanel
 	internal void _003CShowPanel_003Eb__10_0(Sprite o)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__8_1()
+	{
+	}
+
+	internal void _OnInit_b__8_2()
+	{
+	}
+
+	internal void _OnInit_b__8_3()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

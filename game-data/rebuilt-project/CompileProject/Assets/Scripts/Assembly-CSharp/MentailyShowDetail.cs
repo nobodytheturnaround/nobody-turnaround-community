@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MentailyShowDetail : MonoBehaviour
+public partial class MentailyShowDetail : MonoBehaviour
 {
 
 	public Transform AttitudeTiao;
@@ -81,4 +81,26 @@ public class MentailyShowDetail : MonoBehaviour
 	internal void _003CShowHealthy_003Eb__20_0(Sprite s)
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__17_0()
+	{
+		// AUTOGEN MentailyShowDetail._Start_b__17_0
+		this.CheckTriggerTips();
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _Start_b__17_1()
+	{
+		// AUTOGEN MentailyShowDetail._Start_b__17_1
+		UnityEngine.GameObject pUVar1 = default;
+		pUVar1 = this.TipsObj;
+		pUVar1.SetActive(false);
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

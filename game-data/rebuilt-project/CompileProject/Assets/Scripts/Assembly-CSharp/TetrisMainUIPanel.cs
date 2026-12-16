@@ -3,7 +3,7 @@ using FrameWork;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class TetrisMainUIPanel : BasePanel
+public partial class TetrisMainUIPanel : BasePanel
 {
 
 	public MainController mainController;
@@ -72,4 +72,43 @@ public class TetrisMainUIPanel : BasePanel
 	internal void _003COnEsc_003Eb__10_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnEsc_b__10_0()
+	{
+	}
+
+	internal void _OnEsc_b__10_1()
+	{
+		// AUTOGEN TetrisMainUIPanel._OnEsc_b__10_1
+		bool cVar3 = default;
+		MainController pMVar1 = default;
+		UnityEngine.GameObject pUVar2 = default;
+		pMVar1 = this.mainController;
+		if (pMVar1 == null) {
+			throw new System.NullReferenceException();
+		}
+		if ((long)pMVar1.gameState == 1) {
+			pUVar2 = pMVar1.pausePanel;
+			if (pUVar2 == null) {
+				throw new System.NullReferenceException();
+			}
+			cVar3 = Cv.B(pUVar2.activeInHierarchy);
+			if (!cVar3) {
+				pUVar2 = pMVar1.rulePanel;
+				if (pUVar2 == null) {
+					throw new System.NullReferenceException();
+				}
+				cVar3 = Cv.B(pUVar2.activeInHierarchy);
+				if (!cVar3) {
+					pMVar1.gameState = 0;
+				}
+			}
+		}
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

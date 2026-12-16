@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class DANCEGameManager : MonoBehaviour
+public partial class DANCEGameManager : MonoBehaviour
 {
 	[Serializable]
 	public struct SongAndTime
@@ -418,4 +418,16 @@ public class DANCEGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__80_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__54_0()
+	{
+	}
+
+	internal void _GameOver_b__80_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

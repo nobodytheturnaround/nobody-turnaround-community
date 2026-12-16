@@ -8,7 +8,7 @@ using SmallGame;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class SingGameManager : MonoBehaviour
+public partial class SingGameManager : MonoBehaviour
 {
 	[Serializable]
 	public struct IntObj
@@ -303,4 +303,56 @@ public class SingGameManager : MonoBehaviour
 	internal void _003CGameOver_003Eb__68_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Start_b__47_0()
+	{
+	}
+
+	internal void _SingLoading_b__63_0()
+	{
+		// AUTOGEN SingGameManager._SingLoading_b__63_0
+		SingGameUIPanel __this_00 = default;
+		this._IsEnable = true;
+		this.OnSettlement();
+		__this_00 = this.UIPanel;
+		__this_00.SetZDPanel(Cv.B(false));
+		return;
+		// END-AUTOGEN
+	}
+
+	internal void _GameOver_b__68_0()
+	{
+		// AUTOGEN SingGameManager._GameOver_b__68_0
+		PlayerMoveController __this_00 = default;
+		object lVar5 = default;
+		FrameWork.GameManager pFVar1 = default;
+		FrameWork.CameraManager pFVar2 = default;
+		FrameWork.PlayerManager pFVar4 = default;
+		UnityEngine.Transform pUVar3 = default;
+		pFVar1 = FrameWork.GameManager.Instance;
+		if (((pFVar1 != null) && (Comma.Seq(pFVar2 = pFVar1.m_CameraManager, pFVar2 != null))) && (Comma.Seq(pUVar3 = pFVar2.Canvas, pUVar3 != null))) {
+			lVar5 = pUVar3.Find("TopUI");
+			if (!Cv.Z(((UnityEngine.Transform)lVar5))) {
+				lVar5 = ((UnityEngine.Transform)lVar5).gameObject;
+				if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+					((UnityEngine.GameObject)lVar5).SetActive(true);
+					pFVar1 = FrameWork.GameManager.Instance;
+					if ((pFVar1 != null) && (Comma.Seq(pFVar4 = pFVar1.m_PlayerManager, pFVar4 != null))) {
+						pFVar4.SetDisAble(true);
+						pFVar1 = FrameWork.GameManager.Instance;
+						if ((pFVar1 != null) && ((Comma.Seq(pFVar4 = pFVar1.m_PlayerManager, pFVar4 != null && (Comma.Seq(__this_00 = pFVar4.PlayerMove, __this_00 != null)))))) {
+							__this_00.SetPlayState((PlayerState)pFVar4._curState);
+							this.SmallOverAction();
+							return;
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }

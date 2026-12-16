@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using FrameWork;
 using UnityEngine.Events;
 
-public class ClawCraneSmallEnter : BasePanel
+public partial class ClawCraneSmallEnter : BasePanel
 {
 
 
@@ -45,4 +45,12 @@ public class ClawCraneSmallEnter : BasePanel
 	internal void _003CNext_003Eb__5_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _Next_b__5_0()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

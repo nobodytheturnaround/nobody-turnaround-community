@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-public class TaskPanel : BasePanel
+public partial class TaskPanel : BasePanel
 {
 	public class sidetaskinfo
 	{
@@ -95,4 +95,12 @@ public class TaskPanel : BasePanel
 	internal void _003COnInit_003Eb__22_1()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__22_1()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

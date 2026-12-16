@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-public class renewalPanel : MonoBehaviour
+public partial class renewalPanel : MonoBehaviour
 {
 	public Text Title;
 
@@ -91,4 +91,24 @@ public class renewalPanel : MonoBehaviour
 	internal void _003COnInit_003Eb__20_3()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__20_0()
+	{
+	}
+
+	internal void _OnInit_b__20_1()
+	{
+	}
+
+	internal void _OnInit_b__20_2()
+	{
+	}
+
+	internal void _OnInit_b__20_3()
+	{
+	}
+
+	// LAMBDAGEN-END
+
 }

@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PhoneFriendsPanel : MonoBehaviour
+public partial class PhoneFriendsPanel : MonoBehaviour
 {
 
 
@@ -42,6 +42,24 @@ public class PhoneFriendsPanel : MonoBehaviour
 
 	public void OnInit()
 	{
+		// AUTOGEN PhoneFriendsPanel.OnInit
+		UnityEngine.Events.UnityAction lVar4 = default;
+		UnityEngine.UI.Button pUVar1 = default;
+		UnityEngine.UI.Button.ButtonClickedEvent pUVar2 = default;
+		pUVar1 = this.returnBtn;
+		if ((pUVar1 != null) && (Comma.Seq(pUVar2 = pUVar1.onClick, pUVar2 != null))) {
+			pUVar2.RemoveAllListeners();
+			pUVar1 = this.returnBtn;
+			if (pUVar1 != null) {
+				pUVar2 = pUVar1.onClick;
+				lVar4 = new UnityEngine.Events.UnityAction(this._OnInit_b__10_0);
+				if (pUVar2 != null) {
+					pUVar2.AddListener(lVar4);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void HidePanel()
@@ -66,4 +84,16 @@ public class PhoneFriendsPanel : MonoBehaviour
 	internal void _003COnInit_003Eb__10_0()
 	{
 	}
+
+	// LAMBDAGEN-BEGIN
+	internal void _OnInit_b__10_0()
+	{
+		// AUTOGEN PhoneFriendsPanel._OnInit_b__10_0
+		this.HidePanel();
+		return;
+		// END-AUTOGEN
+	}
+
+	// LAMBDAGEN-END
+
 }
