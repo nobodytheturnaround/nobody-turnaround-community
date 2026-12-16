@@ -30,3 +30,10 @@ State: 2,105 methods + 694 property accessors compile with 0 errors (~13% of ~15
 - Never touch the original build folder; never stop processes not started by the agent; run the game windowed only.
 - Windows shutdown: PowerShell `shutdown.exe /s /t N` (Git Bash mangles `/s`); never `shutdown /a` unless asked.
 - Pending docs: NOTICE.md quoting the original developer's permission (needs owner's wording).
+
+## Plateau analysis (Dec 17)
+Automated translation is at ~2,105 methods + 694 accessors (about 14%). Rounds now gain 0-75 methods. Quick fixes are used up:
+- GameObject.SetActive / similar calls lose their bool argument in the decompiler output (not recoverable automatically).
+- Struct-returning calls (Vector3 via &local, split into raw 8+4 byte copies) are now recovered (g2cs3 struct_pat) but most affected methods also hit other blockers (CONCAT44, alloc, ctor), so the gain was only ~+4.
+- Remaining reject buckets: ptr ~2,000 (async starter boilerplate, raw field offsets), icall ~890, argc ~630, il2cpp-member ~615, DAT_ ~570, alloc ~550, ctor ~310, plus 3,171 methods with no stub file and ~3,100 with no stub slot (async state machines, generics, closures).
+Reaching a large share of the game needs bigger work: async/MoveNext reconstruction, constructors/field initializers, raw-offset field recovery, or hand-writing the core managers (SaveManager.ReadPlayerData/SaveBaseData first). Choose before restarting the loop.

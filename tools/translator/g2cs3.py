@@ -435,6 +435,21 @@ def call(n, cx):
                 want = inf['n'] + (0 if inf['static'] else 1)
                 if len(_a3) == want: cand = inf; a2 = _a3; break
             if cand is not None: break
+    if cand is None and args:
+        _f0 = strip_parens(args[0])
+        if _f0.type == 'pointer_expression' and T(_f0).startswith('&'):
+            _a5 = list(args[1:])
+            while True:
+                for inf in infos:
+                    want = inf['n'] + (0 if inf['static'] else 1)
+                    if inf['static'] and len(_a5) == want: cand = inf; a2 = _a5; break
+                if cand is not None or not _a5 or not (strip_parens(_a5[-1]).type == 'number_literal' and T(strip_parens(_a5[-1])) == '0'): break
+                _a5.pop()
+    if cand is None and infos and infos[0]['cls'] == 'System.String' and infos[0]['m'] == 'Concat':
+        _a4 = list(args)
+        while _a4 and strip_parens(_a4[-1]).type == 'number_literal' and T(strip_parens(_a4[-1])) == '0': _a4.pop()
+        if 2 <= len(_a4) <= 4:
+            return 'string.Concat(' + ', '.join(f'(object){E(x, cx)}' if False else E(x, cx) for x in _a4) + ')'
     if cand is None:
         if os.environ.get('ARGLOG'): open(os.environ['ARGLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:150] + ' || ' + ';'.join(f"{i['cls']}.{i['m']}/{i['n']}{'s' if i['static'] else ''}" for i in infos)[:80] + '\n')
         raise Reject('argc')
@@ -443,7 +458,16 @@ def call(n, cx):
     if m == '.ctor': raise Reject('ctor')
     if '`' in cls or '<' in cls: raise Reject('generic')
     if '<' in m and re.search(r'<(object|T|[A-Z])[,>]', m): raise Reject('genshared')
-    vals = [E(a, cx) for a in a2]
+    _inj = m.endswith('_Injected')
+    vals = []
+    for a in a2:
+        _aa = strip_parens(a)
+        if _inj and _aa.type == 'pointer_expression' and T(_aa).startswith('&') and strip_parens(_aa.child_by_field_name('argument')).type == 'identifier':
+            _nm2 = T(strip_parens(_aa.child_by_field_name('argument')))
+            if m.startswith('set_') and cx.override.get(_nm2) is None and _nm2 not in cx.gen_local: raise Reject('ptr')
+            cx.used.add(_nm2); vals.append(_nm2)
+        else: vals.append(E(a, cx))
+    if _inj: m = m[:-9]
     sg = SIGS.get(str(inf.get('addr')))
     if sg and not m.startswith('op_'):
         pt = sg['p']; off = 0 if inf['static'] else 1
@@ -619,6 +643,33 @@ def lazy_init_cond(c):
                 or 'cctor_finished' in t or 'bitflags' in t)
 
 
+def struct_pat(kids, i):
+    """pV = (T*)Func(&tmp, ...); a = *pV; [b = *(T*)(pV + 1);]  -> (pV, call node, a, [indexes to skip])"""
+    c = kids[i]
+    if c.type != 'expression_statement' or not c.named_children or c.named_children[0].type != 'assignment_expression': return None
+    a_ = c.named_children[0]
+    l_ = strip_parens(a_.child_by_field_name('left')); r_ = strip_parens(a_.child_by_field_name('right'))
+    while r_.type == 'cast_expression': r_ = strip_parens(r_.child_by_field_name('value'))
+    if l_.type != 'identifier' or r_.type != 'call_expression': return None
+    fn = r_.child_by_field_name('function')
+    if fn.type != 'identifier': return None
+    al = r_.child_by_field_name('arguments').named_children
+    if not al: return None
+    f0 = strip_parens(al[0])
+    if not (f0.type == 'pointer_expression' and T(f0).startswith('&') and strip_parens(f0.child_by_field_name('argument')).type == 'identifier'): return None
+    pv = T(l_); first = None; skip = []
+    for j in range(i + 1, min(len(kids), i + 7)):
+        k = kids[j]
+        if k.type != 'expression_statement' or not k.named_children or k.named_children[0].type != 'assignment_expression': continue
+        aa = k.named_children[0]; ll = strip_parens(aa.child_by_field_name('left')); rr = strip_parens(aa.child_by_field_name('right'))
+        if ll.type != 'identifier': continue
+        rt = T(rr)
+        if first is None and re.fullmatch(r'\*\s*' + re.escape(pv), rt): first = T(ll); skip.append(j); continue
+        if first is not None and re.search(r'\*\s*\(\s*\w+\s*\*\)\s*\(\s*' + re.escape(pv) + r'\s*\+\s*1\s*\)', rt): skip.append(j)
+    if first is None: return None
+    return pv, r_, first, skip
+
+
 def S(n, cx, out, ind):
     p = '\t' * ind
     ty = n.type
@@ -626,8 +677,20 @@ def S(n, cx, out, ind):
     if ty == 'compound_statement':
         kids = [c for c in n.named_children if c.type != 'comment']
         i = 0
+        sskip = set()
         while i < len(kids):
+            if i in sskip: i += 1; continue
             c = kids[i]
+            _sp = struct_pat(kids, i)
+            if _sp is not None:
+                _pv, _callnode, _a, _b = _sp
+                _ex = E(_callnode, cx)
+                _rt = cx.last_ret
+                _rt = {'Vector3': 'UnityEngine.Vector3', 'Vector2': 'UnityEngine.Vector2', 'Quaternion': 'UnityEngine.Quaternion', 'Color': 'UnityEngine.Color', 'Vector4': 'UnityEngine.Vector4', 'Rect': 'UnityEngine.Rect', 'Bounds': 'UnityEngine.Bounds'}.get(_rt, _rt)
+                if _rt and _rt in ('UnityEngine.Vector3', 'UnityEngine.Vector2', 'UnityEngine.Quaternion', 'UnityEngine.Color', 'UnityEngine.Vector4', 'UnityEngine.Rect', 'UnityEngine.Bounds'):
+                    out.append(p + f'{_a} = {_ex};'); settype(cx, _a, _rt)
+                    sskip.update(_b); i += 1; continue
+                raise Reject('structret')
             at = alloc_target(c)
             if at is not None:
                 _cs = typeinfo_cs(at[1]).replace('/', '.')
