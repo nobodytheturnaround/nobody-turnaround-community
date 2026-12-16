@@ -57,6 +57,36 @@ public class DiceComUI : MonoBehaviour
 
 	public void ShowTipsPanel(string word)
 	{
+		// AUTOGEN DiceComUI.ShowTipsPanel
+		bool cVar3 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		UnityEngine.UI.Text pUVar2 = default;
+		pUVar1 = this.TipsShield;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+			cVar3 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+			if (cVar3) {
+				if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+					throw new System.NullReferenceException();
+				}
+				((UnityEngine.Animator)lVar4).Play("");
+			}
+			pUVar1 = this.TipsShield;
+			if (pUVar1 != null) {
+				lVar4 = pUVar1.gameObject;
+				if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+					((UnityEngine.GameObject)lVar4).SetActive(true);
+					pUVar2 = this.TipsShieldText;
+					if (pUVar2 != null) {
+						pUVar2.text = word;
+						return;
+					}
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void HideTipsPanel()

@@ -30,7 +30,12 @@ namespace LOLMini
 
 			public string GetName(int index)
 			{
-				return null;
+				// AUTOGEN LOLMini.LJson.SerializeContext.GetName
+		System.Collections.Generic.List<string> pSVar1 = default;
+		pSVar1 = this.names;
+		return pSVar1[index];
+				throw new System.InvalidOperationException(); // translated method fell through (original threw)
+				// END-AUTOGEN
 			}
 		}
 

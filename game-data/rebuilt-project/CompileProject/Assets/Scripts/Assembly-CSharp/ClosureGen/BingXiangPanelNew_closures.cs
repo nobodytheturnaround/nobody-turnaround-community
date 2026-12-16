@@ -6,9 +6,5 @@ using UnityEngine;
 	{
 		internal int idx;
 		internal BingXiangPanelNew __4__this;
-		internal void _OnInit_b__0()
-		{
-		}
-
 	}
 

@@ -40,6 +40,18 @@ public class FMUIButtonCom : MonoBehaviour
 
 	public void ComPlayAnimator()
 	{
+		// AUTOGEN FMUIButtonCom.ComPlayAnimator
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.animator;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.animator;
+			if (pUVar1 != null) {
+				pUVar1.Play("");
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void EndAnimator()

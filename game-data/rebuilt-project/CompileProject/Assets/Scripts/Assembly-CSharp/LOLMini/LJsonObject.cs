@@ -311,7 +311,18 @@ namespace LOLMini
 
 		public string GetNameAt(int index)
 		{
-			return null;
+			// AUTOGEN LOLMini.LJsonObject.GetNameAt
+		LOLMini.LJsonValue pLVar2 = default;
+		System.Collections.Generic.List<LJsonValue> pSVar1 = default;
+		pSVar1 = this.value;
+		if (pSVar1 != null) {
+			pLVar2 = pSVar1[index];
+			if (pLVar2 != null) {
+				return pLVar2.name;
+			}
+		}
+			throw new System.InvalidOperationException(); // translated method fell through (original threw)
+			// END-AUTOGEN
 		}
 
 		public string[] GetNames()

@@ -38,6 +38,29 @@ public class RZOperationTips : MonoBehaviour
 
 	internal void ShowTargetAnimator(Transform target)
 	{
+		// AUTOGEN RZOperationTips.ShowTargetAnimator
+		bool cVar1 = default;
+		object lVar3 = default;
+		if (target != null) {
+			lVar3 = target.GetChild(0);
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+				if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+					lVar3 = ((UnityEngine.GameObject)lVar3).GetComponent<UnityEngine.Animator>();
+					cVar1 = Cv.B((((UnityEngine.Animator)lVar3) != null));
+					if (cVar1) {
+						if (Cv.Z(((UnityEngine.Animator)lVar3))) {
+							throw new System.NullReferenceException();
+						}
+						((UnityEngine.Animator)lVar3).enabled = true;
+						((UnityEngine.Animator)lVar3).Play("");
+					}
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void ShowPickTip()

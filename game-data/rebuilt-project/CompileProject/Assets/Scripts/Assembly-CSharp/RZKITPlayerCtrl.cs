@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -69,6 +69,13 @@ public class RZKITPlayerCtrl
 
 	public void TakeToTake()
 	{
+		// AUTOGEN RZKITPlayerCtrl.TakeToTake
+		UnityEngine.Animator pUVar1 = default;
+		this.curstate = (RZKITPlayerState)(4);
+		pUVar1 = this.animator;
+		pUVar1.Play("carryIdle");
+		return;
+		// END-AUTOGEN
 	}
 
 	public void Anima_ShowTake(UnityAction action)

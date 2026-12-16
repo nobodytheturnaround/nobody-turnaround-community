@@ -136,10 +136,51 @@ public class RZSteelUIPanel : BasePanel
 
 	public void ShowTip()
 	{
+		// AUTOGEN RZSteelUIPanel.ShowTip
+		UnityEngine.GameObject lVar4 = default;
+		UnityEngine.Animator pUVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pUVar1 = this.CutGoodAnima;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.CutGoodAnima;
+			if (pUVar1 != null) {
+				pUVar1.Play("");
+				pUVar2 = this.CutGoodTrans;
+				if (pUVar2 != null) {
+					lVar4 = pUVar2.gameObject;
+					if (lVar4 != null) {
+						lVar4.SetActive(true);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowMissTip()
 	{
+		// AUTOGEN RZSteelUIPanel.ShowMissTip
+		object lVar2 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.CutMissTrans;
+		if (pUVar1 != null) {
+			lVar2 = pUVar1.GetComponent<UnityEngine.Animator>();
+			if (!Cv.Z(((UnityEngine.Animator)lVar2))) {
+				((UnityEngine.Animator)lVar2).enabled = true;
+				((UnityEngine.Animator)lVar2).Play("");
+				pUVar1 = this.CutMissTrans;
+				if (pUVar1 != null) {
+					lVar2 = pUVar1.gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar2))) {
+						((UnityEngine.GameObject)lVar2).SetActive(true);
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowTask(int count)

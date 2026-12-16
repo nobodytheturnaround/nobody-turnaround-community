@@ -166,6 +166,38 @@ public partial class RZBearUIPanel : BasePanel
 
 	public void ShowHot(bool isHot)
 	{
+		// AUTOGEN RZBearUIPanel.ShowHot
+		UnityEngine.GameObject lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pUVar1 = this.CircleEffTrans;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (lVar4 != null) {
+				lVar4.SetActive(Cv.B(isHot));
+				pUVar1 = this.BarEffTrans;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.gameObject;
+					if (lVar4 != null) {
+						lVar4.SetActive(Cv.B(isHot));
+						pUVar2 = this.EnergyBarAnim;
+						if (pUVar2 != null) {
+							pUVar2.enabled = Cv.B(isHot);
+							if (isHot) {
+								pUVar2 = this.EnergyBarAnim;
+								if (pUVar2 == null) {
+									throw new System.NullReferenceException();
+								}
+								pUVar2.Play("");
+							}
+							return;
+						}
+					}
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public BearDecisionBox CreateDecisionBox(BearTime _timeCom, bool _hot)

@@ -422,6 +422,24 @@ public partial class PoolGameManager : MonoBehaviour
 
 	internal void Reset8Ball(int i)
 	{
+		// AUTOGEN PoolGameManager.Reset8Ball
+		Pool8BallGameUIPanel __this_00 = default;
+		GenericBallBehaviour __this_01 = default;
+		System.Collections.Generic.List<GenericBallBehaviour> pSVar1 = default;
+		__this_00 = this.UIPanel;
+		if (__this_00 != null) {
+			__this_00.HideOrShowBallPic(8, true);
+			pSVar1 = this.hitBallsID;
+			if (pSVar1 != null) {
+				__this_01 = pSVar1[i];
+				pSVar1.RemoveAt(i);
+				if (__this_01 != null) {
+					__this_01.ReSetPos();
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal bool Detection8Ball(int targetID)

@@ -215,6 +215,25 @@ public partial class DartsGameUIPanel : BasePanel
 
 	public void SetStartTip(bool isShow)
 	{
+		// AUTOGEN DartsGameUIPanel.SetStartTip
+		object lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.StartPanel;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+				((UnityEngine.GameObject)lVar3).SetActive(Cv.B(isShow));
+				if (!Cv.B(isShow)) {
+					return;
+				}
+				pUVar1 = this.StartPanel;
+				if ((pUVar1 != null) && (Comma.Seq(lVar3 = pUVar1.GetComponent<UnityEngine.Animator>(), !Cv.Z(((UnityEngine.Animator)lVar3))))) {
+					((UnityEngine.Animator)lVar3).Play("");
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void SetRoundTip(bool isShow, int cnt = 0)

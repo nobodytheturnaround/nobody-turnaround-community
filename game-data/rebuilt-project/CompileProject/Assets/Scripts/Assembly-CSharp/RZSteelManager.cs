@@ -284,6 +284,25 @@ public partial class RZSteelManager : SmallBaseManager
 
 	internal void DestroyCubeCom(int cnt)
 	{
+		// AUTOGEN RZSteelManager.DestroyCubeCom
+		STEELSlicerCtrl pSVar1 = default;
+		System.Collections.Generic.List<STEELCubeCom> pSVar2 = default;
+		STEELCubeCom pSVar3 = default;
+		UnityEngine.GameObject uVar5 = default;
+		pSVar1 = this.slicerCtrl;
+		if ((pSVar1 != null) && (Comma.Seq(pSVar2 = pSVar1.CubesCom, pSVar2 != null))) {
+			pSVar3 = pSVar2[cnt];
+			if (pSVar3 != null) {
+				uVar5 = pSVar3.gameObject;
+				pSVar1 = this.slicerCtrl;
+				if ((pSVar1 != null) && (Comma.Seq(pSVar2 = pSVar1.CubesCom, pSVar2 != null))) {
+					pSVar2.RemoveAt(cnt);
+					UnityEngine.Object.Destroy(uVar5);
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void EndCut()

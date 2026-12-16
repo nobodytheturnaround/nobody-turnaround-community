@@ -66,6 +66,18 @@ public class KITSpices : MonoBehaviour
 
 	public void PlayUseAnimator()
 	{
+		// AUTOGEN KITSpices.PlayUseAnimator
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.anima;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.anima;
+			if (pUVar1 != null) {
+				pUVar1.Play("");
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public bool ContainsVertexPos(Vector3 pos)

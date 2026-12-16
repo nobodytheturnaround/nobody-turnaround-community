@@ -83,6 +83,36 @@ using UnityEngine;
 		internal CardSkillCard cardBoard;
 		internal void _ShowCardDetails_b__0()
 		{
+			// AUTOGEN CardSkillGameManager__c__DisplayClass196_0._ShowCardDetails_b__0
+		bool cVar5 = default;
+		UnityEngine.GameObject lVar7 = default;
+		CardSkillGameManager pCVar1 = default;
+		CardSkillCard pCVar2 = default;
+		UnityEngine.Animator pUVar3 = default;
+		UnityEngine.Transform pUVar4 = default;
+		pCVar1 = this.__4__this;
+		if (pCVar1 != null) {
+			pCVar1.HideAttackRangeTip();
+			pCVar2 = this.cardBoard;
+			cVar5 = Cv.B((pCVar2 != null));
+			if (cVar5) {
+				pCVar2 = this.cardBoard;
+				if ((pCVar2 == null) || (Comma.Seq(pUVar3 = pCVar2.CardAim, pUVar3 == null))) {
+					throw new System.NullReferenceException();
+				}
+				pUVar3.Play("OnEnterAim");
+			}
+			pCVar1 = this.__4__this;
+			if ((pCVar1 != null) && (Comma.Seq(pUVar4 = pCVar1.ShowCardPanel, pUVar4 != null))) {
+				lVar7 = pUVar4.gameObject;
+				if (lVar7 != null) {
+					lVar7.SetActive(true);
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+			// END-AUTOGEN
 		}
 
 	}

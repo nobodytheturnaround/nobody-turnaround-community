@@ -321,10 +321,88 @@ public class RZKITChopUIPanel : BasePanel
 
 	public void HideStartCutTips()
 	{
+		// AUTOGEN RZKITChopUIPanel.HideStartCutTips
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.FoodCount_OperationTips;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(true);
+				pUVar1 = this.FoodCount_OperationTips;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+					cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+					if (cVar2) {
+						if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+							throw new System.NullReferenceException();
+						}
+						((UnityEngine.Animator)lVar4).enabled = true;
+						((UnityEngine.Animator)lVar4).Play("end");
+					}
+					pUVar1 = this.CutUpTwo_OperationTips;
+					if (pUVar1 != null) {
+						lVar4 = pUVar1.gameObject;
+						if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+							((UnityEngine.GameObject)lVar4).SetActive(true);
+							pUVar1 = this.CutUpTwo_OperationTips;
+							if (pUVar1 != null) {
+								lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+								cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+								if (cVar2) {
+									if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+										throw new System.NullReferenceException();
+									}
+									((UnityEngine.Animator)lVar4).enabled = true;
+									((UnityEngine.Animator)lVar4).Play("end");
+								}
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void ShowPickUpTips()
 	{
+		// AUTOGEN RZKITChopUIPanel.ShowPickUpTips
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		if (this.isPickUp != false) {
+			return;
+		}
+		this.isPickUp = true;
+		pUVar1 = this.PickUp_OperationTips;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(true);
+				pUVar1 = this.PickUp_OperationTips;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+					cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+					if (cVar2) {
+						if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+							throw new System.NullReferenceException();
+						}
+						cVar2 = Cv.B(((UnityEngine.Animator)lVar4).enabled);
+						if (!cVar2) {
+							((UnityEngine.Animator)lVar4).enabled = true;
+						}
+						((UnityEngine.Animator)lVar4).Play("start");
+					}
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void HidePickUpTips()
@@ -333,6 +411,39 @@ public class RZKITChopUIPanel : BasePanel
 
 	public void ShowPutDownTips()
 	{
+		// AUTOGEN RZKITChopUIPanel.ShowPutDownTips
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		if (this.isPutDown != false) {
+			return;
+		}
+		pUVar1 = this.PutDown_OperationTips;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(true);
+				this.isPutDown = true;
+				pUVar1 = this.PutDown_OperationTips;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+					cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+					if (cVar2) {
+						if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+							throw new System.NullReferenceException();
+						}
+						cVar2 = Cv.B(((UnityEngine.Animator)lVar4).enabled);
+						if (!cVar2) {
+							((UnityEngine.Animator)lVar4).enabled = true;
+						}
+						((UnityEngine.Animator)lVar4).Play("start");
+					}
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void HidePutDownTips()
@@ -341,6 +452,39 @@ public class RZKITChopUIPanel : BasePanel
 
 	public void ShowDelTipUI()
 	{
+		// AUTOGEN RZKITChopUIPanel.ShowDelTipUI
+		bool cVar3 = default;
+		object lVar5 = default;
+		UnityEngine.RectTransform pUVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pUVar1 = this.otherGuideContent;
+		UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(pUVar1);
+		if (this.isDelDiscard != false) {
+			return;
+		}
+		this.isDelDiscard = true;
+		pUVar2 = this.delTipTrans;
+		if (pUVar2 != null) {
+			lVar5 = pUVar2.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+				((UnityEngine.GameObject)lVar5).SetActive(true);
+				pUVar2 = this.delTipTrans;
+				if (pUVar2 != null) {
+					lVar5 = pUVar2.GetComponent<UnityEngine.Animator>();
+					cVar3 = Cv.B((((UnityEngine.Animator)lVar5) != null));
+					if (cVar3) {
+						if (Cv.Z(((UnityEngine.Animator)lVar5))) {
+							throw new System.NullReferenceException();
+						}
+						((UnityEngine.Animator)lVar5).enabled = true;
+						((UnityEngine.Animator)lVar5).Play("start");
+					}
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void HideDelTipUI()
@@ -349,6 +493,39 @@ public class RZKITChopUIPanel : BasePanel
 
 	public void ShowCutUpTips()
 	{
+		// AUTOGEN RZKITChopUIPanel.ShowCutUpTips
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		if (this.isCutUp != false) {
+			return;
+		}
+		this.isCutUp = true;
+		pUVar1 = this.CutUp_OperationTips;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(true);
+				pUVar1 = this.CutUp_OperationTips;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+					cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+					if (cVar2) {
+						if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+							throw new System.NullReferenceException();
+						}
+						cVar2 = Cv.B(((UnityEngine.Animator)lVar4).enabled);
+						if (!cVar2) {
+							((UnityEngine.Animator)lVar4).enabled = true;
+						}
+						((UnityEngine.Animator)lVar4).Play("start");
+					}
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void HideCutUpTips()
@@ -377,14 +554,97 @@ public class RZKITChopUIPanel : BasePanel
 
 	public void AddScoreShowTipUI()
 	{
+		// AUTOGEN RZKITChopUIPanel.AddScoreShowTipUI
+		object lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.nextTipTrans;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.parent;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+				if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+					((UnityEngine.Animator)lVar3).enabled = false;
+					pUVar1 = this.nowTipTrans;
+					if (pUVar1 != null) {
+						lVar3 = pUVar1.parent;
+						if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+							lVar3 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+							if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+								((UnityEngine.Animator)lVar3).enabled = true;
+								((UnityEngine.Animator)lVar3).Play("Hide");
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void NowAniamtorEnd()
 	{
+		// AUTOGEN RZKITChopUIPanel.NowAniamtorEnd
+		object lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.nextTipTrans;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.parent;
+			if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+				lVar3 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+				if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+					((UnityEngine.Animator)lVar3).enabled = true;
+					((UnityEngine.Animator)lVar3).Play("Move");
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void NextAnimatorEnd()
 	{
+		// AUTOGEN RZKITChopUIPanel.NextAnimatorEnd
+		KITChopGameManager __this_00 = default;
+		object lVar3 = default;
+		UnityEngine.Transform pUVar1 = default;
+		__this_00 = KITChopGameManager.SP;
+		if (__this_00 != null) {
+			__this_00.GetVegetable();
+			pUVar1 = this.nowTipTrans;
+			if (pUVar1 != null) {
+				lVar3 = pUVar1.parent;
+				if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+					lVar3 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+					if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+						((UnityEngine.Animator)lVar3).Play("Show");
+						pUVar1 = this.nowTipTrans;
+						if (pUVar1 != null) {
+							lVar3 = pUVar1.parent;
+							if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+								lVar3 = ((UnityEngine.Transform)lVar3).gameObject;
+								if (!Cv.Z(((UnityEngine.GameObject)lVar3))) {
+									((UnityEngine.GameObject)lVar3).SetActive(true);
+									pUVar1 = this.nextTipTrans;
+									if (pUVar1 != null) {
+										lVar3 = pUVar1.parent;
+										if (!Cv.Z(((UnityEngine.Transform)lVar3))) {
+											lVar3 = ((UnityEngine.Transform)lVar3).GetComponent<UnityEngine.Animator>();
+											if (!Cv.Z(((UnityEngine.Animator)lVar3))) {
+												((UnityEngine.Animator)lVar3).enabled = true;
+												((UnityEngine.Animator)lVar3).Play("Show");
+												return;
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowFollowChop(int count)

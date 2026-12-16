@@ -494,6 +494,35 @@ public partial class CardSkillGameManager : BasePanel
 
 	internal void UIShowAttackRangeTip()
 	{
+		// AUTOGEN CardSkillGameManager.UIShowAttackRangeTip
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.rangeTip;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				lVar4 = ((UnityEngine.GameObject)lVar4).GetComponent<UnityEngine.Animator>();
+				cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+				if (cVar2) {
+					if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+						throw new System.NullReferenceException();
+					}
+					((UnityEngine.Animator)lVar4).enabled = true;
+					((UnityEngine.Animator)lVar4).Play("");
+				}
+				pUVar1 = this.rangeTip;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.gameObject;
+					if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+						((UnityEngine.GameObject)lVar4).SetActive(true);
+						return;
+					}
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	internal void HideAttackRangeTip()

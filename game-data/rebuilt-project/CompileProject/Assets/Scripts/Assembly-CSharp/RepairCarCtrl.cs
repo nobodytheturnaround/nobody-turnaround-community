@@ -58,14 +58,56 @@ public class RepairCarCtrl : MonoBehaviour
 
 	public void ClickFrontCover(bool isShow)
 	{
+		// AUTOGEN RepairCarCtrl.ClickFrontCover
+		UnityEngine.Animator pUVar1 = default;
+		if (isShow) {
+			if (this.IsShowFrontCover == false) {
+				this.IsShowFrontCover = true;
+				pUVar1 = this.frontCoverAnima;
+				if (pUVar1 != null) {
+					pUVar1.Play("start");
+					return;
+				}
+				throw new System.NullReferenceException();
+			}
+		} else {
+			if (this.IsShowFrontCover != false) {
+				this.IsShowFrontCover = false;
+				pUVar1 = this.frontCoverAnima;
+				if (pUVar1 == null) {
+					throw new System.NullReferenceException();
+				}
+				pUVar1.Play("end");
+			}
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void ShowFrontCover()
 	{
+		// AUTOGEN RepairCarCtrl.ShowFrontCover
+		UnityEngine.Animator pUVar1 = default;
+		if (this.IsShowFrontCover == false) {
+			this.IsShowFrontCover = true;
+			pUVar1 = this.frontCoverAnima;
+			pUVar1.Play("start");
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void HideFrontCover()
 	{
+		// AUTOGEN RepairCarCtrl.HideFrontCover
+		UnityEngine.Animator pUVar1 = default;
+		if (this.IsShowFrontCover != false) {
+			this.IsShowFrontCover = false;
+			pUVar1 = this.frontCoverAnima;
+			pUVar1.Play("end");
+		}
+		return;
+		// END-AUTOGEN
 	}
 
 	public void ShowRepairOutline()

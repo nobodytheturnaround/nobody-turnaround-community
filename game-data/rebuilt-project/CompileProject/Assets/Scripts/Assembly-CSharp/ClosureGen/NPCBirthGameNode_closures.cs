@@ -11,9 +11,5 @@ using UnityEngine;
 	internal sealed class NPCBirthGameNode__c__DisplayClass16_1
 	{
 		internal int index;
-		internal void _Birth_b__0()
-		{
-		}
-
 	}
 

@@ -40,6 +40,21 @@ public class BingXiangPanelNew : BasePanel
 
 	internal void OnFoodSelect(int idx)
 	{
+		// AUTOGEN BingXiangPanelNew.OnFoodSelect
+		BingXiangItem pBVar2 = default;
+		System.Collections.Generic.List<BingXiangItem> pSVar1 = default;
+		pSVar1 = this.bingXiangItems;
+		if (pSVar1 != null) {
+			pBVar2 = pSVar1[idx];
+			if (pBVar2 != null) {
+				if (pBVar2.food != null) {
+					this.index = idx;
+					this.RefreshFoodList();
+				}
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	protected override void OnWillShowPanel()

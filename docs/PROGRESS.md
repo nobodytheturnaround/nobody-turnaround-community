@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ██░░░░░░░░░░░░░░░░░░  13%  2,030 of ~15,200 compile (+694 property accessors)
+Machine-translated methods      ██░░░░░░░░░░░░░░░░░░  13%  2,105 of ~15,200 compile (+694 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (2,030)" : 13
+    "Translated (2,105)" : 13
     "Not yet (~13,950)" : 92
 ```
 
@@ -53,6 +53,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 
 ## Changelog
+- 2,105 methods + 694 property accessors compile with 0 errors (was 2,030). Trailing default arguments trimmed when matching calls; ThrowHelper calls treated as throws.
 - 2,030 methods + 694 property accessors compile with 0 errors (was 1,728 / 694). Lambda methods of outer classes (_X_b__N_M) now have stubs (tools/translator/gen_lambdas.py) and are translated.
 - 1,728 methods + 694 property accessors compile with 0 errors (was 1,690 / 686). Jumps to null-check throw labels now translate to throw statements instead of goto.
 - 1,690 methods + 686 property accessors compile with 0 errors (was 1,668 / 682). Dictionary/List internals mapped to public members. Added docs/HANDOFF.md.

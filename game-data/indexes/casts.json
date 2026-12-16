@@ -114,5 +114,18 @@
 },
 "FrameWork/CameraManager.cs": {
 "pFVar1.LutMode = 0x3b;": "LutPack"
+},
+"KITChopPlayer.cs": {
+"pRVar3.curstate = 4;": "RZKITPlayerState"
+},
+"RZKITPlayerCtrl.cs": {
+"this.curstate = 4;": "RZKITPlayerState"
+},
+"ClosureGen/BingXiangPanelNew_closures.cs": {
+"__this_00.index = uVar1;": "int"
+},
+"RoleSetting.cs": {
+"this._curIndex = uVar5;": "int",
+"this._curIndex = uVar3;": "int"
 }
 }

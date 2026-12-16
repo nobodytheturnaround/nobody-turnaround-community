@@ -317,6 +317,18 @@ public class RZBrickUIPanel : BasePanel
 
 	public void HideCountdownAnima()
 	{
+		// AUTOGEN RZBrickUIPanel.HideCountdownAnima
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.countdownAnima;
+		if (pUVar1 != null) {
+			pUVar1.Play("");
+			pUVar1 = this.countdownAnima;
+			if (pUVar1 != null) {
+				pUVar1.enabled = false;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void SetBIKUIFollow(int index, Transform trans)

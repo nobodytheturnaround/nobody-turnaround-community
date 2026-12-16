@@ -127,10 +127,71 @@ public class RepairClickCom : MonoBehaviour
 
 	public void PlayAnimator(UnityAction action)
 	{
+		// AUTOGEN RepairClickCom.PlayAnimator
+		bool cVar3 = default;
+		UnityEngine.Events.UnityEvent pUVar1 = default;
+		UnityEngine.Animator pUVar2 = default;
+		pUVar1 = this.m_Event;
+		if (pUVar1 != null) {
+			pUVar1.RemoveAllListeners();
+			pUVar1 = this.m_Event;
+			if (pUVar1 != null) {
+				pUVar1.AddListener(action);
+				pUVar2 = this.anima;
+				cVar3 = Cv.B((pUVar2 != null));
+				if (!cVar3) {
+					pUVar1 = this.m_Event;
+					if (pUVar1 != null) {
+						pUVar1.Invoke();
+						pUVar1 = this.m_Event;
+						if (pUVar1 != null) {
+							pUVar1.RemoveAllListeners();
+							return;
+						}
+					}
+				} else {
+					pUVar2 = this.anima;
+					if (pUVar2 != null) {
+						pUVar2.Play("change");
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void StopAnimator()
 	{
+		// AUTOGEN RepairClickCom.StopAnimator
+		bool cVar3 = default;
+		UnityEngine.GameObject lVar5 = default;
+		Obi.ObiEmitter pOVar2 = default;
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.anima;
+		cVar3 = Cv.B((pUVar1 != null));
+		if (cVar3) {
+			pUVar1 = this.anima;
+			if (pUVar1 == null) {
+				throw new System.NullReferenceException();
+			}
+			pUVar1.Play("end");
+		}
+		pOVar2 = this.emitter;
+		cVar3 = Cv.B((pOVar2 != null));
+		if (!cVar3) {
+			return;
+		}
+		pOVar2 = this.emitter;
+		if (pOVar2 != null) {
+			lVar5 = pOVar2.gameObject;
+			if (lVar5 != null) {
+				lVar5.SetActive(false);
+				return;
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void AnimatorToMid()

@@ -106,6 +106,23 @@ public class ClawCraneGameUIPanel : BasePanel
 
 	internal void ShowNumberAnimator()
 	{
+		// AUTOGEN ClawCraneGameUIPanel.ShowNumberAnimator
+		object lVar3 = default;
+		UnityEngine.UI.Text pUVar1 = default;
+		if (this.isShowAnimator != false) {
+			return;
+		}
+		this.isShowAnimator = true;
+		pUVar1 = this.CountinueDownText;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if ((!Cv.Z(((UnityEngine.GameObject)lVar3))) && (Comma.Seq(lVar3 = ((UnityEngine.GameObject)lVar3).GetComponent<UnityEngine.Animator>(), !Cv.Z(((UnityEngine.Animator)lVar3))))) {
+				((UnityEngine.Animator)lVar3).Play("");
+				((UnityEngine.Animator)lVar3).enabled = true;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void HideNumberAnimator()

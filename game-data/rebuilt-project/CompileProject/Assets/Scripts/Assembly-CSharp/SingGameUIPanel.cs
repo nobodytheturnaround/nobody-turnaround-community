@@ -265,6 +265,18 @@ public partial class SingGameUIPanel : BasePanel
 
 	public void LoadingPlayAim()
 	{
+		// AUTOGEN SingGameUIPanel.LoadingPlayAim
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.SingStartAnimator;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.SingStartAnimator;
+			if (pUVar1 != null) {
+				pUVar1.Play("");
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void SingLoadingOver()
@@ -460,6 +472,20 @@ public partial class SingGameUIPanel : BasePanel
 
 	internal void PlayDotCountdown(bool isTrue)
 	{
+		// AUTOGEN SingGameUIPanel.PlayDotCountdown
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.SingDotAnimator;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.SingDotAnimator;
+			if (pUVar1 != null) {
+				pUVar1.Play("");
+				this.startTime = 0.0f;
+				this.isDot = isTrue;
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void PlayCountdown()

@@ -175,6 +175,23 @@ public partial class RZChefUIPanel : BasePanel
 
 	public void ShowChopTip(int cnt, bool isShow)
 	{
+		// AUTOGEN RZChefUIPanel.ShowChopTip
+		UnityEngine.GameObject lVar4 = default;
+		GeneralUIFollow pGVar2 = default;
+		System.Collections.Generic.List<GeneralUIFollow> pSVar1 = default;
+		this.HideAllChopTip();
+		pSVar1 = this.chopTipFollow;
+		if (pSVar1 != null) {
+			pGVar2 = pSVar1[cnt];
+			if (pGVar2 != null) {
+				lVar4 = pGVar2.gameObject;
+				if (lVar4 != null) {
+					lVar4.SetActive(Cv.B(isShow));
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void HideAllChopTip()
@@ -195,6 +212,18 @@ public partial class RZChefUIPanel : BasePanel
 
 	public void ShowMenuAmiantor()
 	{
+		// AUTOGEN RZChefUIPanel.ShowMenuAmiantor
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.menuAnima;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.menuAnima;
+			if (pUVar1 != null) {
+				pUVar1.Play("");
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void ShowUIFood(int cnt, string word, int ranknum)

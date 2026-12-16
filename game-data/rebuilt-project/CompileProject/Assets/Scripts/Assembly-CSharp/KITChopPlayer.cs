@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class KITChopPlayer : MonoBehaviour
@@ -218,6 +218,44 @@ public class KITChopPlayer : MonoBehaviour
 
 	internal void PlayPutDownToBoardAnimaEnd()
 	{
+		// AUTOGEN KITChopPlayer.PlayPutDownToBoardAnimaEnd
+		RZKITChopUIPanel __this_00 = default;
+		KITChopGameManager pKVar1 = default;
+		KITChopWork pKVar2 = default;
+		RZKITPlayerCtrl pRVar3 = default;
+		System.Collections.Generic.List<int> pSVar4 = default;
+		UnityEngine.Animator pUVar5 = default;
+		pKVar1 = KITChopGameManager.SP;
+		if ((pKVar1 != null) && (Comma.Seq(__this_00 = pKVar1.UIPanel, __this_00 != null))) {
+			__this_00.HidePutDownTips();
+			pKVar2 = this.tarWorkCom;
+			if (pKVar2 != null) {
+				pKVar2.isOccupied = true;
+				this.isCut = true;
+				this.isAnimator = false;
+				this.isUpdate = true;
+				pRVar3 = this.playerCtrl;
+				if (pRVar3 != null) {
+					pRVar3.OnContinue();
+					pSVar4 = this.VegesId;
+					if (pSVar4 != null) {
+						if (pSVar4.Count < 1) {
+							return;
+						}
+						pRVar3 = this.playerCtrl;
+						if (pRVar3 != null) {
+							pRVar3.curstate = (RZKITPlayerState)(4);
+							pUVar5 = pRVar3.animator;
+							if (pUVar5 != null) {
+								pUVar5.Play("carryIdle");
+								return;
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnActive()

@@ -218,6 +218,12 @@ public partial class CardSkillCard : MonoBehaviour
 
 	public void ShowAttackAim()
 	{
+		// AUTOGEN CardSkillCard.ShowAttackAim
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.CardAim;
+		pUVar1.Play("OnAttack");
+		return;
+		// END-AUTOGEN
 	}
 
 	internal void OnEnter(PointerEventData eventData)
@@ -260,6 +266,26 @@ public partial class CardSkillCard : MonoBehaviour
 
 	public void ShowUnderAim()
 	{
+		// AUTOGEN CardSkillCard.ShowUnderAim
+		bool cVar2 = default;
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.UnderAim;
+		if (pUVar1 != null) {
+			cVar2 = Cv.B(pUVar1.enabled);
+			if (cVar2) {
+				return;
+			}
+			pUVar1 = this.UnderAim;
+			if (pUVar1 != null) {
+				pUVar1.enabled = true;
+				pUVar1 = this.UnderAim;
+				if (pUVar1 != null) {
+					pUVar1.Play("");
+					return;
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void HideAreaAim()

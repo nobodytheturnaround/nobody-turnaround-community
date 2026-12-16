@@ -74,6 +74,19 @@ public class CardSkillCom : MonoBehaviour
 
 	public void ResetClick()
 	{
+		// AUTOGEN CardSkillCom.ResetClick
+		UnityEngine.Animator pUVar1 = default;
+		this.isGet = false;
+		pUVar1 = this.cardAim;
+		if (pUVar1 != null) {
+			pUVar1.enabled = true;
+			pUVar1 = this.cardAim;
+			if (pUVar1 != null) {
+				pUVar1.Play("Start");
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void OnDown(PointerEventData eventData)

@@ -140,6 +140,32 @@ public class RZCarWashUIPanel : BasePanel
 
 	public void ShowTips()
 	{
+		// AUTOGEN RZCarWashUIPanel.ShowTips
+		bool cVar2 = default;
+		object lVar4 = default;
+		UnityEngine.Transform pUVar1 = default;
+		pUVar1 = this.ToolsTipTrans;
+		if (pUVar1 != null) {
+			lVar4 = pUVar1.gameObject;
+			if (!Cv.Z(((UnityEngine.GameObject)lVar4))) {
+				((UnityEngine.GameObject)lVar4).SetActive(true);
+				pUVar1 = this.ToolsTipTrans;
+				if (pUVar1 != null) {
+					lVar4 = pUVar1.GetComponent<UnityEngine.Animator>();
+					cVar2 = Cv.B((((UnityEngine.Animator)lVar4) != null));
+					if (cVar2) {
+						if (Cv.Z(((UnityEngine.Animator)lVar4))) {
+							throw new System.NullReferenceException();
+						}
+						((UnityEngine.Animator)lVar4).enabled = true;
+						((UnityEngine.Animator)lVar4).Play("");
+					}
+					return;
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void ShowStatusBar()

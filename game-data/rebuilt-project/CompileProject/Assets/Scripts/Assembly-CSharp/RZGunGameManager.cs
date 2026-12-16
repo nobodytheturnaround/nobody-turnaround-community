@@ -198,6 +198,51 @@ public partial class RZGunGameManager : MonoBehaviour
 
 	public void OnHit()
 	{
+		// AUTOGEN RZGunGameManager.OnHit
+		GunBalloonControl __this_00 = default;
+		object lVar7 = default;
+		RZGunMainCamera pRVar1 = default;
+		RZGunUIPanel pRVar3 = default;
+		UnityEngine.Animator pUVar2 = default;
+		UnityEngine.UI.Text pUVar4 = default;
+		UnityEngine.Camera pUVar5 = default;
+		UnityEngine.Transform start = default;
+		pRVar1 = this.rzgCamera;
+		if (pRVar1 != null) {
+			pRVar1.isUpdate = false;
+			pUVar2 = pRVar1.anima;
+			if (pUVar2 != null) {
+				pUVar2.enabled = true;
+				pUVar2 = pRVar1.anima;
+				if (pUVar2 != null) {
+					pUVar2.Play("");
+					pRVar3 = this.UIPanel;
+					if (pRVar3 != null) {
+						pRVar3.isFollow = false;
+						pUVar4 = pRVar3.CtDownText;
+						if (pUVar4 != null) {
+							lVar7 = pUVar4.gameObject;
+							if (!Cv.Z(((UnityEngine.GameObject)lVar7))) {
+								lVar7 = ((UnityEngine.GameObject)lVar7).GetComponent<UnityEngine.Animator>();
+								if (!Cv.Z(((UnityEngine.Animator)lVar7))) {
+									((UnityEngine.Animator)lVar7).enabled = false;
+									__this_00 = this.balloonCtrl;
+									pUVar5 = this.Camera;
+									if (pUVar5 != null) {
+										start = pUVar5.transform;
+										if (__this_00 != null) {
+											__this_00.HitBalloon(start, this.CROSSHAIR);
+											return;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void OnContinue()

@@ -357,6 +357,21 @@ public partial class DoormanGameManager : SmallBaseManager
 
 	internal void DelNpccs(int index)
 	{
+		// AUTOGEN DoormanGameManager.DelNpccs
+		RZNPCConfig pRVar2 = default;
+		System.Collections.Generic.List<RZNPCConfig> pSVar1 = default;
+		UnityEngine.GameObject uVar4 = default;
+		pSVar1 = this.Npccs;
+		if (pSVar1 != null) {
+			pRVar2 = pSVar1[index];
+			pSVar1.RemoveAt(index);
+			if (pRVar2 != null) {
+				uVar4 = pRVar2.gameObject;
+				UnityEngine.Object.Destroy(uVar4);
+				return;
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	internal void NPCStop()

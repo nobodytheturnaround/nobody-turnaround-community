@@ -208,6 +208,43 @@ public class RZRepairUIPanel : BasePanel
 
 	public void ShowOperation(string word)
 	{
+		// AUTOGEN RZRepairUIPanel.ShowOperation
+		bool cVar3 = default;
+		object lVar5 = default;
+		UnityEngine.UI.Text pUVar1 = default;
+		UnityEngine.Transform pUVar2 = default;
+		pUVar1 = this.operationText;
+		if (pUVar1 != null) {
+			pUVar1.text = word;
+			pUVar2 = this.operationTrans;
+			if (pUVar2 != null) {
+				lVar5 = pUVar2.gameObject;
+				if (!Cv.Z(((UnityEngine.GameObject)lVar5))) {
+					cVar3 = Cv.B(((UnityEngine.GameObject)lVar5).activeSelf);
+					if (!cVar3) {
+						pUVar2 = this.operationTrans;
+						if (pUVar2 == null) {
+							throw new System.NullReferenceException();
+						}
+						lVar5 = pUVar2.gameObject;
+						if (Cv.Z(((UnityEngine.GameObject)lVar5))) {
+							throw new System.NullReferenceException();
+						}
+						((UnityEngine.GameObject)lVar5).SetActive(true);
+					}
+					pUVar2 = this.operationTrans;
+					if (pUVar2 != null) {
+						lVar5 = pUVar2.GetComponent<UnityEngine.Animator>();
+						if (!Cv.Z(((UnityEngine.Animator)lVar5))) {
+							((UnityEngine.Animator)lVar5).Play("");
+							return;
+						}
+					}
+				}
+			}
+		}
+		throw new System.NullReferenceException();
+		// END-AUTOGEN
 	}
 
 	public void CreateTool(int cnt, Transform targrt, Camera m_camera, Vector2 v2)

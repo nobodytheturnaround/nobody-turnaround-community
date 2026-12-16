@@ -124,6 +124,7 @@
 "FrameWork.AudioManager.StopSoundContent",
 "FrameWork.AudioManager._CloseMusic_b__46_0",
 "FrameWork.AudioManager._CloseMusic_b__46_2",
+"FrameWork.AudioManager._PlayMusic_b__51_0",
 "FrameWork.AudioManager.CtrlToEnvir",
 "FrameWork.AudioManager.CtrlToForceEnvir",
 "FrameWork.AudioManager.musicVolum",
@@ -274,6 +275,7 @@
 "BingXiangPanel.unitMoney"
 ],
 "BingXiangPanelNew.cs": [
+"BingXiangPanelNew.OnFoodSelect",
 "BingXiangPanelNew.HidePanel",
 "BingXiangPanelNew.OnEsc"
 ],
@@ -622,7 +624,9 @@
 "CardSkillCard.SetSkillCD",
 "CardSkillCard.AllowSkill",
 "CardSkillCard.AllowPlacement",
+"CardSkillCard.ShowAttackAim",
 "CardSkillCard.ShowArea",
+"CardSkillCard.ShowUnderAim",
 "CardSkillCard.AllowAttack",
 "CardSkillCard._SetCard_b__38_0",
 "CardSkillCard.gameManager",
@@ -630,6 +634,7 @@
 ],
 "CardSkillCom.cs": [
 "CardSkillCom.SetPos",
+"CardSkillCom.ResetClick",
 "CardSkillCom.gameManager"
 ],
 "CardSkillControl.cs": [
@@ -644,6 +649,7 @@
 "CardSkillGameManager.ResetUpOrAttackBtn",
 "CardSkillGameManager.SetEnable",
 "CardSkillGameManager.DelCard",
+"CardSkillGameManager.UIShowAttackRangeTip",
 "CardSkillGameManager.HideAttackRangeTip",
 "CardSkillGameManager.InitStartPanel",
 "CardSkillGameManager.StopUnderAreaAim",
@@ -664,6 +670,9 @@
 "CardSkillGameManager.IsEnable",
 "CardSkillGameManager.NowRound",
 "CardSkillGameManager.NowTime"
+],
+"ClosureGen\\CardSkillGameManager_closures.cs": [
+"CardSkillGameManager__c__DisplayClass196_0._ShowCardDetails_b__0"
 ],
 "CardSkillOperation.cs": [
 "CardSkillOperation.Start",
@@ -728,6 +737,7 @@
 "ChessToMove.ResetParameter"
 ],
 "ChopAnimator.cs": [
+"ChopAnimator.NowAniamtorEnd",
 "ChopAnimator.NextAnimatorEnd"
 ],
 "ChuYuPanel.cs": [
@@ -769,6 +779,7 @@
 "ClawCraneGameUIPanel.ShowPanel",
 "ClawCraneGameUIPanel.HidePanel",
 "ClawCraneGameUIPanel.Update",
+"ClawCraneGameUIPanel.ShowNumberAnimator",
 "ClawCraneGameUIPanel.HideNumberAnimator"
 ],
 "ClawCraneJointControl.cs": [
@@ -933,6 +944,7 @@
 "DartsGameUIPanel.cs": [
 "DartsGameUIPanel.ShowGuiZePanel",
 "DartsGameUIPanel.SetCountdownImg",
+"DartsGameUIPanel.SetStartTip",
 "DartsGameUIPanel.ReRoundUI",
 "DartsGameUIPanel._ShowBust_b__57_0",
 "DartsGameUIPanel.UICamera",
@@ -1014,7 +1026,21 @@
 ],
 "DiceComUI.cs": [
 "DiceComUI.HideTipsPanel",
+"DiceComUI.ShowTipsPanel",
 "DiceComUI.Update"
+],
+"ClosureGen\\DiscardBagPanel_closures.cs": [
+"DiscardBagPanel__c__DisplayClass9_0._OnWillShowPanel_b__1"
+],
+"ClosureGen\\DiscardGarbagePanel_closures.cs": [
+"DiscardGarbagePanel__c__DisplayClass10_0._OnWillShowPanel_b__1"
+],
+"ClosureGen\\DiscardToolPanel_closures.cs": [
+"DiscardToolPanel__c__DisplayClass9_0._OnWillShowPanel_b__1",
+"DiscardToolPanel__c__DisplayClass9_2._OnWillShowPanel_b__3"
+],
+"ClosureGen\\DiscardWardrobePanel_closures.cs": [
+"DiscardWardrobePanel__c__DisplayClass9_0._OnWillShowPanel_b__1"
 ],
 "DonotDestroyOnLoad.cs": [
 "DonotDestroyOnLoad.Awake"
@@ -1035,6 +1061,7 @@
 "DoormanGameManager.AudioContinue",
 "DoormanGameManager.GameContinue",
 "DoormanGameManager.Update",
+"DoormanGameManager.DelNpccs",
 "DoormanGameManager.HideCountdown",
 "DoormanGameManager.HideSleepNotice",
 "DoormanGameManager.ShowSleepNoticeUI",
@@ -1257,6 +1284,7 @@
 "FMUIButtonCom.cs": [
 "FMUIButtonCom.Start",
 "FMUIButtonCom.AddPutFruitBtn",
+"FMUIButtonCom.ComPlayAnimator",
 "FMUIButtonCom.EndAnimator"
 ],
 "FeedbackPanel.cs": [
@@ -1786,6 +1814,7 @@
 "KITChopPlayer.Update",
 "KITChopPlayer.Loading",
 "KITChopPlayer.PlayPutDownToCabinetAnimaEnd",
+"KITChopPlayer.PlayPutDownToBoardAnimaEnd",
 "KITChopPlayer.OnUnActive",
 "KITChopPlayer.PlayPickUpAnimaEnd",
 "KITChopPlayer.AllStop",
@@ -1881,7 +1910,8 @@
 "KITSpiceTable.Init"
 ],
 "KITSpices.cs": [
-"KITSpices.AnimatorPlayEnd"
+"KITSpices.AnimatorPlayEnd",
+"KITSpices.PlayUseAnimator"
 ],
 "KITSpicesCtrl.cs": [
 "KITSpicesCtrl.Update",
@@ -1911,11 +1941,28 @@
 "KITWorkCom.StartWork"
 ],
 "LOLMini\\LJson.cs": [
-"LOLMini.LJson.SerializeContext.AddName"
+"LOLMini.LJson.SerializeContext.AddName",
+"LOLMini.LJson.SerializeContext.GetName"
 ],
 "LOLMini\\LJsonArray.cs": [
 "LOLMini.LJsonArray.RemoveAt",
+"LOLMini.LJsonArray.get_Item",
 "LOLMini.LJsonArray.InsertValue",
+"LOLMini.LJsonArray.GetBool",
+"LOLMini.LJsonArray.GetSByte",
+"LOLMini.LJsonArray.GetByte",
+"LOLMini.LJsonArray.GetShort",
+"LOLMini.LJsonArray.GetUShort",
+"LOLMini.LJsonArray.GetInt",
+"LOLMini.LJsonArray.GetUInt",
+"LOLMini.LJsonArray.GetLong",
+"LOLMini.LJsonArray.GetULong",
+"LOLMini.LJsonArray.GetFloat",
+"LOLMini.LJsonArray.GetDouble",
+"LOLMini.LJsonArray.GetString",
+"LOLMini.LJsonArray.GetSafeString",
+"LOLMini.LJsonArray.GetObject",
+"LOLMini.LJsonArray.GetArray",
 "LOLMini.LJsonArray.Value",
 "LOLMini.LJsonArray.Count"
 ],
@@ -1928,6 +1975,7 @@
 "LOLMini.LJsonObject.GetSafeString",
 "LOLMini.LJsonObject.GetObject",
 "LOLMini.LJsonObject.GetArray",
+"LOLMini.LJsonObject.GetNameAt",
 "LOLMini.LJsonObject.RemoveAt",
 "LOLMini.LJsonObject.Count"
 ],
@@ -2660,6 +2708,8 @@
 "Pool8BallGameUIPanel.HidePanel",
 "Pool8BallGameUIPanel.ShowTip",
 "Pool8BallGameUIPanel.Update",
+"Pool8BallGameUIPanel.AimStop",
+"Pool8BallGameUIPanel.ShowNumberAnimator",
 "Pool8BallGameUIPanel.HideNumberAnimator",
 "Pool8BallGameUIPanel.UIOver"
 ],
@@ -2675,6 +2725,7 @@
 "PoolGameManager.HitTable",
 "PoolGameManager.ResetTarget",
 "PoolGameManager.goal",
+"PoolGameManager.Reset8Ball",
 "PoolGameManager.Detection8Ball",
 "PoolGameManager.OnStop",
 "PoolGameManager.NowTime",
@@ -2757,6 +2808,7 @@
 "RZBasketballUIPanel.ShowPanel",
 "RZBasketballUIPanel.HidePanel",
 "RZBasketballUIPanel.Update",
+"RZBasketballUIPanel.ShowNumberAnimator",
 "RZBasketballUIPanel.HideNumberAnimator",
 "RZBasketballUIPanel.PlayTipEndAction",
 "RZBasketballUIPanel.BlankEndAction",
@@ -2765,6 +2817,7 @@
 ],
 "RZBearUIPanel.cs": [
 "RZBearUIPanel.Update",
+"RZBearUIPanel.ShowHot",
 "RZBearUIPanel.OnStop",
 "RZBearUIPanel.OnContinue",
 "RZBearUIPanel._ShowEffBear_b__50_0"
@@ -2778,6 +2831,7 @@
 "RZBrickUIPanel.Update",
 "RZBrickUIPanel.OnStop",
 "RZBrickUIPanel.OnContinue",
+"RZBrickUIPanel.HideCountdownAnima",
 "RZBrickUIPanel.ReleaseSmallGame"
 ],
 "RZCameraFollow.cs": [
@@ -2801,6 +2855,7 @@
 "RZCarWashUIPanel.cs": [
 "RZCarWashUIPanel.ShowPanel",
 "RZCarWashUIPanel.Update",
+"RZCarWashUIPanel.ShowTips",
 "RZCarWashUIPanel.HideUIMouse",
 "RZCarWashUIPanel.ChangeNowStartPos",
 "RZCarWashUIPanel.ShowLRBtn",
@@ -2810,6 +2865,8 @@
 ],
 "RZChefUIPanel.cs": [
 "RZChefUIPanel.ShowPanel",
+"RZChefUIPanel.ShowChopTip",
+"RZChefUIPanel.ShowMenuAmiantor",
 "RZChefUIPanel.HideScoreImg",
 "RZChefUIPanel.Update",
 "RZChefUIPanel._ShowClickError_b__50_0",
@@ -2851,6 +2908,7 @@
 "RZGunGameManager.Awake",
 "RZGunGameManager.Start",
 "RZGunGameManager.Update",
+"RZGunGameManager.OnHit",
 "RZGunGameManager.OnContinue",
 "RZGunGameManager.GetCnt",
 "RZGunGameManager._HideButtle_b__52_0",
@@ -2860,6 +2918,7 @@
 "RZGunMainCamera.Awake",
 "RZGunMainCamera.Update",
 "RZGunMainCamera.SetFollowTransform",
+"RZGunMainCamera.OnStop",
 "RZGunMainCamera.OnContinue"
 ],
 "RZGunUIPanel.cs": [
@@ -2889,6 +2948,14 @@
 "RZKITChopUIPanel.HideCloseBtn",
 "RZKITChopUIPanel.ShowCloseBtn",
 "RZKITChopUIPanel.HideTips",
+"RZKITChopUIPanel.HideStartCutTips",
+"RZKITChopUIPanel.ShowPickUpTips",
+"RZKITChopUIPanel.ShowPutDownTips",
+"RZKITChopUIPanel.ShowDelTipUI",
+"RZKITChopUIPanel.ShowCutUpTips",
+"RZKITChopUIPanel.AddScoreShowTipUI",
+"RZKITChopUIPanel.NowAniamtorEnd",
+"RZKITChopUIPanel.NextAnimatorEnd",
 "RZKITChopUIPanel.ShowFollowChop"
 ],
 "RZKitchen\\RZKITGameManager.cs": [
@@ -2911,6 +2978,7 @@
 ],
 "RZKITPlayerCtrl.cs": [
 "RZKITPlayerCtrl.Update",
+"RZKITPlayerCtrl.TakeToTake",
 "RZKITPlayerCtrl.OnContinue",
 "RZKITPlayerCtrl.MoveState"
 ],
@@ -3004,6 +3072,7 @@
 ],
 "RZOperationTips.cs": [
 "RZOperationTips.Init",
+"RZOperationTips.ShowTargetAnimator",
 "RZOperationTips.ShowPickTip",
 "RZOperationTips.HidePickTip",
 "RZOperationTips.ShowPutTip",
@@ -3019,6 +3088,7 @@
 "RZRepairUIPanel.ShowPanel",
 "RZRepairUIPanel.ResetUI",
 "RZRepairUIPanel.Update",
+"RZRepairUIPanel.ShowOperation",
 "RZRepairUIPanel.ProgressDelayDisappear",
 "RZRepairUIPanel.ComFrameButtonOption",
 "RZRepairUIPanel.OnMouseDownLeft",
@@ -3033,6 +3103,7 @@
 "RZSteelManager.SetEnable",
 "RZSteelManager.GameStart",
 "RZSteelManager.Update",
+"RZSteelManager.DestroyCubeCom",
 "RZSteelManager.EndCut",
 "RZSteelManager.OnContinue",
 "RZSteelManager.Score",
@@ -3045,13 +3116,17 @@
 "RZSteelUIPanel.ShowPanel",
 "RZSteelUIPanel.Update",
 "RZSteelUIPanel.SetCountDownAnimaCom",
-"RZSteelUIPanel.EndUI"
+"RZSteelUIPanel.EndUI",
+"RZSteelUIPanel.ShowTip",
+"RZSteelUIPanel.ShowMissTip"
 ],
 "RZUIAnimator.cs": [
 "RZUIAnimator.AnimatorAudioCountdown"
 ],
 "RZUIFollow.cs": [
-"RZUIFollow.Update"
+"RZUIFollow.Update",
+"RZUIFollow.End",
+"RZUIFollow._OnStart_b__12_0"
 ],
 "RZUIManager.cs": [
 "RZUIManager.ShowZD",
@@ -3162,12 +3237,17 @@
 "RepairCamera.Loading"
 ],
 "RepairCarCtrl.cs": [
-"RepairCarCtrl.AnimatorEnd"
+"RepairCarCtrl.AnimatorEnd",
+"RepairCarCtrl.ClickFrontCover",
+"RepairCarCtrl.ShowFrontCover",
+"RepairCarCtrl.HideFrontCover"
 ],
 "RepairClickCom.cs": [
 "RepairClickCom.SetTaskTip",
 "RepairClickCom.ShowOutline",
-"RepairClickCom.HideOutline"
+"RepairClickCom.HideOutline",
+"RepairClickCom.PlayAnimator",
+"RepairClickCom.StopAnimator"
 ],
 "RepairGameManager.cs": [
 "RepairGameManager.Awake",
@@ -3353,7 +3433,9 @@
 "RiverRubbish.OnDestroy"
 ],
 "RoleSetting.cs": [
-"RoleSetting.HidePanel"
+"RoleSetting.HidePanel",
+"RoleSetting.LeftClick",
+"RoleSetting.RightClick"
 ],
 "Rules.cs": [
 "Rules.IsSameSide",
@@ -3633,6 +3715,7 @@
 ],
 "SingGameUIPanel.cs": [
 "SingGameUIPanel.HidePanel",
+"SingGameUIPanel.LoadingPlayAim",
 "SingGameUIPanel.ResetLrc",
 "SingGameUIPanel.RefreshLeftRightBtn",
 "SingGameUIPanel.OnPlayAgein",
@@ -3640,6 +3723,7 @@
 "SingGameUIPanel.ResetClickOriginal",
 "SingGameUIPanel.SerPlayAgeinBtn",
 "SingGameUIPanel.BreakOff",
+"SingGameUIPanel.PlayDotCountdown",
 "SingGameUIPanel.PlayCountdown",
 "SingGameUIPanel.GetStartCountdownSecond"
 ],
@@ -3707,6 +3791,7 @@
 ],
 "SquareDacneOperatingUI.cs": [
 "SquareDacneOperatingUI.Update",
+"SquareDacneOperatingUI.Operating2Animator1End",
 "SquareDacneOperatingUI.AnimatorMid",
 "SquareDacneOperatingUI._Loading_b__14_0"
 ],

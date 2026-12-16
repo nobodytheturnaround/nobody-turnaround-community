@@ -48,6 +48,28 @@ public partial class SquareDacneOperatingUI : MonoBehaviour
 
 	public void Operating2Animator1End()
 	{
+		// AUTOGEN SquareDacneOperatingUI.Operating2Animator1End
+		UnityEngine.GameObject lVar3 = default;
+		UnityEngine.Animator pUVar1 = default;
+		pUVar1 = this.SpaceAnimator;
+		if (pUVar1 != null) {
+			lVar3 = pUVar1.gameObject;
+			if (lVar3 != null) {
+				lVar3.SetActive(true);
+				pUVar1 = this.SpaceAnimator;
+				if (pUVar1 != null) {
+					pUVar1.enabled = true;
+					pUVar1 = this.SpaceAnimator;
+					if (pUVar1 != null) {
+						pUVar1.Play("");
+						this.operating2 = true;
+						this.isUpdate = true;
+						return;
+					}
+				}
+			}
+		}
+		// END-AUTOGEN
 	}
 
 	public void AnimatorMid()

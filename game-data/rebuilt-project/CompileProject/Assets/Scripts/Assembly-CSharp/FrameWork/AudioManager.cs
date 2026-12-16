@@ -285,6 +285,14 @@ namespace FrameWork
 
 		internal void _PlayMusic_b__51_0()
 		{
+			// AUTOGEN FrameWork.AudioManager._PlayMusic_b__51_0
+		System.Collections.Generic.List<AudioClip> pSVar2 = default;
+		uint uVar1 = default;
+		pSVar2 = this.LoopBgMusiclist;
+		uVar1 = (uint)(this.curbgIndex);
+		this.PlayMusic(pSVar2[((int)uVar1)]);
+		return;
+			// END-AUTOGEN
 		}
 
 		// LAMBDAGEN-END

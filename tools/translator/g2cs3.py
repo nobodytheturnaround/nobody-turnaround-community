@@ -162,7 +162,7 @@ def E(n, cx):
                 _base = f'(({cx.gen_local[_do[0]]}){_do[0]})' if _do[0] in cx.gen_local else _do[0]
                 return f'{_base}.{_flds[_do[1]]}'
         if os.environ.get('PTRLOG'):
-            open(os.environ['PTRLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n.parent)) [:160] + '\n')
+            open(os.environ['PTRLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n.parent.parent if n.parent.type == 'argument_list' and n.parent.parent else n.parent)) [:200] + '\n')
         raise Reject('ptr')
     if ty == 'binary_expression':
         l, r = n.child_by_field_name('left'), n.child_by_field_name('right')
@@ -426,7 +426,18 @@ def call(n, cx):
         want = inf['n'] + (0 if inf['static'] else 1)
         if len(args) == want: cand = inf; a2 = args; break
         if len(args) == want + 1: cand = inf; a2 = args[:-1]; break
-    if cand is None: raise Reject('argc')
+    if cand is None:
+        # trailing literal-0 args (MethodInfo / defaulted params): trim and retry
+        _a3 = list(args)
+        while _a3 and strip_parens(_a3[-1]).type == 'number_literal' and T(strip_parens(_a3[-1])) == '0':
+            _a3.pop()
+            for inf in infos:
+                want = inf['n'] + (0 if inf['static'] else 1)
+                if len(_a3) == want: cand = inf; a2 = _a3; break
+            if cand is not None: break
+    if cand is None:
+        if os.environ.get('ARGLOG'): open(os.environ['ARGLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:150] + ' || ' + ';'.join(f"{i['cls']}.{i['m']}/{i['n']}{'s' if i['static'] else ''}" for i in infos)[:80] + '\n')
+        raise Reject('argc')
     inf = cand
     cls, m = inf['cls'].replace('/', '.'), inf['m']
     if m == '.ctor': raise Reject('ctor')
@@ -593,7 +604,7 @@ def is_throw_stmt(s):
         e = s.named_children[0] if s.named_children else None
         if e is not None and e.type == 'call_expression':
             f = e.child_by_field_name('function')
-            return f.type == 'identifier' and T(f) in THROW
+            return f.type == 'identifier' and (T(f) in THROW or T(f).startswith('System_ThrowHelper__Throw'))
         if e is not None and e.type == 'assignment_expression':
             r = e.child_by_field_name('right')
             if r.type == 'call_expression':
