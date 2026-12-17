@@ -881,6 +881,14 @@ def S(n, cx, out, ind):
                             while r_.type == 'cast_expression': r_ = strip_parens(r_.child_by_field_name('value'))
                             if l_.type == 'identifier' and r_.type == 'identifier' and T(r_).startswith('Method_'):
                                 syms[T(l_)] = T(r_); used_idx.append(j); j += 1; continue
+                            _fe = re.match(r'^\(?(\w+)->fields\)?\.super\.super\.(method_ptr|method|m_target)$', re.sub(r'\s+', '', T(l_)))
+                            if _fe and _fe.group(1) == at[0]:
+                                _rr = r_
+                                if _rr.type == 'pointer_expression' and T(_rr).startswith('*'): _rr = strip_parens(_rr.child_by_field_name('argument'))
+                                if _fe.group(2) == 'method_ptr' and _rr.type == 'identifier':
+                                    meth = syms.get(T(_rr)) or (T(_rr) if T(_rr).startswith('Method_') else None)
+                                elif _fe.group(2) == 'm_target': target = strip_parens(a_.child_by_field_name('right'))
+                                used_idx.append(j); j += 1; continue
                             d_ = decode_off(l_)
                             if d_ and d_[0] == at[0]:
                                 rr = r_

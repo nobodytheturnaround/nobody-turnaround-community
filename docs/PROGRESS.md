@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,330 of ~15,200 compile (+978 property accessors)
+Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,383 of ~15,200 compile (+978 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (3,330)" : 20
+    "Translated (3,383)" : 20
     "Not yet (~13,600)" : 92
 ```
 
@@ -53,6 +53,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 
 ## Changelog
+- 3,383 methods + 978 property accessors compile with 0 errors (was 3,330 + 978). Delegate creation (`new UnityAction(target.Method)`) is now recognised when Ghidra writes the typed `method_ptr/method/m_target` fields; lambda method names are mapped to the stub spelling (`_003C..._003Eb__N_M`); garbled (obfuscated) member names map to the stubs' `obfN_k` members.
 - 3,330 methods + 978 property accessors compile with 0 errors (was 3,311 + 978). Remaining goto-into-nested-block shapes are inlined when they end in a return, and small integer locals that only ever hold true/false results are typed bool.
 - 3,311 methods + 978 property accessors compile with 0 errors (was 3,288 + 732). Lazy-init property getters jumped by 246: a `LAB_x: return E;` label that was jumped to from a sibling block (C# forbids that) now gets the return inlined at each goto. Also: InputField SetText calls mapped to the public API, boxed-int locals typed string/object, delegate locals typed from the field they are read from, CancelInvoke calls fixed.
 - 3,288 methods + 732 property accessors compile with 0 errors (was 3,195 + 730). Closure fields whose type is a sibling closure class are kept in the generated stubs, and private Unity members the game touched directly (Resolution.m_Width, InputField.m_Text, ...) are mapped to their public names.

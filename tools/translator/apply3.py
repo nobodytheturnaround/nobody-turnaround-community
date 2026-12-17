@@ -86,7 +86,29 @@ def relax0(text):
 PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| override| virtual| sealed| new)*) ([\w\.<>\[\],\? ]+?) (\w+)\n\1\{\n(\1\tget\n\1\t\{\n(?:\1\t\t(?:return default;|return null;)\n)?\1\t\}\n)?(\1\tset\n\1\t\{\n\1\t\}\n)?\1\}\n', re.M)
 
 
+_LAMB = {}
+def _lamb_map():
+    if not _LAMB:
+        base = os.path.join(ROOT, 'base_stubs'); hexn = set(); plain = set()
+        for dp, _, fns in os.walk(base):
+            for fn in fns:
+                if fn.endswith('.cs'):
+                    tx = open(os.path.join(dp, fn), encoding='utf-8-sig', errors='replace').read()
+                    hexn.update(re.findall(r'\b(_003C\w+_003Eb__\d+_\d+)\(', tx))
+                    plain.update(re.findall(r'\b(_\w+_b__\d+_\d+)\(', tx))
+        for h in hexn:
+            m = re.match(r'^_003C(\w+)_003Eb__(\d+_\d+)$', h)
+            pl = '_%s_b__%s' % (m.group(1), m.group(2))
+            if pl not in plain: _LAMB[pl] = h
+        _LAMB['_'] = ''
+    return _LAMB
+
+
 def fixstatics(dl, s):
+    _lm = _lamb_map()
+    if '_b__' in s:
+        s = re.sub(r'\b(_\w+_b__\d+_\d+)\b', lambda m: _lm.get(m.group(1), m.group(1)), s)
+
     """X_TypeInfo.static_fields.F -> X.F, and `v = X_TypeInfo.static_fields;` aliases -> X."""
     s = re.sub(r'\b(\w+)_TypeInfo\.static_fields\.', lambda m: (g.CLASSES.get(m.group(1)) or m.group(1) + '_TypeInfo').replace('/', '.') + '.' if g.CLASSES.get(m.group(1)) else m.group(0), s)
     s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
@@ -123,6 +145,18 @@ def _FT():
             for off, nm in (v.get('f') or {}).items():
                 _FTC.setdefault(nm, set()).add((v.get('t') or {}).get(off))
     return _FTC
+
+
+def fixobf(s, ctext):
+    if 'this.___' not in s: return s
+    def rep(m):
+        n = len(m.group(1)); call = m.group(2)
+        if call:
+            c = set(re.findall(r'\b(?:private |public |internal |protected )(?:static )?[\w<>\[\],\.]+ (obf%d_\d+)\(' % n, ctext))
+        else:
+            c = set(re.findall(r'\b(?:private |public |internal |protected )(?:static |readonly )*[\w<>\[\],\.]+ ((?:m_)?obf%d_\d+)\s*(?:;|=)' % n, ctext))
+        return 'this.' + list(c)[0] + (call or '') if len(c) == 1 else m.group(0)
+    return re.sub(r'this\.(_{3,})(\()?', rep, s)
 
 
 def fixdeleg(dl, s, ctext):
@@ -293,14 +327,14 @@ def main():
                 v = cache[ck]
                 if v is None: why['cached-reject'] += 1; continue
                 dl, s = v
-                dl = fixdeleg(dl, s, text[cs0:cs1])
+                s = fixobf(s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
                 if '\ufffd' in s: why['badchar'] += 1; continue
             else:
                 try:
                     dl, s = translate_full(h, b, ic, params, m.group(3))
                     if '\ufffd' in s: raise Reject('badchar')
                     cache[ck] = [dl, s]
-                    dl = fixdeleg(dl, s, text[cs0:cs1])
+                    s = fixobf(s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
                 except Reject as r:
                     cache[ck] = None; why[str(r)[:14]] += 1; continue
                 except Exception as ex:
