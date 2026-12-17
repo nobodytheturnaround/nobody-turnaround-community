@@ -903,13 +903,19 @@ def S(n, cx, out, ind):
                 if i + 1 < len(kids) and ctor_call(kids[i + 1], at[0]) is None and _cs in CFIELDS:
                     out.append(p + f'{at[0]} = new {_cs}();'); settype(cx, at[0], _cs); cx.objcls[at[0]] = _cs
                     i += 1; continue
+                if _cs in ('UnityEngine.WaitForEndOfFrame', 'UnityEngine.WaitForFixedUpdate'):
+                    out.append(p + f'{at[0]} = new {_cs}();'); settype(cx, at[0], 'object'); i += 1; continue
                 if i + 1 < len(kids) and _cs in ('UnityEngine.WaitForSeconds', 'UnityEngine.WaitForSecondsRealtime'):
                     _kt = ' '.join(T(kids[i + 1]).split()).replace('* )', '*)')
                     _mw = re.fullmatch(r'\*\(undefined4 ?\*\)&' + re.escape(at[0]) + r'\[1\]\.klass = (0x[0-9a-fA-F]+|\d+);', _kt)
+                    _mf = re.fullmatch(r'\*\((?:float|undefined4) ?\*\)&' + re.escape(at[0]) + r'\[1\]\.klass = ([A-Za-z_]\w*);', _kt)
+                    if _mf and not _mw:
+                        out.append(p + f'{at[0]} = new {_cs}((float)({E(strip_parens(kids[i + 1].named_children[0].child_by_field_name("right")), cx)}));'); settype(cx, at[0], 'object')
+                        sskip.add(i + 1); i += 1; continue
                     if _mw:
                         import struct as _st
                         _fv = _st.unpack('<f', _st.pack('<I', int(_mw.group(1), 0) & 0xffffffff))[0]
-                        out.append(p + f'{at[0]} = new {_cs}({_fv!r}f);'); settype(cx, at[0], _cs)
+                        out.append(p + f'{at[0]} = new {_cs}({_fv!r}f);'); settype(cx, at[0], 'object')
                         sskip.add(i + 1); i += 1; continue
                 if i + 1 >= len(kids): raise Reject('alloc')
                 cc = ctor_call(kids[i + 1], at[0])

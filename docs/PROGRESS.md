@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,021 of ~15,200 compile (+714 property accessors)
+Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,092 of ~15,200 compile (+714 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,21 +45,22 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (3,021)" : 19
-    "Not yet (~13,750)" : 92
+    "Translated (3,092)" : 19
+    "Not yet (~13,700)" : 92
 ```
 
 Legend: green = done, yellow = in progress, grey = not started. Details and blockers: [STATUS.md](STATUS.md).
 
 
 ## Changelog
-- 3,021 methods + 717 property accessors compile with 0 errors (was 2,967 + 719). Unity coroutines: stubs for the compiler-generated IEnumerator state machines (`gen_closures.py`), their MoveNext bodies and the starter methods are translated (raw object-header offsets, `new WaitForSeconds(float bits)`); `X_TypeInfo.static_fields` aliases resolved.
-- 3,021 methods + 717 property accessors compile with 0 errors (was 2,931). Static constructors (`.cctor`) are now translated into `static Class()` blocks, so classes like OptionValue get their constant tables; `Screen.SetOrientationEnabled` is mapped to the public autorotate flags (`Cv.SetOrient`).
-- 3,021 methods + 717 property accessors compile with 0 errors (was 2,878). Delegate-typed locals copied from a field are retyped to the field's declared type (Ghidra gave them an arbitrary delegate type); the cast learner now also handles `return` statements; learned fixes that do not help no longer block exclusion.
-- 3,021 methods + 717 property accessors compile with 0 errors (was 2,822). Compile-error learners in `postfix.py`: int-to-bool and numeric-to-enum call arguments and enum-versus-int operators are fixed by recording the failing call site and rewriting it on the next pass; `repair3.py` only excludes a method when such a fix did not help.
+- 3,092 methods + 719 property accessors compile with 0 errors (was 3,021 + 717). More coroutine shapes: `new WaitForEndOfFrame()`, `new WaitForFixedUpdate()` and `new WaitForSeconds(variable)` allocations.
+- 3,092 methods + 719 property accessors compile with 0 errors (was 2,967 + 719). Unity coroutines: stubs for the compiler-generated IEnumerator state machines (`gen_closures.py`), their MoveNext bodies and the starter methods are translated (raw object-header offsets, `new WaitForSeconds(float bits)`); `X_TypeInfo.static_fields` aliases resolved.
+- 3,092 methods + 719 property accessors compile with 0 errors (was 2,931). Static constructors (`.cctor`) are now translated into `static Class()` blocks, so classes like OptionValue get their constant tables; `Screen.SetOrientationEnabled` is mapped to the public autorotate flags (`Cv.SetOrient`).
+- 3,092 methods + 719 property accessors compile with 0 errors (was 2,878). Delegate-typed locals copied from a field are retyped to the field's declared type (Ghidra gave them an arbitrary delegate type); the cast learner now also handles `return` statements; learned fixes that do not help no longer block exclusion.
+- 3,092 methods + 719 property accessors compile with 0 errors (was 2,822). Compile-error learners in `postfix.py`: int-to-bool and numeric-to-enum call arguments and enum-versus-int operators are fixed by recording the failing call site and rewriting it on the next pass; `repair3.py` only excludes a method when such a fix did not help.
 - 2,105 methods + 694 property accessors compile with 0 errors (was 2,030). Trailing default arguments trimmed when matching calls; ThrowHelper calls treated as throws.
 - 2,030 methods + 694 property accessors compile with 0 errors (was 1,728 / 694). Lambda methods of outer classes (_X_b__N_M) now have stubs (tools/translator/gen_lambdas.py) and are translated.
-- 3,021 methods + 717 property accessors compile with 0 errors (was 2,740). Unity-internal calls mapped to public API (Animator.SetBoolString etc., Toggle.Set, AudioSource.PlayHelper, InvokeDelayed), inlined List.Clear recognised, zero-init writes after allocation dropped, casts around `&local` icall arguments unwrapped.
+- 3,092 methods + 719 property accessors compile with 0 errors (was 2,740). Unity-internal calls mapped to public API (Animator.SetBoolString etc., Toggle.Set, AudioSource.PlayHelper, InvokeDelayed), inlined List.Clear recognised, zero-init writes after allocation dropped, casts around `&local` icall arguments unwrapped.
 - 2,740 methods + 712 property accessors compile with 0 errors (was 2,578). Re-decompiled the game with typed icall function pointers (`tools/ghidra/TypeIcalls.java`, prototypes from `gen_icall_protos.py`): decompiled calls like GameObject.SetActive now keep their bool argument. Float constants (DAT_ symbols) are read from the binary. Run the translator on `out/decomp3/classes`.
 - 2,578 methods + 697 property accessors compile with 0 errors (was 2,414). Closure-class (`<>c`, DisplayClass) lambda stubs were being dropped by the stub generator whenever they had parameters (parameter names were checked as types); fixed. Overloads are now picked by parameter count.
 - 2,414 methods + 697 property accessors compile with 0 errors (was 2,105 / 694). Constructor bodies are now applied to stubs (they were never matched before; 292 compile). Base-constructor calls are dropped. Raw offsets map to fields via `gen_fields.py` (all class layouts from the dump), list-element locals are typed, List version bumps removed.
