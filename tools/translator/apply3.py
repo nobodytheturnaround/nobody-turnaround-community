@@ -114,8 +114,9 @@ def fixstatics(dl, s):
     s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 1\);', r'\1.text = \2;', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 0\);', r'\1.SetTextWithoutNotify(\2);', s)
-    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text')):
+    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max')):
         s = re.sub(r'\.'+_o+r'\b', '.'+_n, s)
+    s = re.sub(r'(?<![\w\.])(\w+(?:\.\w+)*)\.get_(position|localPosition|anchoredPosition|bounds|localScale|eulerAngles|rotation|localRotation|lossyScale|size|center|extents)\((local_\w+)\);', r'\3 = \1.\2;', s)
     # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.get_(\w+)\(\)', r'\1.\2', s)
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.(\w+)\(', r'\1.\2(', s)

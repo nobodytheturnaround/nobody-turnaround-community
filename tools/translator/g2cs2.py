@@ -61,6 +61,8 @@ def cs_type(t):
     base = t.rstrip('*').strip()
     if base in PRIM and not ptr:
         return PRIM[base]
+    m = re.match(r'^UnityEngine_(Vector2|Vector3|Vector4|Quaternion|Rect|Bounds|Color)_(?:o|Fields)$', base)
+    if m and not ptr: return 'UnityEngine.' + m.group(1)
     m = re.match(r'^(\w+?)_o$', base)
     if m and ptr:
         n = m.group(1)
