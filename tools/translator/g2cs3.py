@@ -108,7 +108,9 @@ def rdata_float(addr):
     for nm, va, vs, ro, rs in secs:
         if nm == b'.rdata' and va <= rva < va + rs:
             v = struct.unpack_from('<f', d, ro + rva - va)[0]
-            if v == 0 or (1e-6 <= abs(v) <= 1e9 and float('%.9g' % v) == v): return v
+            if v == 0 or v != v: return v if v == 0 else None
+            if v in (float('inf'), float('-inf')): return v
+            if 1e-9 <= abs(v) <= 1e12: return v
             return None
     return None
 
@@ -191,7 +193,13 @@ def E(n, cx):
         if _dm:
             _fv = rdata_float(int(_dm.group(1), 16))
             if _fv is not None:
-                _r = repr(float(_fv))
+                if _fv == float('inf'): return 'float.PositiveInfinity'
+                if _fv == float('-inf'): return 'float.NegativeInfinity'
+                import struct as _st
+                for _p in range(1, 10):
+                    _r = '%.*g' % (_p, _fv)
+                    if _st.pack('<f', float(_r)) == _st.pack('<f', _fv): break
+                if 'e' in _r: _r = repr(float(_r))
                 return (_r[:-2] if _r.endswith('.0') else _r) + 'f'
         if s.startswith(('DAT_', 'PTR_', 'LAB_', 'FUN_', 'Method_')):
             if os.environ.get('DATLOG'): open(os.environ['DATLOG'], 'a', encoding='utf-8').write(s + '\n')
@@ -302,7 +310,15 @@ def E(n, cx):
         op = T(n.child_by_field_name('operator'))
         cx.last_ret = None; cx.generic_t = None
         cx.pending_elem = None
+        cx.lhs_type = None
+        _l0 = strip_parens(l)
+        if _l0.type == 'identifier' and op == '=' and T(_l0) in cx.locals:
+            _lc0 = cx.locals[T(_l0)].strip()
+            if _lc0.endswith('*') and _lc0.startswith(('UnityEngine_', 'TMPro_')):
+                _ct = ctype_to_cs(_lc0)
+                if _ct and _ct not in ('object', 'string') and '.' in _ct: cx.lhs_type = _ct
         rs = E(r, cx)
+        cx.lhs_type = None
         lt = strip_parens(l)
         _gt = cx.generic_t; cx.generic_t = None
         if cx.pending_elem and lt.type == 'identifier' and op == '=':
@@ -570,7 +586,13 @@ def call(n, cx):
                 _t = resolve_short(_g2.group(2)).replace('/', '.')
                 cx.last_ret = _t; cx.generic_t = _t
                 return f'UIFindHelper.{_g2.group(1)}<{_t}>({E(argn[0], cx)}, {E(argn[1], cx)})'
-        if '<' in name: raise Reject('gen:' + name[-14:])
+        _gc = re.match(r'^UnityEngine_(?:Component|GameObject)__GetComponent<\w+>$', name)
+        if _gc and len(argn) == 1 and getattr(cx, 'lhs_type', None):
+            cx.last_ret = cx.lhs_type; cx.generic_t = cx.lhs_type
+            return f'{E(argn[0], cx)}.GetComponent<{cx.lhs_type}>()'
+        if '<' in name:
+            if os.environ.get('GLOG'): open(os.environ['GLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:200] + '\n')
+            raise Reject('gen:' + name[-14:])
         if name not in FUNCS and re.sub(r'[<>,]', '_', name) in FUNCS:
             name = re.sub(r'[<>,]', '_', name)
         if name not in FUNCS:
