@@ -89,6 +89,9 @@ PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| over
 def fixstatics(dl, s):
     """X_TypeInfo.static_fields.F -> X.F, and `v = X_TypeInfo.static_fields;` aliases -> X."""
     s = re.sub(r'\b(\w+)_TypeInfo\.static_fields\.', lambda m: (g.CLASSES.get(m.group(1)) or m.group(1) + '_TypeInfo').replace('/', '.') + '.' if g.CLASSES.get(m.group(1)) else m.group(0), s)
+    s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
+    s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 1\);', r'\1.text = \2;', s)
+    s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 0\);', r'\1.SetTextWithoutNotify(\2);', s)
     for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text')):
         s = re.sub(r'\.'+_o+r'\b', '.'+_n, s)
     # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
@@ -111,6 +114,17 @@ def fixstatics(dl, s):
 def asg_for(asg, v): return [1 for a, _ in asg if a == v]
 
 
+_FTC = {}
+def _FT():
+    if not _FTC:
+        import collections as _c
+        af = json.load(open(os.path.join(os.path.dirname(MAN), 'all_fields.json'), encoding='utf-8'))
+        for cl, v in af.items():
+            for off, nm in (v.get('f') or {}).items():
+                _FTC.setdefault(nm, set()).add((v.get('t') or {}).get(off))
+    return _FTC
+
+
 def fixdeleg(dl, s, ctext):
     out = []
     for d in dl:
@@ -120,6 +134,12 @@ def fixdeleg(dl, s, ctext):
             if a:
                 f = re.search(r'(?:public|private|protected|internal)(?: static| readonly)*(?: event)? ([\w\.<>,\[\]]+(?:, ?[\w\.<>\[\]]+)*>?) %s\s*(?:;|\n|=)' % re.escape(a.group(1)), ctext)
                 if f: d = f'{m.group(1)}{f.group(1)} {m.group(3)} = default;'
+            else:
+                a2 = re.search(r'^\s*%s = \w+\.(\w+);' % re.escape(m.group(3)), s, re.M)
+                if a2:
+                    ty = _FT().get(a2.group(1))
+                    if ty and len(ty) == 1 and None not in ty:
+                        d = f'{m.group(1)}{list(ty)[0]} {m.group(3)} = default;'
         out.append(d)
     return out
 
@@ -151,13 +171,24 @@ def translate_full(head, body, icalls, stub_params, ret):
         if not cs and t.strip() in ('undefined4', 'undefined8', 'undefined2', 'undefined1', 'undefined'):
             if re.search(r'\b%s\._[0-9]+_[0-9]+_' % re.escape(n), s): raise Reject('packedstruct')
             _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
+            _isstr = lambda r: r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)')
+            _isbox = lambda r: re.match(r'^\(\(object\)\((?:int|uint|long|float)\)\((.*)\)\)$', r) is not None
+            if _rhs and any(_isstr(r) for r in _rhs) and all(_isstr(r) or _isbox(r) for r in _rhs) and any(_isbox(r) for r in _rhs):
+                s = re.sub(r'^(\s*%s = )\(\(object\)\((?:int|uint|long|float)\)\((.*)\)\);' % re.escape(n), r'\1((\2)).ToString();', s, flags=re.M)
+                _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
             if _rhs and all(r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)') for r in _rhs): cs = 'string'
             elif _rhs and all(r.startswith('(float)') or re.fullmatch(r'-?[\d\.]+f', r) for r in _rhs): cs = 'float'
             elif _rhs and all(r.startswith('(int)') for r in _rhs): cs = 'int'
+            elif _rhs and all(_isbox(r) for r in _rhs): cs = 'object'
             elif _rhs and all(r.startswith('new ') or r == 'null' for r in _rhs): cs = 'object'
             else: cs = {'undefined8': 'ulong', 'undefined4': 'uint', 'undefined2': 'ushort'}.get(t.strip(), 'byte')
         if not cs: raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
+    # label directly followed by a return: inline the return at each goto (avoids goto-into-sibling-block, CS0159)
+    for _m in list(re.finditer(r'^[ \t]*(LAB_\w+): ;\n[ \t]*(return[^;\n]*;)[ \t]*$', s, re.M)):
+        _lab, _ret = _m.group(1), _m.group(2)
+        if len(re.findall(r'\b%s\b' % _lab, s)) > 1 and ('(' not in _ret or len(_ret) < 80):
+            s = re.sub(r'goto %s;' % _lab, lambda _x: _ret, s)
     return decls, s
 
 
