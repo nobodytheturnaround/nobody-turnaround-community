@@ -420,6 +420,28 @@ def isbool(n, cx):
     return False
 
 
+_DUMPM = {}
+def dump_overloads(cls, m):
+    """(static, nparams, ret) of all overloads of cls.m from dump.cs"""
+    if not _DUMPM:
+        ns = ''; cur = None
+        for line in open(os.path.join(ROOT, 'out/il2cpp/dump.cs'), encoding='utf-8', errors='replace'):
+            if line.startswith('// Namespace:'): ns = line[13:].strip(); continue
+            mc = re.match(r'^(?:public |internal |private |protected )?(?:static |abstract |sealed |partial )*(?:class|struct) ([\w\.`<>]+)', line)
+            if mc: cur = (ns + '.' if ns else '') + mc.group(1); continue
+            if cur and line.startswith('\t') and not line.startswith('\t\t'):
+                mm = re.match(r'^\t(?:\[[^\]]*\] )*(?:(?:public|private|protected|internal|virtual|override|abstract|sealed|extern|new) )*(static )?([\w<>\[\],\.`\? ]+?) (\w+)\((.*)\) ?\{ ?\}?', line)
+                if mm:
+                    ps = mm.group(4).strip(); depth = 0; n = 0 if not ps else 1
+                    for ch in ps:
+                        if ch == '<': depth += 1
+                        elif ch == '>': depth -= 1
+                        elif ch == ',' and depth == 0: n += 1
+                    _DUMPM.setdefault((cur, mm.group(3)), []).append((bool(mm.group(1)), n, mm.group(2).strip()))
+        _DUMPM[('', '')] = []
+    return _DUMPM.get((cls, m), [])
+
+
 def icall_info(f, cx):
     f = strip_parens(f)
     if f.type == 'pointer_expression':
@@ -597,6 +619,13 @@ def call(n, cx):
         while _a4 and strip_parens(_a4[-1]).type == 'number_literal' and T(strip_parens(_a4[-1])) == '0': _a4.pop()
         if 2 <= len(_a4) <= 4:
             return 'string.Concat(' + ', '.join(f'(object){E(x, cx)}' if False else E(x, cx) for x in _a4) + ')'
+    if cand is None and infos and infos[0].get('cls'):
+        for inf0 in infos[:1]:
+            for (_st, _n, _rt) in dump_overloads(inf0['cls'], inf0['m']):
+                if _st != inf0['static']: continue
+                if len(args) == _n + (0 if _st else 1): cand = dict(inf0, n=_n, ret=_rt); a2 = args; break
+                if len(args) == _n + (0 if _st else 1) + 1: cand = dict(inf0, n=_n, ret=_rt); a2 = args[:-1]; break
+            if cand is not None: break
     if cand is None:
         if os.environ.get('ARGLOG'): open(os.environ['ARGLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:150] + ' || ' + ';'.join(f"{i['cls']}.{i['m']}/{i['n']}{'s' if i['static'] else ''}" for i in infos)[:80] + '\n')
         raise Reject('argc')
