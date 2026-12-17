@@ -371,7 +371,9 @@ def E(n, cx):
         if a.type == 'field_expression' and T(a.child_by_field_name('field')) == 'static_fields':
             ti = strip_parens(a.child_by_field_name('argument'))
             m = re.match(r'^(\w+)_TypeInfo$', T(ti))
-            if not m: raise Reject('static')
+            if not m:
+                if os.environ.get('SLOG'): open(os.environ['SLOG'], 'a', encoding='utf-8').write(T(ti)[:120] + '\n')
+                raise Reject('static')
             full = CLASSES.get(m.group(1))
             if not full: raise Reject('staticcls:' + m.group(1))
             return full.replace('/', '.') + '.' + fld

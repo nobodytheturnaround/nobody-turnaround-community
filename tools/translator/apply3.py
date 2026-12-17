@@ -103,9 +103,12 @@ def translate_full(head, body, icalls, stub_params, ret):
     decls = []
     for n in sorted(cx.used):
         if n in pnames or n == 'this': continue
+        if n.endswith('_TypeInfo'): continue
         t = cx.locals.get(n)
         if t is None: raise Reject('undeclared:' + n)
         cs = 'bool' if n in cx.boolvars else ('object' if n in cx.gen_local else (cx.override.get(n) or g.ctype_to_cs(t)))
+        if not cs and t.replace('*', '').strip().endswith('_StaticFields'): cs = 'object'
+        if not cs and t.strip() in ('undefined4', 'undefined8', 'undefined2', 'undefined1', 'undefined'): cs = {'undefined8': 'ulong', 'undefined4': 'uint', 'undefined2': 'ushort'}.get(t.strip(), 'byte')
         if not cs: raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
     return decls, s
@@ -149,6 +152,35 @@ def main():
                 ms = [CM(m) for m in CTOR.finditer(text) if m.group(3) == _sn and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
             else:
                 ms = [m for m in alld if m.group(4) == meth and cs0 <= m.start() < cs1 and len(m.group(1)) == cind + 1]
+            if not ms and meth == '.cctor':
+                ck = key + '|'
+                try:
+                    if ck in cache:
+                        v = cache[ck]
+                        if v is None: why['cached-reject'] += 1; continue
+                        dl, s = v
+                    else:
+                        dl, s = translate_full(h, b, ic, [], 'void')
+                        if '\ufffd' in s: raise Reject('badchar')
+                        cache[ck] = [dl, s]
+                except Reject as r:
+                    cache[ck] = None; why['cctor-' + str(r)[:10]] += 1; continue
+                except Exception as ex:
+                    cache[ck] = None; why['EXC ' + type(ex).__name__] += 1; continue
+                tn = cls_full.split('.')[-1]
+                sv = set(re.findall(r'^\s*(\w+) = ' + re.escape(tn) + r'_TypeInfo\.static_fields;\s*$', s, re.M))
+                if sv:
+                    s = re.sub(r'^\s*(\w+) = ' + re.escape(tn) + r'_TypeInfo\.static_fields;\s*\n?', '', s, flags=re.M)
+                    for v_ in sv:
+                        s = re.sub(r'\b' + v_ + r'\.', tn + '.', s); dl = [d for d in dl if not re.search(r'\b' + v_ + r' = default;', d)]
+                if '_TypeInfo' in s or 'static_fields' in s: why['cctor-ti'] += 1; continue
+                _p = text.rfind('\n', 0, cs1) + 1
+                if text[_p:cs1].strip(): _p = cs1
+                ind = '\t' * cind
+                body = '\n'.join(dl + s.split('\n'))
+                new = f"{ind}\tstatic {tn}()\n{ind}\t{{\n{ind}\t\t// AUTOGEN {key}\n{body}\n{ind}\t\t// END-AUTOGEN\n{ind}\t}}\n"
+                edits.append((_p, _p, new, key)); stats['ok'] += 1
+                continue
             if not ms:
                 why['nostub'] += 1
                 if os.environ.get('NSLOG'): open(os.environ['NSLOG'],'a',encoding='utf-8').write(key+'\n')
@@ -187,6 +219,7 @@ def main():
                     cache[ck] = None; why['EXC ' + type(ex).__name__] += 1; continue
             ind = m.group(1)
             tail = [] if m.group(3).strip() == 'void' else [f'{ind}\tthrow new System.InvalidOperationException(); // translated method fell through (original threw)']
+            s = re.sub(r'UnityEngine\.Screen\.SetOrientationEnabled\(\(EnabledOrientation\)(\w+), ', r'Cv.SetOrient(\1, ', s)
             body = '\n'.join(dl + s.split('\n') + tail)
             _hdr = f"{ind}{m.group(2)} {m.group(4)}({m.group(5)}){m.ctail}" if meth == '.ctor' else f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})"
             new = f"{_hdr}\n{ind}{{\n{ind}\t// AUTOGEN {key}\n{body}\n{ind}\t// END-AUTOGEN\n{ind}}}\n"
@@ -256,7 +289,7 @@ def main():
     json.dump(cache, open(CACHE, 'w', encoding='utf-8'))
     json.dump(manifest, open(MAN, 'w', encoding='utf-8'), indent=0)
     print(dict(stats))
-    for k, v in why.most_common(12): print(v, k)
+    for k, v in why.most_common(int(os.environ.get('WHYN', '12'))): print(v, k)
 
 
 main()
