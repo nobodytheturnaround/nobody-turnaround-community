@@ -238,7 +238,9 @@ def translate_full(head, body, icalls, stub_params, ret):
         if cs in ('byte', 'sbyte'):
             _rb = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
             if _rb and all(re.match(r'^(?:UnityEngine\.Input\.(?:GetKey|GetKeyDown|GetKeyUp|GetMouseButton|GetMouseButtonDown|GetMouseButtonUp|GetButton|GetButtonDown)\(.*\)|System\.IO\.(?:File|Directory)\.Exists\(.*\)|\(.* (?:!=|==|<|>|<=|>=) .*\)|true|false)$', r) for r in _rb): cs = 'bool'
-        if not cs: raise Reject('localtype:' + t[:20])
+        if not cs:
+            if os.environ.get('LTLOG'): open(os.environ['LTLOG'],'a').write(t+'\n')
+            raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
     # label directly followed by a return: inline the return at each goto (avoids goto-into-sibling-block, CS0159)
     for _m in list(re.finditer(r'^[ \t]*(LAB_\w+): ;\n[ \t]*(return[^;\n]*;)[ \t]*$', s, re.M)):

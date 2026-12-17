@@ -72,6 +72,12 @@ def cs_type(t):
         return None
     if base == 'Il2CppObject' and ptr:
         return 'object'
+    m = re.match(r'^(\w+?)_array$', base)
+    if m and ptr:
+        n = m.group(1)
+        pm = {'System_Int32': 'int', 'System_Single': 'float', 'System_Boolean': 'bool', 'System_Byte': 'byte', 'System_Int64': 'long', 'System_Double': 'double', 'System_UInt32': 'uint', 'System_Char': 'char'}
+        el = pm.get(n) or cs_type(n + '_o *')
+        if el: return el + '[]'
     return None
 
 

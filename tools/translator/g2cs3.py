@@ -1055,6 +1055,7 @@ def S(n, cx, out, ind):
         e = n.named_children[0]
         # skip throw helper calls
         if is_throw_stmt(n): return
+        if re.match(r'^\w+\s*=\s*FUN_18011e1[0-9a-f]{2}\(', T(e)) and re.search(r'element_class|\*plVar\w+ \+ 0x\w+', T(e)): return
         if ctor_call(n, '__this') is not None:
             out.append(p + '// base constructor call omitted'); return
         _e0 = strip_parens(e)

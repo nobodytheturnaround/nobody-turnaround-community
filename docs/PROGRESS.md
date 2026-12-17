@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,623 of ~15,200 compile (+987 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  26%  4,001 of ~15,200 compile (+1,002 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,14 +45,15 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (3,623)" : 20
-    "Not yet (~13,600)" : 92
+    "Translated (4,001)" : 26
+    "Not yet (~11,200)" : 74
 ```
 
 Legend: green = done, yellow = in progress, grey = not started. Details and blockers: [STATUS.md](STATUS.md).
 
 
 ## Changelog
+- 4,001 methods + 1,002 property accessors compile with 0 errors (was 3,623 + 987). Locals typed as arrays (`object[]`, `int[]`, `string[]`, Unity arrays) are now supported, and the runtime cast-check calls Ghidra leaves in front of array stores are dropped.
 - 3,623 methods + 987 property accessors compile with 0 errors (was 3,546 + 987). Delegate creation is recognised in the object-array store form too, and delegates to plain (non-lambda) methods are resolved by splitting the symbol at a known class name, so `new UnityAction(ClickOverHidePanel)` style code is translated; default constructors of generic collections after an allocation are handled.
 - 3,546 methods + 987 property accessors compile with 0 errors (was 3,507 + 984). Overloaded methods with the same argument count are now told apart by their parameter names; strings returned from `.name`/`.text`/`.Substring(...)` give string-typed locals; inlined `List<T>[i]` reads with any element cast are translated; `GetComponent<T>` locals that Ghidra typed wrongly (shared generic body) take the type of the field they are stored in.
 - 3,507 methods + 984 property accessors compile with 0 errors (was 3,435 + 978). Float constants read from the game binary (0.2, 0.1, -infinity for Animator.Play, ...) were being rejected by an over-strict check and are now emitted as exact float literals; untyped GetComponent<T> calls take T from the variable they are assigned to.
