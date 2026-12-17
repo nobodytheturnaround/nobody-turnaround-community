@@ -182,6 +182,9 @@ def translate_full(head, body, icalls, stub_params, ret):
             elif _rhs and all(_isbox(r) for r in _rhs): cs = 'object'
             elif _rhs and all(r.startswith('new ') or r == 'null' for r in _rhs): cs = 'object'
             else: cs = {'undefined8': 'ulong', 'undefined4': 'uint', 'undefined2': 'ushort'}.get(t.strip(), 'byte')
+        if cs in ('byte', 'sbyte'):
+            _rb = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
+            if _rb and all(re.match(r'^(?:UnityEngine\.Input\.(?:GetKey|GetKeyDown|GetKeyUp|GetMouseButton|GetMouseButtonDown|GetMouseButtonUp|GetButton|GetButtonDown)\(.*\)|System\.IO\.(?:File|Directory)\.Exists\(.*\)|\(.* (?:!=|==|<|>|<=|>=) .*\)|true|false)$', r) for r in _rb): cs = 'bool'
         if not cs: raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
     # label directly followed by a return: inline the return at each goto (avoids goto-into-sibling-block, CS0159)
@@ -189,6 +192,13 @@ def translate_full(head, body, icalls, stub_params, ret):
         _lab, _ret = _m.group(1), _m.group(2)
         if len(re.findall(r'\b%s\b' % _lab, s)) > 1 and ('(' not in _ret or len(_ret) < 80):
             s = re.sub(r'goto %s;' % _lab, lambda _x: _ret, s)
+    # label + a few simple statements + return, label inside a nested block (not reachable by goto in C#): inline the run
+    for _m in list(re.finditer(r'^([ \t]*)(LAB_\w+): ;\n((?:\1[^\n{}]*;\n){0,5}?\1return[^;\n]*;)[ \t]*$', s, re.M)):
+        _lab, _run = _m.group(2), _m.group(3)
+        if 'LAB_' in _run or 'goto' in _run: continue
+        _run = re.sub(r'\n[ \t]+', ' ', _run.strip())
+        if len(re.findall(r'\b%s\b' % _lab, s)) > 1 and len(_run) < 300:
+            s = re.sub(r'goto %s;' % _lab, lambda _x: '{ ' + _run + ' }', s)
     return decls, s
 
 
