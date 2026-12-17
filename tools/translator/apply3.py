@@ -114,9 +114,24 @@ def fixstatics(dl, s):
     s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 1\);', r'\1.text = \2;', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 0\);', r'\1.SetTextWithoutNotify(\2);', s)
-    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max')):
+    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max'),('m_Sprite','sprite'),('m_FontSize','fontSize')):
         s = re.sub(r'\.'+_o+r'\b', '.'+_n, s)
-    s = re.sub(r'(?<![\w\.])(\w+(?:\.\w+)*)\.get_(position|localPosition|anchoredPosition|bounds|localScale|eulerAngles|rotation|localRotation|lossyScale|size|center|extents)\((local_\w+)\);', r'\3 = \1.\2;', s)
+    s = re.sub(r'(?<![\w\.])(\w+(?:\.\w+)*)\.get_(position|localPosition|anchoredPosition|bounds|localScale|eulerAngles|rotation|localRotation|lossyScale|size|center|extents|sizeDelta|rect|mousePosition|anchorMin|anchorMax|pivot|offsetMin|offsetMax|velocity|forward|up|right|color)\((local_\w+)\);', r'\3 = \1.\2;', s)
+    s = re.sub(r'(?m)^(\s*)((?:this\.)?\w+(?:\.\w+)*?)\.(center|extents|position|localPosition|localScale|anchoredPosition|sizeDelta|eulerAngles|velocity)\.([xyz]) = (.+);$',
+               lambda m: f"{m.group(1)}{m.group(2)}.{m.group(3)} = new {'UnityEngine.Vector2' if m.group(3) in ('anchoredPosition','sizeDelta') else 'UnityEngine.Vector3'}({', '.join(('(' + m.group(5) + ')') if c == m.group(4) else f'{m.group(2)}.{m.group(3)}.{c}' for c in (('x','y') if m.group(3) in ('anchoredPosition','sizeDelta') else ('x','y','z')))});", s)
+    s = re.sub(r'\((\(long\)\w+ [!=]= \d+|\w+(?:\.\w+)* (?:<=|>=|<|>|==|!=) \w+(?:\.\w+)*)\) ([-+]) (\w+)', r'((\1) ? 1 : 0) \2 \3', s)
+    s = re.sub(r'\(\(int\)\((\w+(?:\.\w+)* (?:<=|>=|<|>|==|!=) \w+(?:\.\w+)*)\)\)', r'((\1) ? 1 : 0)', s)
+    s = re.sub(r'(\.(?:CrossFade|CrossFadeInFixedTime|Play|PlayInFixedTime)\([^;\n]*?), 0xffffffff\b', r'\1, -1', s)
+    s = re.sub(r'\.GetSharedMaterialArray\(\)', '.sharedMaterials', s)
+    s = re.sub(r'\.GetMaterialArray\(\)', '.materials', s)
+    for _kv in set(re.findall(r'\b(this\.\w+)\.key\b', s)):
+        s = re.sub(re.escape(_kv) + r'\.key\b', _kv + '.Key', s)
+        s = re.sub(re.escape(_kv) + r'\.value\b', _kv + '.Value', s)
+    def _boolfld(m):
+        t = _FT().get(m.group(2))
+        if t and t == {'bool'}: return f"{m.group(1)}.{m.group(2)} = {'true' if m.group(3) == '1' else 'false'};"
+        return m.group(0)
+    s = re.sub(r'(\b[\w\.]+)\.(\w+) = ([01]);', _boolfld, s)
     # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.get_(\w+)\(\)', r'\1.\2', s)
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.(\w+)\(', r'\1.\2(', s)
@@ -236,6 +251,37 @@ def translate_full(head, body, icalls, stub_params, ret):
             elif _rhs and all(_isbox(r) for r in _rhs): cs = 'object'
             elif _rhs and all(r.startswith('new ') or r == 'null' for r in _rhs): cs = 'object'
             else: cs = {'undefined8': 'ulong', 'undefined4': 'uint', 'undefined2': 'ushort'}.get(t.strip(), 'byte')
+        if cs and (cs.startswith('UnityEngine.Events.') or cs in ('System.Action', 'FrameWork.TimerCallback') or cs == 'long'):
+            _rr = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
+            if _rr and all(r.startswith('new System.Collections.Generic.List<') for r in _rr) and len(set(re.match(r'new (System\.Collections\.Generic\.List<[^>]*>)', r).group(1) for r in _rr)) == 1:
+                cs = re.match(r'new (System\.Collections\.Generic\.List<[^>]*>)', _rr[0]).group(1)
+            elif _rr and all(r.startswith(('System.String.Concat(', 'System.String.Format(', '"')) for r in _rr): cs = 'string'
+            elif _rr and cs != 'long' and any(r.startswith(('System.String.', '"', 'new System.Collections.', 'new object[')) for r in _rr) and any(r.startswith('new ') for r in _rr): cs = 'object'
+            if cs == 'object' and _rr:
+                def _kind(r):
+                    m_ = re.match(r'^new (System\.Collections\.Generic\.List<[^>]*>)\(', r)
+                    if m_: return m_.group(1)
+                    if r.startswith(('System.String.', '"')): return 'string'
+                    m_ = re.match(r'^new ([\w\.]+(?:<[^>]*>)?)\(', r)
+                    return m_.group(1) if m_ else None
+                _ks = [_kind(r) for r in _rr]
+                if all(_ks) and len(set(_ks)) > 1 and len(set(_ks)) <= 4:
+                    _lines = s.split('\n'); _cur = None; _idx = {}; _o2 = []
+                    for _ln in _lines:
+                        _am = re.match(r'^(\s*)%s = (.+);\s*$' % re.escape(n), _ln)
+                        if _am:
+                            _k = _kind(_am.group(2))
+                            if _k != _cur:
+                                _cur = _k; _idx.setdefault(_k, len(_idx))
+                        if _cur is not None:
+                            _nn = '%s_%d' % (n, _idx[_cur])
+                            _ln = re.sub(r'(?<![\w\.])%s\b(?!\w)' % re.escape(n), _nn, _ln)
+                        _o2.append(_ln)
+                    s = '\n'.join(_o2)
+                    for _k, _i2 in _idx.items(): decls.append(f'\t\t{_k} {n}_{_i2} = default;')
+                    continue
+            elif _rr and cs == 'long' and all(re.match(r'^new ([\w\.]+)\(', r) for r in _rr) and len(set(re.match(r'^new ([\w\.]+)\(', r).group(1) for r in _rr)) == 1:
+                cs = re.match(r'^new ([\w\.]+)\(', _rr[0]).group(1)
         if cs in ('byte', 'sbyte'):
             _rb = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
             if _rb and all(re.match(r'^(?:UnityEngine\.Input\.(?:GetKey|GetKeyDown|GetKeyUp|GetMouseButton|GetMouseButtonDown|GetMouseButtonUp|GetButton|GetButtonDown)\(.*\)|System\.IO\.(?:File|Directory)\.Exists\(.*\)|\(.* (?:!=|==|<|>|<=|>=) .*\)|true|false)$', r) for r in _rb): cs = 'bool'
@@ -255,6 +301,33 @@ def translate_full(head, body, icalls, stub_params, ret):
         _run = re.sub(r'\n[ \t]+', ' ', _run.strip())
         if len(re.findall(r'\b%s\b' % _lab, s)) > 1 and len(_run) < 300:
             s = re.sub(r'goto %s;' % _lab, lambda _x: '{ ' + _run + ' }', s)
+    # label ending a non-last branch of an if/else-if chain, goto from a later branch of the same chain: inline the label's tail
+    _L = s.split('\n')
+    _i = 0
+    while _i < len(_L):
+        _mm = re.match(r'^([ \t]*)(LAB_\w+): ;$', _L[_i])
+        if _mm:
+            _ind, _lab = _mm.group(1), _mm.group(2)
+            _cind = _ind[:-1]
+            _run = []; _j = _i + 1; _dep = 0
+            while _j < len(_L) and _j - _i <= 40 and _L[_j].startswith(_ind):
+                _t = _L[_j]
+                if 'LAB_' in _t or 'goto' in _t: _run = []; break
+                _dep += _t.count('{') - _t.count('}')
+                _run.append(_t.strip() if _dep == 0 and False else _t); _j += 1
+            if not _run or _dep != 0 or _j >= len(_L) or not _L[_j].startswith(_cind + '} else'): _j = len(_L); _run = []
+            _runj = '\n'.join(_run) if _run else ''
+            if _run and _j < len(_L) and _L[_j].startswith(_cind + '} else') and len(_run) <= 40:
+                _gs = [k for k in range(_j + 1, len(_L)) if _L[k].strip() == 'goto %s;' % _lab]
+                if len(_gs) == len([1 for x in _L if re.search(r'\b%s\b' % _lab, x)]) - 1 and _gs:
+                    _ok = True
+                    for _k in _gs:
+                        if _L[_k + 1] != _cind + '}' or any((not x.startswith(_ind)) and not re.match(r'^%s(\} else( \{)?|\} else$|if \(.*\) \{|\{)$' % re.escape(_cind), x) and x.startswith(_cind) and not x.startswith(_ind) for x in _L[_j + 1:_k]):
+                            _ok = False; break
+                    if _ok:
+                        for _k in _gs: _L[_k] = _L[_k].replace('goto %s;' % _lab, '{\n' + _runj + '\n' + _ind + '}')
+        _i += 1
+    s = '\n'.join(_L)
     return decls, s
 
 

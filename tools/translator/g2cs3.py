@@ -246,6 +246,17 @@ def E(n, cx):
                 cx.used.add(_mm.group(1)); cx.used.add(_mm.group(2))
                 cx.pending_elem = _ec.replace('/', '.')
                 return f'{_mm.group(1)}[(int)(({_mm.group(2)} - {int(_mm.group(3), 16)}) / 8)]'
+        if _tn.startswith('&') and n.parent is not None and n.parent.type == 'argument_list' and n.parent.parent is not None:
+            _a = strip_parens(n.child_by_field_name('argument'))
+            _fc = n.parent.parent.child_by_field_name('function')
+            if _a.type == 'identifier' and _fc is not None and T(_fc).startswith('DG_Tweening_') and re.match(r'^UnityEngine_(Vector2|Vector3|Vector4|Quaternion|Rect|Bounds|Color)_(?:o|Fields)$', cx.locals.get(T(_a), '').strip()):
+                cx.used.add(T(_a)); return T(_a)
+            if _a.type == 'identifier' and _fc is not None and T(_fc).startswith('DG_Tweening_') and cx.locals.get(T(_a), '').strip() in ('undefined8', 'undefined4', 'undefined1', 'undefined2'):
+                _r = n
+                while _r.parent is not None: _r = _r.parent
+                _asg = re.findall(r'\b' + re.escape(T(_a)) + r'\s*=\s*([^;]+);', T(_r))
+                if _asg and all(x.strip() == '0' for x in _asg):
+                    return 'null'
         _do = decode_off(n)
         if _do and _do[0] in cx.objcls:
             _flds = CFIELDS.get(cx.objcls[_do[0]]) or fields_of(cx.objcls[_do[0]])

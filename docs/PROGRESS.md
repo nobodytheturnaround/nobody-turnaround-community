@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  26%  4,060 of ~15,200 compile (+1,003 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  26%  4,107 of ~15,200 compile (+1,003 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (4,060)" : 26
+    "Translated (4,107)" : 26
     "Not yet (~11,200)" : 74
 ```
 
@@ -53,6 +53,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 
 ## Changelog
+- 4,107 methods + 1,003 property accessors compile with 0 errors (was 4,060 + 1,003). A batch of small translator fixes: DOTween struct/nullable arguments (this unblocks coroutine bodies), struct component assignment (`b.center.x = v`), locals that Ghidra reuses for several types are split or typed as object, goto into the tail of an earlier if/else-if branch is inlined, comparisons used in arithmetic, KeyValuePair members, bool fields assigned 0/1, material array getters.
 - 4,060 methods + 1,003 property accessors compile with 0 errors (was 4,001 + 1,002). Vector/Quaternion/Rect/Bounds locals are typed as the Unity structs, getters that return a struct through an out pointer become property reads, and the private Bounds fields map to center/extents.
 - 4,001 methods + 1,002 property accessors compile with 0 errors (was 3,623 + 987). Locals typed as arrays (`object[]`, `int[]`, `string[]`, Unity arrays) are now supported, and the runtime cast-check calls Ghidra leaves in front of array stores are dropped.
 - 3,623 methods + 987 property accessors compile with 0 errors (was 3,546 + 987). Delegate creation is recognised in the object-array store form too, and delegates to plain (non-lambda) methods are resolved by splitting the symbol at a known class name, so `new UnityAction(ClickOverHidePanel)` style code is translated; default constructors of generic collections after an allocation are handled.
