@@ -932,6 +932,16 @@ def S(n, cx, out, ind):
                             while r_.type == 'cast_expression': r_ = strip_parens(r_.child_by_field_name('value'))
                             if l_.type == 'identifier' and r_.type == 'identifier' and T(r_).startswith('Method_'):
                                 syms[T(l_)] = T(r_); used_idx.append(j); j += 1; continue
+                            _ie = re.match(r'^(\w+)\[(\d)\]\.(klass|monitor)$', re.sub(r'\s+', '', T(l_)))
+                            if _ie and _ie.group(1) == at[0]:
+                                _off = 0x10 * int(_ie.group(2)) + (8 if _ie.group(3) == 'monitor' else 0)
+                                _rr = r_
+                                if _rr.type == 'pointer_expression' and T(_rr).startswith('*'): _rr = strip_parens(_rr.child_by_field_name('argument'))
+                                if _off == 0x28 and _rr.type == 'identifier':
+                                    meth = syms.get(T(_rr)) or (T(_rr) if T(_rr).startswith('Method_') else None)
+                                elif _off == 0x10 and _rr.type == 'identifier' and T(_rr).startswith('Method_') and meth is None: meth = T(_rr)
+                                elif _off == 0x20: target = strip_parens(a_.child_by_field_name('right'))
+                                used_idx.append(j); j += 1; continue
                             _fe = re.match(r'^\(?(\w+)->fields\)?\.super\.super\.(method_ptr|method|m_target)$', re.sub(r'\s+', '', T(l_)))
                             if _fe and _fe.group(1) == at[0]:
                                 _rr = r_
@@ -950,6 +960,21 @@ def S(n, cx, out, ind):
                                 used_idx.append(j); j += 1; continue
                         break
                     mn = method_of_sym(meth) if meth else None
+                    if not mn and meth and '<' not in meth:
+                        _body = meth[len('Method_'):-2] if meth.endswith('__') else None
+                        if _body:
+                            for _sp in [m_.start() for m_ in re.finditer('_', _body)][::-1]:
+                                if _body[:_sp] in CLASSES and re.fullmatch(r'[A-Za-z]\w*', _body[_sp + 1:]): mn = _body[_sp + 1:]; break
+                    if meth is None and syms and len(syms) == 1: meth = list(syms.values())[0]; mn = method_of_sym(meth)
+                    if (not mn or target is None) and meth and getattr(cx, 'thiscls', None):
+                        _ms = re.match(r'^Method_(\w+?)_(\w+?)__$', meth)
+                        _tc = cx.thiscls.split('.')[-1].replace('<', '_').replace('>', '_')
+                        if _ms and '<' not in meth and meth.startswith('Method_' + _tc + '_') and _ms.group(1) == _tc and target is None:
+                            out.append(p + f'{at[0]} = new {_cs}({_ms.group(2)});')
+                            settype(cx, at[0], _cs)
+                            skip = set(used_idx); i += 1
+                            while i < len(kids) and i in skip: i += 1
+                            continue
                     if not mn or target is None:
                         if os.environ.get('DLOG'): print('DELEG', at, meth, mn, target is None, syms, used_idx, j)
                         raise Reject('delegate')
@@ -992,6 +1017,10 @@ def S(n, cx, out, ind):
                         out.append(p + f'{at[0]} = new {typeinfo_cs(at[1])}();'); settype(cx, at[0], typeinfo_cs(at[1]))
                         if _cs in CFIELDS: cx.objcls[at[0]] = _cs
                         sskip.update(_eat); i += 1; continue
+                if cc is None and re.fullmatch(r'FUN_[0-9a-f]+\(' + re.escape(at[0]) + r'\);', ' '.join(T(kids[i + 1]).split())) and typeinfo_cs(at[1]).startswith('System.Collections.Generic.'):
+                    _gt0 = typeinfo_cs(at[1])
+                    out.append(p + f'{at[0]} = new {_gt0}();'); settype(cx, at[0], _gt0)
+                    sskip.add(i + 1); i += 1; continue
                 if cc is None:
                     if os.environ.get('ALOG'): print('ALLOC', at[1], '|', ' '.join(T(kids[i+1]).split())[:160])
                     raise Reject('alloc')
