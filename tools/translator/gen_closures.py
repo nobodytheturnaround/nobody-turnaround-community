@@ -25,7 +25,7 @@ for k in known: bysimple[k.rsplit('.', 1)[-1]].append(k)
 
 KW = set('ref out in params this int uint long ulong short ushort byte sbyte float double bool char string object void decimal var static readonly dynamic IntPtr UIntPtr'.split())
 TYPES = collections.defaultdict(set)
-for _m in re.finditer(r'(?:// Namespace: ([^\n]*)\n)(?:\[[^\n]*\]\n)*(?:public |private |internal |protected )?(?:sealed |static |abstract )*(?:class|struct|enum|interface|delegate) ([\w]+)', t):
+for _m in re.finditer(r'(?:// Namespace: ([^\n]*)\n)(?:\[[^\n]*\n)*(?:public |private |internal |protected )?(?:sealed |static |abstract )*(?:class|struct|enum|interface|delegate) ([\w]+)', t):
     TYPES[_m.group(2)].add(_m.group(1).strip())
 
 def pick_ns(cands):
@@ -38,10 +38,15 @@ def pick_ns(cands):
 def need_usings(ty, own, usings):
     # returns False if some type token is unknown
     for tok in re.findall(r'(?<![\w\.])[A-Za-z_]\w*', ty):
+        if tok in TYPES:
+            for _ns in TYPES[tok]:
+                if _ns in ('UnityEngine.UI', 'UnityEngine.Events', 'UnityEngine.EventSystems', 'UnityEngine.Networking', 'DG.Tweening'): usings.add(_ns)
         if tok in KW or tok in own: continue
         if tok in TYPES:
             ns = pick_ns(TYPES[tok])
             if ns: usings.add(ns)
+            for _ns in TYPES[tok]:
+                if _ns in ('UnityEngine', 'UnityEngine.UI', 'UnityEngine.Events', 'UnityEngine.Networking', 'UnityEngine.EventSystems', 'FrameWork', 'DG.Tweening'): usings.add(_ns)
         else:
             return False
     return True
@@ -117,7 +122,7 @@ shutil_dir = os.path.join(BASE, 'ClosureGen')
 os.makedirs(shutil_dir, exist_ok=True)
 for fn in os.listdir(shutil_dir): os.remove(os.path.join(shutil_dir, fn))
 for (ns, osimple), lst in out.items():
-    us = {'System', 'System.Collections.Generic', 'UnityEngine'} | {u for u in USE[(ns, osimple)] if u}
+    us = {'System', 'System.Collections.Generic', 'UnityEngine'} | {u for u in USE[(ns, osimple)] if u and not u.startswith(('Mono', 'Internal'))}
     s = ''.join(f'using {u};\n' for u in sorted(us)) + '\n'
     ind = ''
     if ns: s += f'namespace {ns}\n{{\n'

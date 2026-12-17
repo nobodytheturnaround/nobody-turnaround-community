@@ -64,6 +64,21 @@ class CM:
 
 
 def relax(text):
+    text = addusings(text)
+    return relax0(text)
+
+
+def addusings(text):
+    # translated bodies use short names of FrameWork enums (PanelName) and UnityEngine.KeyCode
+    need = []
+    if re.search(r'\bPanelName\b', text) and not re.search(r'^using FrameWork;', text, re.M) and not re.search(r'^namespace FrameWork\b', text, re.M): need.append('using FrameWork;')
+    if re.search(r'(?<![\w\.])KeyCode\b', text) and not re.search(r'^using UnityEngine;', text, re.M) and not re.search(r'^namespace UnityEngine\b', text, re.M): need.append('using UnityEngine;')
+    if not need: return text
+    bom = text.startswith('\ufeff')
+    return ('\ufeff' if bom else '') + '\n'.join(need) + '\n' + (text[1:] if bom else text)
+
+
+def relax0(text):
     # IL2CPP code reaches into private members of other classes; internal is not serialized by Unity and is visible assembly-wide
     return re.sub(r'^(\t+)private (?!set\b|get\b)', r'\1internal ', text, flags=re.M)
 
@@ -74,6 +89,9 @@ PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| over
 def fixstatics(dl, s):
     """X_TypeInfo.static_fields.F -> X.F, and `v = X_TypeInfo.static_fields;` aliases -> X."""
     s = re.sub(r'\b(\w+)_TypeInfo\.static_fields\.', lambda m: (g.CLASSES.get(m.group(1)) or m.group(1) + '_TypeInfo').replace('/', '.') + '.' if g.CLASSES.get(m.group(1)) else m.group(0), s)
+    # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
+    s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.get_(\w+)\(\)', r'\1.\2', s)
+    s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.(\w+)\(', r'\1.\2(', s)
     asg = re.findall(r'^\s*(\w+) = (\w+)_TypeInfo\.static_fields;\s*$', s, re.M)
     byv = {}
     for v, c in asg: byv.setdefault(v, set()).add(c)
@@ -128,7 +146,14 @@ def translate_full(head, body, icalls, stub_params, ret):
         if t is None: raise Reject('undeclared:' + n)
         cs = 'bool' if n in cx.boolvars else ('object' if n in cx.gen_local else (cx.override.get(n) or g.ctype_to_cs(t)))
         if not cs and t.replace('*', '').strip().endswith('_StaticFields'): cs = 'object'
-        if not cs and t.strip() in ('undefined4', 'undefined8', 'undefined2', 'undefined1', 'undefined'): cs = {'undefined8': 'ulong', 'undefined4': 'uint', 'undefined2': 'ushort'}.get(t.strip(), 'byte')
+        if not cs and t.strip() in ('undefined4', 'undefined8', 'undefined2', 'undefined1', 'undefined'):
+            if re.search(r'\b%s\._[0-9]+_[0-9]+_' % re.escape(n), s): raise Reject('packedstruct')
+            _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
+            if _rhs and all(r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)') for r in _rhs): cs = 'string'
+            elif _rhs and all(r.startswith('(float)') or re.fullmatch(r'-?[\d\.]+f', r) for r in _rhs): cs = 'float'
+            elif _rhs and all(r.startswith('(int)') for r in _rhs): cs = 'int'
+            elif _rhs and all(r.startswith('new ') or r == 'null' for r in _rhs): cs = 'object'
+            else: cs = {'undefined8': 'ulong', 'undefined4': 'uint', 'undefined2': 'ushort'}.get(t.strip(), 'byte')
         if not cs: raise Reject('localtype:' + t[:20])
         decls.append(f'\t\t{cs} {n} = default;')
     return decls, s
