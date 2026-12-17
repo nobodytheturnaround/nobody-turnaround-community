@@ -129,9 +129,15 @@ def fixstatics(dl, s):
         s = re.sub(re.escape(_kv) + r'\.value\b', _kv + '.Value', s)
     def _boolfld(m):
         t = _FT().get(m.group(2))
-        if t and t == {'bool'}: return f"{m.group(1)}.{m.group(2)} = {'true' if m.group(3) == '1' else 'false'};"
+        if (t and t == {'bool'}) or m.group(2) in ('raycastTarget','enabled','interactable','isKinematic','useGravity','loop','isTrigger','allowSceneActivation'): return f"{m.group(1)}.{m.group(2)} = {'true' if m.group(3) == '1' else 'false'};"
         return m.group(0)
     s = re.sub(r'(\b[\w\.]+)\.(\w+) = ([01]);', _boolfld, s)
+    s = re.sub(r'new UnityEngine\.GameObject\(("[^"\n]*"), 0\)', r'new UnityEngine.GameObject(\1)', s)
+    s = re.sub(r'(System\.IO\.Path\.Combine\([^;\n]*?), 0\)', r'\1)', s)
+    s = re.sub(r'(SceneManager\.LoadScene\("[^"\n]*"), null\)', r'\1)', s)
+    s = re.sub(r'\.GetMaterial\(\)', '.material', s)
+    s = re.sub(r'(?m)^(\s*)(\(\([\w\.]+\)\w+\)|[\w\.]+)\.SetMaterial\((\w+)\);', r'\1\2.material = \3;', s)
+    s = re.sub(r'(?m)^(\s*)(\(\([\w\.]+\)\w+\)|[\w\.]+)\.SetMaterialArray\((\w+)\);', r'\1\2.materials = \3;', s)
     # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.get_(\w+)\(\)', r'\1.\2', s)
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.(\w+)\(', r'\1.\2(', s)
@@ -209,6 +215,13 @@ def fixdeleg(dl, s, ctext):
                     ty = _FT().get(a2.group(1))
                     if ty and len(ty) == 1 and None not in ty:
                         d = f'{m.group(1)}{list(ty)[0]} {m.group(3)} = default;'
+        m2 = re.match(r'^(\t+)([\w\.]+) (\w+) = default;$', d)
+        if m2 and re.fullmatch(r'[A-Z][\w\.]*', m2.group(2)):
+            rr = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(m2.group(3)), s, re.M)
+            fl = [re.fullmatch(r'this\.(\w+)', r.strip()) for r in rr]
+            if rr and all(fl) and len(set(x.group(1) for x in fl)) == 1:
+                ft = re.search(r'(?:public|private|protected|internal)(?: static| readonly)* ([A-Z][\w\.]*) %s\s*(?:;|=)' % re.escape(fl[0].group(1)), ctext)
+                if ft and ft.group(1) != m2.group(2): d = f'{m2.group(1)}{ft.group(1)} {m2.group(3)} = default;'
         out.append(d)
     return out
 
@@ -282,6 +295,26 @@ def translate_full(head, body, icalls, stub_params, ret):
                     continue
             elif _rr and cs == 'long' and all(re.match(r'^new ([\w\.]+)\(', r) for r in _rr) and len(set(re.match(r'^new ([\w\.]+)\(', r).group(1) for r in _rr)) == 1:
                 cs = re.match(r'^new ([\w\.]+)\(', _rr[0]).group(1)
+        if cs and re.fullmatch(r'[A-Z]\w+', cs) and cs not in ('String', 'Object'):
+            _rr = re.findall(r'^\s*%s = this\.(\w+);\s*$' % re.escape(n), s, re.M)
+            if _rr and len(_rr) == len(re.findall(r'^\s*%s = ' % re.escape(n), s, re.M)):
+                _ty = set()
+                for _f in _rr: _ty |= _FT().get(_f, {None})
+                if len(_ty) == 1 and None not in _ty:
+                    _t = next(iter(_ty))
+                    if re.fullmatch(r'[A-Z]\w+', _t or '') and _t != cs and _t not in ('Color', 'Vector2', 'Vector3', 'Quaternion', 'Rect'): cs = _t
+        if cs and cs.endswith('[]'):
+            _rr = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
+            _lts = set(g.ctype_to_cs(cx.locals.get(r.strip(), '')) or '' for r in _rr if re.fullmatch(r'\w+', r.strip()))
+            if _rr and all(re.fullmatch(r'\w+', r.strip()) for r in _rr) and len(_lts) == 1 and next(iter(_lts)).startswith('System.Collections.Generic.List<'):
+                cs = next(iter(_lts))
+        if cs == 'long':
+            _rr = re.findall(r'^.*?(?<![\w\.])%s = \(long\)\((.*)\)\)?;?\s*$' % re.escape(n), s, re.M)
+            if _rr and all(re.search(r'\.(?:text|name|ToString\(\)|Trim\(\)|Substring\(.*\)|Replace\(.*\))\)?$', r) for r in _rr):
+                cs = 'string'
+                s = re.sub(r'(?<![\w\.])(%s = )\(long\)\(([^;]*?)\)(\)?[;,])' % re.escape(n), r'\1\2\3', s)
+                s = re.sub(r'(?<![\w\.])%s == 0\b' % re.escape(n), n + ' == null', s)
+                s = re.sub(r'(?<![\w\.])%s != 0\b' % re.escape(n), n + ' != null', s)
         if cs in ('byte', 'sbyte'):
             _rb = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
             if _rb and all(re.match(r'^(?:UnityEngine\.Input\.(?:GetKey|GetKeyDown|GetKeyUp|GetMouseButton|GetMouseButtonDown|GetMouseButtonUp|GetButton|GetButtonDown)\(.*\)|System\.IO\.(?:File|Directory)\.Exists\(.*\)|\(.* (?:!=|==|<|>|<=|>=) .*\)|true|false)$', r) for r in _rb): cs = 'bool'
