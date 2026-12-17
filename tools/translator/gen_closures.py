@@ -38,10 +38,14 @@ def pick_ns(cands):
 def need_usings(ty, own, usings):
     # returns False if some type token is unknown
     for tok in re.findall(r'(?<![\w\.])[A-Za-z_]\w*', ty):
+        _c = bysimple.get(tok, [])
+        if len(_c) == 1 and '.' in _c[0]:
+            _n = _c[0].rsplit('.', 1)[0]
+            if not any(x in ('UnityEngine', 'UnityEngine.UI', 'System', 'System.Collections.Generic', 'UnityEngine.Events', 'DG.Tweening') for x in TYPES.get(tok, ())): usings.add(_n)
         if tok in TYPES:
             for _ns in TYPES[tok]:
                 if _ns in ('UnityEngine.UI', 'UnityEngine.Events', 'UnityEngine.EventSystems', 'UnityEngine.Networking', 'DG.Tweening'): usings.add(_ns)
-        if tok in KW or tok in own: continue
+        if tok in KW or tok in own or re.search(r'__c(__DisplayClass\d+_\d+)?$|_d__\d+$', tok): continue
         if tok in TYPES:
             ns = pick_ns(TYPES[tok])
             if ns: usings.add(ns)

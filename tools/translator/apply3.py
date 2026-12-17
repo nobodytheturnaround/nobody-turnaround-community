@@ -89,6 +89,8 @@ PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| over
 def fixstatics(dl, s):
     """X_TypeInfo.static_fields.F -> X.F, and `v = X_TypeInfo.static_fields;` aliases -> X."""
     s = re.sub(r'\b(\w+)_TypeInfo\.static_fields\.', lambda m: (g.CLASSES.get(m.group(1)) or m.group(1) + '_TypeInfo').replace('/', '.') + '.' if g.CLASSES.get(m.group(1)) else m.group(0), s)
+    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text')):
+        s = re.sub(r'\.'+_o+r'\b', '.'+_n, s)
     # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.get_(\w+)\(\)', r'\1.\2', s)
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.(\w+)\(', r'\1.\2(', s)

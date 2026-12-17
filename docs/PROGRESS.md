@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,195 of ~15,200 compile (+714 property accessors)
+Machine-translated methods      ████░░░░░░░░░░░░░░░░░  18%  3,288 of ~15,200 compile (+732 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (3,195)" : 19
+    "Translated (3,288)" : 20
     "Not yet (~13,600)" : 92
 ```
 
@@ -53,6 +53,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 
 ## Changelog
+- 3,288 methods + 732 property accessors compile with 0 errors (was 3,195 + 730). Closure fields whose type is a sibling closure class are kept in the generated stubs, and private Unity members the game touched directly (Resolution.m_Width, InputField.m_Text, ...) are mapped to their public names.
 - 3,195 methods + 730 property accessors compile with 0 errors (was 3,092 + 719). Closure/lambda stubs kept failing to compile because Unity UI types (Button, Image, UnityWebRequest) were treated as global types (namespace parse missed attributes with trailing comments); usings are now added correctly. Also: undefined-typed locals take their type from the assigned value, explicit-interface calls on variables are simplified, packed-struct locals are rejected early.
 - 3,195 methods + 730 property accessors compile with 0 errors (was 3,021 + 717). More coroutine shapes: `new WaitForEndOfFrame()`, `new WaitForFixedUpdate()` and `new WaitForSeconds(variable)` allocations.
 - 3,195 methods + 730 property accessors compile with 0 errors (was 2,967 + 719). Unity coroutines: stubs for the compiler-generated IEnumerator state machines (`gen_closures.py`), their MoveNext bodies and the starter methods are translated (raw object-header offsets, `new WaitForSeconds(float bits)`); `X_TypeInfo.static_fields` aliases resolved.
