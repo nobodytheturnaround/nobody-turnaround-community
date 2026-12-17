@@ -235,8 +235,8 @@ def E(n, cx):
         return f'{op}{E(arg, cx)}'
     if ty == 'pointer_expression':
         _tn = re.sub(r'\s+', ' ', T(n)).replace('( ', '(').replace(' )', ')')
-        _lm = re.fullmatch(r'\*\(longlong \*\)\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
-        _am = re.fullmatch(r'\*\(longlong \*\)\(\(longlong\)(\w+)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
+        _lm = re.fullmatch(r'\*\([\w ]+ ?\*+\) ?\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
+        _am = re.fullmatch(r'\*\([\w ]+ ?\*+\) ?\(\(longlong\)(\w+)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
         if _lm or _am:
             _mm = _lm or _am
             _lt = cx.locals.get(_mm.group(1), '').strip()
@@ -604,7 +604,7 @@ def call(n, cx):
             if os.environ.get('ILOG'):
                 _f = strip_parens(f); _m = re.match(r'^(?:DAT|PTR)_([0-9a-f]+)$', T(strip_parens(_f.child_by_field_name('argument')))) if _f.type == 'pointer_expression' else None
                 open(os.environ['ILOG'], 'a', encoding='utf-8').write((cx.icalls.get(_m.group(1)) if _m else ('NOTDAT ' + ' '.join(T(_f).split())[:60])) or 'UNRESOLVED' + '\n')
-                open(os.environ['ILOG'], 'a', encoding='utf-8').write('\n')
+                open(os.environ['ILOG'], 'a', encoding='utf-8').write(' || ' + re.sub(r'\s+', ' ', T(n))[:160] + '\n')
             raise Reject('icall')
     # drop trailing MethodInfo arg
     args = list(argn)
@@ -1112,6 +1112,23 @@ _ANIM_ALIAS = {'SetBoolString': 'SetBool', 'SetFloatString': 'SetFloat', 'SetInt
                'GetBoolString': 'GetBool', 'GetFloatString': 'GetFloat', 'GetIntegerString': 'GetInteger', 'SetFloatStringDamp': 'SetFloat'}
 
 
+def sig_param_names(body):
+    """names of the managed parameters of the decompiled function (excl. __this and trailing MethodInfo)"""
+    src = sanitize(re.sub(r'/\* WARNING[^*]*\*/', '', body.replace('\r', '')))
+    root = PARSER.parse(src.encode('utf-8')).root_node
+    fn = next((c for c in root.children if c.type == 'function_definition'), None)
+    if fn is None: return None
+    d = fn.child_by_field_name('declarator')
+    while d is not None and d.type != 'function_declarator': d = d.child_by_field_name('declarator')
+    if d is None: return None
+    out = []
+    for c in d.child_by_field_name('parameters').named_children:
+        dd = c.child_by_field_name('declarator')
+        while dd is not None and dd.type in ('pointer_declarator', 'array_declarator'): dd = dd.child_by_field_name('declarator')
+        out.append(T(dd) if dd is not None else T(c))
+    return [x for x in out if x not in ('__this', 'method')]
+
+
 def sig_param_count(body):
     """number of managed parameters of the decompiled function (excludes __this and the trailing MethodInfo)"""
     src = sanitize(re.sub(r'/\* WARNING[^*]*\*/', '', body.replace('\r', '')))
@@ -1167,6 +1184,10 @@ def _translate(head, body, icalls, multi):
                 locals_[T(d)] = t + ptr
                 if isarr: arrs.add(T(d))
     cx = Ctx(icalls, locals_)
+    _bt = T(cbody)
+    for _bn in list(cx.boolvars):
+        if re.search(r'(?<![\w.>])%s\s*[-+*/]\s*[\w(]|[\w)]\s*[-+*/]\s*%s\b(?!\s*[-+*/]?=)' % (re.escape(_bn), re.escape(_bn)), _bt):
+            cx.boolvars.discard(_bn)
     _tm = re.search(r'(\w+)_o \*\s*__this', head)
     cx.thiscls = (CLASSES.get(_tm.group(1)) or '').replace('/', '.') if _tm else None
     cx.arrs = arrs

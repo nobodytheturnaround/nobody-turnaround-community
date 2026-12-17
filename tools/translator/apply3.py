@@ -147,6 +147,25 @@ def _FT():
     return _FTC
 
 
+def fixgen(dl, s, ctext):
+    """GetComponent<A> and GetComponent<B> share one body (ICF), so Ghidra may name the wrong one: retype from the field the local is stored in."""
+    if '.GetComponent<' not in s: return dl, s
+    for fm in re.finditer(r'^\s*this\.(\w+) = (\w+);', s, re.M):
+        fld, loc = fm.group(1), fm.group(2)
+        ft = re.search(r'(?:public|private|protected|internal)(?: static| readonly)* ([\w\.]+) %s\s*(?:;|=)' % re.escape(fld), ctext)
+        if not ft: continue
+        ft = ft.group(1)
+        di = [i for i, d in enumerate(dl) if re.match(r'^\s*([\w\.]+) %s = default;$' % re.escape(loc), d)]
+        if len(di) != 1: continue
+        lt = re.match(r'^\s*([\w\.]+) ', dl[di[0]]).group(1)
+        if lt == ft or not lt.startswith('UnityEngine.') or ft in ('object', 'string', 'int', 'float', 'bool') or '<' in ft: continue
+        rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(loc), s, re.M)
+        if not rhs or not all(re.search(r'\.GetComponent<%s>\(\)$' % re.escape(lt), r) for r in rhs): continue
+        s = re.sub(r'^(\s*%s = .*\.GetComponent<)%s(>\(\);)' % (re.escape(loc), re.escape(lt)), lambda m: m.group(1) + ft + m.group(2), s, flags=re.M)
+        dl = list(dl); dl[di[0]] = dl[di[0]].replace(lt + ' ', ft + ' ', 1)
+    return dl, s
+
+
 def fixobf(s, ctext):
     if 'this.___' not in s: return s
     def rep(m):
@@ -205,12 +224,12 @@ def translate_full(head, body, icalls, stub_params, ret):
         if not cs and t.strip() in ('undefined4', 'undefined8', 'undefined2', 'undefined1', 'undefined'):
             if re.search(r'\b%s\._[0-9]+_[0-9]+_' % re.escape(n), s): raise Reject('packedstruct')
             _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
-            _isstr = lambda r: r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)')
+            _isstr = lambda r: r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)') or re.search(r'\.(?:name|text|tag|Name|fullName|persistentDataPath|dataPath)$', r) is not None or re.search(r'\.(?:Substring|Replace|Trim|TrimEnd|TrimStart|ToUpper|ToLower|Format|Join|Concat|ToString|GetString|PadLeft|PadRight)\(.*\)$', r) is not None
             _isbox = lambda r: re.match(r'^\(\(object\)\((?:int|uint|long|float)\)\((.*)\)\)$', r) is not None
             if _rhs and any(_isstr(r) for r in _rhs) and all(_isstr(r) or _isbox(r) for r in _rhs) and any(_isbox(r) for r in _rhs):
                 s = re.sub(r'^(\s*%s = )\(\(object\)\((?:int|uint|long|float)\)\((.*)\)\);' % re.escape(n), r'\1((\2)).ToString();', s, flags=re.M)
                 _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
-            if _rhs and all(r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)') for r in _rhs): cs = 'string'
+            if _rhs and all(_isstr(r) for r in _rhs): cs = 'string'
             elif _rhs and all(r.startswith('(float)') or re.fullmatch(r'-?[\d\.]+f', r) for r in _rhs): cs = 'float'
             elif _rhs and all(r.startswith('(int)') for r in _rhs): cs = 'int'
             elif _rhs and all(_isbox(r) for r in _rhs): cs = 'object'
@@ -314,6 +333,10 @@ def main():
                         _sp = lambda mm: len([x for x in re.split(r',(?![^<]*>)', mm.group(5)) if x.strip()]) if mm.group(5).strip() else 0
                         _f = [mm for mm in ms if _sp(mm) == _pc]
                         if len(_f) == 1: ms = _f
+                        elif len(_f) > 1:
+                            _pn = g.sig_param_names(b)
+                            _pf = [mm for mm in _f if [x.strip().split(' ')[-1] for x in re.split(r',(?![^<]*>)', mm.group(5)) if x.strip()] == _pn]
+                            if len(_pf) == 1: ms = _pf
                 except Exception:
                     pass
             if len(ms) != 1:
@@ -327,14 +350,14 @@ def main():
                 v = cache[ck]
                 if v is None: why['cached-reject'] += 1; continue
                 dl, s = v
-                s = fixobf(s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
+                s = fixobf(s, text[cs0:cs1]); dl, s = fixgen(dl, s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
                 if '\ufffd' in s: why['badchar'] += 1; continue
             else:
                 try:
                     dl, s = translate_full(h, b, ic, params, m.group(3))
                     if '\ufffd' in s: raise Reject('badchar')
                     cache[ck] = [dl, s]
-                    s = fixobf(s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
+                    s = fixobf(s, text[cs0:cs1]); dl, s = fixgen(dl, s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
                 except Reject as r:
                     cache[ck] = None; why[str(r)[:14]] += 1; continue
                 except Exception as ex:
