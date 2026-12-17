@@ -47,7 +47,8 @@ for f, lns in bad.items():
     texts = set()
     for ln in lns:
         i = min(ln, len(CL)) - 1
-        while i > 0 and not re.match(r'^\t\tinternal ', CL[i]): i -= 1
+        while i > 0 and not re.match(r'^\t\t(internal|public) ', CL[i]): i -= 1
+        if CL[i].startswith('\t\tpublic ') or CL[i].rstrip().endswith('{ }') or any('AUTOGEN' in x for x in CL[i:min(len(CL), ln)]): continue   # iterator members / AUTOGEN bodies are handled by exclusion
         texts.add(CL[i])
     out_l = []; i = 0
     while i < len(L):

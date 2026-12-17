@@ -71,6 +71,26 @@ def relax(text):
 PROP = re.compile(r'^(\t+)((?:public|private|protected|internal)(?: static| override| virtual| sealed| new)*) ([\w\.<>\[\],\? ]+?) (\w+)\n\1\{\n(\1\tget\n\1\t\{\n(?:\1\t\t(?:return default;|return null;)\n)?\1\t\}\n)?(\1\tset\n\1\t\{\n\1\t\}\n)?\1\}\n', re.M)
 
 
+def fixstatics(dl, s):
+    """X_TypeInfo.static_fields.F -> X.F, and `v = X_TypeInfo.static_fields;` aliases -> X."""
+    s = re.sub(r'\b(\w+)_TypeInfo\.static_fields\.', lambda m: (g.CLASSES.get(m.group(1)) or m.group(1) + '_TypeInfo').replace('/', '.') + '.' if g.CLASSES.get(m.group(1)) else m.group(0), s)
+    asg = re.findall(r'^\s*(\w+) = (\w+)_TypeInfo\.static_fields;\s*$', s, re.M)
+    byv = {}
+    for v, c in asg: byv.setdefault(v, set()).add(c)
+    for v, cs_ in byv.items():
+        if len(cs_) != 1: continue
+        c = next(iter(cs_)); full = g.CLASSES.get(c)
+        if not full: continue
+        if len(re.findall(r'^\s*%s = ' % re.escape(v), s, re.M)) != len(asg_for(asg, v)): continue
+        s = re.sub(r'^\s*%s = %s_TypeInfo\.static_fields;\s*\n?' % (re.escape(v), re.escape(c)), '', s, flags=re.M)
+        s = re.sub(r'\b%s\.' % re.escape(v), full.replace('/', '.') + '.', s)
+        dl = [d for d in dl if not re.search(r'\b%s = default;' % re.escape(v), d)]
+    return dl, s
+
+
+def asg_for(asg, v): return [1 for a, _ in asg if a == v]
+
+
 def fixdeleg(dl, s, ctext):
     out = []
     for d in dl:
@@ -125,7 +145,7 @@ def main():
     for c in classes:
         chunks, ic = g.method_chunks(c)
         for h, b in chunks:
-            if 'MoveNext' in h or '$$' not in h: continue
+            if ('MoveNext' in h and '>d__' not in h) or '$$' not in h: continue
             cls_full, rest = h.split('$$', 1)
             meth = rest.split(' @')[0]
             if '.<' in cls_full:
@@ -219,6 +239,7 @@ def main():
                     cache[ck] = None; why['EXC ' + type(ex).__name__] += 1; continue
             ind = m.group(1)
             tail = [] if m.group(3).strip() == 'void' else [f'{ind}\tthrow new System.InvalidOperationException(); // translated method fell through (original threw)']
+            dl, s = fixstatics(dl, s)
             s = re.sub(r'UnityEngine\.Screen\.SetOrientationEnabled\(\(EnabledOrientation\)(\w+), ', r'Cv.SetOrient(\1, ', s)
             body = '\n'.join(dl + s.split('\n') + tail)
             _hdr = f"{ind}{m.group(2)} {m.group(4)}({m.group(5)}){m.ctail}" if meth == '.ctor' else f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})"

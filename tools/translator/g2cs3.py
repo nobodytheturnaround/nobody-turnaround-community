@@ -379,10 +379,10 @@ def E(n, cx):
             return full.replace('/', '.') + '.' + fld
         if fld in ('klass', 'monitor') and a.type == 'subscript_expression':
             _sa = strip_parens(a.child_by_field_name('argument')); _si = a.child_by_field_name('index')
-            if _sa.type == 'identifier' and _si is not None and T(_si) == '1':
+            if _sa.type == 'identifier' and _si is not None and re.fullmatch(r'[1-9]', T(_si)):
                 _oc = cx.objcls.get(T(_sa)) or obj_class(T(_sa), cx)
                 _fl = (CFIELDS.get(_oc) or fields_of(_oc)) if _oc else None
-                _off = 0x10 if fld == 'klass' else 0x18
+                _off = 0x10 * int(T(_si)) + (0 if fld == 'klass' else 8)
                 if _fl and _off in _fl:
                     cx.used.add(T(_sa))
                     return f'{T(_sa)}.{_fl[_off]}'
@@ -903,6 +903,14 @@ def S(n, cx, out, ind):
                 if i + 1 < len(kids) and ctor_call(kids[i + 1], at[0]) is None and _cs in CFIELDS:
                     out.append(p + f'{at[0]} = new {_cs}();'); settype(cx, at[0], _cs); cx.objcls[at[0]] = _cs
                     i += 1; continue
+                if i + 1 < len(kids) and _cs in ('UnityEngine.WaitForSeconds', 'UnityEngine.WaitForSecondsRealtime'):
+                    _kt = ' '.join(T(kids[i + 1]).split()).replace('* )', '*)')
+                    _mw = re.fullmatch(r'\*\(undefined4 ?\*\)&' + re.escape(at[0]) + r'\[1\]\.klass = (0x[0-9a-fA-F]+|\d+);', _kt)
+                    if _mw:
+                        import struct as _st
+                        _fv = _st.unpack('<f', _st.pack('<I', int(_mw.group(1), 0) & 0xffffffff))[0]
+                        out.append(p + f'{at[0]} = new {_cs}({_fv!r}f);'); settype(cx, at[0], _cs)
+                        sskip.add(i + 1); i += 1; continue
                 if i + 1 >= len(kids): raise Reject('alloc')
                 cc = ctor_call(kids[i + 1], at[0])
                 if cc is None:
