@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  27%  4,181 of ~15,200 compile (+1,016 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  28%  4,212 of ~15,200 compile (+1,017 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,8 +45,8 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (4,181)" : 27
-    "Not yet (~11,000)" : 73
+    "Translated (4,212)" : 28
+    "Not yet (~11,000)" : 72
 ```
 
 Legend: green = done, yellow = in progress, grey = not started. Details and blockers: [STATUS.md](STATUS.md).
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 4,212 methods + 1,017 property accessors compile with 0 errors (was 4,181 + 1,016). Mechanical fixes found by reading why methods still fail: Steam/TryParse `out` arguments, enum/dialog casts, closure-typed locals assigned from List.Find, static-method `this` stand-ins, Delegate.Combine casts, qualified Action/List<Image> locals.
 - 4,181 methods + 1,016 property accessors compile with 0 errors (was 4,148 + 1,004). Property accessors now get the same Unity-API and operator fixes as methods (bool/int arithmetic, bool-to-int casts); more Unity member renames; long-typed locals holding GameObjects or strings are retyped; static-fields alias cleanup.
 - 4,148 methods + 1,004 property accessors compile with 0 errors (was 4,107 + 1,003). More small translator fixes found by reading why methods still fail: locals typed from the field they copy, lists assigned to array-typed locals, strings held in long-typed locals, GameObject/Path.Combine/LoadScene extra arguments, Renderer material accessors.
 - 4,107 methods + 1,003 property accessors compile with 0 errors (was 4,060 + 1,003). A batch of small translator fixes: DOTween struct/nullable arguments (this unblocks coroutine bodies), struct component assignment (`b.center.x = v`), locals that Ghidra reuses for several types are split or typed as object, goto into the tail of an earlier if/else-if branch is inlined, comparisons used in arithmetic, KeyValuePair members, bool fields assigned 0/1, material array getters.

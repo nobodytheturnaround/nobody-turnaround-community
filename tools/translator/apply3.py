@@ -108,7 +108,78 @@ def dl_txt(dl, s):
     return '\n'.join(dl)
 
 
+_CTC = {}
+def _classtext(name):
+    if not _CTC:
+        for dp, _, fs in os.walk(BASE):
+            for fn in fs:
+                if not fn.endswith('.cs'): continue
+                tx = open(os.path.join(dp, fn), encoding='utf-8-sig').read()
+                for m in re.finditer(r'(?:class|struct) (\w+)', tx):
+                    _CTC.setdefault(m.group(1), tx[m.end():m.end() + 4000])
+    return _CTC.get(name, '')
+
+
 def fixstatics(dl, s):
+    dl = [re.sub(r'^(\t+)Action (\w+ = default;)$', r'\1System.Action \2', x) for x in dl]
+    dl = [x.replace('Generic.List<Image>', 'Generic.List<UnityEngine.UI.Image>') for x in dl]
+    def _dc(m):
+        _d = re.search(r'\t([\w\.<>\[\]]+) %s = default;' % re.escape(m.group(1)), '\n'.join(dl))
+        _t = _d.group(1) if _d else 'System.Delegate'
+        _c = '' if _t in ('object', 'System.Delegate') else '(%s)' % _t
+        return '%s = %sSystem.Delegate.Combine((System.Delegate)%s, (System.Delegate)%s);' % (m.group(1), _c, m.group(2), m.group(3))
+    s = re.sub(r'(\w+) = System\.Delegate\.Combine\((\w+), (\w+)\);', _dc, s)
+    _tm = re.search(r'(?m)^[ \t]*__this = ([A-Z]\w+)\.(\w+);', s)
+    if _tm and any(re.match(r'\t+\S+ __this = default;$', x) for x in dl):
+        _fm = re.search(r'(?:public|private|protected|internal) static(?: readonly)? ([A-Z][\w\.<>]*) %s\s*(?:;|=)' % re.escape(_tm.group(2)), _classtext(_tm.group(1)))
+        if _fm:
+            dl = [re.sub(r'^(\t+)\S+ __this = default;$', lambda m: '%s%s __this = default;' % (m.group(1), _fm.group(1)), x) for x in dl]
+            s = re.sub(r'(?<![\w\.])this\b(?!\s*=)', '__this', s)
+    _cn = 0
+    while True:
+        _m = re.search(r'Comma\.Seq\((\w+) = \1\.(\w+), \1 == null\)', s)
+        if not _m: break
+        _v, _f = _m.group(1), _m.group(2)
+        _dm = re.search(r'\b([\w\.]+) %s = default;' % re.escape(_v), '\n'.join(dl))
+        _ct = _classtext(_dm.group(1).split('.')[-1]) if _dm else ''
+        _fm = re.search(r'(?:public|private|protected|internal)(?: static| readonly)* ([A-Z][\w\.]*) %s\s*(?:;|=)' % re.escape(_f), _ct)
+        if not _fm: break
+        _tt = {_fm.group(1)}
+        _cn += 1; _nv = '_cfg%d' % _cn
+        dl = dl + ['\t\t%s %s = default;' % (next(iter(_tt)), _nv)]
+        _rest = s[_m.end():]
+        _cut = re.search(r'(?<![\w\.])%s = ' % re.escape(_v), _rest)
+        _seg, _tail = (_rest[:_cut.start()], _rest[_cut.start():]) if _cut else (_rest, '')
+        _seg = re.sub(r'(?<![\w\.])%s\b' % re.escape(_v), _nv, _seg)
+        s = s[:_m.start()] + 'Comma.Seq(%s = %s.%s, %s == null)' % (_nv, _v, _f, _nv) + _seg + _tail
+    for _cv in re.findall(r'\b\w*__c__DisplayClass\d+_\d+ (\w+) = default;', '\n'.join(dl)):
+        _m = re.search(r'(?m)^([ \t]*)%s = ([\w\.]+\.Find\(\w+\));[ \t]*$' % re.escape(_cv), s)
+        if _m:
+            _nv = '_fnd' + _cv
+            _rest = s[_m.end():]
+            _rest = re.sub(r'(?<![\w\.])%s\b' % re.escape(_cv), _nv, _rest)
+            s = s[:_m.start()] + _m.group(1) + 'var ' + _nv + ' = ' + _m.group(2) + ';' + _rest
+    _fdc = [0]
+    def _fdh(m):
+        if m.group(3) == m.group(5): return m.group(0)
+        _fdc[0] += 1
+        return '%svar _fdh%d = %s;\n%sthis.%s = _fdh%d;' % (m.group(1), _fdc[0], m.group(2), m.group(1), m.group(4), _fdc[0])
+    s = re.sub(r'(?m)^([ \t]*)\w+ = (UIFindHelper\.FindDeepChild<([\w\.]+)>\([^;\n]*\));\n[ \t]*this\.(\w+) = \(\(([\w\.]+)\)\w+\);', _fdh, s)
+    s = re.sub(r'\.IsDialogShowing\(null\)', '.IsDialogShowing(default)', s)
+    s = re.sub(r'\.ShowDialog\(dialog,', '.ShowDialog((DialogType)(int)dialog,', s)
+    s = re.sub(r'(\.ShowIndexBrickLight\(\d, )(\w+\.nowState)\)', r'\1(int)\2)', s)
+    s = re.sub(r'\[state\]', '[(int)state]', s)
+    for _m in re.finditer(r'(Steamworks\.SteamUserStats\.GetAchievement\([^;\n]*?, |Steamworks\.SteamUserStats\.GetStat\([^;\n]*?, |System\.Double\.TryParse\([^;\n]*?, |this\.GetAchievement\([^;\n]*?, )(local_res\d+)\)', s):
+        _v = _m.group(2)
+        if _m.group(1).startswith('this.GetAchievement'):
+            dl = [re.sub(r'\b(?:byte|uint|long|ulong) %s = default;' % _v, 'int %s = default;' % _v, x) for x in dl]
+        elif 'GetAchievement' in _m.group(1):
+            dl = [re.sub(r'\b(?:byte|int|uint|long|ulong) %s = default;' % _v, 'bool %s = default;' % _v, x) for x in dl]
+            if any(('bool %s ' % _v) in x for x in dl):
+                s = re.sub(r'(?<![\w\.])%s = 0;' % _v, _v + ' = false;', s)
+                s = re.sub(r'(?<![\w\.])%s == 0\b' % _v, '!' + _v, s)
+                s = re.sub(r'(?<![\w\.])%s != 0\b' % _v, _v, s)
+    s = re.sub(r'((?:Steamworks\.SteamUserStats\.(?:GetAchievement|GetStat)|System\.Double\.TryParse|this\.GetAchievement)\([^;\n]*?, )(local_res\d+)\)', r'\1out \2)', s)
     _lm = _lamb_map()
     if '_b__' in s:
         s = re.sub(r'\b(_\w+_b__\d+_\d+)\b', lambda m: _lm.get(m.group(1), m.group(1)), s)
