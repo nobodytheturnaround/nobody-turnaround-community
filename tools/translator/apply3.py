@@ -120,7 +120,38 @@ def _classtext(name):
     return _CTC.get(name, '')
 
 
+_ENUMS = set()
+def _enums():
+    if not _ENUMS:
+        for dp, _, fs in os.walk(BASE):
+            for fn in fs:
+                if fn.endswith('.cs'):
+                    for m in re.finditer(r'\benum (\w+)', open(os.path.join(dp, fn), encoding='utf-8-sig').read()): _ENUMS.add(m.group(1))
+    return _ENUMS
+
+
 def fixstatics(dl, s, params=''):
+    _dts = {}
+    for x in dl:
+        _m = re.match(r'^\t+([\w\.<>\[\]]+) (\w+) = default;$', x)
+        if _m: _dts[_m.group(2)] = _m.group(1)
+    for _pm in re.finditer(r'(?:^|,)\s*([A-Z][\w\.]*) (\w+)\s*(?:=[^,]*)?(?=,|$)', params): _dts.setdefault(_pm.group(2), _pm.group(1))
+    _NUM = r'(?:-?\d+|0x[0-9a-fA-F]+)'
+    def _ecmp(m):
+        v, f, op, n = m.group(1), m.group(2), m.group(3), m.group(4)
+        ty = _dts.get(v)
+        if f is None:
+            return ('(int)%s %s %s' % (v, op, n)) if ty and ty.split('.')[-1] in _enums() else m.group(0)
+        if not ty: return m.group(0)
+        fm = re.search(r'(?:public|private|protected|internal)(?: static| readonly)* ([A-Za-z][\w\.]*) %s\s*(?:;|=|\n\s*\{)' % re.escape(f), _classtext(ty.split('.')[-1]))
+        if fm and fm.group(1).split('.')[-1] in _enums(): return '(int)%s.%s %s %s' % (v, f, op, n)
+        return m.group(0)
+    s = re.sub(r'(?<![\w\.\)])(\w+)(?:\.(\w+))? (<=|>=|==|!=|<|>) (%s)\b' % _NUM, _ecmp, s)
+    def _ecmp2(m):
+        n, op, v, f = m.group(1), m.group(2), m.group(3), m.group(4)
+        r = _ecmp(re.match(r'(\w+)(?:\.(\w+))? (.*)$', '%s%s %s %s' % (v, '.' + f if f else '', op, n)) and type('M', (), {'group': lambda self, i, _g=(None, v, f, op, n): _g[i] if i else m.group(0)})())
+        return r if r == m.group(0) else '%s %s %s' % (n, op, r.rsplit(' ', 2)[0])
+    s = re.sub(r'(?<![\w\.\)])(%s) (<=|>=|==|!=|<|>) (\w+)(?:\.(\w+))?(?![\w\.\(])' % _NUM, _ecmp2, s)
     for _bp in re.findall(r'\bbool (\w+)\b', params):
         _e = re.escape(_bp)
         s = re.sub(r'\(\((?:u?int|u?long)\)%s\)' % _e, '(%s ? 1 : 0)' % _bp, s)

@@ -1,6 +1,6 @@
 # Handoff notes (start a new session from here)
 
-State: 4,237 methods + 1,017 property accessors compile with 0 errors (~16% of ~15,200). Constructors are now applied (apply3 was skipping all of them). Loop was stopped by the owner after round dc0.
+State: 4,237 methods + 1,017 property accessors compile with 0 errors (~16% of ~15,200). Constructors are applied. Last round: ut63 (no gain over ut60; mechanical fixes are saturated, gains per fix are now +0..+10).
 
 ## Layout
 - Work root `work/` (not in repo): `out/il2cpp/` (dump.cs, script.json), `out/decomp2/classes/<Class>.c` (Ghidra C), `base_stubs/` (empty C# stubs), `CompileProject/Assets/Scripts/Assembly-CSharp` (stubs + filled bodies), `handwritten/Assembly-CSharp/` (hand-written files, copied over by apply3), `tools2/` (= `tools/translator/` here).
@@ -13,6 +13,8 @@ State: 4,237 methods + 1,017 property accessors compile with 0 errors (~16% of ~
 4. If gain >= ~50 methods or a new hand-written system: sync into this repo, update PROGRESS/STATUS numbers + changelog, push straight to main.
 
 ## Remaining translator blockers (by value)
+- Latest rounds (ut47-ut63) added to apply3.fixstatics: accessors now also go through fixstatics, Steam/TryParse `out` args, enum `(int)` compare casts (both directions), typed locals for `Comma.Seq(v = v.f, ...)`, static-method `__this` stand-in, closure-typed locals assigned from List.Find, Delegate.Combine casts, bool parameters used as integers, DialogShow option casts, GameObject/Animation retyping of Object/Behaviour locals.
+- Open ideas: 2-D array locals (`T[,]` fields assigned to `T[]` locals, `bounds[1].length`), packed struct access (`_4_4_`, `_0_4_` on Resolution/Quaternion), missing base-class methods behind ICF-shared names (HidePanel, StopCountdownAnimator, HideOpenTrans, SetCameraFollowEnable), goto into nested blocks needs a real restructuring (63 methods).
 - goto into nested blocks (CS0159): ~57 methods, needs control-flow rewrite.
 - Note: after changing g2cs3.py, move out/apply3_cache.json away or the old translations are reused.
 - Run tools2/gen_lambdas.py after regenerating base stubs: it inserts outer-class lambda stubs (_X_b__N_M) between LAMBDAGEN markers in base_stubs classes.
