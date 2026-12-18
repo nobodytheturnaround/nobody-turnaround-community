@@ -1,6 +1,6 @@
 # Handoff notes (start a new session from here)
 
-State: 4,237 methods + 1,017 property accessors compile with 0 errors (~16% of ~15,200). Constructors are applied. Last round: ut63 (no gain over ut60; mechanical fixes are saturated, gains per fix are now +0..+10).
+State: 4,264 methods + 1,017 property accessors compile with 0 errors (~16% of ~15,200). Constructors are applied. Last round: ut68 (generic MethodInfo calls, inlined List.Add/Array.Clear rewrites).
 
 ## Layout
 - Work root `work/` (not in repo): `out/il2cpp/` (dump.cs, script.json), `out/decomp2/classes/<Class>.c` (Ghidra C), `base_stubs/` (empty C# stubs), `CompileProject/Assets/Scripts/Assembly-CSharp` (stubs + filled bodies), `handwritten/Assembly-CSharp/` (hand-written files, copied over by apply3), `tools2/` (= `tools/translator/` here).

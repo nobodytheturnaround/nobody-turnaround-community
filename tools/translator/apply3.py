@@ -108,6 +108,13 @@ def dl_txt(dl, s):
     return '\n'.join(dl)
 
 
+def _tail_ok(L, k, cind):
+    for t in L[k + 1:]:
+        if t.strip() != '}': return False
+        if t == cind + '}': return True
+    return False
+
+
 _CTC = {}
 def _classtext(name):
     if not _CTC:
@@ -131,6 +138,12 @@ def _enums():
 
 
 def fixstatics(dl, s, params=''):
+    _txt = s
+    _B = r'(?:throw new System\.NullReferenceException\(\)|break|return|continue|return [^;\n]+);'
+    _pat = re.compile(r'(?P<ind>\t+)if \(\((?P<L>\w+) == null\) \|\| \(Comma\.Seq\((?P<A>\w+) = (?P=L), (?P=A) == null\)\)\) \{\n\t+(?P<B>' + _B + r')\n\t+\}\n\t+(?P<I>\w+) = \(int\)\((?P=L)\.Count\);\n\t+if \((?P=I) == \(\(int\)(?P=A)\.Length\)\) \{\n\t+(?P=L)\.Add\((?P=I) \+ 1\);\n\t+\}\n\t+(?P=A) = (?P=L);\n\t+(?P<U>\w+) = \(uint\)\((?P=L)\.Count\);\n\t+(?P=L)\.Count = (?P=U) \+ 1;\n\t+if \((?P=A) == null\) \{\n\t+' + _B + r'\n\t+\}\n\t+(?P=A)\[\(\(int\)(?P=U)\)\] = (?P<V>[^;\n]+);\n(?:\t+\w+ = \(int\)\((?P=L)\._version \+ 1\);\n)?')
+    _t2 = _pat.sub(lambda m: '%sif (%s == null) { %s }\n%s%s.Add(%s);\n' % (m.group('ind'), m.group('L'), m.group('B'), m.group('ind'), m.group('L'), m.group('V')), _txt)
+    _t2 = re.sub(r'System\.Array\.Clear\((\w+), 0, \w+\);(\s+)\1\.Count = 0;', r'\1.Clear();', _t2)
+    s = _t2
     _dts = {}
     for x in dl:
         _m = re.match(r'^\t+([\w\.<>\[\]]+) (\w+) = default;$', x)
@@ -515,7 +528,7 @@ def translate_full(head, body, icalls, stub_params, ret):
                 if len(_gs) == len([1 for x in _L if re.search(r'\b%s\b' % _lab, x)]) - 1 and _gs:
                     _ok = True
                     for _k in _gs:
-                        if _L[_k + 1] != _cind + '}' or any((not x.startswith(_ind)) and not re.match(r'^%s(\} else( \{)?|\} else$|if \(.*\) \{|\{)$' % re.escape(_cind), x) and x.startswith(_cind) and not x.startswith(_ind) for x in _L[_j + 1:_k]):
+                        if not _tail_ok(_L, _k, _cind) or any((not x.startswith(_ind)) and not re.match(r'^%s(\} else( \{)?|\} else$|if \(.*\) \{|\{)$' % re.escape(_cind), x) and x.startswith(_cind) and not x.startswith(_ind) for x in _L[_j + 1:_k]):
                             _ok = False; break
                     if _ok:
                         for _k in _gs: _L[_k] = _L[_k].replace('goto %s;' % _lab, '{\n' + _runj + '\n' + _ind + '}')

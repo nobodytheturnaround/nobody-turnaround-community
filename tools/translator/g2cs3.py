@@ -496,6 +496,18 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
+    if _gc and _gc.group(1) in getattr(cx, 'genm', {}) and len(argn) >= 2 and T(strip_parens(argn[-1])) == _gc.group(1):
+        _nm = cx.genm[_gc.group(1)]
+        _recv = E(argn[0], cx); _as = [E(a, cx) for a in argn[1:-1]]
+        cx.last_ret = None
+        if _nm == 'get_Item' and len(_as) == 1: return f'{_recv}[{_as[0]}]'
+        if _nm == 'set_Item' and len(_as) == 2: return f'{_recv}[{_as[0]}] = {_as[1]}'
+        if _nm.startswith(('get_', 'set_')): raise Reject('genprop')
+        if _nm == 'Add' and len(_as) == 3 and _as[2] == '2': _as = _as[:2]
+        _r = f'{_recv}.{_nm}(' + ', '.join(_as) + ')'
+        if _nm in ('ContainsKey', 'Contains', 'Remove', 'TryGetValue', 'Equals', 'ContainsValue'): _r = f'({_r} ? 1 : 0)'
+        return _r
     _vt = re.fullmatch(r'\(\*\((\w+)->klass->vtable\)\.(?:_\d+_|v)(\w+)\.methodPtr\)', re.sub(r'\s+', '', T(f)))
     if _vt and _vt.group(2) != 'unknown' and argn and T(strip_parens(argn[0])) == _vt.group(1):
         _o = 'this' if _vt.group(1) == '__this' else _vt.group(1)
@@ -919,6 +931,13 @@ def S(n, cx, out, ind):
                 cx.used.add(_lc.group(2)); out.append(p + f'{_lc.group(2)}.Clear();'); i += 1; continue
             _vm = re.fullmatch(r'(\w+) = &\(\w+->fields\)\._version;', _ct)
             if _vm: cx.verdrop.add(_vm.group(1)); i += 1; continue
+            _gm = re.fullmatch(r'(\w+) = \*\(undefined8 ?\*\*\) ?\(\*\(longlong ?\*\) ?\(\*\(longlong ?\*\) ?\( ?Method_(\S+?)__ \+ 0x18 ?\) \+ 0xc0 ?\) \+ 0x[0-9a-f]+\);', _ct)
+            if _gm:
+                _b = _gm.group(2)
+                _mm = re.fullmatch(r'(.+?)_((?:get|set)_[A-Za-z0-9]+|[A-Za-z][A-Za-z0-9]*)', _b)
+                if _mm and '.ctor' not in _b:
+                    if not hasattr(cx, 'genm'): cx.genm = {}
+                    cx.genm[_gm.group(1)] = _mm.group(2); i += 1; continue
             _vm2 = re.fullmatch(r'\*(\w+) = \*\1 \+ 1;', _ct)
             if _vm2 and _vm2.group(1) in cx.verdrop: i += 1; continue
             _sp = struct_pat(kids, i)
