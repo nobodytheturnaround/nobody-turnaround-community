@@ -120,7 +120,22 @@ def _classtext(name):
     return _CTC.get(name, '')
 
 
-def fixstatics(dl, s):
+def fixstatics(dl, s, params=''):
+    for _bp in re.findall(r'\bbool (\w+)\b', params):
+        _e = re.escape(_bp)
+        s = re.sub(r'\(\((?:u?int|u?long)\)%s\)' % _e, '(%s ? 1 : 0)' % _bp, s)
+        s = re.sub(r'(?<![\w\.])%s ([+\-]) (\d+)\b' % _e, r'(%s ? 1 : 0) \1 \2' % _bp, s)
+        s = re.sub(r'\(\((?:u?int|u?long)\)(\(%s \? 1 : 0\))\)' % _e, r'\1', s)
+    s = re.sub(r'\.UnityEngine\.UI\.I\w+\.get_(\w+)\(\)', r'.\1', s)
+    _nd = []
+    for x in dl:
+        _m = re.match(r'^(\t+)(UnityEngine\.Object|UnityEngine\.Behaviour|Object|Behaviour|object) (\w+) = default;$', x)
+        if _m:
+            _v = re.escape(_m.group(3))
+            if re.search(r'(?<![\w\.])%s\.AddComponent<' % _v, s): x = '%sUnityEngine.GameObject %s = default;' % (_m.group(1), _m.group(3))
+            elif _m.group(2).endswith('Behaviour') and re.search(r'(?<![\w\.])%s\.Play\(' % _v, s): x = '%sUnityEngine.Animation %s = default;' % (_m.group(1), _m.group(3))
+        _nd.append(x)
+    dl = _nd
     dl = [re.sub(r'^(\t+)Action (\w+ = default;)$', r'\1System.Action \2', x) for x in dl]
     dl = [x.replace('Generic.List<Image>', 'Generic.List<UnityEngine.UI.Image>') for x in dl]
     def _dc(m):
@@ -166,7 +181,8 @@ def fixstatics(dl, s):
         return '%svar _fdh%d = %s;\n%sthis.%s = _fdh%d;' % (m.group(1), _fdc[0], m.group(2), m.group(1), m.group(4), _fdc[0])
     s = re.sub(r'(?m)^([ \t]*)\w+ = (UIFindHelper\.FindDeepChild<([\w\.]+)>\([^;\n]*\));\n[ \t]*this\.(\w+) = \(\(([\w\.]+)\)\w+\);', _fdh, s)
     s = re.sub(r'\.IsDialogShowing\(null\)', '.IsDialogShowing(default)', s)
-    s = re.sub(r'\.ShowDialog\(dialog,', '.ShowDialog((DialogType)(int)dialog,', s)
+    s = re.sub(r'\.ShowDialog\(dialog, (\w+)\)', lambda m: '.ShowDialog(dialog, default(DialogShow))' if m.group(1) == 'default' else '.ShowDialog(dialog, (DialogShow)%s)' % m.group(1), s)
+    s = s.replace('.ShowDialog((DialogType)(int)dialog, ', '.ShowDialog(dialog, ')
     s = re.sub(r'(\.ShowIndexBrickLight\(\d, )(\w+\.nowState)\)', r'\1(int)\2)', s)
     s = re.sub(r'\[state\]', '[(int)state]', s)
     for _m in re.finditer(r'(Steamworks\.SteamUserStats\.GetAchievement\([^;\n]*?, |Steamworks\.SteamUserStats\.GetStat\([^;\n]*?, |System\.Double\.TryParse\([^;\n]*?, |this\.GetAchievement\([^;\n]*?, )(local_res\d+)\)', s):
@@ -458,7 +474,7 @@ def translate_full(head, body, icalls, stub_params, ret):
             _run = []; _j = _i + 1; _dep = 0
             while _j < len(_L) and _j - _i <= 40 and _L[_j].startswith(_ind):
                 _t = _L[_j]
-                if 'LAB_' in _t or 'goto' in _t: _run = []; break
+                if re.match(r'\s*LAB_\w+: ;', _t) or ('goto %s;' % _lab) in _t: _run = []; break
                 _dep += _t.count('{') - _t.count('}')
                 _run.append(_t.strip() if _dep == 0 and False else _t); _j += 1
             if not _run or _dep != 0 or _j >= len(_L) or not _L[_j].startswith(_cind + '} else'): _j = len(_L); _run = []
@@ -586,7 +602,7 @@ def main():
                     cache[ck] = None; why['EXC ' + type(ex).__name__] += 1; continue
             ind = m.group(1)
             tail = [] if m.group(3).strip() == 'void' else [f'{ind}\tthrow new System.InvalidOperationException(); // translated method fell through (original threw)']
-            dl, s = fixstatics(dl, s)
+            dl, s = fixstatics(dl, s, m.group(5) or '')
             s = re.sub(r'UnityEngine\.Screen\.SetOrientationEnabled\(\(EnabledOrientation\)(\w+), ', r'Cv.SetOrient(\1, ', s)
             body = '\n'.join(dl + s.split('\n') + tail)
             _hdr = f"{ind}{m.group(2)} {m.group(4)}({m.group(5)}){m.ctail}" if meth == '.ctor' else f"{ind}{m.group(2)} {m.group(3)} {m.group(4)}({m.group(5)})"
