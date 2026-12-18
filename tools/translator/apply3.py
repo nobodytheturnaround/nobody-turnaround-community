@@ -104,6 +104,10 @@ def _lamb_map():
     return _LAMB
 
 
+def dl_txt(dl, s):
+    return '\n'.join(dl)
+
+
 def fixstatics(dl, s):
     _lm = _lamb_map()
     if '_b__' in s:
@@ -111,10 +115,20 @@ def fixstatics(dl, s):
 
     """X_TypeInfo.static_fields.F -> X.F, and `v = X_TypeInfo.static_fields;` aliases -> X."""
     s = re.sub(r'\b(\w+)_TypeInfo\.static_fields\.', lambda m: (g.CLASSES.get(m.group(1)) or m.group(1) + '_TypeInfo').replace('/', '.') + '.' if g.CLASSES.get(m.group(1)) else m.group(0), s)
+    for _am in set(re.findall(r'^\s*(\w+) = (\w+)_TypeInfo\.static_fields;\s*$', s, re.M)):
+        _v, _c = _am
+        _cs = g.CLASSES.get(_c)
+        if not _cs: continue
+        _cs = _cs.replace('/', '.')
+        _nonalias = [x for x in re.findall(r'(?<![\w\.])%s\b(?!\.)' % re.escape(_v), s)]
+        _asg = len(re.findall(r'^\s*%s = \w+_TypeInfo\.static_fields;' % re.escape(_v), s, re.M))
+        if len(_nonalias) == _asg:
+            s = re.sub(r'(?m)^\s*%s = \w+_TypeInfo\.static_fields;\s*\n' % re.escape(_v), '', s)
+            s = re.sub(r'(?<![\w\.])%s\.' % re.escape(_v), _cs + '.', s)
     s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 1\);', r'\1.text = \2;', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 0\);', r'\1.SetTextWithoutNotify(\2);', s)
-    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max'),('m_Sprite','sprite'),('m_FontSize','fontSize')):
+    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max'),('m_Sprite','sprite'),('m_XMin','xMin'),('m_YMin','yMin'),('m_Navigation','navigation'),('m_FirstSelected','firstSelectedGameObject'),('m_Collider','collider'),('m_Mode','mode'),('m_FontSize','fontSize')):
         s = re.sub(r'\.'+_o+r'\b', '.'+_n, s)
     s = re.sub(r'(?<![\w\.])(\w+(?:\.\w+)*)\.get_(position|localPosition|anchoredPosition|bounds|localScale|eulerAngles|rotation|localRotation|lossyScale|size|center|extents|sizeDelta|rect|mousePosition|anchorMin|anchorMax|pivot|offsetMin|offsetMax|velocity|forward|up|right|color)\((local_\w+)\);', r'\3 = \1.\2;', s)
     s = re.sub(r'(?m)^(\s*)((?:this\.)?\w+(?:\.\w+)*?)\.(center|extents|position|localPosition|localScale|anchoredPosition|sizeDelta|eulerAngles|velocity)\.([xyz]) = (.+);$',
@@ -138,6 +152,21 @@ def fixstatics(dl, s):
     s = re.sub(r'\.GetMaterial\(\)', '.material', s)
     s = re.sub(r'(?m)^(\s*)(\(\([\w\.]+\)\w+\)|[\w\.]+)\.SetMaterial\((\w+)\);', r'\1\2.material = \3;', s)
     s = re.sub(r'(?m)^(\s*)(\(\([\w\.]+\)\w+\)|[\w\.]+)\.SetMaterialArray\((\w+)\);', r'\1\2.materials = \3;', s)
+    s = re.sub(r'UnityEngine\.Bounds\.Contains\((\w+), (\w+)\)', r'\1.Contains(\2)', s)
+    s = re.sub(r'\(\((?:u?int|u?long)\)(bVar\d+)\)', r'(\1 ? 1 : 0)', s)
+    s = re.sub(r'\(\((?:u?int|u?long)\)(\w+)\)', lambda m: '(%s ? 1 : 0)' % m.group(1) if re.search(r'\bbool %s\b' % m.group(1), dl_txt(dl, s)) else m.group(0), s)
+    s = re.sub(r'\b(bVar\d+) ([+\-^]) (\d+)\b', r'(\1 ? 1 : 0) \2 \3', s)
+    s = re.sub(r'>> \(([^()]*&[^()]*)\)', r'>> (int)(\1)', s)
+    s = re.sub(r'(?m)^(\s*)(\(\([\w\.]+\)\w+\))\.SetText\(([^,();]+), 1\);', r'\1\2.text = \3;', s)
+    s = re.sub(r'(?m)^(\s*)(\(\([\w\.]+\)\w+\))\.SetText\(([^,();]+), 0\);', r'\1\2.SetTextWithoutNotify(\3);', s)
+    s = re.sub(r'(?<![\w\.])List<Image>', 'List<UnityEngine.UI.Image>', s)
+    s = re.sub(r'(?m)^(\t+)Action (\w+) = default;', r'\1System.Action \2 = default;', s)
+    s = re.sub(r'(?m)^[ \t]*(?!return\b|break\b|continue\b|throw\b|goto\b)(?:\(\([\w\.]+\)\w+\)|[\w\.]+)(?:\.\w+)?(?: [!=]= null)?;[ \t]*\n', '', s)
+    s = re.sub(r'UnityEngine\.SystemInfo\.GetProcessorCount\(\)', 'UnityEngine.SystemInfo.processorCount', s)
+    s = re.sub(r'UnityEngine\.SystemInfo\.GetDeviceType\(\)', 'UnityEngine.SystemInfo.deviceType', s)
+    s = re.sub(r'(?m)^(\s*)UnityEngine\.AudioSource\.SetPitch\((\w+), ([^;]+)\);', r'\1\2.pitch = \3;', s)
+    s = re.sub(r'(?m)^(\s*)UnityEngine\.Screen\.RequestOrientation\(([^;]+)\);', r'\1UnityEngine.Screen.orientation = \2;', s)
+    s = re.sub(r'\(UnityEngine\.Color\)(\d+|this\._lack|color)\b', r'(Mahjong.Color)\1', s)
     # explicit interface calls on a variable: v.UnityEngine.UI.IClippable.get_gameObject() -> v.gameObject
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.get_(\w+)\(\)', r'\1.\2', s)
     s = re.sub(r'(?<![\w\.])([a-z_]\w*)\.(?:[A-Z]\w*\.)+I[A-Z]\w*\.(\w+)\(', r'\1.\2(', s)
@@ -308,6 +337,19 @@ def translate_full(head, body, icalls, stub_params, ret):
             _lts = set(g.ctype_to_cs(cx.locals.get(r.strip(), '')) or '' for r in _rr if re.fullmatch(r'\w+', r.strip()))
             if _rr and all(re.fullmatch(r'\w+', r.strip()) for r in _rr) and len(_lts) == 1 and next(iter(_lts)).startswith('System.Collections.Generic.List<'):
                 cs = next(iter(_lts))
+        if cs in ('ulong', 'uint'):
+            _rr = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
+            if _rr and all(r.startswith(('string.Concat(', 'string.Format(', '"', 'System.String.')) or re.search(r'\.(?:LocalPath|Value|text|name|ToString\(\)|Substring\(.*\))$', r) for r in _rr):
+                cs = 'string'
+        if cs == 'long':
+            _r2 = re.findall(r'(?<![\w\.])%s = \(long\)\(([\w\.]+(?:\([^()]*\))?)\)' % re.escape(n), s)
+            _all = re.findall(r'(?<![\w\.])%s = ' % re.escape(n), s)
+            if _r2 and len(_r2) == len(_all) and (all(re.search(r'\.(?:text|name)$', r) for r in _r2) or all(r.endswith('.Pop()') for r in _r2)):
+                _ns = 'string' if _r2[0].endswith(('.text', '.name')) else 'UnityEngine.GameObject'
+                cs = _ns
+                s = re.sub(r'(?<![\w\.])(%s = )\(long\)\(([\w\.]+(?:\([^()]*\))?)\)' % re.escape(n), r'\1\2', s)
+                s = re.sub(r'(?<![\w\.])%s == 0\b' % re.escape(n), n + ' == null', s)
+                s = re.sub(r'(?<![\w\.])%s != 0\b' % re.escape(n), n + ' != null', s)
         if cs == 'long':
             _rr = re.findall(r'^.*?(?<![\w\.])%s = \(long\)\((.*)\)\)?;?\s*$' % re.escape(n), s, re.M)
             if _rr and all(re.search(r'\.(?:text|name|ToString\(\)|Trim\(\)|Substring\(.*\)|Replace\(.*\))\)?$', r) for r in _rr):
@@ -511,6 +553,7 @@ def main():
                     except Exception as ex:
                         cache[ck] = None; why['prop-' + str(ex)[:12]] += 1; parts.append(None); continue
                 if '\ufffd' in s: parts.append(None); continue
+                dl, s = fixstatics(dl, s)
                 tail = [f'{ind}\t\tthrow new System.InvalidOperationException();'] if acc == 'get' else []
                 body = '\n'.join(['\t' + x for x in dl + s.split('\n') + tail])
                 parts.append(f"{ind}\t{acc}\n{ind}\t{{\n{ind}\t\t// AUTOGEN {key}\n{body}\n{ind}\t\t// END-AUTOGEN\n{ind}\t}}\n")
