@@ -116,6 +116,7 @@ def rdata_float(addr):
 
 
 def sanitize(src):
+    src = re.sub(r'\((uint|int|ulonglong|longlong|undefined4|undefined8|ushort|byte|float)\)(\(\w+->fields\))\.(\w+)', r'(\1)(\2.\3)', src)
     if os.environ.get('BARECAST'): src = _BARECAST_RE.sub(lambda m: '(' + _BARECAST[m.group(1)] + ')', src)  # experimental: net -3 methods when on
     return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_'), src)
 
@@ -501,6 +502,9 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    _cfn = T(strip_parens(f))
+    if _cfn in ('uint', 'ulonglong', 'ushort', 'byte', 'float') and len(argn) == 1 and _cfn not in cx.locals:
+        return '((%s)%s)' % ({'uint': 'uint', 'ulonglong': 'ulong', 'ushort': 'ushort', 'byte': 'byte', 'float': 'float'}[_cfn], E(argn[0], cx))
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
     if _gc and _gc.group(1) in getattr(cx, 'genm', {}) and len(argn) >= 2 and T(strip_parens(argn[-1])) == _gc.group(1):
