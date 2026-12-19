@@ -473,7 +473,7 @@ def E(n, cx):
                 if _fl and _off in _fl:
                     cx.used.add(T(_sa))
                     return f'{T(_sa)}.{_fl[_off]}'
-        if re.match(r'^(klass|monitor|obj|_1|_2|vtable)$', fld):
+        if re.match(r'^(klass|monitor|obj|_1|_2|vtable)$', fld) and not (fld == 'obj' and 'DisplayClass' in _HEAD):
             if os.environ.get('MLOG'): open(os.environ['MLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n.parent.parent if n.parent is not None and n.parent.parent is not None else n))[:160] + '\n')
             raise Reject('il2cpp-member')
         return f'{E(a, cx)}.{fld}'
@@ -769,6 +769,8 @@ def call(n, cx):
                 if len(args) == _n + (0 if _st else 1): cand = dict(inf0, n=_n, ret=_rt); a2 = args; break
                 if len(args) == _n + (0 if _st else 1) + 1: cand = dict(inf0, n=_n, ret=_rt); a2 = args[:-1]; break
             if cand is not None: break
+    if cand is None and infos and infos[0].get('static') and infos[0].get('m') in ('op_Equality', 'op_Inequality') and len(args) == 1:
+        cand = dict(infos[0]); a2 = args
     if cand is None:
         if os.environ.get('ARGLOG'): open(os.environ['ARGLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:150] + ' || ' + ';'.join(f"{i['cls']}.{i['m']}/{i['n']}{'s' if i['static'] else ''}" for i in infos)[:80] + '\n')
         raise Reject('argc')
@@ -843,6 +845,7 @@ def call(n, cx):
 def optable(m, v):
     two = {'op_Equality': '==', 'op_Inequality': '!=', 'op_Addition': '+', 'op_Subtraction': '-', 'op_Multiply': '*', 'op_Division': '/',
            'op_GreaterThan': '>', 'op_LessThan': '<', 'op_GreaterThanOrEqual': '>=', 'op_LessThanOrEqual': '<='}
+    if m in ('op_Equality', 'op_Inequality') and len(v) == 1: v = [v[0], 'null']
     if m in ('op_Equality', 'op_Inequality') and len(v) == 2:
         v = ['null' if x == '0' else x for x in v]   # Unity Object == null is passed as (obj, 0)
     if m in two and len(v) == 2: return f'({v[0]} {two[m]} {v[1]})'
@@ -1134,6 +1137,14 @@ def S(n, cx, out, ind):
                         out.append(p + f'{at[0]} = new {_cs}({_fv!r}f);'); settype(cx, at[0], 'object')
                         sskip.add(i + 1); i += 1; continue
                 if i + 1 >= len(kids): raise Reject('alloc')
+                _zj = i + 1; _zeat = []
+                while _zj < len(kids) and _zj < i + 6 and re.fullmatch(r'\(' + re.escape(at[0]) + r'->fields\)\.\w+ = (?:\([\w\* ]+\))?(?:0x0|0|0\.0|false);', ' '.join(T(kids[_zj]).split())):
+                    _zeat.append(_zj); _zj += 1
+                if _zeat and _zj < len(kids) and ctor_call(kids[_zj], at[0]) is not None:
+                    _zc = ctor_call(kids[_zj], at[0])
+                    if len(_zc[1]) <= 2:
+                        out.append(p + f'{at[0]} = new {typeinfo_cs(at[1])}();'); settype(cx, at[0], typeinfo_cs(at[1]))
+                        sskip.update(_zeat); sskip.add(_zj); i += 1; continue
                 cc = ctor_call(kids[i + 1], at[0])
                 if cc is None:
                     # zero-initialising writes and the empty Object..ctor thunk after an allocation are no-ops in C#
@@ -1344,7 +1355,11 @@ def translate(head, body, icalls):
     raise Reject('longconflict')
 
 
+_HEAD = ''
+
 def _translate(head, body, icalls, multi):
+    global _HEAD
+    _HEAD = head
     src = body.replace('\r', '')
     src = re.sub(r'/\* WARNING[^*]*\*/', '', src)
     icalls = dict(icalls)
