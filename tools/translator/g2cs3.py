@@ -720,10 +720,24 @@ def call(n, cx):
                 cx.last_ret = _t; cx.generic_t = _t
                 return f'{E(argn[0], cx)}.GetPanel<{_t}>((FrameWork.PanelName)({E(argn[1], cx)}))'
             _gm = re.match(r'^UnityEngine_(?:Component|GameObject)__GetComponent<(\w+)>$', name)
-            if _gm and len(argn) == 1 and resolve_short(_gm.group(1)):
+            if _gm and 1 <= len(argn) <= 2 and resolve_short(_gm.group(1)):
                 _t = resolve_short(_gm.group(1)).replace('/', '.')
                 cx.last_ret = _t; cx.generic_t = _t
                 return f'{E(argn[0], cx)}.GetComponent<{_t}>()'
+            _gm = re.match(r'^(UnityEngine_Resources|UnityEngine_AddressableAssets_Addressables|UnityEngine_JsonUtility)__(Load|LoadAsync|LoadAssetAsync|FromJson|Release)<(\w+)>$', name)
+            if _gm and argn:
+                _tn = _gm.group(3)
+                _gi = re.match(r'^Method_\w+?_' + _gm.group(2) + r'<(\w+)>__$', T(argn[-1]))
+                if _gi: _tn = _gi.group(1); _args = argn[:-1]
+                else: _args = argn
+                if _tn != 'object' and resolve_short(_tn) and CLASSES.get(_gm.group(1)):
+                    _t = resolve_short(_tn).replace('/', '.')
+                    if _gm.group(2) in ('Load', 'FromJson'): cx.last_ret = _t; cx.generic_t = _t
+                    return CLASSES[_gm.group(1)].replace('/', '.') + f'.{_gm.group(2)}<{_t}>(' + ', '.join(E(a_, cx) for a_ in _args) + ')'
+            _gm = re.match(r'^Extension__SetEnable<(\w+)>$', name)
+            if _gm and len(argn) == 3 and resolve_short(_gm.group(1)):
+                return f'Extension.SetEnable({E(argn[0], cx)}, {E(argn[1], cx)})'
+
             _gm = re.match(r'^UnityEngine_Object__Instantiate<object>$', name)
             _gi = re.match(r'^Method_UnityEngine_Object_Instantiate<(\w+)>__$', T(argn[-1])) if argn else None
             if _gm and _gi and 2 <= len(argn) <= 4 and resolve_short(_gi.group(1)):
