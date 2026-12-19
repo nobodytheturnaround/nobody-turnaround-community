@@ -62,11 +62,13 @@ out = collections.defaultdict(list); cmap = {}; USE = collections.defaultdict(se
 OWN = set(k.rsplit('.', 1)[-1] for k in known)
 nm = 0
 ITER = set()
+ASYNC = set()
 for i, m in enumerate(heads):
     name = m.group(2).split(' : ')[0].strip()
     _iter = re.search(r'\.<\w+>d__\d+$', name) is not None and m.group(2).split(' : ', 1)[-1].strip().startswith('IEnumerator<object>, IEnumerator, IDisposable')
-    if not _iter and not re.search(r'\.<>c(__DisplayClass\d+_\d+)?$', name): continue
-    if not _iter and name.count('<') != 1 and not name.endswith('<>c'): continue
+    _async = re.search(r'\.<\w+>d__\d+$', name) is not None and 'struct ' in m.group(1) and m.group(2).split(' : ', 1)[-1].strip().startswith('IAsyncStateMachine')
+    if not _iter and not _async and not re.search(r'\.<>c(__DisplayClass\d+_\d+)?$', name): continue
+    if not _iter and not _async and name.count('<') != 1 and not name.endswith('<>c'): continue
     outer, inner = name.rsplit('.<', 1); inner = '<' + inner
     cand = bysimple.get(outer.rsplit('.', 1)[-1], [])
     cand = [c for c in cand if c.endswith(outer)]
@@ -116,11 +118,15 @@ for i, m in enumerate(heads):
         if not need_usings(ret2 + ' ' + ' '.join((q.rsplit(' ', 1)[0] if ' ' in q else q) for q in ps), OWN | {cname}, USE[(ns, osimple)]): continue
         retbody = '' if ret2.strip() == 'void' else '\t\t\treturn default;\n'
         L.append(f'\t\tXX{mod} {ret2} {san(nme)}({", ".join(ps)})\n\t\t{{\n{retbody}\t\t}}\n')
+    if _async:
+        L = [l for l in L if 'MoveNext' not in l and 'SetStateMachine' not in l]
+        L.append(f'\t\tinternal {cname}() {{ }}\n\t\tpublic void MoveNext()\n\t\t{{\n\t\t}}\n\t\tpublic void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine stateMachine) {{ }}\n')
+        ITER.add(cname); ASYNC.add(cname)
     if _iter:
         L = [l for l in L if 'MoveNext' not in l and 'Current' not in l and 'Reset' not in l and 'Dispose' not in l]
         L.append(f'\t\tinternal {cname}() {{ }}\n\t\tinternal {cname}(int __1__state) {{ }}\n\t\tpublic bool MoveNext()\n\t\t{{\n\t\t\treturn default;\n\t\t}}\n\t\tpublic object Current {{ get {{ return __2__current; }} }}\n\t\tpublic void Reset() {{ throw new System.NotSupportedException(); }}\n\t\tpublic void Dispose() {{ }}\n')
         ITER.add(cname)
-    out[(ns, osimple)].append((cname, '\n'.join(L), _iter))
+    out[(ns, osimple)].append((cname, '\n'.join(L), _iter or cname in ASYNC))
     nm += 1
 shutil_dir = os.path.join(BASE, 'ClosureGen')
 os.makedirs(shutil_dir, exist_ok=True)
@@ -132,7 +138,7 @@ for (ns, osimple), lst in out.items():
     if ns: s += f'namespace {ns}\n{{\n'
     for cname, body, _it in lst:
         body = body.replace('XX', '')
-        s += f'\tinternal sealed class {cname}{" : System.Collections.IEnumerator, System.IDisposable" if _it else ""}\n\t{{\n{body}\n\t}}\n\n'
+        s += f'\tinternal sealed class {cname}{(" : System.Runtime.CompilerServices.IAsyncStateMachine" if cname in ASYNC else " : System.Collections.IEnumerator, System.IDisposable") if _it else ""}\n\t{{\n{body}\n\t}}\n\n'
     if ns: s += '}\n'
     open(os.path.join(shutil_dir, (ns + '.' if ns else '') + osimple + '_closures.cs'), 'w', encoding='utf-8-sig', newline='\n').write(s)
 json.dump(cmap, open(os.path.join(ROOT, 'out/closures.json'), 'w', encoding='utf-8'), indent=0)

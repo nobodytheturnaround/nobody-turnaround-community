@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  28%  4,343 of ~15,200 compile (+1,021 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  4,471 of ~15,200 compile (+1,050 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (4,343)" : 28
+    "Translated (4,471)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 4,471 methods + 1,050 property accessors compile with 0 errors (was 4,343 + 1,021). Async state machines (`MoveNext`) are now translated: typed Ghidra decompiles of the `<M>d__N` structs (`tools/translator/ghidra/`), `merge_async.py`, async-void starters, `WaitForSeconds` awaits and `SetResult` tails.
 - 4,343 methods + 1,021 property accessors compile with 0 errors (was 4,290 + 1,018). Translator now understands C casts that the parser reads as calls (`(uint)(list->fields)._size`), which unblocked list bounds checks and about 240 previously rejected methods.
 - 4,290 methods + 1,018 property accessors compile with 0 errors (was 4,264 + 1,017). New: `pe_const.py` reads float constants out of GameAssembly.dll so colour literals can be inlined, field-pointer aliases (`pf = &obj.field; *pf`), List indexing and static-property stand-ins.
 - 4,264 methods + 1,017 property accessors compile with 0 errors (was 4,237 + 1,017). Translator now resolves generic MethodInfo calls (Dictionary/List members), rewrites inlined `List.Add` and `Array.Clear`+`Count=0` patterns, and handles gotos nested in tail blocks.

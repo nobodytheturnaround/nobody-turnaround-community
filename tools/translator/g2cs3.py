@@ -115,10 +115,55 @@ def rdata_float(addr):
     return None
 
 
+_CF = None
+_CL = None
+
+
+def _async_starter(src):
+    """async-void starter boilerplate -> ASYNCSTART(<d__ class key>, field, expr, ...)"""
+    global _CF, _CL
+    m = re.search(r'FUN_[0-9a-f]+\(&(\w+),&(\w+),\s*Method_System_Runtime_CompilerServices_AsyncVoidMethodBuilder_Start<([\w<>,]+)>__\s*\);', src)
+    if not m: return src
+    if _CF is None:
+        _CF = json.load(open(os.path.join(ROOT, 'out', 'closure_fields.json'), encoding='utf-8'))
+        _CL = json.load(open(os.path.join(ROOT, 'out', 'closures.json'), encoding='utf-8'))
+    key = re.sub(r'[<>]', '_', m.group(3)); key = re.sub(r'[^0-9A-Za-z_]', '_', m.group(3))
+    cs = _CL.get(key)
+    if not cs: return src
+    cf = _CF.get(cs.split('.')[-1]) if cs.split('.')[-1] in _CF else _CF.get(cs)
+    if not cf: return src
+    bm = re.fullmatch(r'(?:local|uStack)_([0-9a-f]+)', m.group(2))
+    if not bm: return src
+    B = int(bm.group(1), 16)
+    # region: from the end of the DAT_ init guard to the Start call
+    g = re.search(r"DAT_[0-9a-f]+ = '\\x01';\n  \}\n", src)
+    if not g or g.end() > m.start(): return src
+    region = src[g.end():m.start()]
+    args = []
+    for am in re.finditer(r'^\s*(?:local|uStack)_([0-9a-f]+) = ([^;\n]+);', region, re.M):
+        off = B - int(am.group(1), 16)
+        nm = cf.get(str(off))
+        if nm and not nm.startswith(('__1__state', '__t__builder', '__u__')) and not re.fullmatch(r'0|SUB84\(.*\)|\(undefined4\).*', am.group(2).strip()):
+            args.append(f'"{nm}", {am.group(2).strip()}')
+    # every non-state/builder/awaiter field must have been seen, else give up (unknown initialisation)
+    need = [n for o, n in cf.items() if not n.startswith(('__1__state', '__t__builder', '__u__'))]
+    got = [a.split('"')[1] for a in args]
+    if sorted(need) != sorted(got): return src
+    end = m.end()
+    call = f'  ASYNCSTART({key}{"".join(", " + a for a in args)});'
+    return src[:g.end()] + call + src[end:]
+
+
 def sanitize(src):
+    src = _async_starter(src)
+    src = re.sub(r'[ \t]*\w+ = \([\w<>,]+_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(\(\(\w+->klass->_2\)\.typeHierarchyDepth < \w+\) \|\|\s*\(\(\w+->klass->_2\)\.typeHierarchy\[\(ulonglong\)\w+ - 1\] !=\s*\(Il2CppClass \*\)[\w<>,]+_TypeInfo\)\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bf90\(\w+\);\s*\}\n', '', src)
+    src = re.sub(r'if \(\(__this->fields\)\.__t__builder\.fields\.m_synchronizationContext !=\s*\(System_Threading_SynchronizationContext_o \*\)0x0\) \{\s*FUN_180c999f0\(\);\s*\}', 'ASYNCDONE(__this);', src)
+    # async: SimpleCoroutineAwaiter result block / IsCompleted
+    src = re.sub(r'[ \t]*IEnumeratorAwaitExtensions__Assert\([^;]*\);\s*if \(\w+\[1\]\.monitor != \(void \*\)0x0\) \{.*?ExceptionDispatchInfo__Throw\(\w+,0\);\s*\}\n', '', src, flags=re.S)
+    src = re.sub(r'\*\(char \*\)&(\w+)\[1\]\.klass == \'\\0\'', r'SCAISDONE(\1) == 0', src)
     src = re.sub(r'\((uint|int|ulonglong|longlong|undefined4|undefined8|ushort|byte|float)\)(\(\w+->fields\))\.(\w+)', r'(\1)(\2.\3)', src)
     if os.environ.get('BARECAST'): src = _BARECAST_RE.sub(lambda m: '(' + _BARECAST[m.group(1)] + ')', src)  # experimental: net -3 methods when on
-    return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_'), src)
+    return _GEN.sub(lambda m: m.group(0).replace('<', '_L_').replace('>', '_G_').replace(',', '_C_'), src)
 
 
 class Conflict(Exception):
@@ -255,7 +300,7 @@ def E(n, cx):
         if _tn.startswith('&') and n.parent is not None and n.parent.type == 'argument_list' and n.parent.parent is not None:
             _a = strip_parens(n.child_by_field_name('argument'))
             _fc = n.parent.parent.child_by_field_name('function')
-            if _a.type == 'identifier' and _fc is not None and T(_fc).startswith('DG_Tweening_') and re.match(r'^UnityEngine_(Vector2|Vector3|Vector4|Quaternion|Rect|Bounds|Color)_(?:o|Fields)$', cx.locals.get(T(_a), '').strip()):
+            if _a.type == 'identifier' and _fc is not None and (T(_fc).startswith('DG_Tweening_') or (T(_fc) in FUNCS and not T(_fc).startswith('FUN_') and not re.search(r'__get_|__GetComponent|__Get[A-Z]', T(_fc)))) and re.match(r'^UnityEngine_(Vector2|Vector3|Vector4|Quaternion|Rect|Bounds|Color)_(?:o|Fields)$', cx.locals.get(T(_a), '').strip()):
                 cx.used.add(T(_a)); return T(_a)
             if _a.type == 'identifier' and _fc is not None and T(_fc).startswith('DG_Tweening_') and cx.locals.get(T(_a), '').strip() in ('undefined8', 'undefined4', 'undefined1', 'undefined2'):
                 _r = n
@@ -502,9 +547,30 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    _CN = {'uint': 'uint', 'ulonglong': 'ulong', 'ushort': 'ushort', 'byte': 'byte', 'float': 'float', 'undefined4': 'uint', 'undefined8': 'ulong', 'longlong': 'long', 'int': 'int'}
     _cfn = T(strip_parens(f))
-    if _cfn in ('uint', 'ulonglong', 'ushort', 'byte', 'float') and len(argn) == 1 and _cfn not in cx.locals:
-        return '((%s)%s)' % ({'uint': 'uint', 'ulonglong': 'ulong', 'ushort': 'ushort', 'byte': 'byte', 'float': 'float'}[_cfn], E(argn[0], cx))
+    if _cfn in _CN and len(argn) == 1 and _cfn not in cx.locals:
+        return '((%s)%s)' % (_CN[_cfn], E(argn[0], cx))
+    if f.type == 'call_expression' and len(argn) == 1:
+        _inner = f.child_by_field_name('function'); _ia = args_of(f, cx)
+        _n1 = T(strip_parens(_inner)); _n2 = T(strip_parens(_ia[0])) if len(_ia) == 1 else None
+        if _n1 in _CN and _n2 in _CN and _n1 not in cx.locals and _n2 not in cx.locals:
+            return '((%s)((%s)%s))' % (_CN[_n1], _CN[_n2], E(argn[0], cx))
+    if argn and re.match(r'^Method_System_Runtime_CompilerServices_\w*Builder_Await(?:Unsafe)?OnCompleted<', T(strip_parens(argn[-1]))) and len(argn) == 4:
+        _b = strip_parens(argn[0]); _aw = strip_parens(argn[1])
+        if _b.type == 'pointer_expression' and T(_b).startswith('&') and _aw.type == 'pointer_expression' and T(_aw).startswith('&') and strip_parens(_aw.child_by_field_name('argument')).type == 'identifier':
+            _bx = E(_b.child_by_field_name('argument'), cx); _awx = E(_aw.child_by_field_name('argument'), cx)
+            _mn = 'AwaitUnsafeOnCompleted' if 'Unsafe' in T(argn[-1]) else 'AwaitOnCompleted'
+            return '{ var __sm = this; %s.%s(ref %s, ref __sm); }' % (_bx, _mn, _awx)
+    if T(f) == 'ASYNCSTART':
+        _key = T(argn[0]); _cs = _CL.get(_key)
+        _lines = ['var __sm = new %s();' % _cs]
+        for _i in range(1, len(argn), 2):
+            _lines.append('__sm.%s = %s;' % (T(argn[_i]).strip('"'), E(argn[_i + 1], cx)))
+        _lines.append('__sm.__t__builder = System.Runtime.CompilerServices.AsyncVoidMethodBuilder.Create(); __sm.__1__state = -1; __sm.__t__builder.Start(ref __sm);')
+        return '{ ' + ' '.join(_lines) + ' }'
+    if T(f) == 'ASYNCDONE': return '__t__builder.SetResult()'
+    if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
     if _gc and _gc.group(1) in getattr(cx, 'genm', {}) and len(argn) >= 2 and T(strip_parens(argn[-1])) == _gc.group(1):
@@ -1035,7 +1101,7 @@ def S(n, cx, out, ind):
                     out.append(p + f'{at[0]} = new {_cs}();'); settype(cx, at[0], 'object'); i += 1; continue
                 if i + 1 < len(kids) and _cs in ('UnityEngine.WaitForSeconds', 'UnityEngine.WaitForSecondsRealtime'):
                     _kt = ' '.join(T(kids[i + 1]).split()).replace('* )', '*)')
-                    _mw = re.fullmatch(r'\*\(undefined4 ?\*\)&' + re.escape(at[0]) + r'\[1\]\.klass = (0x[0-9a-fA-F]+|\d+);', _kt)
+                    _mw = re.fullmatch(r'\*\((?:undefined4|float) ?\*\)(?:&' + re.escape(at[0]) + r'\[1\]\.klass|\(' + re.escape(at[0]) + r' \+ 0x10\)) = (0x[0-9a-fA-F]+|\d+);', _kt)
                     _mf = re.fullmatch(r'\*\((?:float|undefined4) ?\*\)&' + re.escape(at[0]) + r'\[1\]\.klass = ([A-Za-z_]\w*);', _kt)
                     if _mf and not _mw:
                         out.append(p + f'{at[0]} = new {_cs}((float)({E(strip_parens(kids[i + 1].named_children[0].child_by_field_name("right")), cx)}));'); settype(cx, at[0], 'object')

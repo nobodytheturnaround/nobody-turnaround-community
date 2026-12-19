@@ -150,6 +150,12 @@ def fixstatics(dl, s, params=''):
         s = re.sub(r'\b(\w+) = %s \+ \(\(int\)(\w+)\);' % re.escape(_lm.group(1)), r'\1 = %s[(int)\2];' % _lm.group(1), s)
     s = re.sub(r'UnityEngine\.Screen\.SetResolution\((\w+) & 0xffffffff, (\w+\._4_4_), (Cv\.B\([^;]*?\))\);', r'UnityEngine.Screen.SetResolution((int)(\1 & 0xffffffff), (int)\2, \3 ? UnityEngine.FullScreenMode.FullScreenWindow : UnityEngine.FullScreenMode.Windowed);', s)
     s = re.sub(r'PlayerPrefs\.SetInt\(("[^"]*"), (\w+ & 0xffffffff)\)', r'PlayerPrefs.SetInt(\1, (int)(\2))', s)
+    s = re.sub(r'\(\((?:uint|ulong|int|long)\)([\w\.]+) (==|!=) false\)', r'(\1 \2 false)', s)
+    s = re.sub(r'\(\((?:uint|ulong|int|long)\)([\w\.]+) (==|!=) false\)', r'(\1 \2 false)', s)
+    s = re.sub(r'(?<![\w\)])\(uint\)([\w\.]+) (==|!=) false\b', r'\1 \2 false', s)
+    s = re.sub(r'\(uint\)!(Cv\.Z\([^()]*\))', r'(\1 ? 0u : 1u)', s)
+    s = re.sub(r'\.dateData\b', '.Ticks', s)
+    s = re.sub(r'(\(long\)\(\w+ & 0x3fffffffffffffff\) - )\((\w+ & 0x3fffffffffffffff)\)', r'\1(long)(\2)', s)
     _dts = {}
     for x in dl:
         _m = re.match(r'^\t+([\w\.<>\[\]]+) (\w+) = default;$', x)
@@ -647,7 +653,9 @@ def main():
                     cache[ck] = [dl, s]
                     s = fixobf(s, text[cs0:cs1]); dl, s = fixgen(dl, s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
                 except Reject as r:
-                    cache[ck] = None; why[str(r)[:14]] += 1; continue
+                    cache[ck] = None; why[str(r)[:14]] += 1
+                    if os.environ.get('WHYLOG') and 'MoveNext' in meth: open(os.environ['WHYLOG'], 'a', encoding='utf-8').write(f'{cls_full}.{meth}\t{str(r)[:60]}\n')
+                    continue
                 except Exception as ex:
                     cache[ck] = None; why['EXC ' + type(ex).__name__] += 1; continue
             ind = m.group(1)
