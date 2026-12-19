@@ -167,6 +167,7 @@ def sanitize(src):
         return 'VEC3NEW(%s, %s, %s, %s);' % (m.group(1), m.group(2), m.group(3), m.group(5))
     src = re.sub(r'(local_[0-9a-f]+)\._0_4_ = ([^;\n]+);\s*\1\._4_4_ = ([^;\n]+);\s*(local_[0-9a-f]+) = CONCAT44\(\4\._4_4_,([^;\n]+)\);', _v3, src)
     src = re.sub(r'(\w+) = \*\(longlong \*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\);', r'LISTITEML(\1, \2, \3, \4);', src)
+    src = re.sub(r'[ \t]*FUN_181694ea0\(&(local_\w+),(\w+)\);\s*(?:[ \t]*\w+ = \w+;\s*){4}(\w+) = System_String__FormatHelper\(0,(\w+),&\w+,0\);', r'\3 = STRFMT(\4, \2);', src)
     # async: SimpleCoroutineAwaiter result block / IsCompleted
     src = re.sub(r'[ \t]*IEnumeratorAwaitExtensions__Assert\([^;]*\);\s*if \(\w+\[1\]\.monitor != \(void \*\)0x0\) \{.*?ExceptionDispatchInfo__Throw\(\w+,0\);\s*\}\n', '', src, flags=re.S)
     src = re.sub(r'\*\(char \*\)&(\w+)\[1\]\.klass == \'\\0\'', r'SCAISDONE(\1) == 0', src)
@@ -591,6 +592,7 @@ def call(n, cx):
         if not _ec or not (CFIELDS.get(_ec) or fields_of(_ec)): raise Reject('listitem')
         settype(cx, T(argn[0]), _ec); cx.objcls[T(argn[0])] = _ec
         return '%s = %s[(int)((%s - %s) / 8)]' % (T(argn[0]), E(argn[1], cx), E(argn[2], cx), T(argn[3]))
+    if T(f) == 'STRFMT': return 'string.Format(%s, %s)' % (E(argn[0], cx), E(argn[1], cx))
     if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))

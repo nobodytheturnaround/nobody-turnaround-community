@@ -398,6 +398,17 @@ def fixdeleg(dl, s, ctext):
     return out
 
 
+def split_params(txt):
+    parts = []; depth = 0; cur = ''
+    for ch in txt:
+        if ch in '<([': depth += 1
+        if ch in '>)]': depth -= 1
+        if ch == ',' and depth == 0: parts.append(cur); cur = ''
+        else: cur += ch
+    if cur.strip(): parts.append(cur)
+    return [x.split('=')[0].strip().split(' ')[-1] for x in parts if x.strip()]
+
+
 def translate_full(head, body, icalls, stub_params, ret):
     s, cx = g.translate(head, body, icalls)
     # C parameter names
@@ -413,7 +424,9 @@ def translate_full(head, body, icalls, stub_params, ret):
         while dd is not None and dd.type in ('pointer_declarator', 'array_declarator'): dd = dd.child_by_field_name('declarator')
         if dd is not None: pnames.append(T(dd))
     pnames = [x for x in pnames if x not in ('__this', 'method')]
-    if pnames != stub_params: raise Reject('pnames')
+    if pnames != stub_params:
+        if os.environ.get('PNLOG'): open(os.environ['PNLOG'], 'a', encoding='utf-8').write(f'{pnames} || {stub_params}\n')
+        raise Reject('pnames')
     decls = []
     for n in sorted(cx.used):
         if n in pnames or n == 'this': continue
@@ -638,7 +651,7 @@ def main():
                 if os.environ.get('NSLOG'): open(os.environ['NSLOG'],'a',encoding='utf-8').write('OVL '+key+'\n')
                 continue
             m = ms[0]
-            params = [x.strip().split(' ')[-1] for x in m.group(5).split(',') if x.strip()]
+            params = split_params(m.group(5))
             ck = key + '|' + ','.join(params)
             if ck in cache:
                 v = cache[ck]
