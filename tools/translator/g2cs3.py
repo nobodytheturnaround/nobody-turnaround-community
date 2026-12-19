@@ -146,7 +146,7 @@ def _async_starter(src):
         if nm and not nm.startswith(('__1__state', '__t__builder', '__u__')) and not re.fullmatch(r'0|SUB84\(.*\)|\(undefined4\).*', am.group(2).strip()):
             args.append(f'"{nm}", {am.group(2).strip()}')
     # every non-state/builder/awaiter field must have been seen, else give up (unknown initialisation)
-    need = [n for o, n in cf.items() if not n.startswith(('__1__state', '__t__builder', '__u__'))]
+    need = [n for o, n in cf.items() if not n.startswith(('__1__state', '__t__builder', '__u__')) and not re.fullmatch(r'__\d+__\d+|__s__\d+|_.+_\d+__\d+', n)]
     got = [a.split('"')[1] for a in args]
     if sorted(need) != sorted(got): return src
     end = m.end()
@@ -158,6 +158,8 @@ def sanitize(src):
     src = _async_starter(src)
     src = re.sub(r'[ \t]*\w+ = \([\w<>,]+_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(\(\(\w+->klass->_2\)\.typeHierarchyDepth < \w+\) \|\|\s*\(\(\w+->klass->_2\)\.typeHierarchy\[\(ulonglong\)\w+ - 1\] !=\s*\(Il2CppClass \*\)[\w<>,]+_TypeInfo\)\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bf90\(\w+\);\s*\}\n', '', src)
     src = re.sub(r'if \(\(__this->fields\)\.__t__builder\.fields\.m_synchronizationContext !=\s*\(System_Threading_SynchronizationContext_o \*\)0x0\) \{\s*FUN_180c999f0\(\);\s*\}', 'ASYNCDONE(__this);', src)
+    src = re.sub(r'(\w+)\.fields\.m_task =\s*\(\w+_Fields\)\s*(?:\(\w+_Fields\))?\s*(\(__this->fields\)\.\w+)\.fields\.m_task;', r'\1 = \2;', src)
+    src = re.sub(r'(\(__this->fields\)\.__u__\d+)\.fields\.m_task = \(System_Threading_Tasks_Task_o \*\)0x0;', r'AWDEFAULT(\1);', src)
     # async: SimpleCoroutineAwaiter result block / IsCompleted
     src = re.sub(r'[ \t]*IEnumeratorAwaitExtensions__Assert\([^;]*\);\s*if \(\w+\[1\]\.monitor != \(void \*\)0x0\) \{.*?ExceptionDispatchInfo__Throw\(\w+,0\);\s*\}\n', '', src, flags=re.S)
     src = re.sub(r'\*\(char \*\)&(\w+)\[1\]\.klass == \'\\0\'', r'SCAISDONE(\1) == 0', src)
@@ -570,6 +572,7 @@ def call(n, cx):
         _lines.append('__sm.__t__builder = System.Runtime.CompilerServices.AsyncVoidMethodBuilder.Create(); __sm.__1__state = -1; __sm.__t__builder.Start(ref __sm);')
         return '{ ' + ' '.join(_lines) + ' }'
     if T(f) == 'ASYNCDONE': return '__t__builder.SetResult()'
+    if T(f) == 'AWDEFAULT': return '%s = default' % E(argn[0], cx)
     if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
