@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  4,515 of ~15,200 compile (+1,050 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  4,607 of ~15,200 compile (+1,050 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (4,515)" : 29
+    "Translated (4,607)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 4,607 methods + 1,050 property accessors compile with 0 errors (was 4,515 + 1,050). Lambda stubs with escaped names (`_003CX_003Eb__N_M`) renamed to the translator's `_X_b__N_M` so about 90 lambda bodies find their slot.
 - 4,515 methods + 1,050 property accessors compile with 0 errors (was 4,471 + 1,050). Async-void starters now tolerate compiler-hoisted locals in the state machine.
 - 4,471 methods + 1,050 property accessors compile with 0 errors (was 4,343 + 1,021). Async state machines (`MoveNext`) are now translated: typed Ghidra decompiles of the `<M>d__N` structs (`tools/translator/ghidra/`), `merge_async.py`, async-void starters, `WaitForSeconds` awaits and `SetResult` tails.
 - 4,343 methods + 1,021 property accessors compile with 0 errors (was 4,290 + 1,018). Translator now understands C casts that the parser reads as calls (`(uint)(list->fields)._size`), which unblocked list bounds checks and about 240 previously rejected methods.
