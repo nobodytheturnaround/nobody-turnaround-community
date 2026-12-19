@@ -161,6 +161,12 @@ def sanitize(src):
     src = re.sub(r'(\w+)\.fields\.m_task =\s*\(\w+_Fields\)\s*(?:\(\w+_Fields\))?\s*(\(__this->fields\)\.\w+)\.fields\.m_task;', r'\1 = \2;', src)
     src = re.sub(r'(\(__this->fields\)\.__u__\d+)\.fields\.m_task = \(System_Threading_Tasks_Task_o \*\)0x0;', r'AWDEFAULT(\1);', src)
     src = re.sub(r'\*\(\w+_o \*\*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', r'LISTITEM(\1, \2, \3)', src)
+    def _v3(m):
+        a, b = int(m.group(1)[6:], 16), int(m.group(4)[6:], 16)
+        if b != a - 8: return m.group(0)
+        return 'VEC3NEW(%s, %s, %s, %s);' % (m.group(1), m.group(2), m.group(3), m.group(5))
+    src = re.sub(r'(local_[0-9a-f]+)\._0_4_ = ([^;\n]+);\s*\1\._4_4_ = ([^;\n]+);\s*(local_[0-9a-f]+) = CONCAT44\(\4\._4_4_,([^;\n]+)\);', _v3, src)
+    src = re.sub(r'(\w+) = \*\(longlong \*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\);', r'LISTITEML(\1, \2, \3, \4);', src)
     # async: SimpleCoroutineAwaiter result block / IsCompleted
     src = re.sub(r'[ \t]*IEnumeratorAwaitExtensions__Assert\([^;]*\);\s*if \(\w+\[1\]\.monitor != \(void \*\)0x0\) \{.*?ExceptionDispatchInfo__Throw\(\w+,0\);\s*\}\n', '', src, flags=re.S)
     src = re.sub(r'\*\(char \*\)&(\w+)\[1\]\.klass == \'\\0\'', r'SCAISDONE(\1) == 0', src)
@@ -575,6 +581,16 @@ def call(n, cx):
     if T(f) == 'ASYNCDONE': return '__t__builder.SetResult()'
     if T(f) == 'AWDEFAULT': return '%s = default' % E(argn[0], cx)
     if T(f) == 'LISTITEM': return '%s[(int)((%s - %s) / 8)]' % (E(argn[0], cx), E(argn[1], cx), T(argn[2]))
+    if T(f) == 'VEC3NEW':
+        settype(cx, T(argn[0]), 'UnityEngine.Vector3')
+        return '%s = new UnityEngine.Vector3((float)(%s), (float)(%s), (float)(%s))' % (T(argn[0]), E(argn[1], cx), E(argn[2], cx), E(argn[3], cx))
+    if T(f) == 'LISTITEML':
+        _lt = cx.locals.get(T(argn[1]), '')
+        _lm = re.search(r'System_Collections_Generic_List_(\w+?)__o', _lt)
+        _ec = resolve_short(_lm.group(1)) if _lm else None
+        if not _ec or not (CFIELDS.get(_ec) or fields_of(_ec)): raise Reject('listitem')
+        settype(cx, T(argn[0]), _ec); cx.objcls[T(argn[0])] = _ec
+        return '%s = %s[(int)((%s - %s) / 8)]' % (T(argn[0]), E(argn[1], cx), E(argn[2], cx), T(argn[3]))
     if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
@@ -650,6 +666,7 @@ def call(n, cx):
         elif kind == 'bool' and lt in ('char', 'bool', 'byte'): expr = f'(object)Cv.B({E(v, cx)})'
         elif kind == 'long' and lt in ('longlong', 'int64_t', 'ulonglong', 'undefined8'): expr = f'(object)(long)({E(v, cx)})'
         elif CLASSES.get(kind) and CLASSES[kind].replace('/', '.') in ENUMS and lt in INTS: expr = f'(object)({CLASSES[kind].replace(chr(47), chr(46))})({E(v, cx)})'
+        elif cx.override.get(nm, '').replace('.', '_') == kind: expr = f'(object)({nm})'
         else: raise Reject('box:' + kind[:10] + ':' + lt[:8])
         cx.last_ret = None
         return '(' + expr + ')'
@@ -1232,7 +1249,16 @@ def S(n, cx, out, ind):
         S(n.child_by_field_name('body'), cx, out, ind + 1)
         out.append(p + f"}} while ({E(strip_parens(n.child_by_field_name('condition')), cx)});"); return
     if ty == 'for_statement':
-        raise Reject('for')
+        _ini = n.child_by_field_name('initializer'); _cnd = n.child_by_field_name('condition'); _upd = n.child_by_field_name('update')
+        if _ini is not None and _ini.type not in ('assignment_expression', 'comma_expression'): raise Reject('for')
+        if _upd is not None and _upd.type not in ('assignment_expression', 'update_expression', 'comma_expression'): raise Reject('for')
+        _parts = lambda x: [] if x is None else ([y for y in x.named_children] if x.type == 'comma_expression' else [x])
+        _fi = ', '.join(E(y, cx) for y in _parts(_ini))
+        _fc2 = E(strip_parens(_cnd), cx) if _cnd is not None else ''
+        _fu = ', '.join(E(y, cx) for y in _parts(_upd))
+        out.append(p + f'for ({_fi}; {_fc2}; {_fu}) {{')
+        S(n.child_by_field_name('body'), cx, out, ind + 1)
+        out.append(p + '}'); return
     if ty == 'switch_statement':
         raise Reject('switch')
     if ty in ('break_statement', 'continue_statement'):
