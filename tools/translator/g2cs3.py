@@ -235,6 +235,11 @@ def E(n, cx):
         return f'{op}{E(arg, cx)}'
     if ty == 'pointer_expression':
         _tn = re.sub(r'\s+', ' ', T(n)).replace('( ', '(').replace(' )', ')')
+        _fam = re.fullmatch(r'\*(\w+)', _tn)
+        if _fam and _fam.group(1) in getattr(cx, 'falias', {}):
+            _tr = PARSER.parse(('void f(){ %s; }' % cx.falias[_fam.group(1)]).encode('utf-8'))
+            _ex = next(c for c in _tr.root_node.children[0].child_by_field_name('body').named_children).named_children[0]
+            return E(_ex, cx)
         _lm = re.fullmatch(r'\*\([\w ]+ ?\*+\) ?\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
         _am = re.fullmatch(r'\*\([\w ]+ ?\*+\) ?\(\(longlong\)(\w+)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', _tn)
         if _lm or _am:
@@ -496,6 +501,7 @@ def args_of(n, cx):
 def call(n, cx):
     f = n.child_by_field_name('function')
     argn = args_of(n, cx)
+    if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
     if _gc and _gc.group(1) in getattr(cx, 'genm', {}) and len(argn) >= 2 and T(strip_parens(argn[-1])) == _gc.group(1):
         _nm = cx.genm[_gc.group(1)]
@@ -938,6 +944,10 @@ def S(n, cx, out, ind):
                 if _mm and '.ctor' not in _b:
                     if not hasattr(cx, 'genm'): cx.genm = {}
                     cx.genm[_gm.group(1)] = _mm.group(2); i += 1; continue
+            _fa = re.fullmatch(r'(\w+) = &\((\w+)->fields\)\.(\w+);', _ct)
+            if _fa and re.match(r'^(float|int|uint|undefined4)\s*\*$', cx.locals.get(_fa.group(1), '').strip()) and _fa.group(1) not in cx.verdrop:
+                if not hasattr(cx, 'falias'): cx.falias = {}
+                cx.falias[_fa.group(1)] = '(%s->fields).%s' % (_fa.group(2), _fa.group(3)); i += 1; continue
             _vm2 = re.fullmatch(r'\*(\w+) = \*\1 \+ 1;', _ct)
             if _vm2 and _vm2.group(1) in cx.verdrop: i += 1; continue
             _sp = struct_pat(kids, i)
@@ -1205,6 +1215,24 @@ def sig_param_count(body):
     return n
 
 
+
+_COL_RE = re.compile(r'(\w+) = CONCAT44\(_UNK_([0-9a-f]+),_DAT_([0-9a-f]+)\);\s*(\w+) = CONCAT44\(_UNK_([0-9a-f]+),_UNK_([0-9a-f]+)\);\s*(\(\*\((\w+)->klass->vtable\)\._\d+_set_color\.methodPtr\))\s*\(\s*\8,\s*&\1,')
+
+
+def _color_consts(src):
+    import sys, os
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import pe_const
+    def rep(m):
+        vas = [int(m.group(i), 16) for i in (3, 2, 6, 5)]
+        vs = [pe_const.f32(v) for v in vas]
+        if any(v is None for v in vs): return m.group(0)
+        lit = 'COLORV(%s)' % ','.join(repr(round(v, 6)) for v in vs)
+        return '%s(%s, %s,' % (m.group(7), m.group(8), lit)
+    src = _COL_RE.sub(rep, src)
+    src = re.sub(r'\(\*\((\w+)->klass->vtable\)\._\d+_set_color\.methodPtr\)\s*\(\s*\1,\s*&(local_\w+),\s*\(\1->klass->vtable\)\._\d+_set_color\.method\)', r'UnityEngine_UI_Graphic__set_color(\1,\2,0)', src)
+    return src
+
 def translate(head, body, icalls):
     multi = set()
     for _try in range(5):
@@ -1221,6 +1249,7 @@ def _translate(head, body, icalls, multi):
     icalls = dict(icalls)
     for m in re.finditer(r'if \((?:DAT|PTR)_([0-9a-f]+) == \((?:code|icall_\w+) \*\)0x0\) \{.*?FUN_180117fa0\(\s*"([^"]+)"\s*\).*?(?:DAT|PTR)_\1 = \w+;\s*\}', src, re.S):
         icalls[m.group(1)] = m.group(2)
+    src = _color_consts(src)
     src = sanitize(src)
     tree = PARSER.parse(src.encode('utf-8'))
     root = tree.root_node

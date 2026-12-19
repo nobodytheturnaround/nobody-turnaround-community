@@ -144,6 +144,12 @@ def fixstatics(dl, s, params=''):
     _t2 = _pat.sub(lambda m: '%sif (%s == null) { %s }\n%s%s.Add(%s);\n' % (m.group('ind'), m.group('L'), m.group('B'), m.group('ind'), m.group('L'), m.group('V')), _txt)
     _t2 = re.sub(r'System\.Array\.Clear\((\w+), 0, \w+\);(\s+)\1\.Count = 0;', r'\1.Clear();', _t2)
     s = _t2
+    for _pk in set(re.findall(r'\b(\w+)\._\d+_\d+_\b', s)):
+        dl = [re.sub(r'^(\t+)(?:ulong|long|undefined8) %s = default;$' % re.escape(_pk), lambda m: '%sP8 %s = default;' % (m.group(1), _pk), x) for x in dl]
+    for _lm in re.finditer(r'\t(?:System\.Collections\.Generic\.)?List<[^>]+> (\w+) = default;', '\n'.join(dl)):
+        s = re.sub(r'\b(\w+) = %s \+ \(\(int\)(\w+)\);' % re.escape(_lm.group(1)), r'\1 = %s[(int)\2];' % _lm.group(1), s)
+    s = re.sub(r'UnityEngine\.Screen\.SetResolution\((\w+) & 0xffffffff, (\w+\._4_4_), (Cv\.B\([^;]*?\))\);', r'UnityEngine.Screen.SetResolution((int)(\1 & 0xffffffff), (int)\2, \3 ? UnityEngine.FullScreenMode.FullScreenWindow : UnityEngine.FullScreenMode.Windowed);', s)
+    s = re.sub(r'PlayerPrefs\.SetInt\(("[^"]*"), (\w+ & 0xffffffff)\)', r'PlayerPrefs.SetInt(\1, (int)(\2))', s)
     _dts = {}
     for x in dl:
         _m = re.match(r'^\t+([\w\.<>\[\]]+) (\w+) = default;$', x)
@@ -190,7 +196,7 @@ def fixstatics(dl, s, params=''):
     s = re.sub(r'(\w+) = System\.Delegate\.Combine\((\w+), (\w+)\);', _dc, s)
     _tm = re.search(r'(?m)^[ \t]*__this = ([A-Z]\w+)\.(\w+);', s)
     if _tm and any(re.match(r'\t+\S+ __this = default;$', x) for x in dl):
-        _fm = re.search(r'(?:public|private|protected|internal) static(?: readonly)? ([A-Z][\w\.<>]*) %s\s*(?:;|=)' % re.escape(_tm.group(2)), _classtext(_tm.group(1)))
+        _fm = re.search(r'(?:public|private|protected|internal) static(?: readonly)? ([A-Z][\w\.<>]*) %s\s*(?:;|=|\{|$)' % re.escape(_tm.group(2)), _classtext(_tm.group(1)), re.M)
         if _fm:
             dl = [re.sub(r'^(\t+)\S+ __this = default;$', lambda m: '%s%s __this = default;' % (m.group(1), _fm.group(1)), x) for x in dl]
             s = re.sub(r'(?<![\w\.])this\b(?!\s*=)', '__this', s)

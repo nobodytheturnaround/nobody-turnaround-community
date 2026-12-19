@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  28%  4,264 of ~15,200 compile (+1,017 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  28%  4,290 of ~15,200 compile (+1,018 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (4,264)" : 28
+    "Translated (4,290)" : 28
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 4,290 methods + 1,018 property accessors compile with 0 errors (was 4,264 + 1,017). New: `pe_const.py` reads float constants out of GameAssembly.dll so colour literals can be inlined, field-pointer aliases (`pf = &obj.field; *pf`), List indexing and static-property stand-ins.
 - 4,264 methods + 1,017 property accessors compile with 0 errors (was 4,237 + 1,017). Translator now resolves generic MethodInfo calls (Dictionary/List members), rewrites inlined `List.Add` and `Array.Clear`+`Count=0` patterns, and handles gotos nested in tail blocks.
 - 4,237 methods + 1,017 property accessors compile with 0 errors (was 4,212 + 1,017). More mechanical fixes: object/Behaviour locals used as GameObject/Animation, explicit interface getters, bool parameters used as integers, `ShowDialog(dialog, int)` option casts; two stub members made public.
 - 4,212 methods + 1,017 property accessors compile with 0 errors (was 4,181 + 1,016). Mechanical fixes found by reading why methods still fail: Steam/TryParse `out` arguments, enum/dialog casts, closure-typed locals assigned from List.Find, static-method `this` stand-ins, Delegate.Combine casts, qualified Action/List<Image> locals.
