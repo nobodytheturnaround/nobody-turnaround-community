@@ -712,6 +712,24 @@ def call(n, cx):
             cx.last_ret = cx.lhs_type; cx.generic_t = cx.lhs_type
             return f'{E(argn[0], cx)}.GetComponent<{cx.lhs_type}>()'
         if '<' in name:
+            if re.search(r'ArrayEmpty<string>$', name) and len(argn) == 1:
+                cx.last_ret = None; return 'new object[0]'
+            _gm = re.match(r'^(\w+)__GetPanel<(\w+)>$', name)
+            if _gm and len(argn) == 3 and resolve_short(_gm.group(2)):
+                _t = resolve_short(_gm.group(2)).replace('/', '.')
+                cx.last_ret = _t; cx.generic_t = _t
+                return f'{E(argn[0], cx)}.GetPanel<{_t}>((FrameWork.PanelName)({E(argn[1], cx)}))'
+            _gm = re.match(r'^UnityEngine_(?:Component|GameObject)__GetComponent<(\w+)>$', name)
+            if _gm and len(argn) == 1 and resolve_short(_gm.group(1)):
+                _t = resolve_short(_gm.group(1)).replace('/', '.')
+                cx.last_ret = _t; cx.generic_t = _t
+                return f'{E(argn[0], cx)}.GetComponent<{_t}>()'
+            _gm = re.match(r'^UnityEngine_Object__Instantiate<object>$', name)
+            _gi = re.match(r'^Method_UnityEngine_Object_Instantiate<(\w+)>__$', T(argn[-1])) if argn else None
+            if _gm and _gi and 2 <= len(argn) <= 4 and resolve_short(_gi.group(1)):
+                _t = resolve_short(_gi.group(1)).replace('/', '.')
+                cx.last_ret = _t; cx.generic_t = _t
+                return f'UnityEngine.Object.Instantiate<{_t}>(' + ', '.join(E(a_, cx) for a_ in argn[:-1]) + ')'
             if os.environ.get('GLOG'): open(os.environ['GLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:200] + '\n')
             raise Reject('gen:' + name[-14:])
         if name not in FUNCS and re.sub(r'[<>,]', '_', name) in FUNCS:

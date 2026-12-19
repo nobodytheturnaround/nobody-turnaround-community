@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  4,726 of ~15,200 compile (+1,057 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  4,872 of ~15,200 compile (+1,060 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (4,726)" : 29
+    "Translated (4,872)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 4,872 methods + 1,060 property accessors compile with 0 errors (was 4,726 + 1,057). Generic calls now translate: `UIManager.GetPanel<T>`, `GetComponent<T>`, `Object.Instantiate<T>` and the empty `params object[]` argument (about 150 methods).
 - 4,726 methods + 1,057 property accessors compile with 0 errors (was 4,674 + 1,057). Allocations with zero-initialised fields and a base ctor, `Object == null` calls whose null argument was dropped, and closure fields named `obj` now translate.
 - 4,674 methods + 1,057 property accessors compile with 0 errors (was 4,649 + 1,050). Vector3 values built from packed halves, typed list-element loads, and `for` loops now translate.
 - 4,649 methods + 1,050 property accessors compile with 0 errors (was 4,607 + 1,050). List element loads that the compiler turned into pointer arithmetic (`items->m_Items + offset`) become `list[index]`; more async-void starters recognised.
