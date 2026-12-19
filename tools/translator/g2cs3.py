@@ -132,7 +132,7 @@ def _async_starter(src):
     if not cs: return src
     cf = _CF.get(cs.split('.')[-1]) if cs.split('.')[-1] in _CF else _CF.get(cs)
     if not cf: return src
-    bm = re.fullmatch(r'(?:local|uStack)_([0-9a-f]+)', m.group(2))
+    bm = re.fullmatch(r'(?:local|\w*Stack)_([0-9a-f]+)', m.group(2))
     if not bm: return src
     B = int(bm.group(1), 16)
     # region: from the end of the DAT_ init guard to the Start call
@@ -140,7 +140,7 @@ def _async_starter(src):
     if not g or g.end() > m.start(): return src
     region = src[g.end():m.start()]
     args = []
-    for am in re.finditer(r'^\s*(?:local|uStack)_([0-9a-f]+) = ([^;\n]+);', region, re.M):
+    for am in re.finditer(r'^\s*(?:local|\w*Stack)_([0-9a-f]+) = ([^;\n]+);', region, re.M):
         off = B - int(am.group(1), 16)
         nm = cf.get(str(off))
         if nm and not nm.startswith(('__1__state', '__t__builder', '__u__')) and not re.fullmatch(r'0|SUB84\(.*\)|\(undefined4\).*', am.group(2).strip()):
@@ -160,6 +160,7 @@ def sanitize(src):
     src = re.sub(r'if \(\(__this->fields\)\.__t__builder\.fields\.m_synchronizationContext !=\s*\(System_Threading_SynchronizationContext_o \*\)0x0\) \{\s*FUN_180c999f0\(\);\s*\}', 'ASYNCDONE(__this);', src)
     src = re.sub(r'(\w+)\.fields\.m_task =\s*\(\w+_Fields\)\s*(?:\(\w+_Fields\))?\s*(\(__this->fields\)\.\w+)\.fields\.m_task;', r'\1 = \2;', src)
     src = re.sub(r'(\(__this->fields\)\.__u__\d+)\.fields\.m_task = \(System_Threading_Tasks_Task_o \*\)0x0;', r'AWDEFAULT(\1);', src)
+    src = re.sub(r'\*\(\w+_o \*\*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', r'LISTITEM(\1, \2, \3)', src)
     # async: SimpleCoroutineAwaiter result block / IsCompleted
     src = re.sub(r'[ \t]*IEnumeratorAwaitExtensions__Assert\([^;]*\);\s*if \(\w+\[1\]\.monitor != \(void \*\)0x0\) \{.*?ExceptionDispatchInfo__Throw\(\w+,0\);\s*\}\n', '', src, flags=re.S)
     src = re.sub(r'\*\(char \*\)&(\w+)\[1\]\.klass == \'\\0\'', r'SCAISDONE(\1) == 0', src)
@@ -573,6 +574,7 @@ def call(n, cx):
         return '{ ' + ' '.join(_lines) + ' }'
     if T(f) == 'ASYNCDONE': return '__t__builder.SetResult()'
     if T(f) == 'AWDEFAULT': return '%s = default' % E(argn[0], cx)
+    if T(f) == 'LISTITEM': return '%s[(int)((%s - %s) / 8)]' % (E(argn[0], cx), E(argn[1], cx), T(argn[2]))
     if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
