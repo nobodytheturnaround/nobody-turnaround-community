@@ -169,6 +169,14 @@ def sanitize(src):
     src = re.sub(r'(\w+) = \*\(longlong \*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\);', r'LISTITEML(\1, \2, \3, \4);', src)
     src = re.sub(r'[ \t]*local_res\w+\[0\] = ([\d.]+);\s*(\w+ = \(Il2CppObject \*\)FUN_18011de60\(\w+_TypeInfo,)local_res\w+\)', r'\2\1)', src)
     src = re.sub(r'[ \t]*local_res\w+ =[^;]*0xffffffffffffff00\)?;\s*(\w+ = \(Il2CppObject \*\)FUN_18011de60\(\w+_TypeInfo,)&local_res\w+\)', r'\g<1>0)', src)
+    src = re.sub(r'[ \t]*\w+ = \(\w[\w<>]*_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \((?:(?!\{).)*?_TypeInfo\)\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_\w+\([^;]*\);\s*\}[ \t]*\r?\n', '', src, flags=re.S)
+    def _isinst(m):
+        _o = re.search(r'(\w+)->klass', m.group(2)); _t = re.search(r'\(Il2CppClass \*\)\(?(\w[\w<>]*_TypeInfo)', m.group(2))
+        if not _o or not _t or '||' not in m.group(2): return m.group(0)
+        return '%s = ISINST(%s, %s);' % (m.group(3), _o.group(1), _t.group(1))
+    src = re.sub(r'\w+ = \(\w[\w<>]*_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(((?:(?!\{).)*?)\) \{\s*(\w+) = false;\s*\}\s*else \{\s*\2 = true;\s*\}', lambda m: _isinst(type('M', (), {'group': lambda self, i, m=m: {0: m.group(0), 2: m.group(1), 3: m.group(2)}[i]})()), src, flags=re.S)
+    src = re.sub(r'[ \t]*\w+ = \(undefined8 \*\)\s*\*\*\(undefined8 \*\*\)\s*\(\*\(longlong \*\)\(Method_System_Collections_Generic_Stack<[^>]+>__ctor__ \+ 0x18\) \+\s*0xc0\);\s*\w+ = \([\w ]+\*\)\(\*\(code \*\)\*\w+\)\(\w+\);\s*\(\w+->fields\)\._array = \w+;[ \t]*\r?\n', '', src)
+    src = re.sub(r'(\w+ = (?:\([^)]*\)\s*)?FUN_18011e230\(System_Collections_Generic_Stack<[^>]+>_TypeInfo\);)\s*if \((\w+) == \([^)]*\)0x0\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bce0\(\);\s*\}(\s*\n)(?=[ \t]*\(\w+->fields\)\.\w+ = \2;)', lambda m: m.group(1) + ' FUN_18000a950(' + m.group(2) + ');' + m.group(3), src)
     src = re.sub(r'[ \t]*FUN_181694ea0\(&(local_\w+),(\w+)\);[ \t]*\r?\n(?:[ \t]*\w+ = [^;\n]*;[ \t]*\r?\n){4,10}?[ \t]*(\w+) = System_String__FormatHelper\(0,(\w+),&\w+,0\);', r'\3 = STRFMT(\4, \2);', src)
     # async: SimpleCoroutineAwaiter result block / IsCompleted
     src = re.sub(r'[ \t]*IEnumeratorAwaitExtensions__Assert\([^;]*\);\s*if \(\w+\[1\]\.monitor != \(void \*\)0x0\) \{.*?ExceptionDispatchInfo__Throw\(\w+,0\);\s*\}\n', '', src, flags=re.S)
@@ -657,6 +665,9 @@ def call(n, cx):
         _mn = _vm.group(2)
         if _mn.startswith('op_'): raise Reject('vop')
         return emit_instance_call(_mn, _recv, _vals)
+    if f.type == 'identifier' and T(f) == 'ISINST' and len(argn) == 2:
+        cx.last_ret = None
+        return '(' + E(argn[0], cx) + ' is ' + typeinfo_cs(T(argn[1])) + ')'
     if f.type == 'identifier' and T(f) == 'FUN_18011de60' and len(argn) == 2:
         tm = re.match(r'^(\w+)_TypeInfo$', T(argn[0]))
         v = strip_parens(argn[1])
