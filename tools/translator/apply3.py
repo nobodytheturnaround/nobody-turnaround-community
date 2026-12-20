@@ -644,6 +644,11 @@ def main():
                             _pn = g.sig_param_names(b)
                             _pf = [mm for mm in _f if [x.strip().split(' ')[-1] for x in re.split(r',(?![^<]*>)', mm.group(5)) if x.strip()] == _pn]
                             if len(_pf) == 1: ms = _pf
+                            elif len(_pf) > 1 or len(_pf) == 0:
+                                _ct = g.sig_param_types(b)
+                                _cand = _pf or _f
+                                _tf = [mm for mm in _cand if _ct is not None and [g.norm_type(x.strip().split('=')[0].strip().rsplit(' ', 1)[0]) for x in re.split(r',(?![^<]*>)', mm.group(5)) if x.strip()] == _ct]
+                                if len(_tf) == 1: ms = _tf
                 except Exception:
                     pass
             if len(ms) != 1:
