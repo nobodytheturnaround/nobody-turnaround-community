@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,008 of ~15,200 compile (+1,063 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,076 of ~15,200 compile (+1,063 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (5,008)" : 29
+    "Translated (5,076)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 5,076 methods + 1,063 property accessors compile with 0 errors (was 5,008 + 1,063). Constant values boxed into `object` arguments (bool, int, float, enum) now translate.
 - 5,008 methods + 1,063 property accessors compile with 0 errors (was 4,965 + 1,060). Overloaded methods are matched by parameter types, and the string-format pattern (`string.Format` with one argument) is recognised in more shapes.
 - 4,965 methods + 1,060 property accessors compile with 0 errors (was 4,901 + 1,060). Stub parameter lists with default values or generic types are parsed correctly, which unblocked about 64 methods.
 - 4,901 methods + 1,060 property accessors compile with 0 errors (was 4,872 + 1,060). More generic calls translate: `Resources.Load<T>`, Addressables, `JsonUtility.FromJson<T>`, `GetComponent<T>`.
