@@ -83,8 +83,10 @@ for i, m in enumerate(heads):
     cand = bysimple.get(outer.rsplit('.', 1)[-1], [])
     cand = [c for c in cand if c.endswith(outer)]
     if len(cand) > 1:
-        _nsm = [x for x in re.finditer(r'// Namespace: ([^\n]*)\n', t[max(0, m.start() - 400):m.start()])]
-        _ns0 = _nsm[-1].group(1).strip() if _nsm else ''
+        _osn = outer.rsplit('.', 1)[-1]
+        _best = None
+        for x in re.finditer(r'// Namespace: ([^\n]*)\n(?:\[[^\n]*\n)*(?:public |internal )?(?:sealed |static |abstract )*(?:class|struct) ' + re.escape(_osn) + r'\b', t[:m.start()]): _best = x
+        _ns0 = _best.group(1).strip() if _best else ''
         cand = [c for c in cand if (c.rsplit('.', 1)[0] if '.' in c else '') == _ns0]
     if len(cand) != 1: continue
     O = cand[0]

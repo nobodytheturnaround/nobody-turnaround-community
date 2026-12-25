@@ -678,7 +678,8 @@ def call(n, cx):
             if _k == 'bool': return '((object)(' + ('false' if _lit in ('0', '0.0') else 'true') + '))'
             if _k == 'int': return '((object)(int)' + _lit + ')'
             if _k == 'float': return '((object)(float)' + _lit + ')'
-            if CLASSES.get(_k) and CLASSES[_k].replace('/', '.') in ENUMS and '.' not in _lit: return '((object)(' + CLASSES[_k].replace(chr(47), chr(46)) + ')' + _lit + ')'
+            _en = CLASSES.get(_k, '').replace('/', '.') or (_k if _k in ENUMS else '')
+            if _en and _en in ENUMS and re.fullmatch(r'0x[0-9a-fA-F]+|\d+', _lit): return '((object)(' + _en + ')' + _lit + ')'
             raise Reject('box:lit:' + _k[:8])
         if not tm or v.type != 'identifier': raise Reject('box')
         nm = T(v); lt = cx.locals.get(nm, '').replace('*', '').strip()
