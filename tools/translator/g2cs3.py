@@ -155,6 +155,7 @@ def _async_starter(src):
 
 
 def sanitize(src):
+    src = re.sub(r'[ \t]*if \(\((\w+) != \([\w ]*\*\)0x0\) &&\s*\(\w+ = FUN_18011e180\(\1,\(\(\(\w+->obj\)\.klass\)->_1\)\.element_class\),\s*\w+ == 0\)\)\s*\{\s*\w+ = FUN_18015bd40\(\);\s*(?:/\*[^*]*\*/\s*)?FUN_18015bcd0\(\w+,0\);\s*\}[ \t]*\r?\n', '', src)
     src = re.sub(r'[\w.]+<[\w,.<>\[\]]*\[\][\w,.<>\[\]]*>\w*', lambda m_: m_.group(0).replace('[]', '_A_'), src)
     src = re.sub(r'(\bLAB_[0-9a-f]+:)(\s*\})', r'\1;\2', src)
     src = _async_starter(src)
@@ -179,6 +180,9 @@ def sanitize(src):
         return '%s = ISINST(%s, %s);' % (m.group(3), _o.group(1), _t.group(1))
     src = re.sub(r'\w+ = \(\w[\w<>]*_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(((?:(?!\{).)*?)\) \{\s*(\w+) = false;\s*\}\s*else \{\s*\2 = true;\s*\}', lambda m: _isinst(type('M', (), {'group': lambda self, i, m=m: {0: m.group(0), 2: m.group(1), 3: m.group(2)}[i]})()), src, flags=re.S)
     src = re.sub(r'[ \t]*\w+ = \(undefined8 \*\)\s*\*\*\(undefined8 \*\*\)\s*\(\*\(longlong \*\)\(Method_System_Collections_Generic_Stack<[^>]+>__ctor__ \+ 0x18\) \+\s*0xc0\);\s*\w+ = \([\w ]+\*\)\(\*\(code \*\)\*\w+\)\(\w+\);\s*\(\w+->fields\)\._array = \w+;[ \t]*\r?\n', '', src)
+    _ctor_ = r'\w+ = \(undefined8 \*\)\s*\*\*\(undefined8 \*\*\)\s*\(\*\(longlong \*\)\s*\(Method_System_Collections_Generic_(?:Dictionary|HashSet|Queue|List)<[^>\n]+>__ctor__ \+ 0x18\)\s*\+\s*0xc0\);\s*\(\*\(code \*\)\*\w+\)\(\2(?:,0)*,\w+\);'
+    src = re.sub(r'(\w+ = (?:\([^)]*\)\s*)?FUN_18011e230\(System_Collections_Generic_(?:Dictionary|HashSet|Queue|List)<[^>\n]+>_TypeInfo\);)\s*if \((\w+) == \([^)]*\)0x0\) goto LAB_[0-9a-f]+;\s*' + _ctor_, lambda m: m.group(1) + ' FUN_18000a950(' + m.group(2) + ');', src)
+    src = re.sub(r'(\w+ = (?:\([^)]*\)\s*)?FUN_18011e230\(System_Collections_Generic_(?:Dictionary|HashSet|Queue|List)<[^>\n]+>_TypeInfo\);)(\s*if \((\w+) != \([^)]*\)0x0\) \{)\s*' + _ctor_.replace('\\2', '\\3'), lambda m: m.group(1) + ' FUN_18000a950(' + m.group(3) + ');' + m.group(2), src)
     src = re.sub(r'(\w+ = (?:\([^)]*\)\s*)?FUN_18011e230\(System_Collections_Generic_Stack<[^>]+>_TypeInfo\);)\s*if \((\w+) == \([^)]*\)0x0\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bce0\(\);\s*\}(\s*\n)(?=[ \t]*\(\w+->fields\)\.\w+ = \2;)', lambda m: m.group(1) + ' FUN_18000a950(' + m.group(2) + ');' + m.group(3), src)
     src = re.sub(r'[ \t]*FUN_181694ea0\(&(local_\w+),(\w+)\);[ \t]*\r?\n(?:[ \t]*\w+ = [^;\n]*;[ \t]*\r?\n){4,10}?[ \t]*(\w+) = System_String__FormatHelper\(0,(\w+),&\w+,0\);', r'\3 = STRFMT(\4, \2);', src)
     # async: SimpleCoroutineAwaiter result block / IsCompleted
@@ -472,6 +476,9 @@ def E(n, cx):
         if a.type == 'field_expression' and T(a.child_by_field_name('field')) == 'static_fields':
             ti = strip_parens(a.child_by_field_name('argument'))
             m = re.match(r'^(\w+)_TypeInfo$', T(ti))
+            _mc = re.match(r'^(\w+)_<>c_TypeInfo$', T(ti))
+            if not m and _mc and re.fullmatch(r'__9(?:__\d+_\d+)?', fld):
+                return _mc.group(1) + '__c.' + fld
             if not m:
                 if os.environ.get('SLOG'): open(os.environ['SLOG'], 'a', encoding='utf-8').write(T(ti)[:120] + '\n')
                 raise Reject('static')
