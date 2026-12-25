@@ -573,11 +573,11 @@ def main():
     for c in classes:
         chunks, ic = g.method_chunks(c)
         for h, b in chunks:
-            if ('MoveNext' in h and '>d__' not in h) or '$$' not in h: continue
+            if ('MoveNext' in h and '>d__' not in h and not re.search(r'>b__\d+(?:_\d+)?>d\$\$', h)) or '$$' not in h: continue
             cls_full, rest = h.split('$$', 1)
             meth = rest.split(' @')[0]
             if '.<' in cls_full:
-                _hd, _in = cls_full.split('.<', 1); cls_full = _hd + ('<' + _in).replace('<', '_').replace('>', '_')
+                _hd, _in = cls_full.split('.<', 1); cls_full = _hd + ('<' + _in).replace('<', '_').replace('>', '_').replace('.', '_')
                 meth = meth.replace('<', '_').replace('>', '_')
             if meth.startswith('<') and '>b__' in meth: meth = meth.replace('<', '_').replace('>', '_')
             stats['total'] += 1

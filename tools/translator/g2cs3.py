@@ -157,7 +157,8 @@ def _async_starter(src):
 def sanitize(src):
     src = _async_starter(src)
     src = re.sub(r'[ \t]*\w+ = \([\w<>,]+_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(\(\(\w+->klass->_2\)\.typeHierarchyDepth < \w+\) \|\|\s*\(\(\w+->klass->_2\)\.typeHierarchy\[\(ulonglong\)\w+ - 1\] !=\s*\(Il2CppClass \*\)[\w<>,]+_TypeInfo\)\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bf90\(\w+\);\s*\}\n', '', src)
-    src = re.sub(r'if \(\(__this->fields\)\.__t__builder\.fields\.m_synchronizationContext !=\s*\(System_Threading_SynchronizationContext_o \*\)0x0\) \{\s*FUN_180c999f0\(\);\s*\}', 'ASYNCDONE(__this);', src)
+    src = re.sub(r'(\{\s*)(\w+) = (FUN_180c999f0\(\);\s*\}\s*)return \2;', r'\1\3return;', src)
+    src = re.sub(r'if \(\(__this->fields\)\.__t__builder\.fields\.m_synchronizationContext !=\s*\(System_Threading_SynchronizationContext_o \*\)0x0\) \{\s*(?:\w+ = )?FUN_180c999f0\(\);\s*\}', 'ASYNCDONE(__this);', src)
     src = re.sub(r'(\w+)\.fields\.m_task =\s*\(\w+_Fields\)\s*(?:\(\w+_Fields\))?\s*(\(__this->fields\)\.\w+)\.fields\.m_task;', r'\1 = \2;', src)
     src = re.sub(r'(\(__this->fields\)\.__u__\d+)\.fields\.m_task = \(System_Threading_Tasks_Task_o \*\)0x0;', r'AWDEFAULT(\1);', src)
     src = re.sub(r'\*\(\w+_o \*\*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\)', r'LISTITEM(\1, \2, \3)', src)

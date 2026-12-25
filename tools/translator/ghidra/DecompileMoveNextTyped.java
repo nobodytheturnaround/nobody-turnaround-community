@@ -29,6 +29,7 @@ public class DecompileMoveNextTyped extends GhidraScript {
             String sn = full.replace(".<", "__").replace(">d__", "_d__").replace('.', '_').replace('/', '_') + "_o";
             java.util.List<DataType> found = new java.util.ArrayList<>();
             currentProgram.getDataTypeManager().findDataTypes(sn, found);
+            if (found.isEmpty()) { String sn2 = full.replaceAll("[^A-Za-z0-9_]", "_") + "_o"; currentProgram.getDataTypeManager().findDataTypes(sn2, found); }
             if (!found.isEmpty()) thisType = new PointerDataType(found.get(0));
             else println("no type " + sn);
             for (Function c : f.getCalledFunctions(monitor)) {

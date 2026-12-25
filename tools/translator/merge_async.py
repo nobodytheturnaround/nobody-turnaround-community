@@ -21,6 +21,9 @@ for fn in sorted(os.listdir(A)):
     def rep(mm):
         global n
         name = mm.group(1)
+        if name in bodies and re.search(r'>b__\d+(?:_\d+)?>d\$\$MoveNext$', name) and bodies[name] not in mm.group(0):
+            n += 1
+            return f'// ==== {name} @ {mm.group(2)}\n\n/* MERGED */\n{bodies[name]}\n\n\n'
         if name in bodies and 'FUN_' in mm.group(0)[:400] and '/* MERGED */' not in mm.group(0):
             n += 1
             return f'// ==== {name} @ {mm.group(2)}\n\n/* MERGED */\n{bodies[name]}\n\n\n'
