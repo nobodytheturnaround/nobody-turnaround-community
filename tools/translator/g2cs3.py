@@ -154,6 +154,21 @@ def _async_starter(src):
     return src[:g.end()] + call + src[end:]
 
 
+_CC_CACHE = []
+def _C_CLASSES():
+    if not _CC_CACHE:
+        names = set()
+        import glob
+        base = os.path.dirname(os.path.abspath(__file__))
+        for d_ in (os.path.join(base, '..', 'base_stubs', 'ClosureGen'), os.path.join(base, '..', 'game-data', 'rebuilt-project', 'Assembly-CSharp-base-stubs', 'ClosureGen')):
+            for fp in glob.glob(os.path.join(d_, '*.cs')):
+                try:
+                    for mm in re.finditer(r'class (\w+__c)\b', open(fp, encoding='utf-8-sig').read()): names.add(mm.group(1))
+                except Exception: pass
+        _CC_CACHE.append(names)
+    return _CC_CACHE[0]
+
+
 def sanitize(src):
     src = re.sub(r'[ \t]*if \(\((\w+) != \([\w ]*\*\)0x0\) &&\s*\(\w+ = FUN_18011e180\(\1,\(\(\(\w+->obj\)\.klass\)->_1\)\.element_class\),\s*\w+ == 0\)\)\s*\{\s*\w+ = FUN_18015bd40\(\);\s*(?:/\*[^*]*\*/\s*)?FUN_18015bcd0\(\w+,0\);\s*\}[ \t]*\r?\n', '', src)
     src = re.sub(r'[\w.]+<[\w,.<>\[\]]*\[\][\w,.<>\[\]]*>\w*', lambda m_: m_.group(0).replace('[]', '_A_'), src)
@@ -180,6 +195,16 @@ def sanitize(src):
         return '%s = ISINST(%s, %s);' % (m.group(3), _o.group(1), _t.group(1))
     src = re.sub(r'\w+ = \(\w[\w<>]*_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(((?:(?!\{).)*?)\) \{\s*(\w+) = false;\s*\}\s*else \{\s*\2 = true;\s*\}', lambda m: _isinst(type('M', (), {'group': lambda self, i, m=m: {0: m.group(0), 2: m.group(1), 3: m.group(2)}[i]})()), src, flags=re.S)
     src = re.sub(r'[ \t]*\w+ = \(undefined8 \*\)\s*\*\*\(undefined8 \*\*\)\s*\(\*\(longlong \*\)\(Method_System_Collections_Generic_Stack<[^>]+>__ctor__ \+ 0x18\) \+\s*0xc0\);\s*\w+ = \([\w ]+\*\)\(\*\(code \*\)\*\w+\)\(\w+\);\s*\(\w+->fields\)\._array = \w+;[ \t]*\r?\n', '', src)
+    def _colset(m):
+        vals = []
+        for nm in (m.group(3), m.group(2), m.group(5), m.group(4)):
+            hx = re.sub(r'^_?(?:DAT|UNK)_', '', nm)
+            try: f = rdata_float(int(hx, 16))
+            except Exception: f = None
+            if f is None or f != f or abs(f) == float('inf'): return m.group(0)
+            vals.append(repr(float(f)))
+        return '%sFUN_SETCOLOR(%s,%s);' % (m.group(1), m.group(6), ','.join(vals))
+    src = re.sub(r'([ \t]*)\w+ = \([\w ]+\*\)\s*CONCAT44\((_UNK_[0-9a-f]+),(_DAT_[0-9a-f]+)\);\s*\w+ = CONCAT44\((_UNK_[0-9a-f]+),(_(?:DAT|UNK)_[0-9a-f]+)\);\s*\(\*\*\(code \*\*\)\(\*(\w+) \+ 0x2a0\)\)\(\6,&\w+,\*\(undefined8 \*\)\(\*\6 \+ 0x2a8\)\);', _colset, src)
     _ctor_ = r'\w+ = \(undefined8 \*\)\s*\*\*\(undefined8 \*\*\)\s*\(\*\(longlong \*\)\s*\(Method_System_Collections_Generic_(?:Dictionary|HashSet|Queue|List)<[^>\n]+>__ctor__ \+ 0x18\)\s*\+\s*0xc0\);\s*\(\*\(code \*\)\*\w+\)\(\2(?:,0)*,\w+\);'
     src = re.sub(r'(\w+ = (?:\([^)]*\)\s*)?FUN_18011e230\(System_Collections_Generic_(?:Dictionary|HashSet|Queue|List)<[^>\n]+>_TypeInfo\);)\s*if \((\w+) == \([^)]*\)0x0\) goto LAB_[0-9a-f]+;\s*' + _ctor_, lambda m: m.group(1) + ' FUN_18000a950(' + m.group(2) + ');', src)
     src = re.sub(r'(\w+ = (?:\([^)]*\)\s*)?FUN_18011e230\(System_Collections_Generic_(?:Dictionary|HashSet|Queue|List)<[^>\n]+>_TypeInfo\);)(\s*if \((\w+) != \([^)]*\)0x0\) \{)\s*' + _ctor_.replace('\\2', '\\3'), lambda m: m.group(1) + ' FUN_18000a950(' + m.group(3) + ');' + m.group(2), src)
@@ -478,7 +503,11 @@ def E(n, cx):
             m = re.match(r'^(\w+)_TypeInfo$', T(ti))
             _mc = re.match(r'^(\w+)_<>c_TypeInfo$', T(ti))
             if not m and _mc and re.fullmatch(r'__9(?:__\d+_\d+)?', fld):
-                return _mc.group(1) + '__c.' + fld
+                _oc = _mc.group(1)
+                _cands = [_oc] + [_oc.split('_', _k)[_k] if False else '_'.join(_oc.split('_')[_k:]) for _k in (1, 2)]
+                for _cn in _cands:
+                    if _cn and _cn + '__c' in _C_CLASSES(): return _cn + '__c.' + fld
+                return _oc + '__c.' + fld
             if not m:
                 if os.environ.get('SLOG'): open(os.environ['SLOG'], 'a', encoding='utf-8').write(T(ti)[:120] + '\n')
                 raise Reject('static')
@@ -708,6 +737,12 @@ def call(n, cx):
     if f.type == 'identifier':
         name = T(f)
         if name in THROW: raise Reject('throwcall')
+        if name == 'FUN_SETCOLOR' and len(argn) == 5:
+            return f'((UnityEngine.UI.Graphic){E(argn[0], cx)}).color = new UnityEngine.Color(' + ', '.join(T(a) + 'f' for a in argn[1:]) + ')'
+        if name == 'FUN_180002540' and len(argn) in (2, 3) and (len(argn) == 2 or 'List<int>_Contains' in T(argn[2])):
+            return f'{E(argn[0], cx)}.Contains({E(argn[1], cx)})'
+        if name == 'FUN_1800025f0' and len(argn) == 3 and re.search(r'_ContainsKey__$', T(argn[2])):
+            return f'{E(argn[0], cx)}.ContainsKey({E(argn[1], cx)})'
         if name == 'FUN_18010dcc0' and len(argn) == 2:
             ti = T(strip_parens(argn[0]))
             m = re.match(r'^(\w+?)___TypeInfo$', ti)
@@ -1338,6 +1373,18 @@ def S(n, cx, out, ind):
         if is_throw_stmt(cons) and alt is not None:
             # if (bad) throw; else { ... }  -> just the else body
             S(alt.named_children[0] if alt.type == 'else_clause' else alt, cx, out, ind); return
+        if getattr(cx, 'flat', False):
+            cx.flatn = getattr(cx, 'flatn', 0) + 1
+            _k = cx.flatn
+            _ce = E(c, cx)
+            out.append(p + f'if (!({_ce})) goto __F{"E" if alt is not None else "N"}{_k};')
+            S(cons, cx, out, ind)
+            if alt is not None:
+                out.append(p + f'goto __FN{_k};')
+                out.append(p + f'__FE{_k}: ;')
+                S(alt.named_children[0] if alt.type == 'else_clause' else alt, cx, out, ind)
+            out.append(p + f'__FN{_k}: ;')
+            return
         out.append(p + f'if ({E(c, cx)}) {{')
         S(cons, cx, out, ind + 1)
         if alt is not None:
@@ -1539,6 +1586,25 @@ def _translate(head, body, icalls, multi):
                 if isarr: arrs.add(T(d))
     cx = Ctx(icalls, locals_)
     _bt = T(cbody)
+    try:
+        _gotos = {}
+        _labs = {}
+        def _scan(nd):
+            if nd.type == 'goto_statement': _gotos.setdefault(T(nd.child_by_field_name('label')), []).append(nd)
+            if nd.type == 'labeled_statement':
+                _p = nd.parent
+                while _p is not None and _p.type != 'compound_statement': _p = _p.parent
+                _labs[T(nd.child_by_field_name('label'))] = _p
+            for _ch in nd.children: _scan(_ch)
+        _scan(cbody)
+        def _inside(nd, anc):
+            while nd is not None:
+                if nd.id == anc.id: return True
+                nd = nd.parent
+            return False
+        cx.flat = any(_labs.get(l) is not None and _labs[l].id != cbody.id and any(not _inside(g, _labs[l]) for g in gs) for l, gs in _gotos.items())
+    except Exception:
+        cx.flat = False
     for _bn in list(cx.boolvars):
         if re.search(r'(?<![\w.>])%s\s*[-+*/]\s*[\w(]|[\w)]\s*[-+*/]\s*%s\b(?!\s*[-+*/]?=)' % (re.escape(_bn), re.escape(_bn)), _bt):
             cx.boolvars.discard(_bn)
