@@ -155,6 +155,8 @@ def _async_starter(src):
 
 
 def sanitize(src):
+    src = re.sub(r'[\w.]+<[\w,.<>\[\]]*\[\][\w,.<>\[\]]*>\w*', lambda m_: m_.group(0).replace('[]', '_A_'), src)
+    src = re.sub(r'(\bLAB_[0-9a-f]+:)(\s*\})', r'\1;\2', src)
     src = _async_starter(src)
     src = re.sub(r'[ \t]*\w+ = \([\w<>,]+_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(\(\(\w+->klass->_2\)\.typeHierarchyDepth < \w+\) \|\|\s*\(\(\w+->klass->_2\)\.typeHierarchy\[\(ulonglong\)\w+ - 1\] !=\s*\(Il2CppClass \*\)[\w<>,]+_TypeInfo\)\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bf90\(\w+\);\s*\}\n', '', src)
     src = re.sub(r'(\{\s*)(\w+) = (FUN_180c999f0\(\);\s*\}\s*)return \2;', r'\1\3return;', src)
@@ -474,6 +476,7 @@ def E(n, cx):
                 if os.environ.get('SLOG'): open(os.environ['SLOG'], 'a', encoding='utf-8').write(T(ti)[:120] + '\n')
                 raise Reject('static')
             full = CLASSES.get(m.group(1))
+            if not full and m.group(1) in ('string','String') and fld == 'Empty': return 'string.Empty'
             if not full: raise Reject('staticcls:' + m.group(1))
             return full.replace('/', '.') + '.' + fld
         if fld in ('klass', 'monitor') and a.type == 'subscript_expression':
@@ -915,12 +918,45 @@ def optable(m, v):
 ALLOC_FN = 'FUN_18011e230'
 
 
+_PRIMS = {'int','float','double','bool','string','long','uint','byte','short','char','object','ulong','sbyte','ushort'}
+def _ti_arg(a):
+    a = a.strip()
+    if a in _PRIMS: return a
+    m = re.match(r'^(.*?)<(.*)>$', a)
+    if m:
+        base = _ti_arg(m.group(1)); inner = _ti_args(m.group(2))
+        return f'{base}<{inner}>' if base and inner else None
+    f = CLASSES.get(a)
+    if f: return f.replace('/', '.')
+    if a in ('GameObject','Sprite','Transform','Text','Scene','LoadSceneMode','Object'): return 'UnityEngine.' + ('SceneManagement.' if a in ('Scene','LoadSceneMode') else ('UI.' if a == 'Text' else '')) + a
+    if a == 'AsyncOperationHandle': return 'UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle'
+    return None
+def _ti_args(s):
+    parts = s.split('_C__'); out = []
+    for x in parts:
+        r = _ti_arg(x)
+        if r is None: return None
+        out.append(r)
+    return ', '.join(out)
+def _generic_ti(n):
+    if n == 'string': return 'string'
+    m = re.match(r'^(System_Collections_Generic_Dictionary|System_Action|System_Func|UnityEngine_Events_UnityAction)<(.*)>$', n)
+    if not m: return None
+    base = m.group(1).replace('_', '.')
+    a = _ti_args(m.group(2))
+    return f'{base}<{a}>' if a else None
+
+
 def typeinfo_cs(name):
     m = re.match(r'^(.*)_TypeInfo$', name)
     if not m: raise Reject('ti')
     n = m.group(1)
     key = re.sub(r'[<>,]', '_', n)
     full = CLASSES.get(key) or CLASSES.get(n)
+    if not full:
+        _g = _generic_ti(n)
+        if _g: return _g
+    if not full and os.environ.get('TILOG'): open(os.environ['TILOG'],'a',encoding='utf-8').write(n+'\n')
     if not full: raise Reject('ticlass:' + n[:24])
     return full.replace('/', '.')
 
@@ -1462,7 +1498,18 @@ def _translate(head, body, icalls, multi):
     root = tree.root_node
     fn = next((c for c in root.children if c.type == 'function_definition'), None)
     if fn is None: raise Reject('noparse')
-    if root.has_error: raise Reject('parse-error')
+    if root.has_error:
+        if os.environ.get('PELOG'):
+            def _fe(n_):
+                if n_.type == 'ERROR' or n_.is_missing: return n_
+                for c_ in n_.children:
+                    r_ = _fe(c_)
+                    if r_ is not None: return r_
+            _e = _fe(root)
+            if _e is not None:
+                _t = src.encode('utf-8')[max(0,_e.start_byte-60):_e.end_byte+60].decode('utf-8','replace')
+                open(os.environ['PELOG'],'a',encoding='utf-8').write(re.sub(r'\s+',' ',_t)+'\n')
+        raise Reject('parse-error')
     decl = fn.child_by_field_name('declarator')
     cbody = fn.child_by_field_name('body')
     locals_ = {}
