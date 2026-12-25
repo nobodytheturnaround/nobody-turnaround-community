@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,173 of ~15,200 compile (+1,064 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,206 of ~15,200 compile (+1,064 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (5,173)" : 29
+    "Translated (5,206)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 5,206 methods + 1,064 property accessors compile with 0 errors (was 5,173 + 1,064). 30 more closure, iterator and async classes are generated (`tools/translator/gen_missing.py`). They had been lost to a case-insensitive file-name clash (`LoanPanel` and `loanPanel`) and to two classes sharing the name `BaseController`.
 - 5,173 methods + 1,064 property accessors compile with 0 errors (was 5,153 + 1,064). The bodies of the nested async lambdas are re-decompiled with the state-machine type resolved (`ghidra/DecompileMoveNextTyped.java`) and translated.
 - 5,153 methods + 1,064 property accessors compile with 0 errors (was 5,086 + 1,064). State-machine classes for async lambdas nested inside closure classes are now generated (`tools/translator/gen_nested.py`), so the async starters that use them translate (67 methods).
 - 5,086 methods + 1,064 property accessors compile with 0 errors (was 5,076 + 1,063). Type-check idioms (`is` and failed-cast checks) and the empty-array setup of `Stack<T>` constructors now translate. The remaining rejects are long tails (raw virtual calls, packed struct halves, lambda caches).
