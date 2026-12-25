@@ -431,6 +431,9 @@ def E(n, cx):
             if _lc0.endswith('*') and _lc0.startswith(('UnityEngine_', 'TMPro_')):
                 _ct = ctype_to_cs(_lc0)
                 if _ct and _ct not in ('object', 'string') and '.' in _ct: cx.lhs_type = _ct
+            elif _lc0.endswith('_o *') and re.search(r'\bGetComponent<', T(r)):
+                _ct = ctype_to_cs(_lc0)
+                if _ct and _ct not in ('object', 'string'): cx.lhs_type = _ct
         rs = E(r, cx)
         cx.lhs_type = None
         lt = strip_parens(l)
@@ -784,11 +787,17 @@ def call(n, cx):
             if re.search(r'ArrayEmpty<string>$', name) and len(argn) == 1:
                 cx.last_ret = None; return 'new object[0]'
             _gm = re.match(r'^(\w+)__GetPanel<(\w+)>$', name)
+            if _gm and len(argn) == 3:
+                _m3 = re.search(r'_GetPanel<(\w+)>__$', T(argn[2]))
+                if _m3 and resolve_short(_m3.group(1)): _gm = re.match(r'^(\w+)__GetPanel<(\w+)>$', _gm.group(1) + '__GetPanel<' + _m3.group(1) + '>')
             if _gm and len(argn) == 3 and resolve_short(_gm.group(2)):
                 _t = resolve_short(_gm.group(2)).replace('/', '.')
                 cx.last_ret = _t; cx.generic_t = _t
                 return f'{E(argn[0], cx)}.GetPanel<{_t}>((FrameWork.PanelName)({E(argn[1], cx)}))'
             _gm = re.match(r'^UnityEngine_(?:Component|GameObject)__GetComponent<(\w+)>$', name)
+            if _gm and len(argn) == 2:
+                _m2 = re.search(r'_GetComponent<(\w+)>__$', T(argn[1]))
+                if _m2 and resolve_short(_m2.group(1)): _gm = re.match(r'^UnityEngine_(?:Component|GameObject)__GetComponent<(\w+)>$', 'UnityEngine_Component__GetComponent<' + _m2.group(1) + '>')
             if _gm and 1 <= len(argn) <= 2 and resolve_short(_gm.group(1)):
                 _t = resolve_short(_gm.group(1)).replace('/', '.')
                 cx.last_ret = _t; cx.generic_t = _t
