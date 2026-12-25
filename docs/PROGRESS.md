@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,265 of ~15,200 compile (+1,064 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,305 of ~15,200 compile (+1,065 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (5,265)" : 29
+    "Translated (5,305)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 5,305 methods + 1,065 property accessors compile with 0 errors (was 5,265 + 1,064). Raw virtual calls to `Text.set_text` (vtable slot 75) become `text.text = value`, and `new char[n]`-style arrays translate.
 - 5,265 methods + 1,064 property accessors compile with 0 errors (was 5,245 + 1,064). `string.Empty` reads, generic `Dictionary`/`Action`/`Func` type names and generic types with array arguments now translate.
 - 5,245 methods + 1,064 property accessors compile with 0 errors (was 5,206 + 1,064). Constant enum values passed as object arguments (for example player-attribute ids) are now boxed correctly.
 - 5,206 methods + 1,064 property accessors compile with 0 errors (was 5,173 + 1,064). 30 more closure, iterator and async classes are generated (`tools/translator/gen_missing.py`). They had been lost to a case-insensitive file-name clash (`LoanPanel` and `loanPanel`) and to two classes sharing the name `BaseController`.

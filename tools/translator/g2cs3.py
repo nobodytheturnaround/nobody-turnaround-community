@@ -707,7 +707,7 @@ def call(n, cx):
             if not m: raise Reject('arrti')
             el = m.group(1)
             simple = {'object': 'object', 'string': 'string', 'int': 'int', 'float': 'float', 'byte': 'byte', 'bool': 'bool', 'int32': 'int', 'System_Int32': 'int', 'System_String': 'string', 'System_Object': 'object', 'System_Single': 'float', 'System_Byte': 'byte', 'System_Boolean': 'bool'}
-            cs = simple.get(el) or (CLASSES.get(el) or '').replace('/', '.')
+            cs = simple.get(el) or (el if el in ('char','long','double','short','uint','ulong','sbyte','ushort','decimal') else '') or (CLASSES.get(el) or '').replace('/', '.')
             if not cs: raise Reject('arrcls:' + el[:20])
             return f'new {cs}[{E(argn[1], cx)}]'
         gm = generic_method_name(argn[-1]) if argn else None
@@ -779,6 +779,10 @@ def call(n, cx):
             raise Reject('fn:' + name[:14])
         infos = [FUNCS[name] | {'c': name}]
     else:
+        _rt = re.fullmatch(r'\*\*\(code\*\*\)\(\*(\w+)\+0x5e0\)', re.sub(r'\s+', '', T(strip_parens(f))))
+        if _rt and len(argn) == 3 and T(strip_parens(argn[0])) == _rt.group(1) and re.sub(r'\s+', '', T(argn[2])) == '*(undefined8*)(*' + _rt.group(1) + '+0x5e8)':
+            cx.used.add(_rt.group(1))
+            return f'{_rt.group(1)}.text = {E(argn[1], cx)}'
         infos = icall_info(f, cx)
         if not infos:
             if os.environ.get('ILOG'):
