@@ -260,7 +260,7 @@ def sanitize(src):
     def _split1(m):
         if re.search(r'LAB_\w+:', m.group(0)): return m.group(0)
         return '%sSPLITCH(%s, %s, %s);' % (m.group(1), m.group(5), m.group(4), m.group(3))
-    src = re.sub(r'([ \t]*)(\w+) = [^;\n]*FUN_\w+\(char___TypeInfo,1\);(?:(?!SplitInternal|FUN_\w+\(char___).){0,700}?\*\(undefined2 \*\)\(\2 \+ 0x20\) = (0x[0-9a-f]+|\d+);(?:(?!SplitInternal|FUN_\w+\(char___).){0,300}?(\w+) = System_String__SplitInternal\((\w+),\2,0x7fffffff,0,0\);', lambda m: _split1_fix(m), src, flags=re.S)
+    src = re.sub(r'([ \t]*)(\w+) = [^;\n]*FUN_\w+\(char___TypeInfo,1\);(?:(?!SplitInternal|FUN_\w+\(char___).){0,700}?\*\(undefined2 \*\)\(\2 \+ 0x20\) = (0x[0-9a-f]+|\d+);(?:(?!SplitInternal|FUN_\w+\(char___).){0,300}?(\w+) = System_String__SplitInternal\((\w+),\2,0x7fffffff,0,0\);', lambda m: (m.group(0) if m.group(0).count('{') != m.group(0).count('}') else _split1_fix(m)), src, flags=re.S)
     src = re.sub(r'^[ \t]*FUN_18000aa80\((?:\w+)?\);[ \t]*\r?\n', '', src, flags=re.M)
     for _R in set(re.findall(r'SPLITCH\((\w+),', src)):
         src = re.sub(r'\(int\)\*\(uint \*\)\(' + _R + r' \+ 0x18\)', _R + '.Length', src)
@@ -329,6 +329,14 @@ def sanitize(src):
         _rep = '%sVEC3STATIC(%s, %s);\n' % (_m.group(1), _lm.group(1), _m.group(3))
         src = src[:_m.start()] + _tail[:_lm.start()] + _rep + src[_m.end() + _lm.end():]
         _vp = _m.start()
+    src = re.sub(r'[ \t]*if \(\*\(longlong \*\)\(\w+ \+ 0x[0-9a-f]+\) == 0\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_18015bce0\(\);\s*\}[ \t]*\r?\n', '', src)
+    # inlined String.op_Equality (A==B early-out + length/char loop) -> op_Equality call
+    def _streq(m):
+        if m.group('b1').split() != m.group('b2').split(): return m.group(0)
+        return 'if (System_String__op_Equality(%s,%s,0)) {%s}' % (m.group(1), m.group(2), m.group('b1'))
+    src = re.sub(r'if \((\w+) == (\w+)\) \{(?P<b1>[^{}]*)\}\s*if \(\(\(\1 != \(System_String_o \*\)0x0\) && \(\2 != \(System_String_o \*\)0x0\)\) &&\s*\((\w+) = \(\1->fields\)\.m_stringLength,\s*\4 == \(\2->fields\)\.m_stringLength\)\) \{\s*\w+ = &\(\1->fields\)\.m_firstChar;\s*\w+ = &\(\2->fields\)\.m_firstChar;.*?bVar?\w* = \4 < 1;\s*LAB_\w+:\s*if \((\w+)\) \{(?P<b2>[^{}]*)\}\s*\}', _streq, src, flags=re.S)
+    # `X = (T *)method;` (MethodInfo spilled as a placeholder initial value) -> null
+    src = re.sub(r'^([ \t]*\w+ = )(\([\w ]+\*\))method;', r'\1\2 0x0;', src, flags=re.M)
     src = re.sub(r'il2cpp_value_box\((\w+_TypeInfo),', r'FUN_18011de60(\1,', src)
     src = re.sub(r'[ \t]*(\w+) = (?:\(undefined \*\))?CONCAT44\(\1\._4_4_,(0x[0-9a-fA-F]+|\d+)\);(\s*\w+ = (?:\(Il2CppObject \*\))?FUN_18011de60\(\w+_TypeInfo,)&\1\)', lambda m: m.group(3).lstrip() + m.group(2) + ')', src)
     src = re.sub(r'[ \t]*local_res\w+\[0\] = ([\d.]+);\s*(\w+ = \(Il2CppObject \*\)FUN_18011de60\(\w+_TypeInfo,)local_res\w+\)', r'\2\1)', src)
@@ -1336,6 +1344,10 @@ def S(n, cx, out, ind):
             c = kids[i]
             _ct = ' '.join(T(c).split())
             _lc = re.fullmatch(r'if \(0 < (\w+)\) \{ System_Array__Clear\(\((\w+)->fields\)\._items, ?0, ?\1, ?0\); \(\2->fields\)\._size = 0; \}', _ct)
+            if not _lc:
+                _l2 = re.fullmatch(r'if \(0 < \((\w+)->fields\)\._size\) \{ System_Array__Clear\(\(\1->fields\)\._items, ?0\); \(\1->fields\)\._size = 0; \}', _ct)
+                if _l2 and _l2.group(1) in cx.locals:
+                    cx.used.add(_l2.group(1)); out.append(p + f'{_l2.group(1)}.Clear();'); i += 1; continue
             if _lc and _lc.group(2) in cx.locals:
                 cx.used.add(_lc.group(2)); out.append(p + f'{_lc.group(2)}.Clear();'); i += 1; continue
             _vm = re.fullmatch(r'(\w+) = &\(\w+->fields\)\._version;', _ct)
