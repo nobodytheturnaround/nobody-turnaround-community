@@ -269,6 +269,12 @@ def fixstatics(dl, s, params=''):
             s = re.sub(r'(?m)^\s*%s = \w+_TypeInfo\.static_fields;\s*\n' % re.escape(_v), '', s)
             s = re.sub(r'(?<![\w\.])%s\.' % re.escape(_v), _cs + '.', s)
     s = re.sub(r'\.m_FontData\b(?!\()', '.FontDataRef()', s)
+    for _cm in set(re.findall(r'(?m)^\s*(\w+) = \(float\)\([^;\n]*\.r\);\n\s*(\w+) = \(float\)\([^;\n]*\.g\);\n\s*(\w+) = \(float\)\([^;\n]*\.b\);\n\s*(\w+) = \(float\)\([^;\n]*\.a\);', s)):
+        s = re.sub(r'\(UnityEngine\.Color\)' + _cm[0] + r'\b', 'new UnityEngine.Color(%s, %s, %s, %s)' % _cm, s)
+    s = re.sub(r'(PlayerPrefs\.SetInt\("[^"]*", )([^;\n]*?(?:== false|!= false))\);', r'\1(\2) ? 1 : 0);', s)
+    s = re.sub(r'(vSyncCount = )(\([^;\n]*(?:== false|!= false)\));', r'\1\2 ? 1 : 0;', s)
+    s = re.sub(r'Screen\.SetResolution\((\w+) & 0xffffffff, (\w+) >> 0x20,', r'Screen.SetResolution((int)(\1 & 0xffffffff), (int)(\2 >> 0x20),', s)
+    s = re.sub(r'\.ShowList\(\(\(ulong\)\(\(uint\)(.+?)\)\)\);', r'.ShowList((int)(\1));', s)
     s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 1\);', r'\1.text = \2;', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 0\);', r'\1.SetTextWithoutNotify(\2);', s)
@@ -412,6 +418,8 @@ def split_params(txt):
 
 def translate_full(head, body, icalls, stub_params, ret):
     s, cx = g.translate(head, body, icalls)
+    if ret == 'bool':
+        s = re.sub(r'(?m)^(\s*)return ([a-z]\w*);', r'\1return Cv.B(\2);', s)
     # C parameter names
     src = g.sanitize(re.sub(r'/\* WARNING[^*]*\*/', '', body.replace('\r', '')))
     tree = g.PARSER.parse(src.encode('utf-8'))
@@ -440,9 +448,9 @@ def translate_full(head, body, icalls, stub_params, ret):
             if re.search(r'\b%s\._[0-9]+_[0-9]+_' % re.escape(n), s): raise Reject('packedstruct')
             _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
             _isstr = lambda r: r.startswith('"') or r.startswith(('string.', 'System.String.')) or r.endswith('.ToString()') or r.startswith('(string)') or re.search(r'\.(?:name|text|tag|Name|fullName|persistentDataPath|dataPath)$', r) is not None or re.search(r'\.(?:Substring|Replace|Trim|TrimEnd|TrimStart|ToUpper|ToLower|Format|Join|Concat|ToString|GetString|PadLeft|PadRight)\(.*\)$', r) is not None
-            _isbox = lambda r: re.match(r'^\(\(object\)\((?:int|uint|long|float)\)\((.*)\)\)$', r) is not None
+            _isbox = lambda r: re.match(r'^\(\(object\)(?:\((?:int|uint|long|float)\))?\((.*)\)\)$', r) is not None
             if _rhs and any(_isstr(r) for r in _rhs) and all(_isstr(r) or _isbox(r) for r in _rhs) and any(_isbox(r) for r in _rhs):
-                s = re.sub(r'^(\s*%s = )\(\(object\)\((?:int|uint|long|float)\)\((.*)\)\);' % re.escape(n), r'\1((\2)).ToString();', s, flags=re.M)
+                s = re.sub(r'^(\s*%s = )\(\(object\)(?:\((?:int|uint|long|float)\))?\((.*)\)\);' % re.escape(n), r'\1((\2)).ToString();', s, flags=re.M)
                 _rhs = re.findall(r'^\s*%s = (.+);\s*$' % re.escape(n), s, re.M)
             if _rhs and all(_isstr(r) for r in _rhs): cs = 'string'
             elif _rhs and all(r.startswith('(float)') or re.fullmatch(r'-?[\d\.]+f', r) for r in _rhs): cs = 'float'
@@ -560,6 +568,10 @@ def translate_full(head, body, icalls, stub_params, ret):
                         for _k in _gs: _L[_k] = _L[_k].replace('goto %s;' % _lab, '{\n' + _runj + '\n' + _ind + '}')
         _i += 1
     s = '\n'.join(_L)
+    if ret == 'bool':
+        for _rv in set(re.findall(r'(?m)^\s*return Cv\.B\((\w+)\);', s)):
+            if any(re.match(r'\s*byte ' + _rv + r'\b', d) for d in decls):
+                s = re.sub(r'(?m)^(\s*)' + _rv + r' = (.+);$', lambda m: m.group(1) + _rv + ' = Cv.By(' + m.group(2) + ');' if 'Cv.By(' not in m.group(2) else m.group(0), s)
     return decls, s
 
 
