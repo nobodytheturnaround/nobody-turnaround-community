@@ -47,6 +47,21 @@ def fix_bool(line, cols):
         if isinstance(c, list): c, T = c
         i = ind + c
         m = re.match(r'[\w\.]+(?:\([^()]*\))?', line[i:])
+        if line[i:i+1] == '(' or (m and line[i+len(m.group(0)):i+len(m.group(0))+1] not in (',', ')', ';')):
+            d_ = 0; j_ = i
+            while j_ < len(line):
+                ch = line[j_]
+                if ch in '([{': d_ += 1
+                elif ch in ')]}':
+                    if d_ == 0: break
+                    d_ -= 1
+                elif ch in ',;' and d_ == 0: break
+                j_ += 1
+            tok = line[i:j_]
+            if not tok.strip(): continue
+            rep = f'({T})({tok})' if T else f'Cv.B({tok})'
+            line = line[:i] + rep + line[i + len(tok):]
+            continue
         if not m: continue
         tok = m.group(0)
         rep = f'({T})({tok})' if T else {'0': 'false', '1': 'true'}.get(tok, f'Cv.B({tok})')
@@ -56,7 +71,7 @@ def fix_bool(line, cols):
 if sys.argv[1] == 'learn':
     n = 0
     for l in open(sys.argv[2], encoding='utf-8', errors='replace'):
-        m = re.match(r"Assets\\Scripts\\Assembly-CSharp\\(.+?)\((\d+),(\d+)\): error CS1503: Argument \d+: cannot convert from '(?:int|uint|long|byte|char)' to 'bool'", l)
+        m = re.match(r"Assets\\Scripts\\Assembly-CSharp\\(.+?)\((\d+),(\d+)\): error (?:CS1503: Argument \d+: cannot convert from|CS0029: Cannot implicitly convert type) '(?:int|uint|long|byte|char)' to 'bool'", l)
         if not m: continue
         f, ln, col = m.group(1).replace('\\', '/'), int(m.group(2)), int(m.group(3))
         p = os.path.join(SRC, f)
@@ -79,7 +94,7 @@ if sys.argv[1] == 'learn':
         L = lines[ln - 1]; ind = len(L) - len(L.lstrip('\t'))
         if not L.rstrip().endswith(';'): continue
         lst = bargs.setdefault(f, {}).setdefault(L.strip(), [])
-        if not re.match(r'[A-Za-z_0-9]', L.lstrip('\t')[col - 1 - ind:]) or L.lstrip('\t')[col - 1 - ind:].startswith('(') : continue
+        if not re.match(r'[A-Za-z_0-9]', L.lstrip('\t')[col - 1 - ind:]) : continue
         e = [col - 1 - ind, T]
         if e not in lst: lst.append(e); n += 1
     json.dump(bargs, open(BJ, 'w', encoding='utf-8'), indent=0)
