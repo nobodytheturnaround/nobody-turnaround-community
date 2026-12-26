@@ -285,6 +285,50 @@ def sanitize(src):
             _fp_pos = _m.end(); continue
         src = src[:_m.start()] + re.sub(r'\*' + _v + r'\b', _fld, _seg) + _rest[len(_seg):]
         _fp_pos = _m.start()
+    _fa_pat = re.compile(r'^[ \t]*(\w+) = &(\w+)->fields;[ \t]*\r?\n', re.M)
+    _fa_pos = 0
+    while True:
+        _m = _fa_pat.search(src, _fa_pos)
+        if not _m: break
+        _v, _x = _m.group(1), _m.group(2)
+        _rest = src[_m.end():]
+        _nx = re.search(r'(?<![*\w>.])' + _v + r' = ', _rest)
+        _seg = _rest[:_nx.start() if _nx else len(_rest)]
+        _fb = re.search(r'\n// ==== ', _seg)
+        if _fb: _seg = _seg[:_fb.start()]
+        _bare = re.sub(r'\b' + _v + r'->', '', _seg)
+        if (not re.search(r'\b' + _v + r'->', _seg)) or re.search(r'\b' + _v + r'\b', _bare) or re.search(r'(?<![*\w>.])' + _x + r' = ', _seg):
+            _fa_pos = _m.end(); continue
+        src = src[:_m.start()] + re.sub(r'\b' + _v + r'->', '(%s->fields).' % _x, _seg) + _rest[len(_seg):]
+        _fa_pos = _m.start()
+    def _lanes4(m):
+        return m.group(0)
+    _l4 = re.compile(r'^[ \t]*(\w+) = ([^;=\n]+?)\.fields\.r;\s*(\w+) = \2\.fields\.g;\s*(\w+) = \2\.fields\.b;\s*(\w+) = \2\.fields\.a;[ \t]*\r?\n', re.M)
+    _lp = 0
+    while True:
+        _m = _l4.search(src, _lp)
+        if not _m: break
+        _tail = src[_m.end():_m.end() + 500]
+        _t2 = re.search(r'&' + _m.group(1) + r'\b', _tail)
+        if not _t2 or re.search(r'\b(?:' + '|'.join(_m.group(i) for i in (1, 3, 4, 5)) + r')\b', _tail[:_t2.start()]):
+            _lp = _m.end(); continue
+        _s = _m.group(2)
+        _rep = 'COLORV(%s.fields.r, %s.fields.g, %s.fields.b, %s.fields.a)' % (_s, _s, _s, _s)
+        _tail2 = _tail[:_t2.start()] + _rep + _tail[_t2.end():]
+        src = src[:_m.start()] + _tail2 + src[_m.end() + 500:]
+        _lp = _m.start()
+    _v3s = re.compile(r'^([ \t]*)(\w+) = \(undefined8 \*\)UnityEngine_Vector3__get_(zero|one|up|down|left|right|forward|back)\([^;]*?,0\);[ \t]*\r?\n', re.M)
+    _vp = 0
+    while True:
+        _m = _v3s.search(src, _vp)
+        if not _m: break
+        _tail = src[_m.end():_m.end() + 600]
+        _lm = re.search(r'^[ \t]*(\w+)\._0_8_ = \*' + _m.group(2) + r';[ \t]*\r?\n[ \t]*\1\.z = \*\(float \*\)\(' + _m.group(2) + r' \+ 1\);[ \t]*\r?\n', _tail, re.M)
+        if not _lm or re.search(r'\b' + _m.group(2) + r'\b', _tail[:_lm.start()] + _tail[_lm.end():].split('\n// ==== ')[0][:200]):
+            _vp = _m.end(); continue
+        _rep = '%sVEC3STATIC(%s, %s);\n' % (_m.group(1), _lm.group(1), _m.group(3))
+        src = src[:_m.start()] + _tail[:_lm.start()] + _rep + src[_m.end() + _lm.end():]
+        _vp = _m.start()
     src = re.sub(r'il2cpp_value_box\((\w+_TypeInfo),', r'FUN_18011de60(\1,', src)
     src = re.sub(r'[ \t]*(\w+) = (?:\(undefined \*\))?CONCAT44\(\1\._4_4_,(0x[0-9a-fA-F]+|\d+)\);(\s*\w+ = (?:\(Il2CppObject \*\))?FUN_18011de60\(\w+_TypeInfo,)&\1\)', lambda m: m.group(3).lstrip() + m.group(2) + ')', src)
     src = re.sub(r'[ \t]*local_res\w+\[0\] = ([\d.]+);\s*(\w+ = \(Il2CppObject \*\)FUN_18011de60\(\w+_TypeInfo,)local_res\w+\)', r'\2\1)', src)
@@ -750,9 +794,12 @@ def call(n, cx):
     if T(f) == 'SPLITCH':
         settype(cx, T(argn[0]), 'string[]')
         return '%s = %s.Split((char)%s)' % (T(argn[0]), E(argn[1], cx), T(argn[2]))
+    if T(f) == 'VEC3STATIC':
+        settype(cx, T(argn[0]), 'UnityEngine.Vector3')
+        return '%s = UnityEngine.Vector3.%s' % (T(argn[0]), T(argn[1]))
     if T(f) == 'STRFMT': return 'string.Format(%s, %s)' % (E(argn[0], cx), E(argn[1], cx))
     if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
-    if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
+    if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) if re.fullmatch(r'-?[0-9.e+-]+', T(a)) else E(a, cx) for a in argn)
     _gc = re.fullmatch(r'\(\*\(code\*\)\*(\w+)\)', re.sub(r'\s+', '', T(f)))
     if _gc and _gc.group(1) in getattr(cx, 'genm', {}) and len(argn) >= 2 and T(strip_parens(argn[-1])) == _gc.group(1):
         _nm = cx.genm[_gc.group(1)]
