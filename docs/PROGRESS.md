@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  37%  5,685 of ~15,200 compile (+1,079 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  38%  5,760 of ~15,200 compile (+1,079 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (5,685)" : 29
+    "Translated (5,760)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 5,760 methods + 1,079 property accessors compile with 0 errors (was 5,685 + 1,079). The "pointer to a field" idiom (`p = &this.field; *p = *p + n`, the way many small methods update a counter) is rewritten to direct field access; plus boxed integer/enum literal folding, `string.Split(char)` rebuilt from the raw char-array idiom, and GC write-barrier calls dropped.
 - 5,685 methods + 1,079 property accessors compile with 0 errors (was 5,677 + 1,076). Raw-offset allocations of plain classes (no constructor arguments) are now emitted as `new X()` using the field table, a no-argument named virtual call (`recv.Name()`) is recognised, and the translator no longer builds objects for classes whose constructors need arguments.
 - 5,677 methods + 1,076 property accessors compile with 0 errors (was 5,665 + 1,075). Inlined `List<T>` foreach loops (enumerator struct lanes) are rebuilt as index loops through a new `Cv.HasNext` helper; `RemoveAllListeners`/`AddListener` calls whose receiver or delegate argument Ghidra dropped are recovered from the surrounding code; `Text.set_text` vtable calls recover the string from the previous call; delegate-typed locals take their type from the field they are loaded from.
 - 5,665 methods + 1,075 property accessors compile with 0 errors (was 5,635 + 1,074). Four small translator fixes: bool-returning methods wrap returned int/byte locals with `Cv.B`/`Cv.By` helpers; four-lane `Color` copies become `new Color(r,g,b,a)`; `ShowList(ulong)` casts to int; `PlayerPrefs.SetInt`/`vSyncCount` bool expressions and `Screen.SetResolution` ulong arguments are converted.

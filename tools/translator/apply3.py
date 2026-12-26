@@ -700,6 +700,7 @@ def main():
                     s = fixobf(s, text[cs0:cs1]); dl, s = fixgen(dl, s, text[cs0:cs1]); dl = fixdeleg(dl, s, text[cs0:cs1])
                 except Reject as r:
                     cache[ck] = None; why[str(r)[:14]] += 1
+                    if os.environ.get('WHYLOG2'): open(os.environ['WHYLOG2'], 'a', encoding='utf-8').write(f'{cls_full}.{meth}\t{str(r)[:60]}\n')
                     if os.environ.get('WHYLOG') and 'MoveNext' in meth: open(os.environ['WHYLOG'], 'a', encoding='utf-8').write(f'{cls_full}.{meth}\t{str(r)[:60]}\n')
                     continue
                 except Exception as ex:

@@ -27,6 +27,13 @@ def _noparamctor(cs):
     if last.startswith(('WaitFor', 'JSON')) or cs.startswith(('UnityEngine', 'SimpleJSON')): return False
     return True
 
+def _split1_fix(m):
+    t = m.group(0)
+    if re.search(r'LAB_\w+:', t): return t
+    # groups: 1 indent, 2 arr var, 3 code, 4 result var, 5 string var
+    return '%sSPLITCH(%s, %s, %s);' % (m.group(1), m.group(4), m.group(5), m.group(3))
+
+
 ALLF = _jl('all_fields.json', {})
 
 
@@ -250,6 +257,36 @@ def sanitize(src):
         return 'VEC3NEW(%s, %s, %s, %s);' % (m.group(1), m.group(2), m.group(3), m.group(5))
     src = re.sub(r'(local_[0-9a-f]+)\._0_4_ = ([^;\n]+);\s*\1\._4_4_ = ([^;\n]+);\s*(local_[0-9a-f]+) = CONCAT44\(\4\._4_4_,([^;\n]+)\);', _v3, src)
     src = re.sub(r'(\w+) = \*\(longlong \*\)\s*\(\(longlong\)\(\((\w+)->fields\)\._items\)->m_Items \+ (\w+) \+ -(0x[0-9a-f]+)\);', r'LISTITEML(\1, \2, \3, \4);', src)
+    def _split1(m):
+        if re.search(r'LAB_\w+:', m.group(0)): return m.group(0)
+        return '%sSPLITCH(%s, %s, %s);' % (m.group(1), m.group(5), m.group(4), m.group(3))
+    src = re.sub(r'([ \t]*)(\w+) = [^;\n]*FUN_\w+\(char___TypeInfo,1\);(?:(?!SplitInternal|FUN_\w+\(char___).){0,700}?\*\(undefined2 \*\)\(\2 \+ 0x20\) = (0x[0-9a-f]+|\d+);(?:(?!SplitInternal|FUN_\w+\(char___).){0,300}?(\w+) = System_String__SplitInternal\((\w+),\2,0x7fffffff,0,0\);', lambda m: _split1_fix(m), src, flags=re.S)
+    src = re.sub(r'^[ \t]*FUN_18000aa80\((?:\w+)?\);[ \t]*\r?\n', '', src, flags=re.M)
+    for _R in set(re.findall(r'SPLITCH\((\w+),', src)):
+        src = re.sub(r'\(int\)\*\(uint \*\)\(' + _R + r' \+ 0x18\)', _R + '.Length', src)
+        src = re.sub(r'\*\(uint \*\)\(' + _R + r' \+ 0x18\)', '(uint)' + _R + '.Length', src)
+        src = re.sub(r'\*\(int \*\)\(' + _R + r' \+ 0x18\)', _R + '.Length', src)
+        src = re.sub(r'\*\(longlong \*\)\(' + _R + r' \+ 0x20 \+ \(longlong\)\(int\)(\w+) \* 8\)', _R + r'[(int)\1]', src)
+        src = re.sub(r'if \(\(uint\)' + _R + r'\.Length <= \w+\) \{\s*\w+ = FUN_180115770\(\);\s*(?:/\*[^*]*\*/\s*)?FUN_18015bcd0\(\w+,0\);\s*\}', '', src)
+    _fp_pat = re.compile(r'^([ \t]*)(\w+) = &\((\w+)->fields\)\.(\w+);[ \t]*\r?\n', re.M)
+    _fp_pos = 0
+    while True:
+        _m = _fp_pat.search(src, _fp_pos)
+        if not _m: break
+        _v = _m.group(2); _fld = '(%s->fields).%s' % (_m.group(3), _m.group(4))
+        if _m.group(4) == '_version': _fp_pos = _m.end(); continue
+        _dt = re.findall(r'^[ \t]*([\w ]+?) \*' + _v + r';', src[max(0, _m.start() - 1500):_m.start()], re.M)
+        if _dt and re.search(r'uint8_t|char|byte|bool|undefined1', _dt[-1]): _fp_pos = _m.end(); continue
+        _rest = src[_m.end():]
+        _nx = re.search(r'(?<![*\w])' + _v + r' = ', _rest)
+        _seg = _rest[:_nx.start() if _nx else len(_rest)]
+        _bare = re.sub(r'\*' + _v + r'\b', '', _seg)
+        if '0x80000000' in _seg or '*' + _v not in _seg or re.search(r'\b' + _v + r'\b', _bare):
+            _fp_pos = _m.end(); continue
+        src = src[:_m.start()] + re.sub(r'\*' + _v + r'\b', _fld, _seg) + _rest[len(_seg):]
+        _fp_pos = _m.start()
+    src = re.sub(r'il2cpp_value_box\((\w+_TypeInfo),', r'FUN_18011de60(\1,', src)
+    src = re.sub(r'[ \t]*(\w+) = (?:\(undefined \*\))?CONCAT44\(\1\._4_4_,(0x[0-9a-fA-F]+|\d+)\);(\s*\w+ = (?:\(Il2CppObject \*\))?FUN_18011de60\(\w+_TypeInfo,)&\1\)', lambda m: m.group(3).lstrip() + m.group(2) + ')', src)
     src = re.sub(r'[ \t]*local_res\w+\[0\] = ([\d.]+);\s*(\w+ = \(Il2CppObject \*\)FUN_18011de60\(\w+_TypeInfo,)local_res\w+\)', r'\2\1)', src)
     src = re.sub(r'[ \t]*local_res\w+ =[^;]*0xffffffffffffff00\)?;\s*(\w+ = \(Il2CppObject \*\)FUN_18011de60\(\w+_TypeInfo,)&local_res\w+\)', r'\g<1>0)', src)
     src = re.sub(r'[ \t]*\w+ = \(\w[\w<>]*_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \((?:(?!\{).)*?_TypeInfo\)\) \{\s*(?:/\*[^*]*\*/\s*)?FUN_\w+\([^;]*\);\s*\}[ \t]*\r?\n', '', src, flags=re.S)
@@ -710,6 +747,9 @@ def call(n, cx):
         if not _ec or not (CFIELDS.get(_ec) or fields_of(_ec)): raise Reject('listitem')
         settype(cx, T(argn[0]), _ec); cx.objcls[T(argn[0])] = _ec
         return '%s = %s[(int)((%s - %s) / 8)]' % (T(argn[0]), E(argn[1], cx), E(argn[2], cx), T(argn[3]))
+    if T(f) == 'SPLITCH':
+        settype(cx, T(argn[0]), 'string[]')
+        return '%s = %s.Split((char)%s)' % (T(argn[0]), E(argn[1], cx), T(argn[2]))
     if T(f) == 'STRFMT': return 'string.Format(%s, %s)' % (E(argn[0], cx), E(argn[1], cx))
     if T(f) == 'SCAISDONE': return '(((IEnumeratorAwaitExtensions.SimpleCoroutineAwaiter)%s).IsCompleted ? 1 : 0)' % E(argn[0], cx)
     if T(f) == 'COLORV': return 'new UnityEngine.Color(%s)' % ', '.join(re.sub(r'^(-?[0-9.e+-]+)$', r'\1f', T(a)) for a in argn)
