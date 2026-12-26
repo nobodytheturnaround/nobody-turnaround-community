@@ -7,6 +7,8 @@ public static class Cv
     public static bool B(long x) { return x != 0; }
     public static bool B(char x) { return x != 0; }
     public static bool B(byte x) { return x != 0; }
+    public static bool HasNext<T>(System.Collections.Generic.List<T> l, ref int i, ref T c) { if (l != null && i >= 0 && i < l.Count) { c = l[i]; i++; return true; } return false; }
+    public static bool HasNext<T>(System.Collections.Generic.List<T> l, ref uint i, ref T c) { if (l != null && i < l.Count) { c = l[(int)i]; i++; return true; } return false; }
     public static byte By(bool x) { return (byte)(x ? 1 : 0); }
     public static byte By(byte x) { return x; }
     public static byte By(int x) { return (byte)x; }

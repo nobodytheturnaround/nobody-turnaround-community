@@ -169,7 +169,57 @@ def _C_CLASSES():
     return _CC_CACHE[0]
 
 
+_MV_RE = re.compile(r'(\w+)\s*=\s*FUN_[0-9a-f]+\(&(\w+),\s*Method_System_Collections_Generic_List_Enumerator<[\w,]+>_MoveNext__\s*\)')
+_MV_RE2 = re.compile(r'FUN_[0-9a-f]+\(&(\w+),\s*Method_System_Collections_Generic_List_Enumerator<[\w,]+>_MoveNext__\s*\)')
+
+
+def _list_foreach(src):
+    """Inlined List<T>.Enumerator idiom: rebuild as an index loop (state kept in the dead _version local)."""
+    out = src
+    for _ in range(40):
+        m = _MV_RE2.search(out)
+        if not m: break
+        pre = out[:m.start()]
+        vm = None
+        for vm_ in re.finditer(r'(?m)^([ \t]*)(\w+) = \((\w+)->fields\)\._version;[ \t]*$', pre): vm = vm_
+        if not vm or m.start() - vm.end() > 2500: break
+        L, X = vm.group(3), vm.group(2)
+        region = pre[vm.end():]
+        cm = None
+        for cm_ in re.finditer(r'(?m)^[ \t]*(\w+) = \(\w+ \*\)0x0;[ \t]*$', region): cm = cm_
+        if not cm: break
+        C = cm.group(1)
+        # drop enumerator setup lines between the _version line and the loop (plain assignments only)
+        lines = region.split('\n')
+        keep = []
+        for ln in lines:
+            s_ = ln.strip()
+            if not s_: keep.append(ln); continue
+            if re.match(r'^(?:\w+|\w+\._\d_\d_|\w+\[\d+\]) = [^;]*;$', s_) and 'FUN_' not in s_ and 'Method_' not in s_ and not re.match(r'^%s = ' % re.escape(C), s_):
+                continue
+            keep.append(ln)
+        newpre = pre[:vm.end()] + '\n'.join(keep)
+        newpre = newpre[:vm.start()] + vm.group(1) + X + ' = 0;' + newpre[vm.end():]
+        # loop head: find the full statement start; the call is inside while/if/assignment
+        mm = _MV_RE.search(out[len(pre):len(pre) + 400])
+        call = 'Cv_HasNext(%s, &%s, &%s)' % (L, X, C)
+        tail = out[m.end():]
+        if mm and mm.start() == 0:
+            out = newpre + '%s = %s' % (mm.group(1), call) + out[len(pre) + mm.end():]
+        else:
+            out = newpre + call + tail
+    return out
+
+
 def sanitize(src):
+    src = re.sub(r'(?m)^([ \t]*)((?:System_String__Concat|\w+__GetLanguage|System_String__Format|System_String__Replace|System_String__Substring)\([^;]*\));[ \t]*\n((?:[ \t]*if \(\w+ == \([\w ]*\*\)0x0\) goto \w+;[ \t]*\n)?)([ \t]*)\(\*\((\w+)->klass->vtable\)\._75_set_text\.methodPtr\)\(\5\);', lambda m: m.group(3) + m.group(4) + '(' + m.group(5) + '->fields).m_Text = ' + m.group(2) + ';', src)
+    src = _list_foreach(src)
+    def _addl(m):
+        pre = src[:m.start()]
+        d = re.findall(r'->__9__\w+ = (\w+);', pre)
+        return m.group(1) + '(' + m.group(2) + ',' + d[-1] + ')' if d else m.group(0)
+    src = re.sub(r'(UnityEngine_Events_UnityEvent__AddListener)\((\w+)\)', _addl, src)
+    src = re.sub(r'(\(\w+->fields\)\.m_\w+) != \([\w ]*\*\)0x0\)\)\s*\{(\s*)(UnityEngine_Events_UnityEventBase__RemoveAllListeners)\(\);', lambda m: m.group(0)[:-len(m.group(3)) - 3] + m.group(3) + '(' + m.group(1) + ');', src)
     src = re.sub(r'[ \t]*if \(\((\w+) != \([\w ]*\*\)0x0\) &&\s*\(\w+ = FUN_18011e180\(\1,\(\(\(\w+->obj\)\.klass\)->_1\)\.element_class\),\s*\w+ == 0\)\)\s*\{\s*\w+ = FUN_18015bd40\(\);\s*(?:/\*[^*]*\*/\s*)?FUN_18015bcd0\(\w+,0\);\s*\}[ \t]*\r?\n', '', src)
     src = re.sub(r'[\w.]+<[\w,.<>\[\]]*\[\][\w,.<>\[\]]*>\w*', lambda m_: m_.group(0).replace('[]', '_A_'), src)
     src = re.sub(r'(\bLAB_[0-9a-f]+:)(\s*\})', r'\1;\2', src)
@@ -743,6 +793,8 @@ def call(n, cx):
         if name in THROW: raise Reject('throwcall')
         if name == 'FUN_SETCOLOR' and len(argn) == 5:
             return f'((UnityEngine.UI.Graphic){E(argn[0], cx)}).color = new UnityEngine.Color(' + ', '.join(T(a) + 'f' for a in argn[1:]) + ')'
+        if name == 'Cv_HasNext' and len(argn) == 3:
+            return f'Cv.HasNext({E(argn[0], cx)}, ref {T(strip_parens(argn[1]))[1:]}, ref {T(strip_parens(argn[2]))[1:]})'
         if name == 'FUN_180002540' and len(argn) in (2, 3) and (len(argn) == 2 or 'List<int>_Contains' in T(argn[2])):
             return f'{E(argn[0], cx)}.Contains({E(argn[1], cx)})'
         if name == 'FUN_1800025f0' and len(argn) == 3 and re.search(r'_ContainsKey__$', T(argn[2])):
@@ -828,6 +880,7 @@ def call(n, cx):
         if name not in FUNCS and re.sub(r'[<>,]', '_', name) in FUNCS:
             name = re.sub(r'[<>,]', '_', name)
         if name not in FUNCS:
+            if os.environ.get('FLOG') and name.startswith(('CONCAT','SUB84')): open(os.environ['FLOG'], 'a', encoding='utf-8').write(re.sub(r'\s+', ' ', T(n))[:200] + '\n')
             raise Reject('fn:' + name[:14])
         infos = [FUNCS[name] | {'c': name}]
     else:

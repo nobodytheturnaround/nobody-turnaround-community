@@ -350,6 +350,21 @@ def _FT():
 
 def fixgen(dl, s, ctext):
     """GetComponent<A> and GetComponent<B> share one body (ICF), so Ghidra may name the wrong one: retype from the field the local is stored in."""
+    for _i, _d in enumerate(dl):
+        _m = re.match(r'^\s*(System\.Action|FrameWork\.TimerCallback|UnityEngine\.Events\.UnityAction) (\w+) = default;$', _d)
+        if not _m: continue
+        _loc = _m.group(2)
+        _rr = re.findall(r'^\s*%s = this\.(\w+);\s*$' % re.escape(_loc), s, re.M)
+        if not _rr or len(_rr) != len(re.findall(r'^\s*%s = .+;\s*$' % re.escape(_loc), s, re.M)): continue
+        _ts = set()
+        for _f in set(_rr):
+            _ft = re.search(r'(?:public|private|protected|internal)(?: static| readonly)* ([\w\.]+) %s\s*(?:;|=)' % re.escape(_f), ctext)
+            _ts.add(_ft.group(1) if _ft else None)
+        if len(_ts) == 1 and None not in _ts:
+            _nt = _ts.pop()
+            if _nt not in ('Action', 'System.Action') or _m.group(1) != 'System.Action':
+                if _nt == 'Action': _nt = 'System.Action'
+                dl = list(dl); dl[_i] = dl[_i].replace(_m.group(1) + ' ', _nt + ' ', 1)
     if '.GetComponent<' not in s: return dl, s
     for fm in re.finditer(r'^\s*this\.(\w+) = (\w+);', s, re.M):
         fld, loc = fm.group(1), fm.group(2)
@@ -729,6 +744,7 @@ def main():
                     except Exception as ex:
                         cache[ck] = None; why['prop-' + str(ex)[:12]] += 1; parts.append(None); continue
                 if '\ufffd' in s: parts.append(None); continue
+                dl, s = fixgen(dl, s, text)
                 dl, s = fixstatics(dl, s)
                 tail = [f'{ind}\t\tthrow new System.InvalidOperationException();'] if acc == 'get' else []
                 body = '\n'.join(['\t' + x for x in dl + s.split('\n') + tail])

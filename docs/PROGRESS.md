@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,665 of ~15,200 compile (+1,075 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,677 of ~15,200 compile (+1,076 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (5,665)" : 29
+    "Translated (5,677)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 5,677 methods + 1,076 property accessors compile with 0 errors (was 5,665 + 1,075). Inlined `List<T>` foreach loops (enumerator struct lanes) are rebuilt as index loops through a new `Cv.HasNext` helper; `RemoveAllListeners`/`AddListener` calls whose receiver or delegate argument Ghidra dropped are recovered from the surrounding code; `Text.set_text` vtable calls recover the string from the previous call; delegate-typed locals take their type from the field they are loaded from.
 - 5,665 methods + 1,075 property accessors compile with 0 errors (was 5,635 + 1,074). Four small translator fixes: bool-returning methods wrap returned int/byte locals with `Cv.B`/`Cv.By` helpers; four-lane `Color` copies become `new Color(r,g,b,a)`; `ShowList(ulong)` casts to int; `PlayerPrefs.SetInt`/`vSyncCount` bool expressions and `Screen.SetResolution` ulong arguments are converted.
 - 5,635 methods + 1,074 property accessors compile with 0 errors (was 5,571 + 1,074). Lambda-cache delegates (`<>c` classes) now cast their target to the generated `X__c` class so `AddListener(...)` calls in `OnInit`/`ShowPanel` translate; also `Text.m_FontData`/`m_FontStyle` map to `fontSize`/`fontStyle` through a small helper, and Ghidra's float sign-flip XOR becomes a plain negation.
 - 5,571 methods + 1,074 property accessors compile with 0 errors (was 5,553 + 1,067). `GetPanel<T>` and `GetComponent<T>` calls now take T from the call's MethodInfo argument: Ghidra labels every shared-generic instance with the first type it saw (`GetPanel<TransitionPanel>`), which made many calls resolve to the wrong class.
