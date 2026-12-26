@@ -11,7 +11,7 @@ Update notifier (opt-in)        ████████████░░░░
 
 REBUILD THE SOURCE
 Class/field/method stubs        ████████████████████ 100%  1,440 classes
-Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,571 of ~15,200 compile (+1,074 property accessors)
+Machine-translated methods      █████░░░░░░░░░░░░░░░░  36%  5,635 of ~15,200 compile (+1,074 property accessors)
 Hand-written core classes       ████░░░░░░░░░░░░░░░░  20%  async lib, GameManager, UI manager
 Rebuilt project runs as a game  █░░░░░░░░░░░░░░░░░░░   5%  not yet
 
@@ -45,7 +45,7 @@ flowchart LR
 
 ```mermaid
 pie title Methods translated to compiling C#
-    "Translated (5,571)" : 29
+    "Translated (5,635)" : 29
     "Not yet (~11,000)" : 72
 ```
 
@@ -54,6 +54,7 @@ Legend: green = done, yellow = in progress, grey = not started. Details and bloc
 
 ## Changelog
 
+- 5,635 methods + 1,074 property accessors compile with 0 errors (was 5,571 + 1,074). Lambda-cache delegates (`<>c` classes) now cast their target to the generated `X__c` class so `AddListener(...)` calls in `OnInit`/`ShowPanel` translate; also `Text.m_FontData`/`m_FontStyle` map to `fontSize`/`fontStyle` through a small helper, and Ghidra's float sign-flip XOR becomes a plain negation.
 - 5,571 methods + 1,074 property accessors compile with 0 errors (was 5,553 + 1,067). `GetPanel<T>` and `GetComponent<T>` calls now take T from the call's MethodInfo argument: Ghidra labels every shared-generic instance with the first type it saw (`GetPanel<TransitionPanel>`), which made many calls resolve to the wrong class.
 - 5,553 methods + 1,067 property accessors compile with 0 errors (was 5,483 + 1,065). Methods whose gotos jump into a nested block (about 100 failed with CS0159) now translate: `if` statements in those methods are flattened into goto form so every label sits in the enclosing block. Lambda-cache classes inside namespaces resolve too.
 - 5,483 methods + 1,065 property accessors compile with 0 errors (was 5,305 + 1,065). Lambda caches (`<>c` classes: `X.<>9__N_M`) now translate; inline collection constructors become `new T()`.

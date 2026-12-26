@@ -268,10 +268,11 @@ def fixstatics(dl, s, params=''):
         if len(_nonalias) == _asg:
             s = re.sub(r'(?m)^\s*%s = \w+_TypeInfo\.static_fields;\s*\n' % re.escape(_v), '', s)
             s = re.sub(r'(?<![\w\.])%s\.' % re.escape(_v), _cs + '.', s)
+    s = re.sub(r'\.m_FontData\b(?!\()', '.FontDataRef()', s)
     s = re.sub(r'UnityEngine\.MonoBehaviour\.CancelInvoke\(this, (\w+)\)', r'CancelInvoke(\1)', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 1\);', r'\1.text = \2;', s)
     s = re.sub(r'(?<![\w\.])(\w+)\.SetText\(([^,();]+), 0\);', r'\1.SetTextWithoutNotify(\2);', s)
-    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max'),('m_Sprite','sprite'),('m_XMin','xMin'),('m_YMin','yMin'),('m_Navigation','navigation'),('m_FirstSelected','firstSelectedGameObject'),('m_Collider','collider'),('m_Mode','mode'),('m_FontSize','fontSize')):
+    for _o,_n in (('m_Width','width'),('m_Height','height'),('m_Mask','value'),('m_Constraint','constraint'),('m_Text','text'),('m_Center','center'),('m_Extents','extents'),('m_Min','min'),('m_Max','max'),('m_Sprite','sprite'),('m_XMin','xMin'),('m_YMin','yMin'),('m_Navigation','navigation'),('m_FirstSelected','firstSelectedGameObject'),('m_Collider','collider'),('m_Mode','mode'),('m_FontSize','fontSize'),('m_FontStyle','fontStyle')):
         s = re.sub(r'\.'+_o+r'\b', '.'+_n, s)
     s = re.sub(r'(?<![\w\.])(\w+(?:\.\w+)*)\.get_(position|localPosition|anchoredPosition|bounds|localScale|eulerAngles|rotation|localRotation|lossyScale|size|center|extents|sizeDelta|rect|mousePosition|anchorMin|anchorMax|pivot|offsetMin|offsetMax|velocity|forward|up|right|color)\((local_\w+)\);', r'\3 = \1.\2;', s)
     s = re.sub(r'(?m)^(\s*)((?:this\.)?\w+(?:\.\w+)*?)\.(center|extents|position|localPosition|localScale|anchoredPosition|sizeDelta|eulerAngles|velocity)\.([xyz]) = (.+);$',

@@ -29,7 +29,11 @@ for m in set(re.findall(r'(Assets/Scripts/Assembly-CSharp/[^\s(]+\.cs)\((\d+),\d
         if 'END-AUTOGEN' in L[i] and i < ln - 1: break
         mm = re.search(r'// AUTOGEN (\S+)', L[i])
         if mm: key = mm.group(1); break
-    if key: new.add(key)
+    if key:
+        new.add(key)
+        if os.environ.get('REASONLOG') or True:
+            _mm = re.search(r'%s\(%d,\d+\): error (CS\d+): ([^\n]{0,110})' % (re.escape(f), ln), log)
+            open(os.path.join(ROOT, 'out', 'reasons.log'), 'a', encoding='utf-8').write(key + '\t' + (_mm.group(1) + ' ' + _mm.group(2) if _mm else '?') + '\n')
     else: other += 1
 exc |= new
 # self-heal: remove broken members from generated ClosureGen stubs (base_stubs), apply3 recopies them

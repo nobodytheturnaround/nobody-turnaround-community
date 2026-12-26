@@ -195,6 +195,7 @@ def sanitize(src):
         return '%s = ISINST(%s, %s);' % (m.group(3), _o.group(1), _t.group(1))
     src = re.sub(r'\w+ = \(\w[\w<>]*_TypeInfo->_2\)\.typeHierarchyDepth;\s*if \(((?:(?!\{).)*?)\) \{\s*(\w+) = false;\s*\}\s*else \{\s*\2 = true;\s*\}', lambda m: _isinst(type('M', (), {'group': lambda self, i, m=m: {0: m.group(0), 2: m.group(1), 3: m.group(2)}[i]})()), src, flags=re.S)
     src = re.sub(r'[ \t]*\w+ = \(undefined8 \*\)\s*\*\*\(undefined8 \*\*\)\s*\(\*\(longlong \*\)\(Method_System_Collections_Generic_Stack<[^>]+>__ctor__ \+ 0x18\) \+\s*0xc0\);\s*\w+ = \([\w ]+\*\)\(\*\(code \*\)\*\w+\)\(\w+\);\s*\(\w+->fields\)\._array = \w+;[ \t]*\r?\n', '', src)
+    src = re.sub(r'\(float\)\(\(uint\)(\w+(?:\.\w+)*(?:\._\d+_\d+_)?) \^ DAT_182367740\)', r'(-\1)', src)
     def _colset(m):
         vals = []
         for nm in (m.group(3), m.group(2), m.group(5), m.group(4)):
@@ -1261,6 +1262,12 @@ def S(n, cx, out, ind):
                         if os.environ.get('DLOG'): print('DELEG', at, meth, mn, target is None, syms, used_idx, j)
                         raise Reject('delegate')
                     tg = E(target, cx)
+                    _mc2 = re.match(r'^Method_(.+?)_<>c_<\w+>\w*__$', meth or '')
+                    if _mc2:
+                        _oc2 = _mc2.group(1)
+                        for _cn2 in (_oc2, '_'.join(_oc2.split('_')[1:]), '_'.join(_oc2.split('_')[2:])):
+                            if _cn2 and _cn2 + '__c' in _C_CLASSES():
+                                tg = f'(({_cn2}__c){tg})'; break
                     out.append(p + f'{at[0]} = new {_cs}({tg}.{mn});')
                     settype(cx, at[0], _cs)
                     skip = set(used_idx); i += 1
