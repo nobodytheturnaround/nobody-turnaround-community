@@ -13,6 +13,20 @@ FUNCS, CLASSES, STRINGS, PRIM = base.FUNCS, base.CLASSES, base.STRINGS, base.PRI
 def _jl(n, d):
     fp = os.path.join(ROOT, 'out', n)
     return json.load(open(fp, encoding='utf-8')) if os.path.exists(fp) else d
+_PC = None
+def _noparamctor(cs):
+    global _PC
+    if _PC is None:
+        _PC = set(); import glob
+        for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'base_stubs', '**', '*.cs'), recursive=True):
+            try: t = open(f, encoding='utf8', errors='ignore').read()
+            except Exception: continue
+            for m in re.finditer(r'public\s+([A-Za-z_]\w*)\s*\(\s*[^)\s]', t): _PC.add(m.group(1))
+    last = cs.split('.')[-1].split('+')[-1]
+    if last in _PC: return False
+    if last.startswith(('WaitFor', 'JSON')) or cs.startswith(('UnityEngine', 'SimpleJSON')): return False
+    return True
+
 ALLF = _jl('all_fields.json', {})
 
 
@@ -888,6 +902,12 @@ def call(n, cx):
         if _rt and len(argn) == 3 and T(strip_parens(argn[0])) == _rt.group(1) and re.sub(r'\s+', '', T(argn[2])) == '*(undefined8*)(*' + _rt.group(1) + '+0x5e8)':
             cx.used.add(_rt.group(1))
             return f'{_rt.group(1)}.text = {E(argn[1], cx)}'
+        _vs = re.fullmatch(r'\*\((\w+)->klass->vtable\)\._\d+_(\w+)\.methodPtr', re.sub(r'\s+', '', T(strip_parens(f)).lstrip('(').rstrip(')')) ) if False else None
+        _fs = re.sub(r'\s+', '', T(strip_parens(f)))
+        _vs = re.fullmatch(r'\(?\*\((\w+)->klass->vtable\)\._\d+_(\w+)\.methodPtr\)?', _fs)
+        if _vs and not argn and not _vs.group(2).startswith(('get_', 'set_', 'unknown', 'ShowList')):
+            cx.used.add(_vs.group(1)); cx.last_ret = None
+            return f'{_vs.group(1)}.{_vs.group(2)}()'
         infos = icall_info(f, cx)
         if not infos:
             if os.environ.get('ILOG'):
@@ -1371,6 +1391,16 @@ def S(n, cx, out, ind):
                     _gt0 = typeinfo_cs(at[1])
                     out.append(p + f'{at[0]} = new {_gt0}();'); settype(cx, at[0], _gt0)
                     sskip.add(i + 1); i += 1; continue
+                if cc is None and _cs not in CFIELDS and _cs in ALLF and _noparamctor(_cs) and not _cs.startswith('System.'):
+                    _m_ = {}; _c_ = _cs; _g_ = 0
+                    while _c_ and _c_ in ALLF and _g_ < 8:
+                        for _o_, _n_ in (ALLF[_c_].get('f') or {}).items(): _m_.setdefault(int(_o_), _n_)
+                        _c_ = ALLF[_c_].get('base'); _g_ += 1
+                    if _m_: CFIELDS[_cs] = _m_
+                if cc is None and _cs in CFIELDS and _noparamctor(_cs) and not typeinfo_cs(at[1]).startswith('System.') and 'FUN_' not in T(kids[i + 1]) and 'Method_' not in T(kids[i + 1]):
+                    out.append(p + f'{at[0]} = new {typeinfo_cs(at[1])}();'); settype(cx, at[0], typeinfo_cs(at[1]))
+                    cx.objcls[at[0]] = _cs
+                    i += 1; continue
                 if cc is None:
                     if os.environ.get('ALOG'): print('ALLOC', at[1], '|', ' '.join(T(kids[i+1]).split())[:160])
                     raise Reject('alloc')
